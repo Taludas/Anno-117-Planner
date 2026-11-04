@@ -1,0 +1,4958 @@
+{
+ "levels": [
+  {
+   "id": "VeryEasy",
+   "loca": {
+    "english": "EASY",
+    "german": "LEICHT",
+    "spanish": "FÁCIL",
+    "french": "FACILE",
+    "italian": "FACILE",
+    "japanese": "​イージー",
+    "korean": "​쉬움",
+    "polish": "ŁATWY",
+    "brazilian": "FÁCIL",
+    "russian": "ЛЕГКО",
+    "simplified_chinese": "​简单",
+    "traditional_chinese": "​簡單"
+   }
+  },
+  {
+   "id": "Easy",
+   "loca": {
+    "english": "NORMAL",
+    "german": "NORMAL",
+    "spanish": "NORMAL",
+    "french": "NORMAL",
+    "italian": "NORMALE",
+    "japanese": "​ノーマル",
+    "korean": "​보통",
+    "polish": "ZWYKŁY",
+    "brazilian": "NORMAL",
+    "russian": "НОВИЧОК",
+    "simplified_chinese": "​普通",
+    "traditional_chinese": "​普通"
+   }
+  },
+  {
+   "id": "Medium",
+   "loca": {
+    "english": "ADVANCED",
+    "german": "ERFAHREN",
+    "spanish": "AVANZADO",
+    "french": "AVANCÉ",
+    "italian": "AVANZATA",
+    "japanese": "​ハード",
+    "korean": "​어려움",
+    "polish": "ZAAWANS.",
+    "brazilian": "AVANÇADA",
+    "russian": "МАСТЕР",
+    "simplified_chinese": "​进​阶",
+    "traditional_chinese": "​進​階"
+   }
+  },
+  {
+   "id": "Hard",
+   "loca": {
+    "english": "VETERAN",
+    "german": "VETERAN",
+    "spanish": "VETERANO",
+    "french": "VÉTÉRAN",
+    "italian": "VETERANI",
+    "japanese": "​ベテラン",
+    "korean": "​베테랑",
+    "polish": "WETERAN",
+    "brazilian": "VETERANA",
+    "russian": "ВЕТЕРАН",
+    "simplified_chinese": "​困难",
+    "traditional_chinese": "​老手"
+   }
+  },
+  {
+   "id": "VeryHard",
+   "loca": {
+    "english": "LEGEND",
+    "german": "LEGENDE",
+    "spanish": "LEYENDA",
+    "french": "LÉGENDE",
+    "italian": "LEGGENDA",
+    "japanese": "​レ​ジェン​ド",
+    "korean": "​전설",
+    "polish": "LEGENDA",
+    "brazilian": "LENDA",
+    "russian": "ЛЕГЕНДА",
+    "simplified_chinese": "​传奇",
+    "traditional_chinese": "​傳奇"
+   }
+  }
+ ],
+ "categories": [
+  {
+   "id": "ConstructionCostRefund",
+   "loca": {
+    "english": "Construction Cost Refund",
+    "german": "Baukostenerstattung",
+    "spanish": "Devolución de costes de construcción",
+    "french": "Remboursement des coûts de construction ",
+    "italian": "Rimborso costi costruzione",
+    "japanese": "​建設​費​の​払い戻し",
+    "korean": "​건설 ​비용 ​반환",
+    "polish": "Zwrot kosztów budowy",
+    "brazilian": "Reembolso do Custo de Construção",
+    "russian": "Возврат стоимости строительства",
+    "simplified_chinese": "​建造​成本​返​还",
+    "traditional_chinese": "​建設​成本​退款"
+   },
+   "options": [
+    {
+     "id": "Full",
+     "loca": {
+      "english": "Full",
+      "german": "Vollständig",
+      "spanish": "Completa",
+      "french": "Total",
+      "italian": "Totale",
+      "japanese": "​全額",
+      "korean": "​전체",
+      "polish": "Całość",
+      "brazilian": "Total",
+      "russian": "Полн.",
+      "simplified_chinese": "​全​额",
+      "traditional_chinese": "​全額"
+     },
+     "points": 0.0,
+     "values": {
+      "RefundPercent": 100.0,
+      "FlatValue": 0,
+      "CostPercent": 0.0
+     }
+    },
+    {
+     "id": "Half",
+     "loca": {
+      "english": "Half",
+      "german": "Hälfte",
+      "spanish": "Media",
+      "french": "Moitié",
+      "italian": "Metà",
+      "japanese": "​半額",
+      "korean": "​절반",
+      "polish": "Połowa",
+      "brazilian": "Metade",
+      "russian": "Половина",
+      "simplified_chinese": "​半​额",
+      "traditional_chinese": "​一半"
+     },
+     "points": 5.0,
+     "values": {
+      "RefundPercent": 50.0,
+      "FlatValue": 0,
+      "CostPercent": 0.0
+     }
+    },
+    {
+     "id": "None",
+     "loca": {
+      "english": "None",
+      "german": "Keine",
+      "spanish": "Nada",
+      "french": "Aucun",
+      "italian": "Nessuno",
+      "japanese": "​なし",
+      "korean": "​없음",
+      "polish": "Nic",
+      "brazilian": "Nenhum",
+      "russian": "Нет",
+      "simplified_chinese": "​无",
+      "traditional_chinese": "​無"
+     },
+     "points": 10.0,
+     "values": {
+      "RefundPercent": 0.0,
+      "FlatValue": 0,
+      "CostPercent": 0.0
+     }
+    },
+    {
+     "id": "PayCredits",
+     "loca": {
+      "english": "Pay Fee",
+      "german": "Gebührenpflichtig",
+      "spanish": "Tasa",
+      "french": "Frais",
+      "italian": "Tariffa smantellamento",
+      "japanese": "​有償",
+      "korean": "​수수료 ​지불",
+      "polish": "Opłata rozbiórkowa",
+      "brazilian": "Pagar Taxa",
+      "russian": "Сбор за разрушение",
+      "simplified_chinese": "​付​费",
+      "traditional_chinese": "​付費"
+     },
+     "points": 15.0,
+     "values": {
+      "RefundPercent": 0.0,
+      "FlatValue": 500,
+      "CostPercent": 10.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "RelocateBuildings",
+   "loca": {
+    "english": "Building Relocation",
+    "german": "Gebäude-Neupositionierung",
+    "spanish": "Reubicación de edificios",
+    "french": "Déplacement des bâtiments",
+    "italian": "Trasferimento edificio",
+    "japanese": "​建物​の​再​配置",
+    "korean": "​건물 ​이전",
+    "polish": "Przeniesienie budynku",
+    "brazilian": "Realocação de construções",
+    "russian": "Перенос постройки",
+    "simplified_chinese": "​建筑​搬迁",
+    "traditional_chinese": "​建築​搬遷"
+   },
+   "options": [
+    {
+     "id": "On",
+     "loca": {
+      "english": "On",
+      "german": "Ein",
+      "spanish": "Sí",
+      "french": "Activé",
+      "italian": "Sì",
+      "japanese": "​有効",
+      "korean": "​켜기",
+      "polish": "Wł.",
+      "brazilian": "Ligada",
+      "russian": "Вкл.",
+      "simplified_chinese": "​开",
+      "traditional_chinese": "​開啟"
+     },
+     "points": 0.0,
+     "values": {
+      "Interval": 1,
+      "FlatValue": 0,
+      "MaxSteps": 0,
+      "Percentage": 0.0
+     }
+    },
+    {
+     "id": "PayCredits",
+     "loca": {
+      "english": "Pay Fee",
+      "german": "Gebührenpflichtig",
+      "spanish": "Tasa",
+      "french": "Frais",
+      "italian": "A pagamento",
+      "japanese": "​有償",
+      "korean": "​수수료 ​지불",
+      "polish": "Za opłatą",
+      "brazilian": "Pagar Taxa",
+      "russian": "Сбор за перенос",
+      "simplified_chinese": "​付​费",
+      "traditional_chinese": "​付費"
+     },
+     "points": 10.0,
+     "values": {
+      "Interval": 50,
+      "FlatValue": 10,
+      "MaxSteps": 10,
+      "Percentage": 10.0
+     }
+    },
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Off",
+      "german": "Aus",
+      "spanish": "No",
+      "french": "Désactivé",
+      "italian": "No",
+      "japanese": "​無効",
+      "korean": "​끄기",
+      "polish": "Wył.",
+      "brazilian": "Desligada",
+      "russian": "Выкл.",
+      "simplified_chinese": "​关",
+      "traditional_chinese": "​關閉"
+     },
+     "points": 20.0,
+     "values": {
+      "Interval": 1,
+      "FlatValue": 0,
+      "MaxSteps": 0,
+      "Percentage": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "InactiveCosts",
+   "loca": {
+    "english": "Inactive Upkeep",
+    "german": "Inaktive Instandhaltung",
+    "spanish": "Sostenimiento en pausa",
+    "french": "Entretien des bâtiments inactifs",
+    "italian": "Manutenzione inattiva",
+    "japanese": "​非​稼働​時​の​維持​費",
+    "korean": "​비활성 ​유지비",
+    "polish": "Nieaktywne koszty utrzymania",
+    "brazilian": "Manutenção de Inatividade",
+    "russian": "Обслуживание",
+    "simplified_chinese": "​闲置​建筑​维护​费",
+    "traditional_chinese": "​閒置​建築​維護​費"
+   },
+   "options": [
+    {
+     "id": "Off",
+     "loca": {
+      "english": "None",
+      "german": "Keine",
+      "spanish": "Ninguno",
+      "french": "Aucun",
+      "italian": "Nessuno",
+      "japanese": "​なし",
+      "korean": "​없음",
+      "polish": "Brak",
+      "brazilian": "Nenhum",
+      "russian": "Нет",
+      "simplified_chinese": "​无",
+      "traditional_chinese": "​無"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Half",
+     "loca": {
+      "english": "Half",
+      "german": "Hälfte",
+      "spanish": "Mitad",
+      "french": "Moitié",
+      "italian": "Metà",
+      "japanese": "​半額",
+      "korean": "​절반",
+      "polish": "Połowa",
+      "brazilian": "Metade",
+      "russian": "Половина",
+      "simplified_chinese": "​一半",
+      "traditional_chinese": "​一半"
+     },
+     "points": 10.0,
+     "values": {}
+    },
+    {
+     "id": "On",
+     "loca": {
+      "english": "Full",
+      "german": "Vollständig",
+      "spanish": "Completo",
+      "french": "Total",
+      "italian": "Totale",
+      "japanese": "​全額",
+      "korean": "​전체",
+      "polish": "Całkowite",
+      "brazilian": "Total",
+      "russian": "Полн.",
+      "simplified_chinese": "​全​额",
+      "traditional_chinese": "​全額"
+     },
+     "points": 20.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "Taxes",
+   "loca": {
+    "english": "Land Taxes",
+    "german": "Grundsteuern",
+    "spanish": "Impuestos de territorio",
+    "french": "Impôt foncier",
+    "italian": "Tasse fondiarie",
+    "japanese": "​土地​税",
+    "korean": "​토지세",
+    "polish": "Podatki od gruntu",
+    "brazilian": "Impostos Territoriais",
+    "russian": "Налоги на землю",
+    "simplified_chinese": "​土地​税",
+    "traditional_chinese": "​土地​稅"
+   },
+   "options": [
+    {
+     "id": "Spare",
+     "loca": {
+      "english": "Low",
+      "german": "Niedrig",
+      "spanish": "Bajos",
+      "french": "Faible",
+      "italian": "Basse",
+      "japanese": "​低",
+      "korean": "​낮음",
+      "polish": "Niskie",
+      "brazilian": "Baixo",
+      "russian": "Низк.",
+      "simplified_chinese": "​低",
+      "traditional_chinese": "​低"
+     },
+     "points": 0.0,
+     "values": {
+      "LandTaxFactor": 0.0
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Medium",
+      "german": "Mittel",
+      "spanish": "Medios",
+      "french": "Moyen",
+      "italian": "Medie",
+      "japanese": "​普通",
+      "korean": "​중간",
+      "polish": "Średnie",
+      "brazilian": "Médio",
+      "russian": "Средн.",
+      "simplified_chinese": "​中",
+      "traditional_chinese": "​中"
+     },
+     "points": 5.0,
+     "values": {
+      "LandTaxFactor": 1.5
+     }
+    },
+    {
+     "id": "Plenty",
+     "loca": {
+      "english": "High",
+      "german": "Hoch",
+      "spanish": "Altos",
+      "french": "Élevé",
+      "italian": "Elevate",
+      "japanese": "​高",
+      "korean": "​높음",
+      "polish": "Wysokie",
+      "brazilian": "Alto",
+      "russian": "Высок.",
+      "simplified_chinese": "​高",
+      "traditional_chinese": "​高"
+     },
+     "points": 10.0,
+     "values": {
+      "LandTaxFactor": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "Maintenance",
+   "loca": {
+    "english": "Maintenance Cost",
+    "german": "Unterhaltskosten",
+    "spanish": "Coste de mantenimiento",
+    "french": "Coût de maintenance",
+    "italian": "Costo di manutenzione",
+    "japanese": "​維持​費",
+    "korean": "​유지비",
+    "polish": "Koszt utrzymania",
+    "brazilian": "Custo de manutenção",
+    "russian": "Стоимость содержания",
+    "simplified_chinese": "​维护​成本",
+    "traditional_chinese": "​維護​費用"
+   },
+   "options": [
+    {
+     "id": "Low",
+     "loca": {
+      "english": "Low",
+      "german": "Niedrig",
+      "spanish": "Bajo",
+      "french": "Faible",
+      "italian": "Basso",
+      "japanese": "​低",
+      "korean": "​낮음",
+      "polish": "Niski",
+      "brazilian": "Baixa",
+      "russian": "Низк.",
+      "simplified_chinese": "​低",
+      "traditional_chinese": "​低"
+     },
+     "points": 0.0,
+     "values": {
+      "Products": [
+       {
+        "Product": 1010017,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 2181,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 2184,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 2185,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 2186,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 2198,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 2199,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 2192,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 2196,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 2197,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 149685,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 150543,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 150544,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 150545,
+        "MaintenancePercentage": 100.0
+       },
+       {
+        "Product": 150546,
+        "MaintenancePercentage": 100.0
+       }
+      ]
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Medium",
+      "german": "Mittel",
+      "spanish": "Medio",
+      "french": "Moyen",
+      "italian": "Medio",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Średni",
+      "brazilian": "Médio",
+      "russian": "Средн.",
+      "simplified_chinese": "​中等",
+      "traditional_chinese": "​中"
+     },
+     "points": 15.0,
+     "values": {
+      "Products": [
+       {
+        "Product": 1010017,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 2181,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 2184,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 2185,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 2186,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 2198,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 2199,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 2192,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 2196,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 2197,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 149685,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 150543,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 150544,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 150545,
+        "MaintenancePercentage": 122.0
+       },
+       {
+        "Product": 150546,
+        "MaintenancePercentage": 122.0
+       }
+      ]
+     }
+    },
+    {
+     "id": "High",
+     "loca": {
+      "english": "High",
+      "german": "Hoch",
+      "spanish": "Alto",
+      "french": "Élevé",
+      "italian": "Alto",
+      "japanese": "​高",
+      "korean": "​높음",
+      "polish": "Wysoki",
+      "brazilian": "Alta",
+      "russian": "Высок.",
+      "simplified_chinese": "​高",
+      "traditional_chinese": "​高"
+     },
+     "points": 30.0,
+     "values": {
+      "Products": [
+       {
+        "Product": 1010017,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 2181,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 2184,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 2185,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 2186,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 2198,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 2199,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 2192,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 2196,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 2197,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 149685,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 150543,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 150544,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 150545,
+        "MaintenancePercentage": 140.0
+       },
+       {
+        "Product": 150546,
+        "MaintenancePercentage": 140.0
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "NegativeCityStatusAttributes",
+   "loca": {
+    "english": "City Status Impact On Incidents",
+    "german": "Stadtstatus-Einfluss auf Zwischenfälle",
+    "spanish": "Impacto del estatus urbano sobre incidentes",
+    "french": "Impact du rang de cité sur les incidents",
+    "italian": "Lo status città influisce sugli incidenti",
+    "japanese": "​街​の​状況​による​街​へ​の​影響",
+    "korean": "​사건 ​발생에 ​대한 ​도시 ​상태 ​영향",
+    "polish": "Wpływ statusu miasta na incydenty",
+    "brazilian": "Impacto do Status da Cidade em Incidentes",
+    "russian": "Влияние статуса города на инциденты",
+    "simplified_chinese": "​城市​等级​对​事件​的​影响",
+    "traditional_chinese": "​城市​等級​對​事件​的​影響"
+   },
+   "options": [
+    {
+     "id": "VeryEasy",
+     "loca": {
+      "english": "Easy",
+      "german": "Leicht",
+      "spanish": "Fácil",
+      "french": "Facile",
+      "italian": "Facile",
+      "japanese": "​簡単",
+      "korean": "​쉬움",
+      "polish": "Niski",
+      "brazilian": "Fácil",
+      "russian": "Легко",
+      "simplified_chinese": "​简单",
+      "traditional_chinese": "​簡單"
+     },
+     "points": 0.0,
+     "values": {
+      "AttributeFactorPerAttributeType": {
+       "Happiness": {
+        "FactorPercentage": 70.0
+       },
+       "Health": {
+        "FactorPercentage": 70.0
+       },
+       "FireSafety": {
+        "FactorPercentage": 70.0
+       }
+      }
+     }
+    },
+    {
+     "id": "Easy",
+     "loca": {
+      "english": "Normal",
+      "german": "Normal",
+      "spanish": "Normal",
+      "french": "Normal",
+      "italian": "Normale",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Standardowy",
+      "brazilian": "Normal",
+      "russian": "Стандартно",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​普通"
+     },
+     "points": 0.0,
+     "values": {
+      "AttributeFactorPerAttributeType": {
+       "Population": {
+        "FactorPercentage": 100.0
+       },
+       "Money": {
+        "FactorPercentage": 100.0
+       },
+       "Happiness": {
+        "FactorPercentage": 100.0
+       },
+       "Health": {
+        "FactorPercentage": 100.0
+       },
+       "FireSafety": {
+        "FactorPercentage": 100.0
+       },
+       "Belief": {
+        "FactorPercentage": 100.0
+       },
+       "Knowledge": {
+        "FactorPercentage": 100.0
+       },
+       "Prestige": {
+        "FactorPercentage": 100.0
+       }
+      }
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Advanced",
+      "german": "Fortgeschritten",
+      "spanish": "Avanzado",
+      "french": "Avancé",
+      "italian": "Avanzato",
+      "japanese": "​上級",
+      "korean": "​고급",
+      "polish": "Zaawansowany",
+      "brazilian": "Avançada",
+      "russian": "Сложно",
+      "simplified_chinese": "​高级",
+      "traditional_chinese": "​進​階"
+     },
+     "points": 10.0,
+     "values": {
+      "AttributeFactorPerAttributeType": {
+       "Happiness": {
+        "FactorPercentage": 125.0
+       },
+       "Health": {
+        "FactorPercentage": 125.0
+       },
+       "FireSafety": {
+        "FactorPercentage": 125.0
+       }
+      }
+     }
+    },
+    {
+     "id": "Hard",
+     "loca": {
+      "english": "Hard",
+      "german": "Schwer",
+      "spanish": "Difícil",
+      "french": "Difficile",
+      "italian": "Difficile",
+      "japanese": "​難しい",
+      "korean": "​어려움",
+      "polish": "Wysoki",
+      "brazilian": "Difícil",
+      "russian": "Сложно",
+      "simplified_chinese": "​困难",
+      "traditional_chinese": "​困難"
+     },
+     "points": 20.0,
+     "values": {
+      "AttributeFactorPerAttributeType": {
+       "Happiness": {
+        "FactorPercentage": 150.0
+       },
+       "Health": {
+        "FactorPercentage": 150.0
+       },
+       "FireSafety": {
+        "FactorPercentage": 150.0
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "SettlementCost",
+   "loca": {
+    "english": "Settlement Costs",
+    "german": "Siedlungskosten",
+    "spanish": "Costes de asentamiento",
+    "french": "Coût de colonisation",
+    "italian": "Costi di insediamento",
+    "japanese": "​植民​地​の​コスト",
+    "korean": "​정착 ​비용",
+    "polish": "Koszty osadnicze",
+    "brazilian": "Custos de Assentamento",
+    "russian": "Стоимость заселения",
+    "simplified_chinese": "​定居​成本",
+    "traditional_chinese": "​定居​成本"
+   },
+   "options": [
+    {
+     "id": "Low",
+     "loca": {
+      "english": "Low",
+      "german": "Niedrig",
+      "spanish": "Bajos",
+      "french": "Faible",
+      "italian": "Basse",
+      "japanese": "​低",
+      "korean": "​낮음",
+      "polish": "Niskie",
+      "brazilian": "Baixo",
+      "russian": "Низк.",
+      "simplified_chinese": "​低",
+      "traditional_chinese": "​低"
+     },
+     "points": 0.0,
+     "values": {
+      "SettlementCostFactor": 1.0
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Medium",
+      "german": "Mittel",
+      "spanish": "Medios",
+      "french": "Moyen",
+      "italian": "Medie",
+      "japanese": "​普通",
+      "korean": "​중간",
+      "polish": "Średnie",
+      "brazilian": "Médio",
+      "russian": "Средн.",
+      "simplified_chinese": "​中",
+      "traditional_chinese": "​中"
+     },
+     "points": 5.0,
+     "values": {
+      "SettlementCostFactor": 1.5
+     }
+    },
+    {
+     "id": "High",
+     "loca": {
+      "english": "High",
+      "german": "Hoch",
+      "spanish": "Altos",
+      "french": "Élevé",
+      "italian": "Elevate",
+      "japanese": "​高",
+      "korean": "​높음",
+      "polish": "Wysokie",
+      "brazilian": "Alto",
+      "russian": "Высок.",
+      "simplified_chinese": "​高",
+      "traditional_chinese": "​高"
+     },
+     "points": 10.0,
+     "values": {
+      "SettlementCostFactor": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "Incidents",
+   "loca": {
+    "english": "Incidents",
+    "german": "Zwischenfälle",
+    "spanish": "Incidentes",
+    "french": "Incidents ",
+    "italian": "Incidenti",
+    "japanese": "​事件",
+    "korean": "​사건사고",
+    "polish": "Incydenty",
+    "brazilian": "Incidentes",
+    "russian": "Инциденты",
+    "simplified_chinese": "​事件",
+    "traditional_chinese": "​事件"
+   },
+   "options": [
+    {
+     "id": "Easy",
+     "loca": {
+      "english": "Easy",
+      "german": "Leicht",
+      "spanish": "Fáciles",
+      "french": "Faciles",
+      "italian": "Facile",
+      "japanese": "​簡単",
+      "korean": "​쉬움",
+      "polish": "Bardzo rzadkie",
+      "brazilian": "Fácil",
+      "russian": "Легко",
+      "simplified_chinese": "​简单",
+      "traditional_chinese": "​簡單"
+     },
+     "points": 0.0,
+     "values": {
+      "Incidents": {
+       "Fire": {
+        "IncidentIntervalFactor": 2.0
+       },
+       "Unrest": {
+        "IncidentIntervalFactor": 2.0
+       },
+       "Disease": {
+        "IncidentIntervalFactor": 2.0
+       }
+      },
+      "MinimumMajorIncidentCityStatus": {
+       "Roman": {
+        "MinCityStatus": 3559
+       },
+       "Celtic": {
+        "MinCityStatus": 8504
+       }
+      },
+      "IncidentAttributeRanges": [
+       {
+        "UpperAttributeBound": -5000.0,
+        "Offset": 40.0,
+        "AttributeConversionFactor": 0.0015
+       },
+       {
+        "UpperAttributeBound": -1500.0,
+        "Offset": 57.5,
+        "AttributeConversionFactor": 0.005
+       },
+       {
+        "UpperAttributeBound": -500.0,
+        "Offset": 80.0,
+        "AttributeConversionFactor": 0.02
+       },
+       {
+        "Offset": 100.0,
+        "AttributeConversionFactor": 0.06
+       },
+       {
+        "UpperAttributeBound": 500.0,
+        "Offset": 125.0,
+        "AttributeConversionFactor": 0.15
+       },
+       {
+        "UpperAttributeBound": 1500.0,
+        "Offset": 180.0,
+        "AttributeConversionFactor": 0.04
+       },
+       {
+        "UpperAttributeBound": 5000.0,
+        "Offset": 225.0,
+        "AttributeConversionFactor": 0.01
+       },
+       {
+        "UpperAttributeBound": 99999.0,
+        "Offset": 250.0,
+        "AttributeConversionFactor": 0.005
+       }
+      ]
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Medium",
+      "german": "Mittel",
+      "spanish": "Normales",
+      "french": "Moyens",
+      "italian": "Medio",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Średnie",
+      "brazilian": "Média",
+      "russian": "Средне",
+      "simplified_chinese": "​中等",
+      "traditional_chinese": "​中等"
+     },
+     "points": 15.0,
+     "values": {
+      "Incidents": {
+       "Fire": {
+        "IncidentIntervalFactor": 1.6
+       },
+       "Unrest": {
+        "IncidentIntervalFactor": 1.6
+       },
+       "Disease": {
+        "IncidentIntervalFactor": 1.6
+       },
+       "Inferno": {
+        "IncidentIntervalFactor": 0.75
+       },
+       "Rebellion": {
+        "IncidentIntervalFactor": 0.75
+       },
+       "Plague": {
+        "IncidentIntervalFactor": 0.75
+       }
+      },
+      "MinimumMajorIncidentCityStatus": {
+       "Roman": {
+        "MinCityStatus": 3559
+       },
+       "Celtic": {
+        "MinCityStatus": 8504
+       }
+      },
+      "IncidentAttributeRanges": [
+       {
+        "UpperAttributeBound": -5000.0,
+        "Offset": 40.0,
+        "AttributeConversionFactor": 0.0015
+       },
+       {
+        "UpperAttributeBound": -1500.0,
+        "Offset": 57.5,
+        "AttributeConversionFactor": 0.005
+       },
+       {
+        "UpperAttributeBound": -500.0,
+        "Offset": 80.0,
+        "AttributeConversionFactor": 0.02
+       },
+       {
+        "Offset": 100.0,
+        "AttributeConversionFactor": 0.06
+       },
+       {
+        "UpperAttributeBound": 500.0,
+        "Offset": 125.0,
+        "AttributeConversionFactor": 0.15
+       },
+       {
+        "UpperAttributeBound": 1500.0,
+        "Offset": 180.0,
+        "AttributeConversionFactor": 0.04
+       },
+       {
+        "UpperAttributeBound": 5000.0,
+        "Offset": 225.0,
+        "AttributeConversionFactor": 0.01
+       },
+       {
+        "UpperAttributeBound": 99999.0,
+        "Offset": 250.0,
+        "AttributeConversionFactor": 0.005
+       }
+      ]
+     }
+    },
+    {
+     "id": "Hard",
+     "loca": {
+      "english": "Hard",
+      "german": "Schwer",
+      "spanish": "Difíciles",
+      "french": "Difficiles",
+      "italian": "Difficile",
+      "japanese": "​難しい",
+      "korean": "​어려움",
+      "polish": "Bardzo częste",
+      "brazilian": "Difícil",
+      "russian": "Сложно",
+      "simplified_chinese": "​困难",
+      "traditional_chinese": "​困難"
+     },
+     "points": 30.0,
+     "values": {
+      "Incidents": {
+       "Inferno": {
+        "IncidentIntervalFactor": 0.5
+       },
+       "Rebellion": {
+        "IncidentIntervalFactor": 0.5
+       },
+       "Plague": {
+        "IncidentIntervalFactor": 0.5
+       }
+      },
+      "MinimumMajorIncidentCityStatus": {
+       "Roman": {
+        "MinCityStatus": 3559
+       },
+       "Celtic": {
+        "MinCityStatus": 8504
+       }
+      },
+      "IncidentAttributeRanges": [
+       {
+        "UpperAttributeBound": -5000.0,
+        "Offset": 40.0,
+        "AttributeConversionFactor": 0.0015
+       },
+       {
+        "UpperAttributeBound": -1500.0,
+        "Offset": 57.5,
+        "AttributeConversionFactor": 0.005
+       },
+       {
+        "UpperAttributeBound": -500.0,
+        "Offset": 80.0,
+        "AttributeConversionFactor": 0.02
+       },
+       {
+        "Offset": 100.0,
+        "AttributeConversionFactor": 0.06
+       },
+       {
+        "UpperAttributeBound": 500.0,
+        "Offset": 125.0,
+        "AttributeConversionFactor": 0.15
+       },
+       {
+        "UpperAttributeBound": 1500.0,
+        "Offset": 180.0,
+        "AttributeConversionFactor": 0.04
+       },
+       {
+        "UpperAttributeBound": 5000.0,
+        "Offset": 225.0,
+        "AttributeConversionFactor": 0.01
+       },
+       {
+        "UpperAttributeBound": 99999.0,
+        "Offset": 250.0,
+        "AttributeConversionFactor": 0.005
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "IncidentPrevention",
+   "loca": {
+    "english": "Incident Protection",
+    "german": "Schutz vor Zwischenfällen",
+    "spanish": "Protección contra incidentes",
+    "french": "Protection contre les incidents",
+    "italian": "Protezione dagli incidenti",
+    "japanese": "​事件​発生​の​抑制",
+    "korean": "​사건 ​방지",
+    "polish": "Ochrona przed incydentami",
+    "brazilian": "Proteção contra incidentes",
+    "russian": "Защита от инцидентов",
+    "simplified_chinese": "​事件​保护",
+    "traditional_chinese": "​事件​保護"
+   },
+   "options": [
+    {
+     "id": "Easy",
+     "loca": {
+      "english": "Positive",
+      "german": "Positiv",
+      "spanish": "En positivo",
+      "french": "Positif",
+      "italian": "Positivo",
+      "japanese": "​ポジティブ",
+      "korean": "​양수",
+      "polish": "Na plus",
+      "brazilian": "Positivo",
+      "russian": "Позитив",
+      "simplified_chinese": "​正值",
+      "traditional_chinese": "​正值"
+     },
+     "points": 0.0,
+     "values": {
+      "NeedAttributeThresholdAboveWhichIncidentIsPrevented": 0.0
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "1K",
+      "german": "1.000",
+      "spanish": "1000",
+      "french": "1K",
+      "italian": "1K",
+      "japanese": "​1,000",
+      "korean": "​1,000",
+      "polish": "1K",
+      "brazilian": "1K",
+      "russian": "1000",
+      "simplified_chinese": "​1,000",
+      "traditional_chinese": "​1,000"
+     },
+     "points": 10.0,
+     "values": {
+      "NeedAttributeThresholdAboveWhichIncidentIsPrevented": 1000.0
+     }
+    },
+    {
+     "id": "NoPrevention",
+     "loca": {
+      "english": "Off",
+      "german": "Aus",
+      "spanish": "Desactivada",
+      "french": "Désactivé",
+      "italian": "No",
+      "japanese": "​オフ",
+      "korean": "​끄기",
+      "polish": "Wył.",
+      "brazilian": "Desligada",
+      "russian": "Выкл.",
+      "simplified_chinese": "​关",
+      "traditional_chinese": "​關"
+     },
+     "points": 20.0,
+     "values": {
+      "NeedAttributeThresholdAboveWhichIncidentIsPrevented": 9999.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "TraderRefillRate",
+   "loca": {
+    "english": "Trader Restocks",
+    "german": "Händler-Nachschub",
+    "spanish": "Reabastecimiento de comerciantes",
+    "french": "Réapprovisionnement des marchands",
+    "italian": "Rifornimento mercanti",
+    "japanese": "​商人​の​品物​の​補充",
+    "korean": "​상인 ​물품 ​보충",
+    "polish": "Dostawy u kupców",
+    "brazilian": "Reabastecimento de Comerciante",
+    "russian": "Пополнение запасов у торговцев",
+    "simplified_chinese": "​商人​补货​频率",
+    "traditional_chinese": "​商人​補貨​頻率"
+   },
+   "options": [
+    {
+     "id": "Plenty",
+     "loca": {
+      "english": "Frequent",
+      "german": "Häufig",
+      "spanish": "Frecuente",
+      "french": "Fréquent",
+      "italian": "Frequente",
+      "japanese": "​頻繁",
+      "korean": "​빈번",
+      "polish": "Częste",
+      "brazilian": "Frequente",
+      "russian": "Быстро",
+      "simplified_chinese": "​频繁",
+      "traditional_chinese": "​頻繁"
+     },
+     "points": 0.0,
+     "values": {
+      "RefillRatePercent": 100.0
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Normal",
+      "german": "Normal",
+      "spanish": "Normal",
+      "french": "Normal",
+      "italian": "Normale",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Standardowe",
+      "brazilian": "Normal",
+      "russian": "Стандартно",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​普通"
+     },
+     "points": 5.0,
+     "values": {
+      "RefillRatePercent": 75.0
+     }
+    },
+    {
+     "id": "Sparse",
+     "loca": {
+      "english": "Slow",
+      "german": "Langsam",
+      "spanish": "Lento",
+      "french": "Lent",
+      "italian": "Lento",
+      "japanese": "​遅い",
+      "korean": "​느림",
+      "polish": "Rzadkie",
+      "brazilian": "Lento",
+      "russian": "Медленно",
+      "simplified_chinese": "​缓慢",
+      "traditional_chinese": "​慢"
+     },
+     "points": 10.0,
+     "values": {
+      "RefillRatePercent": 50.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ContractCooldown",
+   "loca": {
+    "english": "Contract Renewal",
+    "german": "Auftragserneuerung",
+    "spanish": "Renovación de contratos",
+    "french": "Renouvellement de contrat",
+    "italian": "Rinnovo contratti",
+    "japanese": "​契約​の​更新",
+    "korean": "​계약 ​갱신",
+    "polish": "Ponowienie zlecenia",
+    "brazilian": "Renovação de Contrato",
+    "russian": "Обновления контрактов",
+    "simplified_chinese": "​委托​更新​频率",
+    "traditional_chinese": "​委託​更新​頻率"
+   },
+   "options": [
+    {
+     "id": "Often",
+     "loca": {
+      "english": "Frequent",
+      "german": "Häufig",
+      "spanish": "Frecuente",
+      "french": "Fréquent",
+      "italian": "Frequente",
+      "japanese": "​頻繁",
+      "korean": "​빈번",
+      "polish": "Często",
+      "brazilian": "Frequente",
+      "russian": "Быстро",
+      "simplified_chinese": "​频繁",
+      "traditional_chinese": "​頻繁"
+     },
+     "points": 0.0,
+     "values": {
+      "CooldownFactor": 0.0
+     }
+    },
+    {
+     "id": "Normal",
+     "loca": {
+      "english": "Normal",
+      "german": "Normal",
+      "spanish": "Normal",
+      "french": "Normal",
+      "italian": "Normale",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Standardowo",
+      "brazilian": "Normal",
+      "russian": "Стандартн.",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​普通"
+     },
+     "points": 5.0,
+     "values": {
+      "CooldownFactor": 2.0
+     }
+    },
+    {
+     "id": "Rare",
+     "loca": {
+      "english": "Slow",
+      "german": "Langsam",
+      "spanish": "Lenta",
+      "french": "Lent",
+      "italian": "Lento",
+      "japanese": "​遅い",
+      "korean": "​느림",
+      "polish": "Rzadko",
+      "brazilian": "Lenta",
+      "russian": "Медленно",
+      "simplified_chinese": "​缓慢",
+      "traditional_chinese": "​慢"
+     },
+     "points": 10.0,
+     "values": {
+      "CooldownFactor": 3.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "MoneyBailout",
+   "loca": {
+    "english": "Allow Bailouts",
+    "german": "Notgroschen erlauben",
+    "spanish": "Permitir rescates financieros",
+    "french": "Autoriser les renflouements",
+    "italian": "Consenti salvataggi finanziari",
+    "japanese": "​救済​措置​の​許可",
+    "korean": "​파산 ​구제 ​허용",
+    "polish": "Dopuszczalne wsparcie finansowe",
+    "brazilian": "Permitir Resgates Financeiros",
+    "russian": "Помощь при банкротстве",
+    "simplified_chinese": "​允许​纾​困​援助",
+    "traditional_chinese": "​允許​紓​困​援助"
+   },
+   "options": [
+    {
+     "id": "Always",
+     "loca": {
+      "english": "Always",
+      "german": "Immer",
+      "spanish": "Siempre",
+      "french": "Toujours",
+      "italian": "Sempre",
+      "japanese": "​常時",
+      "korean": "​항상",
+      "polish": "Zawsze",
+      "brazilian": "Sempre",
+      "russian": "Всегда",
+      "simplified_chinese": "​总是",
+      "traditional_chinese": "​總是"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Once",
+     "loca": {
+      "english": "Once",
+      "german": "Einmal",
+      "spanish": "Una vez",
+      "french": "Une fois",
+      "italian": "Una volta",
+      "japanese": "​1​回​だけ",
+      "korean": "​1​회",
+      "polish": "Raz",
+      "brazilian": "Uma vez",
+      "russian": "Один раз",
+      "simplified_chinese": "​一次",
+      "traditional_chinese": "​一次"
+     },
+     "points": 10.0,
+     "values": {}
+    },
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Never",
+      "german": "Niemals",
+      "spanish": "Nunca",
+      "french": "Jamais",
+      "italian": "Mai",
+      "japanese": "​なし",
+      "korean": "​불가",
+      "polish": "Nigdy",
+      "brazilian": "Nunca",
+      "russian": "Никогда",
+      "simplified_chinese": "​从不",
+      "traditional_chinese": "​從不"
+     },
+     "points": 50.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "MetaInventoryAccess",
+   "loca": {
+    "english": "Hall of Fame Access",
+    "german": "Zugriff auf die Ruhmeshalle",
+    "spanish": "Acceso al salón de la fama",
+    "french": "Accès au Panthéon",
+    "italian": "Accesso alla Sala della Gloria",
+    "japanese": "​栄誉​の​殿堂​へ​の​アクセス",
+    "korean": "​명예의 ​전당 ​이용",
+    "polish": "Dostęp do Galerii Sław",
+    "brazilian": "Acesso ao Salão da Fama",
+    "russian": "Доступ в Зал славы",
+    "simplified_chinese": "​进入​“名人​堂”",
+    "traditional_chinese": "​進入​「名人​堂」"
+   },
+   "options": [
+    {
+     "id": "Allow",
+     "loca": {
+      "english": "Allow",
+      "german": "Erlauben",
+      "spanish": "Permitido",
+      "french": "Autoriser",
+      "italian": "Consenti",
+      "japanese": "​許可",
+      "korean": "​허용",
+      "polish": "Zezwól",
+      "brazilian": "Permitir",
+      "russian": "Разрешить",
+      "simplified_chinese": "​允许",
+      "traditional_chinese": "​允許"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Deny",
+     "loca": {
+      "english": "Deny",
+      "german": "Verbieten",
+      "spanish": "Denegado",
+      "french": "Refuser",
+      "italian": "Nega",
+      "japanese": "​拒否",
+      "korean": "​거부",
+      "polish": "Odrzuć",
+      "brazilian": "Negar",
+      "russian": "Запретить",
+      "simplified_chinese": "​禁止",
+      "traditional_chinese": "​禁止"
+     },
+     "points": 30.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "IncludeShipsForAnnihilation",
+   "loca": {
+    "english": "Allow Resettling",
+    "german": "Umsiedlung erlauben",
+    "spanish": "Permitir reasentamiento",
+    "french": "Autoriser la recolonisation",
+    "italian": "Consenti reinsediamento",
+    "japanese": "​再​入植​の​許可",
+    "korean": "​재정착 ​허용",
+    "polish": "Możliwość przesiedlenia",
+    "brazilian": "Permitir Reassentamento",
+    "russian": "Возможность переселения",
+    "simplified_chinese": "​允许​重新​定居",
+    "traditional_chinese": "​允許​重新​定居"
+   },
+   "options": [
+    {
+     "id": "On",
+     "loca": {
+      "english": "Always",
+      "german": "Immer",
+      "spanish": "Siempre",
+      "french": "Toujours",
+      "italian": "Sempre",
+      "japanese": "​常時",
+      "korean": "​항상",
+      "polish": "Zawsze",
+      "brazilian": "Sempre",
+      "russian": "Всегда",
+      "simplified_chinese": "​总是",
+      "traditional_chinese": "​總是"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Never",
+      "german": "Niemals",
+      "spanish": "Nunca",
+      "french": "Jamais",
+      "italian": "Mai",
+      "japanese": "​なし",
+      "korean": "​불가",
+      "polish": "Nigdy",
+      "brazilian": "Nunca",
+      "russian": "Никогда",
+      "simplified_chinese": "​从不",
+      "traditional_chinese": "​從不"
+     },
+     "points": 15.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "StartShips",
+   "loca": {
+    "english": "Starting Fleet",
+    "german": "Startflotte",
+    "spanish": "Flota inicial",
+    "french": "Flotte de départ ",
+    "italian": "Flotta iniziale",
+    "japanese": "​ゲーム​開始​時​の​艦隊",
+    "korean": "​기본 ​함대",
+    "polish": "Flota początkowa",
+    "brazilian": "Frota Inicial",
+    "russian": "Начальный флот",
+    "simplified_chinese": "​初始​舰队",
+    "traditional_chinese": "​起始​艦隊"
+   },
+   "options": [
+    {
+     "id": "WarFleet",
+     "loca": {
+      "english": "War Fleet",
+      "german": "Kriegsflotte",
+      "spanish": "Flota de guerra",
+      "french": "Flotte de guerre",
+      "italian": "Flotta da guerra",
+      "japanese": "​戦​艦隊",
+      "korean": "​전투 ​함대",
+      "polish": "Flota wojenna",
+      "brazilian": "Frota de Guerra",
+      "russian": "Военный флот",
+      "simplified_chinese": "​战争​舰队",
+      "traditional_chinese": "​戰爭​艦隊"
+     },
+     "points": 0.0,
+     "values": {
+      "Region": {
+       "Roman": {
+        "ShipsForFirstProvince": [
+         {
+          "Ship": 52097
+         },
+         {
+          "Ship": 37990
+         },
+         {
+          "Ship": 37990
+         }
+        ],
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 52101
+         }
+        ]
+       },
+       "Celtic": {
+        "ShipsForFirstProvince": [
+         {
+          "Ship": 52098
+         },
+         {
+          "Ship": 42202
+         },
+         {
+          "Ship": 42202
+         }
+        ],
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 52102
+         }
+        ]
+       },
+       "Egyptian": {
+        "ShipsForFirstProvince": [
+         {
+          "Ship": 150440
+         }
+        ],
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 150439
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "id": "TradeFleet",
+     "loca": {
+      "english": "Trade Fleet",
+      "german": "Handelsflotte",
+      "spanish": "Flota comercial",
+      "french": "Flotte marchande",
+      "italian": "Flotta mercantile",
+      "japanese": "​貿易​船団",
+      "korean": "​무역 ​함대",
+      "polish": "Flota handlowa",
+      "brazilian": "Frota Comercial",
+      "russian": "Торговый флот",
+      "simplified_chinese": "​贸易​舰队",
+      "traditional_chinese": "​貿易​艦隊"
+     },
+     "points": 5.0,
+     "values": {
+      "Region": {
+       "Roman": {
+        "ShipsForFirstProvince": [
+         {
+          "Ship": 52097
+         },
+         {
+          "Ship": 37989
+         },
+         {
+          "Ship": 37989
+         }
+        ],
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 52101
+         }
+        ]
+       },
+       "Celtic": {
+        "ShipsForFirstProvince": [
+         {
+          "Ship": 52098
+         },
+         {
+          "Ship": 42201
+         },
+         {
+          "Ship": 42201
+         }
+        ],
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 52102
+         }
+        ]
+       },
+       "Egyptian": {
+        "ShipsForFirstProvince": [
+         {
+          "Ship": 150440
+         },
+         {
+          "Ship": 150442
+         },
+         {
+          "Ship": 150442
+         }
+        ],
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 150439
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "id": "Escort",
+     "loca": {
+      "english": "Flagship with escort",
+      "german": "Flaggschiff mit Eskorte",
+      "spanish": "Barco insignia y escolta",
+      "french": "Navire amiral avec escorte",
+      "italian": "Nave ammiraglia con scorta",
+      "japanese": "​旗艦​と​護衛艦",
+      "korean": "​기함과 ​호위함",
+      "polish": "Okręt flagowy z eskortą",
+      "brazilian": "Nau capitânia com escolta",
+      "russian": "Флагман с конвоем",
+      "simplified_chinese": "​指挥​舰​与​护卫​舰",
+      "traditional_chinese": "​指揮​艦​與​護衛艦"
+     },
+     "points": 15.0,
+     "values": {
+      "Region": {
+       "Roman": {
+        "ShipsForFirstProvince": [
+         {
+          "Ship": 52097
+         },
+         {
+          "Ship": 52101
+         }
+        ],
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 52101
+         }
+        ]
+       },
+       "Celtic": {
+        "ShipsForFirstProvince": [
+         {
+          "Ship": 52098
+         },
+         {
+          "Ship": 52102
+         }
+        ],
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 52102
+         }
+        ]
+       },
+       "Egyptian": {
+        "ShipsForFirstProvince": [
+         {
+          "Ship": 150440
+         },
+         {
+          "Ship": 150439
+         }
+        ],
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 150439
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "id": "OneShip",
+     "loca": {
+      "english": "Flagship",
+      "german": "Flaggschiff",
+      "spanish": "Barco insignia",
+      "french": "Navire amiral",
+      "italian": "Nave ammiraglia",
+      "japanese": "​旗艦",
+      "korean": "​기함",
+      "polish": "Okręt flagowy",
+      "brazilian": "Nau capitânia",
+      "russian": "Флагман",
+      "simplified_chinese": "​指挥​舰",
+      "traditional_chinese": "​指揮​艦"
+     },
+     "points": 20.0,
+     "values": {
+      "Region": {
+       "Roman": {
+        "ShipsForFirstProvince": [
+         {
+          "Ship": 5473
+         }
+        ],
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 52101
+         }
+        ]
+       },
+       "Celtic": {
+        "ShipsForFirstProvince": [
+         {
+          "Ship": 39573
+         }
+        ],
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 52102
+         }
+        ]
+       },
+       "Egyptian": {
+        "ShipsForFirstProvince": [
+         {
+          "Ship": 150440
+         },
+         {
+          "Ship": 150439
+         }
+        ],
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 150439
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "id": "None",
+     "loca": {
+      "english": "None",
+      "german": "Keine",
+      "spanish": "Ninguna",
+      "french": "Aucun",
+      "italian": "Nessuna",
+      "japanese": "​なし",
+      "korean": "​없음",
+      "polish": "Brak",
+      "brazilian": "Nenhum",
+      "russian": "Нет",
+      "simplified_chinese": "​无",
+      "traditional_chinese": "​無"
+     },
+     "points": 50.0,
+     "values": {
+      "Region": {
+       "Roman": {
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 52101
+         }
+        ]
+       },
+       "Celtic": {
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 52102
+         }
+        ]
+       },
+       "Egyptian": {
+        "ShipsForSecondProvince": [
+         {
+          "Ship": 150439
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "StartWithKontor",
+   "loca": {
+    "english": "Starting Island",
+    "german": "Startinsel",
+    "spanish": "Isla inicial",
+    "french": "Île de départ",
+    "italian": "Isola di partenza",
+    "japanese": "​ゲーム​開始​時​の​島",
+    "korean": "​기본 ​섬",
+    "polish": "Wyspa początkowa",
+    "brazilian": "Ilha Inicial",
+    "russian": "Начальный остров",
+    "simplified_chinese": "​初始​岛屿",
+    "traditional_chinese": "​起始​島嶼"
+   },
+   "options": [
+    {
+     "id": "Standard",
+     "loca": {
+      "english": "Activated",
+      "german": "Aktiviert",
+      "spanish": "Activada",
+      "french": "Activé",
+      "italian": "Attivo",
+      "japanese": "​有効",
+      "korean": "​활성화",
+      "polish": "Włączona",
+      "brazilian": "Ativada",
+      "russian": "Активн.",
+      "simplified_chinese": "​启用",
+      "traditional_chinese": "​啟用"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Deactivated",
+      "german": "Deaktiviert",
+      "spanish": "Desactivada",
+      "french": "Désactivé",
+      "italian": "Disattivo",
+      "japanese": "​無効",
+      "korean": "​비활성화",
+      "polish": "Wyłączona",
+      "brazilian": "Desativada",
+      "russian": "Неактивн.",
+      "simplified_chinese": "​禁用",
+      "traditional_chinese": "​停用"
+     },
+     "points": 30.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "StartCredits",
+   "loca": {
+    "english": "Starting Capital",
+    "german": "Startkapital",
+    "spanish": "Capital inicial",
+    "french": "Capital de départ",
+    "italian": "Capitale iniziale",
+    "japanese": "​開始​時​の​資金",
+    "korean": "​초기 ​자본",
+    "polish": "Kapitał początkowy",
+    "brazilian": "Capital Inicial",
+    "russian": "Начальный капитал",
+    "simplified_chinese": "​初始​资金",
+    "traditional_chinese": "​起始​資本"
+   },
+   "options": [
+    {
+     "id": "Plenty",
+     "loca": {
+      "english": "Plenty",
+      "german": "Reichlich",
+      "spanish": "Abundante",
+      "french": "Abondant",
+      "italian": "Abbondante",
+      "japanese": "​豊富",
+      "korean": "​풍부함",
+      "polish": "Duży",
+      "brazilian": "Abundante",
+      "russian": "Щедр.",
+      "simplified_chinese": "​大量",
+      "traditional_chinese": "​充足"
+     },
+     "points": 0.0,
+     "values": {
+      "Amount": 30000
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Standard",
+      "german": "Standard",
+      "spanish": "Estándar",
+      "french": "Normal",
+      "italian": "Normale",
+      "japanese": "​標準",
+      "korean": "​표준",
+      "polish": "Standardowy",
+      "brazilian": "Padrão",
+      "russian": "Стандартн.",
+      "simplified_chinese": "​标准",
+      "traditional_chinese": "​標準"
+     },
+     "points": 10.0,
+     "values": {
+      "Amount": 20000
+     }
+    },
+    {
+     "id": "Spare",
+     "loca": {
+      "english": "Little",
+      "german": "Gering",
+      "spanish": "Escaso",
+      "french": "Faible",
+      "italian": "Scarsa",
+      "japanese": "​少ない",
+      "korean": "​부족",
+      "polish": "Mały",
+      "brazilian": "Pouco",
+      "russian": "Мал.",
+      "simplified_chinese": "​少量",
+      "traditional_chinese": "​稀少"
+     },
+     "points": 20.0,
+     "values": {
+      "Amount": 15000
+     }
+    }
+   ]
+  },
+  {
+   "id": "StartGoods",
+   "loca": {
+    "english": "Starting Goods",
+    "german": "Startwaren",
+    "spanish": "Productos iniciales",
+    "french": "Marchandises de départ",
+    "italian": "Beni iniziali",
+    "japanese": "​ゲーム​開始​時​の​品物",
+    "korean": "​기본 ​물품",
+    "polish": "Towary początkowe",
+    "brazilian": "Produtos Iniciais",
+    "russian": "Начальные товары",
+    "simplified_chinese": "​初始​物资",
+    "traditional_chinese": "​起始​物資"
+   },
+   "options": [
+    {
+     "id": "Plenty",
+     "loca": {
+      "english": "Plenty",
+      "german": "Reichlich",
+      "spanish": "Abundantes",
+      "french": "Abondantes",
+      "italian": "Abbondanti",
+      "japanese": "​豊富",
+      "korean": "​풍부함",
+      "polish": "Mnóstwo",
+      "brazilian": "Abundante",
+      "russian": "Щедр.",
+      "simplified_chinese": "​丰富",
+      "traditional_chinese": "​充足"
+     },
+     "points": 0.0,
+     "values": {
+      "Region": {
+       "Roman": {
+        "StartGoodsForFirstProvince": [
+         {
+          "Product": 2174,
+          "Amount": 30
+         },
+         {
+          "Product": 2173,
+          "Amount": 25
+         }
+        ],
+        "StartGoodsForSecondProvince": [
+         {
+          "Product": 2174,
+          "Amount": 30
+         },
+         {
+          "Product": 2173,
+          "Amount": 25
+         }
+        ]
+       },
+       "Celtic": {
+        "StartGoodsForFirstProvince": [
+         {
+          "Product": 2174,
+          "Amount": 30
+         },
+         {
+          "Product": 2173,
+          "Amount": 25
+         }
+        ],
+        "StartGoodsForSecondProvince": [
+         {
+          "Product": 2174,
+          "Amount": 30
+         },
+         {
+          "Product": 2173,
+          "Amount": 25
+         }
+        ]
+       },
+       "Egyptian": {
+        "StartGoodsForFirstProvince": [
+         {
+          "Product": 151704,
+          "Amount": 30
+         },
+         {
+          "Product": 2173,
+          "Amount": 25
+         }
+        ],
+        "StartGoodsForSecondProvince": [
+         {
+          "Product": 151704,
+          "Amount": 30
+         },
+         {
+          "Product": 2173,
+          "Amount": 25
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "id": "Standard",
+     "loca": {
+      "english": "Standard",
+      "german": "Standard",
+      "spanish": "Moderados",
+      "french": "Normales",
+      "italian": "Normali",
+      "japanese": "​標準",
+      "korean": "​표준",
+      "polish": "Standardowo",
+      "brazilian": "Padrão",
+      "russian": "Стандартн.",
+      "simplified_chinese": "​标准",
+      "traditional_chinese": "​標準"
+     },
+     "points": 5.0,
+     "values": {
+      "Region": {
+       "Roman": {
+        "StartGoodsForFirstProvince": [
+         {
+          "Product": 2174,
+          "Amount": 25
+         },
+         {
+          "Product": 2173,
+          "Amount": 20
+         }
+        ],
+        "StartGoodsForSecondProvince": [
+         {
+          "Product": 2174,
+          "Amount": 25
+         },
+         {
+          "Product": 2173,
+          "Amount": 20
+         }
+        ]
+       },
+       "Celtic": {
+        "StartGoodsForFirstProvince": [
+         {
+          "Product": 2174,
+          "Amount": 25
+         },
+         {
+          "Product": 2173,
+          "Amount": 20
+         }
+        ],
+        "StartGoodsForSecondProvince": [
+         {
+          "Product": 2174,
+          "Amount": 25
+         },
+         {
+          "Product": 2173,
+          "Amount": 20
+         }
+        ]
+       },
+       "Egyptian": {
+        "StartGoodsForFirstProvince": [
+         {
+          "Product": 151704,
+          "Amount": 25
+         },
+         {
+          "Product": 2173,
+          "Amount": 20
+         }
+        ],
+        "StartGoodsForSecondProvince": [
+         {
+          "Product": 151704,
+          "Amount": 25
+         },
+         {
+          "Product": 2173,
+          "Amount": 20
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "id": "Little",
+     "loca": {
+      "english": "Little",
+      "german": "Gering",
+      "spanish": "Escasos",
+      "french": "Faibles",
+      "italian": "Scarsi",
+      "japanese": "​少ない",
+      "korean": "​부족",
+      "polish": "Mało",
+      "brazilian": "Um pouco",
+      "russian": "Огранич.",
+      "simplified_chinese": "​匮​乏",
+      "traditional_chinese": "​稀少"
+     },
+     "points": 10.0,
+     "values": {
+      "Region": {
+       "Roman": {
+        "StartGoodsForFirstProvince": [
+         {
+          "Product": 2174,
+          "Amount": 20
+         },
+         {
+          "Product": 2173,
+          "Amount": 15
+         }
+        ],
+        "StartGoodsForSecondProvince": [
+         {
+          "Product": 2174,
+          "Amount": 20
+         },
+         {
+          "Product": 2173,
+          "Amount": 15
+         }
+        ]
+       },
+       "Celtic": {
+        "StartGoodsForFirstProvince": [
+         {
+          "Product": 2174,
+          "Amount": 20
+         },
+         {
+          "Product": 2173,
+          "Amount": 15
+         }
+        ],
+        "StartGoodsForSecondProvince": [
+         {
+          "Product": 2174,
+          "Amount": 20
+         },
+         {
+          "Product": 2173,
+          "Amount": 15
+         }
+        ]
+       },
+       "Egyptian": {
+        "StartGoodsForFirstProvince": [
+         {
+          "Product": 151704,
+          "Amount": 20
+         },
+         {
+          "Product": 2173,
+          "Amount": 15
+         }
+        ],
+        "StartGoodsForSecondProvince": [
+         {
+          "Product": 151704,
+          "Amount": 20
+         },
+         {
+          "Product": 2173,
+          "Amount": 15
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "DistributionWorkforce",
+   "loca": {
+    "english": "Island Workforce",
+    "german": "Insel-Arbeitskräfte",
+    "spanish": "Mano de obra insular",
+    "french": "Main-d'œuvre insulaire",
+    "italian": "Manodopera isola",
+    "japanese": "​島​の​労働​力",
+    "korean": "​섬 ​노동력",
+    "polish": "Siła robocza na wyspie",
+    "brazilian": "Mão de Obra da Ilha",
+    "russian": "Рабочая сила (остров)",
+    "simplified_chinese": "​岛屿​劳动​力",
+    "traditional_chinese": "​島嶼​勞動力"
+   },
+   "options": [
+    {
+     "id": "Plenty",
+     "loca": {
+      "english": "Plenty",
+      "german": "Reichlich",
+      "spanish": "Abundante",
+      "french": "Pléthorique",
+      "italian": "Abbondante",
+      "japanese": "​豊富",
+      "korean": "​풍부함",
+      "polish": "Liczna",
+      "brazilian": "Abundante",
+      "russian": "Больш.",
+      "simplified_chinese": "​充足",
+      "traditional_chinese": "​豐富"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Standard",
+      "german": "Standard",
+      "spanish": "Estándar",
+      "french": "Normale",
+      "italian": "Normale",
+      "japanese": "​標準",
+      "korean": "​표준",
+      "polish": "Standardowa",
+      "brazilian": "Padrão",
+      "russian": "Стандартн.",
+      "simplified_chinese": "​标准",
+      "traditional_chinese": "​標準"
+     },
+     "points": 5.0,
+     "values": {}
+    },
+    {
+     "id": "Spare",
+     "loca": {
+      "english": "Little",
+      "german": "Gering",
+      "spanish": "Escasa",
+      "french": "Faible",
+      "italian": "Scarsa",
+      "japanese": "​少ない",
+      "korean": "​부족",
+      "polish": "Mała",
+      "brazilian": "Pequena",
+      "russian": "Мал.",
+      "simplified_chinese": "​稀少",
+      "traditional_chinese": "​匱乏"
+     },
+     "points": 10.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "RevealedMap",
+   "loca": {
+    "english": "Revealed Map",
+    "german": "Kartenaufdeckung",
+    "spanish": "Revelación del mapa",
+    "french": "Carte révélée",
+    "italian": "Visibilità mappa",
+    "japanese": "​マップ​の​可視​化",
+    "korean": "​지도 ​밝히기",
+    "polish": "Odkryta mapa",
+    "brazilian": "Mapa Revelado",
+    "russian": "Туман на карте",
+    "simplified_chinese": "​战争​迷​雾",
+    "traditional_chinese": "​揭露​地圖"
+   },
+   "options": [
+    {
+     "id": "On",
+     "loca": {
+      "english": "Revealed",
+      "german": "Aufgedeckt",
+      "spanish": "Revelado",
+      "french": "Révélée",
+      "italian": "Visibile",
+      "japanese": "​不可視​状態",
+      "korean": "​밝히기",
+      "polish": "Odkryta",
+      "brazilian": "Revelado",
+      "russian": "Без тумана",
+      "simplified_chinese": "​揭示",
+      "traditional_chinese": "​揭露"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Covered",
+      "german": "Bedeckt",
+      "spanish": "Oculto",
+      "french": "Couverte",
+      "italian": "Coperta",
+      "japanese": "​可視​状態",
+      "korean": "​가리기",
+      "polish": "Zakryta",
+      "brazilian": "Coberto",
+      "russian": "Туман",
+      "simplified_chinese": "​覆盖",
+      "traditional_chinese": "​遮蔽"
+     },
+     "points": 10.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "StartSessionIslandSize",
+   "loca": {
+    "english": "Island Size",
+    "german": "Inselgröße",
+    "spanish": "Tamaño de islas",
+    "french": "Taille d'île",
+    "italian": "Dimensione isole",
+    "japanese": "​島​の​サイズ",
+    "korean": "​섬 ​크기",
+    "polish": "Wielkość wyspy",
+    "brazilian": "Tamanho da Ilha",
+    "russian": "Размер островов",
+    "simplified_chinese": "​岛屿​大小",
+    "traditional_chinese": "​島嶼​大小"
+   },
+   "options": [
+    {
+     "id": "Large",
+     "loca": {
+      "english": "Large",
+      "german": "Groß",
+      "spanish": "Grande",
+      "french": "Grande",
+      "italian": "Grandi",
+      "japanese": "​大",
+      "korean": "​대형",
+      "polish": "Duża",
+      "brazilian": "Grande",
+      "russian": "Больш.",
+      "simplified_chinese": "​大",
+      "traditional_chinese": "​大"
+     },
+     "points": 0.0,
+     "values": {
+      "IslandSizeReductionByBlocker": {
+       "Large": {
+        "ReductionAreaAmountOrPercent": 2.0
+       }
+      }
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Regular",
+      "german": "Regulär",
+      "spanish": "Normal",
+      "french": "Normale",
+      "italian": "Regolari",
+      "japanese": "​通常",
+      "korean": "​보통",
+      "polish": "Standardowa",
+      "brazilian": "Regular",
+      "russian": "Стандарт",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​普通"
+     },
+     "points": 20.0,
+     "values": {
+      "IslandSizeReductionByBlocker": {
+       "Medium": {
+        "ReductionAreaAmountOrPercent": 2.0
+       },
+       "Large": {
+        "ReductionAreaAmountOrPercent": 4.0
+       }
+      }
+     }
+    },
+    {
+     "id": "Small",
+     "loca": {
+      "english": "Small",
+      "german": "Klein",
+      "spanish": "Pequeño",
+      "french": "Petite",
+      "italian": "Piccole",
+      "japanese": "​小",
+      "korean": "​소형",
+      "polish": "Mała",
+      "brazilian": "Pequeno",
+      "russian": "Мал.",
+      "simplified_chinese": "​小",
+      "traditional_chinese": "​小"
+     },
+     "points": 40.0,
+     "values": {
+      "IslandSizeReductionByBlocker": {
+       "Medium": {
+        "ReductionAreaAmountOrPercent": 4.0
+       },
+       "Large": {
+        "ReductionAreaAmountOrPercent": 6.0
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "StartSessionIslandDifficulty",
+   "loca": {
+    "english": "Island Difficulty",
+    "german": "Insel-Schwierigkeit",
+    "spanish": "Dificultad de islas",
+    "french": "Difficulté de l'île",
+    "italian": "Difficoltà isola",
+    "japanese": "​島​の​難易度",
+    "korean": "​섬 ​난이도",
+    "polish": "Poziom trudności wyspy",
+    "brazilian": "Dificuldade da Ilha",
+    "russian": "Ландшафт островов",
+    "simplified_chinese": "​岛屿​难度",
+    "traditional_chinese": "​島嶼​難度"
+   },
+   "options": [
+    {
+     "id": "Normal",
+     "loca": null,
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Hard",
+     "loca": null,
+     "points": 0.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "Fertilities",
+   "loca": null,
+   "options": [
+    {
+     "id": "High",
+     "loca": {
+      "english": "Abundant",
+      "german": "Im Überfluss",
+      "spanish": "Abundantes",
+      "french": "Abondants",
+      "italian": "Abbondanti",
+      "japanese": "​豊富",
+      "korean": "​풍부함",
+      "polish": "Obficie",
+      "brazilian": "Abundante",
+      "russian": "Высок.",
+      "simplified_chinese": "​丰富",
+      "traditional_chinese": "​豐富"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Regular",
+      "german": "Normal",
+      "spanish": "Normales",
+      "french": "Normaux",
+      "italian": "Regolari",
+      "japanese": "​通常",
+      "korean": "​보통",
+      "polish": "Regularnie",
+      "brazilian": "Regular",
+      "russian": "Стандартн.",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​普通"
+     },
+     "points": 10.0,
+     "values": {}
+    },
+    {
+     "id": "Low",
+     "loca": {
+      "english": "Sparse",
+      "german": "Karg",
+      "spanish": "Escasas",
+      "french": "Rares",
+      "italian": "Scarse",
+      "japanese": "​わずか",
+      "korean": "​부족",
+      "polish": "Skromnie",
+      "brazilian": "Escassa",
+      "russian": "Огранич.",
+      "simplified_chinese": "​稀少",
+      "traditional_chinese": "​稀少"
+     },
+     "points": 20.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "StartForestSize",
+   "loca": {
+    "english": "Forest Size",
+    "german": "Waldgröße",
+    "spanish": "Cantidad de bosques",
+    "french": "Végétation",
+    "italian": "Dimensioni foreste",
+    "japanese": "​森​の​サイズ",
+    "korean": "​숲 ​크기",
+    "polish": "Wielkość zalesienia",
+    "brazilian": "Tamanho das Florestas",
+    "russian": "Площадь лесов",
+    "simplified_chinese": "​森林​大小",
+    "traditional_chinese": "​森林​大小"
+   },
+   "options": [
+    {
+     "id": "Large",
+     "loca": {
+      "english": "Abundant",
+      "german": "Im Überfluss",
+      "spanish": "Abundantes",
+      "french": "Abondants",
+      "italian": "Abbondanti",
+      "japanese": "​豊富",
+      "korean": "​풍부함",
+      "polish": "Obficie",
+      "brazilian": "Abundante",
+      "russian": "Высок.",
+      "simplified_chinese": "​丰富",
+      "traditional_chinese": "​豐富"
+     },
+     "points": 0.0,
+     "values": {
+      "TreeAmountBalancing": {
+       "Roman": {
+        "TreeAmountPerConstructionAreaTile": 0.2,
+        "TreeAmountPerConstructionAreaTileOnStartIsland": 0.24
+       },
+       "Celtic": {
+        "TreeAmountPerConstructionAreaTile": 0.36,
+        "TreeAmountPerConstructionAreaTileOnStartIsland": 0.36
+       },
+       "Egyptian": {
+        "TreeAmountPerConstructionAreaTile": 0.14,
+        "TreeAmountPerConstructionAreaTileOnStartIsland": 0.14
+       }
+      }
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Regular",
+      "german": "Normal",
+      "spanish": "Normales",
+      "french": "Normaux",
+      "italian": "Regolari",
+      "japanese": "​通常",
+      "korean": "​보통",
+      "polish": "Regularnie",
+      "brazilian": "Regular",
+      "russian": "Стандартн.",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​普通"
+     },
+     "points": 10.0,
+     "values": {
+      "TreeAmountBalancing": {
+       "Roman": {
+        "TreeAmountPerConstructionAreaTile": 0.16,
+        "TreeAmountPerConstructionAreaTileOnStartIsland": 0.2
+       },
+       "Celtic": {
+        "TreeAmountPerConstructionAreaTile": 0.3,
+        "TreeAmountPerConstructionAreaTileOnStartIsland": 0.3
+       },
+       "Egyptian": {
+        "TreeAmountPerConstructionAreaTile": 0.12,
+        "TreeAmountPerConstructionAreaTileOnStartIsland": 0.12
+       }
+      }
+     }
+    },
+    {
+     "id": "Small",
+     "loca": {
+      "english": "Sparse",
+      "german": "Karg",
+      "spanish": "Escasas",
+      "french": "Rares",
+      "italian": "Scarse",
+      "japanese": "​わずか",
+      "korean": "​부족",
+      "polish": "Skromnie",
+      "brazilian": "Escassa",
+      "russian": "Огранич.",
+      "simplified_chinese": "​稀少",
+      "traditional_chinese": "​稀少"
+     },
+     "points": 20.0,
+     "values": {
+      "TreeAmountBalancing": {
+       "Roman": {
+        "TreeAmountPerConstructionAreaTile": 0.12,
+        "TreeAmountPerConstructionAreaTileOnStartIsland": 0.16
+       },
+       "Celtic": {
+        "TreeAmountPerConstructionAreaTile": 0.24,
+        "TreeAmountPerConstructionAreaTileOnStartIsland": 0.24
+       },
+       "Egyptian": {
+        "TreeAmountPerConstructionAreaTile": 0.1,
+        "TreeAmountPerConstructionAreaTileOnStartIsland": 0.1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "RawMaterials",
+   "loca": null,
+   "options": [
+    {
+     "id": "High",
+     "loca": {
+      "english": "Abundant",
+      "german": "Im Überfluss",
+      "spanish": "Abundantes",
+      "french": "Abondants",
+      "italian": "Abbondanti",
+      "japanese": "​豊富",
+      "korean": "​풍부함",
+      "polish": "Obficie",
+      "brazilian": "Abundante",
+      "russian": "Высок.",
+      "simplified_chinese": "​丰富",
+      "traditional_chinese": "​豐富"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Regular",
+      "german": "Normal",
+      "spanish": "Normales",
+      "french": "Normaux",
+      "italian": "Regolari",
+      "japanese": "​通常",
+      "korean": "​보통",
+      "polish": "Regularnie",
+      "brazilian": "Regular",
+      "russian": "Стандартн.",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​普通"
+     },
+     "points": 10.0,
+     "values": {}
+    },
+    {
+     "id": "Low",
+     "loca": {
+      "english": "Sparse",
+      "german": "Karg",
+      "spanish": "Escasas",
+      "french": "Rares",
+      "italian": "Scarse",
+      "japanese": "​わずか",
+      "korean": "​부족",
+      "polish": "Skromnie",
+      "brazilian": "Escassa",
+      "russian": "Огранич.",
+      "simplified_chinese": "​稀少",
+      "traditional_chinese": "​稀少"
+     },
+     "points": 20.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "NeedConsumption",
+   "loca": {
+    "english": "Need Consumption",
+    "german": "Verbrauch der Bedürfnisse",
+    "spanish": "Consumo de necesidades",
+    "french": "Consommation du bien",
+    "italian": "Bisogno di consumo",
+    "japanese": "​需要​の​消費",
+    "korean": "​물품 ​요구량",
+    "polish": "Potrzebna konsumpcja",
+    "brazilian": "Consumo de Necessidades",
+    "russian": "Потребление",
+    "simplified_chinese": "​需求​消耗​程度",
+    "traditional_chinese": "​需求​消耗​程度"
+   },
+   "options": [
+    {
+     "id": "Low",
+     "loca": {
+      "english": "Low",
+      "german": "Niedrig",
+      "spanish": "Bajo",
+      "french": "Faible",
+      "italian": "Basso",
+      "japanese": "​低",
+      "korean": "​낮음",
+      "polish": "Niska",
+      "brazilian": "Baixa",
+      "russian": "Низк.",
+      "simplified_chinese": "​低",
+      "traditional_chinese": "​低"
+     },
+     "points": 0.0,
+     "values": {
+      "ConsumptionFactor": 1.0
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Medium",
+      "german": "Mittel",
+      "spanish": "Medio",
+      "french": "Moyenne",
+      "italian": "Medio",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Średnia",
+      "brazilian": "Média",
+      "russian": "Средн.",
+      "simplified_chinese": "​中",
+      "traditional_chinese": "​中"
+     },
+     "points": 5.0,
+     "values": {
+      "ConsumptionFactor": 1.25
+     }
+    },
+    {
+     "id": "High",
+     "loca": {
+      "english": "High",
+      "german": "Hoch",
+      "spanish": "Alto",
+      "french": "Élevée",
+      "italian": "Alto",
+      "japanese": "​高",
+      "korean": "​높음",
+      "polish": "Wysoka",
+      "brazilian": "Alta",
+      "russian": "Высок.",
+      "simplified_chinese": "​高",
+      "traditional_chinese": "​高"
+     },
+     "points": 10.0,
+     "values": {
+      "ConsumptionFactor": 1.5
+     }
+    },
+    {
+     "id": "VeryHigh",
+     "loca": {
+      "english": "Very High",
+      "german": "Sehr hoch",
+      "spanish": "Muy alta",
+      "french": "Très élevé",
+      "italian": "Molto alta",
+      "japanese": "​とても​高い",
+      "korean": "​매우 ​높음",
+      "polish": "Bardzo wysokie",
+      "brazilian": "Muito Alta",
+      "russian": "Очень высок.",
+      "simplified_chinese": "​非常​高",
+      "traditional_chinese": "​極高"
+     },
+     "points": 15.0,
+     "values": {
+      "ConsumptionFactor": 1.75
+     }
+    }
+   ]
+  },
+  {
+   "id": "LossCondition",
+   "loca": null,
+   "options": [
+    {
+     "id": "BailoutWithSlowLiquidation",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "BailoutLiquidationPercent": 0.0
+     }
+    },
+    {
+     "id": "BailoutWithFastLiquidation",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "BailoutLiquidationPercent": 0.0
+     }
+    },
+    {
+     "id": "Bankrupt",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "BailoutLiquidationPercent": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "VictoryConditionMonuments",
+   "loca": null,
+   "options": [
+    {
+     "id": "None",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Easy",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Hard",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "VictoryConditionInvestors",
+   "loca": null,
+   "options": [
+    {
+     "id": "None",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Easy",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Hard",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "VictoryConditionPopulation",
+   "loca": null,
+   "options": [
+    {
+     "id": "None",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Easy",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Hard",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "VictoryConditionWealth",
+   "loca": null,
+   "options": [
+    {
+     "id": "None",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Easy",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Hard",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "VictoryConditionIncome",
+   "loca": null,
+   "options": [
+    {
+     "id": "None",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Easy",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    },
+    {
+     "id": "Hard",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Amount": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "VictoryConditionAllOrOne",
+   "loca": {
+    "english": "Conditions Required",
+    "german": "Bedingungen erforderlich",
+    "spanish": "Condiciones necesarias",
+    "french": "Conditions requises",
+    "italian": "Condizioni richieste",
+    "japanese": "​必要​条件",
+    "korean": "​조건 ​필요",
+    "polish": "Wymagane warunki",
+    "brazilian": "Condições necessárias",
+    "russian": "Необходимые условия",
+    "simplified_chinese": "​需要​满足​条件​",
+    "traditional_chinese": "​所需​條件"
+   },
+   "options": [
+    {
+     "id": "Off",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "NeedAll": false
+     }
+    },
+    {
+     "id": "One",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "NeedAll": false
+     }
+    },
+    {
+     "id": "All",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "NeedAll": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "VictoryConditionDiplomacy",
+   "loca": null,
+   "options": [
+    {
+     "id": "Off",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "IsOn": false
+     }
+    },
+    {
+     "id": "On",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "IsOn": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "Pirates",
+   "loca": null,
+   "options": [
+    {
+     "id": "Dormancy",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Dormant": {
+       "ValueName": {
+        "english": "Dormant",
+        "german": "Inaktiv",
+        "spanish": "A la espera",
+        "french": "Dormante",
+        "italian": "Dormiente",
+        "japanese": "​休止​状態",
+        "korean": "​휴면",
+        "polish": "Uśpiona",
+        "brazilian": "Inativa",
+        "russian": "Неактивн.",
+        "simplified_chinese": "​蜇​伏",
+        "traditional_chinese": "​被動"
+       }
+      },
+      "Active": {
+       "ValueName": {
+        "english": "Active",
+        "german": "Aktiv",
+        "spanish": "Activa",
+        "french": "Active",
+        "italian": "Attiva",
+        "japanese": "​有効",
+        "korean": "​활성화",
+        "polish": "Aktywna",
+        "brazilian": "Ativa",
+        "russian": "Активн.",
+        "simplified_chinese": "​活跃",
+        "traditional_chinese": "​積極"
+       },
+       "Points": 50
+      },
+      "Defeated": {
+       "Points": 50
+      }
+     }
+    },
+    {
+     "id": "Raids",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Easy": {
+       "ValueName": {
+        "english": "Easy",
+        "german": "Leicht",
+        "spanish": "Fáciles",
+        "french": "Faciles",
+        "italian": "Scarse",
+        "japanese": "​簡単",
+        "korean": "​쉬움",
+        "polish": "Rzadko",
+        "brazilian": "Fácil",
+        "russian": "Легко",
+        "simplified_chinese": "​简单",
+        "traditional_chinese": "​簡單"
+       }
+      },
+      "Medium": {
+       "ValueName": {
+        "english": "Medium",
+        "german": "Mittel",
+        "spanish": "Normales",
+        "french": "Moyens",
+        "italian": "Medie",
+        "japanese": "​普通",
+        "korean": "​보통",
+        "polish": "Średnio",
+        "brazilian": "Média",
+        "russian": "Средне",
+        "simplified_chinese": "​中等",
+        "traditional_chinese": "​中等"
+       },
+       "Points": 10
+      },
+      "Hard": {
+       "ValueName": {
+        "english": "Hard",
+        "german": "Schwer",
+        "spanish": "Difíciles",
+        "french": "Difficiles",
+        "italian": "Frequenti",
+        "japanese": "​難しい",
+        "korean": "​어려움",
+        "polish": "Często",
+        "brazilian": "Difícil",
+        "russian": "Сложно",
+        "simplified_chinese": "​困难",
+        "traditional_chinese": "​困難"
+       },
+       "Points": 20
+      }
+     }
+    },
+    {
+     "id": "Fleet",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Easy": {
+       "ValueName": {
+        "english": "Easy",
+        "german": "Leicht",
+        "spanish": "Fácil",
+        "french": "Facile",
+        "italian": "Facile",
+        "japanese": "​簡単",
+        "korean": "​쉬움",
+        "polish": "Łatwa",
+        "brazilian": "Fácil",
+        "russian": "Легко",
+        "simplified_chinese": "​简单",
+        "traditional_chinese": "​簡單"
+       }
+      },
+      "Medium": {
+       "ValueName": {
+        "english": "Medium",
+        "german": "Mittel",
+        "spanish": "Normal",
+        "french": "Moyenne",
+        "italian": "Media",
+        "japanese": "​普通",
+        "korean": "​보통",
+        "polish": "Średnia",
+        "brazilian": "Média",
+        "russian": "Средне",
+        "simplified_chinese": "​中等",
+        "traditional_chinese": "​中等"
+       },
+       "Points": 10
+      },
+      "Hard": {
+       "ValueName": {
+        "english": "Hard",
+        "german": "Schwer",
+        "spanish": "Difícil",
+        "french": "Difficile",
+        "italian": "Difficile",
+        "japanese": "​難しい",
+        "korean": "​어려움",
+        "polish": "Trudna",
+        "brazilian": "Difícil",
+        "russian": "Сложно",
+        "simplified_chinese": "​困难",
+        "traditional_chinese": "​困難"
+       },
+       "Points": 20
+      }
+     }
+    },
+    {
+     "id": "Patrols",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Short": {
+       "ValueName": {
+        "english": "Short-Range",
+        "german": "Kurze Distanz",
+        "spanish": "Cercanas",
+        "french": "Courte portée",
+        "italian": "Corto raggio",
+        "japanese": "​短距離",
+        "korean": "​단거리",
+        "polish": "Bliskie",
+        "brazilian": "Curta distância",
+        "russian": "Мал.",
+        "simplified_chinese": "​近程",
+        "traditional_chinese": "​近距離"
+       }
+      },
+      "Medium": {
+       "ValueName": {
+        "english": "Medium-Range",
+        "german": "Mittlere Distanz",
+        "spanish": "Intermedias",
+        "french": "Moyenne portée",
+        "italian": "Medio raggio",
+        "japanese": "​中距離",
+        "korean": "​중거리",
+        "polish": "Średnie",
+        "brazilian": "Média distância",
+        "russian": "Средн.",
+        "simplified_chinese": "​中程",
+        "traditional_chinese": "​中距離"
+       },
+       "Points": 10
+      },
+      "Far": {
+       "ValueName": {
+        "english": "Far-Reaching",
+        "german": "Weite Distanz",
+        "spanish": "Lejanas",
+        "french": "Longue portée",
+        "italian": "Vasta portata",
+        "japanese": "​遠距離",
+        "korean": "​장거리",
+        "polish": "Dalekie",
+        "brazilian": "Longa distância",
+        "russian": "Дальн.",
+        "simplified_chinese": "​远程",
+        "traditional_chinese": "​遠距離"
+       },
+       "Points": 20
+      }
+     }
+    },
+    {
+     "id": "WarThreats",
+     "loca": null,
+     "points": 0.0,
+     "values": {
+      "Easy": {
+       "ValueName": {
+        "english": "Easy",
+        "german": "Leicht",
+        "spanish": "Fácil",
+        "french": "Faciles",
+        "italian": "Facile",
+        "japanese": "​簡単",
+        "korean": "​쉬움",
+        "polish": "Bardzo rzadkie",
+        "brazilian": "Fácil",
+        "russian": "Легко",
+        "simplified_chinese": "​简单",
+        "traditional_chinese": "​簡單"
+       }
+      },
+      "Medium": {
+       "ValueName": {
+        "english": "Medium",
+        "german": "Mittel",
+        "spanish": "Medio",
+        "french": "Moyennes",
+        "italian": "Media",
+        "japanese": "​普通",
+        "korean": "​보통",
+        "polish": "Średnie",
+        "brazilian": "Médio",
+        "russian": "Средн.",
+        "simplified_chinese": "​中等",
+        "traditional_chinese": "​中等"
+       },
+       "Points": 10
+      },
+      "Hard": {
+       "ValueName": {
+        "english": "Hard",
+        "german": "Schwer",
+        "spanish": "Difícil",
+        "french": "Difficiles",
+        "italian": "Difficile",
+        "japanese": "​難しい",
+        "korean": "​어려움",
+        "polish": "Bardzo częste",
+        "brazilian": "Difícil",
+        "russian": "Сложно",
+        "simplified_chinese": "​困难",
+        "traditional_chinese": "​困難"
+       },
+       "Points": 20
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ResearchSpeed",
+   "loca": {
+    "english": "Research Speed",
+    "german": "Forschungsgeschwindigkeit",
+    "spanish": "Velocidad de investigación",
+    "french": "Vitesse de recherche",
+    "italian": "Velocità di ricerca",
+    "japanese": "​研究​速度",
+    "korean": "​연구 ​속도",
+    "polish": "Tempo badań",
+    "brazilian": "Velocidade de Pesquisa",
+    "russian": "Скорость исследования",
+    "simplified_chinese": "​研究​速度",
+    "traditional_chinese": "​研究​速度"
+   },
+   "options": [
+    {
+     "id": "VeryFast",
+     "loca": {
+      "english": "Very Fast",
+      "german": "Sehr schnell",
+      "spanish": "Muy rápida",
+      "french": "Très rapide",
+      "italian": "Molto veloce",
+      "japanese": "​とても​速い",
+      "korean": "​매우 ​빠름",
+      "polish": "Bardzo szybkie",
+      "brazilian": "Muito Rápida",
+      "russian": "Очень быстро",
+      "simplified_chinese": "​极​快",
+      "traditional_chinese": "​極​快"
+     },
+     "points": 0.0,
+     "values": {
+      "ResearchSpeed": 0.5
+     }
+    },
+    {
+     "id": "Fast",
+     "loca": {
+      "english": "Fast",
+      "german": "Schnell",
+      "spanish": "Rápida",
+      "french": "Rapide",
+      "italian": "Veloce",
+      "japanese": "​速い",
+      "korean": "​빠름",
+      "polish": "Szybkie",
+      "brazilian": "Rápida",
+      "russian": "Быстро",
+      "simplified_chinese": "​快速",
+      "traditional_chinese": "​快速"
+     },
+     "points": 2.0,
+     "values": {
+      "ResearchSpeed": 0.75
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Normal",
+      "german": "Normal",
+      "spanish": "Normal",
+      "french": "Normale",
+      "italian": "Normale",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Normalne",
+      "brazilian": "Normal",
+      "russian": "Норма",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​正常"
+     },
+     "points": 5.0,
+     "values": {
+      "ResearchSpeed": 1.0
+     }
+    },
+    {
+     "id": "Slow",
+     "loca": {
+      "english": "Slow",
+      "german": "Langsam",
+      "spanish": "Lenta",
+      "french": "Lente",
+      "italian": "Lenta",
+      "japanese": "​遅い",
+      "korean": "​느림",
+      "polish": "Powolne",
+      "brazilian": "Lenta",
+      "russian": "Медленно",
+      "simplified_chinese": "​缓慢",
+      "traditional_chinese": "​緩慢"
+     },
+     "points": 7.0,
+     "values": {
+      "ResearchSpeed": 1.5
+     }
+    },
+    {
+     "id": "VerySlow",
+     "loca": {
+      "english": "Very Slow",
+      "german": "Sehr langsam",
+      "spanish": "Muy lenta",
+      "french": "Très lente",
+      "italian": "Molto lenta",
+      "japanese": "​とても​遅い",
+      "korean": "​매우 ​느림",
+      "polish": "Bardzo powolne",
+      "brazilian": "Muito Lenta",
+      "russian": "Очень медленно",
+      "simplified_chinese": "​极​慢",
+      "traditional_chinese": "​極​慢"
+     },
+     "points": 10.0,
+     "values": {
+      "ResearchSpeed": 2.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ContinentalIslandSettlementCosts",
+   "loca": {
+    "english": "Settlement Cost",
+    "german": "Siedlungskosten",
+    "spanish": "Coste de asentamiento",
+    "french": "Coût de colonisation",
+    "italian": "Costo di insediamento",
+    "japanese": "​入植​費用",
+    "korean": "​정착 ​비용",
+    "polish": "Koszty osadnicze",
+    "brazilian": "Custo de Assentamento",
+    "russian": "Стоимость заселения",
+    "simplified_chinese": "​定居​成本",
+    "traditional_chinese": "​定居​成本"
+   },
+   "options": [
+    {
+     "id": "Normal",
+     "loca": {
+      "english": "Normal",
+      "german": "Normal",
+      "spanish": "Normal",
+      "french": "Normal",
+      "italian": "Normale",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Standardowo",
+      "brazilian": "Normal",
+      "russian": "Стандартн.",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​普通"
+     },
+     "points": 10.0,
+     "values": {}
+    },
+    {
+     "id": "Free",
+     "loca": {
+      "english": "None",
+      "german": "Keine",
+      "spanish": "Nada",
+      "french": "Aucun",
+      "italian": "Nessuno",
+      "japanese": "​なし",
+      "korean": "​없음",
+      "polish": "Nic",
+      "brazilian": "Nenhum",
+      "russian": "Нет",
+      "simplified_chinese": "​无",
+      "traditional_chinese": "​無"
+     },
+     "points": 0.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "ContinentalIslandStart",
+   "loca": {
+    "english": "Latium Starting Island",
+    "german": "Latium-Startinsel",
+    "spanish": "Isla inicial en el Latium",
+    "french": "Île de départ (Latium)",
+    "italian": "Isola di partenza - Latium",
+    "japanese": "​ゲーム​開始​時​の​島​（ラティウム）",
+    "korean": "​라티움 ​시작 ​섬",
+    "polish": "Wyspa początkowa w Latium",
+    "brazilian": "Ilha Inicial em Latium",
+    "russian": "Начальный остров – Лаций",
+    "simplified_chinese": "​拉丁​姆​起始​岛屿",
+    "traditional_chinese": "​拉丁​姆​起始​島嶼"
+   },
+   "options": [
+    {
+     "id": "Regular",
+     "loca": {
+      "english": "Regular Island",
+      "german": "Normale Insel",
+      "spanish": "Isla normal",
+      "french": "Île standard",
+      "italian": "Isola normale",
+      "japanese": "​通常​の​島",
+      "korean": "​일반 ​섬",
+      "polish": "Zwykła wyspa",
+      "brazilian": "Ilha Comum",
+      "russian": "Обычный остров",
+      "simplified_chinese": "​普通​岛屿",
+      "traditional_chinese": "​常規​島"
+     },
+     "points": 20.0,
+     "values": {}
+    },
+    {
+     "id": "ContinentalLatium",
+     "loca": {
+      "english": "Continental Island",
+      "german": "Kontinentalinsel",
+      "spanish": "Isla continental",
+      "french": "Île continentale",
+      "italian": "Isola continentale",
+      "japanese": "​大陸​の​島",
+      "korean": "​대륙 ​섬",
+      "polish": "Wyspa kontynentalna",
+      "brazilian": "Ilha Continental",
+      "russian": "Континентальный остров",
+      "simplified_chinese": "​大陆​岛",
+      "traditional_chinese": "​大陸​島"
+     },
+     "points": 0.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "ContinentalIslandAllowRivalSettling",
+   "loca": {
+    "english": "Allow Rival claims (Continental Island)",
+    "german": "Ansprüche des Rivalen zulassen (Kontinentalinsel)",
+    "spanish": "Permitir asentamientos de rivales (isla continental)",
+    "french": "Autoriser les revendications rivales (Île continentale)",
+    "italian": "Permetti le richieste dei rivali (Isola continentale)",
+    "japanese": "​ライバル​の​入植​（大陸​の​島）",
+    "korean": "​경쟁자의 ​정착 ​허용 ​(대륙 ​섬)",
+    "polish": "Pozwala włączyć roszczenia rywali (wyspa kontynentalna)",
+    "brazilian": "Permitir reivindicações de rivais (Ilha Continental)",
+    "russian": "Заселение соперников (континентальный остров)",
+    "simplified_chinese": "​允许​对手​定居​（大陆​岛）",
+    "traditional_chinese": "​允許​對手​佔領​（大陸​島）"
+   },
+   "options": [
+    {
+     "id": "No",
+     "loca": {
+      "english": "Deny",
+      "german": "Verbieten",
+      "spanish": "Denegado",
+      "french": "Refuser",
+      "italian": "Nega",
+      "japanese": "​拒否",
+      "korean": "​거부",
+      "polish": "Odrzuć",
+      "brazilian": "Negar",
+      "russian": "Запретить",
+      "simplified_chinese": "​禁止",
+      "traditional_chinese": "​禁止"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Yes",
+     "loca": {
+      "english": "Allow",
+      "german": "Erlauben",
+      "spanish": "Permitido",
+      "french": "Autoriser",
+      "italian": "Consenti",
+      "japanese": "​許可",
+      "korean": "​허용",
+      "polish": "Zezwól",
+      "brazilian": "Permitir",
+      "russian": "Разрешить",
+      "simplified_chinese": "​允许",
+      "traditional_chinese": "​允許"
+     },
+     "points": 15.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "VolcanoEruptionActive",
+   "loca": {
+    "english": "Volcanic Activity",
+    "german": "Vulkanaktivität",
+    "spanish": "Actividad volcánica",
+    "french": "Activité volcanique",
+    "italian": "Attività vulcanica",
+    "japanese": "​火山​活動",
+    "korean": "​화산 ​활동",
+    "polish": "Aktywność wulkaniczna",
+    "brazilian": "Atividade vulcânica",
+    "russian": "Вулканическая активность",
+    "simplified_chinese": "​火山​活动",
+    "traditional_chinese": "​火山​活動"
+   },
+   "options": [
+    {
+     "id": "On",
+     "loca": {
+      "english": "On",
+      "german": "Ein",
+      "spanish": "Sí",
+      "french": "Oui",
+      "italian": "Sì",
+      "japanese": "​オン",
+      "korean": "​켜기",
+      "polish": "Wł.",
+      "brazilian": "Ligada",
+      "russian": "Вкл.",
+      "simplified_chinese": "​开",
+      "traditional_chinese": "​開"
+     },
+     "points": 15.0,
+     "values": {}
+    },
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Off",
+      "german": "Aus",
+      "spanish": "No",
+      "french": "Non",
+      "italian": "No",
+      "japanese": "​オフ",
+      "korean": "​끄기",
+      "polish": "Wył.",
+      "brazilian": "Desligada",
+      "russian": "Выкл.",
+      "simplified_chinese": "​关",
+      "traditional_chinese": "​關"
+     },
+     "points": 0.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "VolcanoObsidianDrops",
+   "loca": {
+    "english": "Obsidian Rockfall",
+    "german": "Obsidian-Steinschlag",
+    "spanish": "Desprendimientos de obsidiana",
+    "french": "Éboulements d'obsidienne",
+    "italian": "Ossidiana nelle frane",
+    "japanese": "​黒曜石​の​落石",
+    "korean": "​흑요석 ​낙석",
+    "polish": "Obsydian w skalnych odłamkach",
+    "brazilian": "Obsidiana de rochas caídas",
+    "russian": "Обсидиан после обвалов",
+    "simplified_chinese": "​黑​曜​石​落石",
+    "traditional_chinese": "​黑​曜​石​落石"
+   },
+   "options": [
+    {
+     "id": "Plenty",
+     "loca": {
+      "english": "Abundant",
+      "german": "Im Überfluss",
+      "spanish": "Abundantes",
+      "french": "Abondants",
+      "italian": "Abbondanti",
+      "japanese": "​豊富",
+      "korean": "​풍부함",
+      "polish": "Obficie",
+      "brazilian": "Abundante",
+      "russian": "Высок.",
+      "simplified_chinese": "​丰富",
+      "traditional_chinese": "​豐富"
+     },
+     "points": 0.0,
+     "values": {
+      "DropsPerChunk": 0.0
+     }
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Regular",
+      "german": "Normal",
+      "spanish": "Normales",
+      "french": "Normaux",
+      "italian": "Regolari",
+      "japanese": "​通常",
+      "korean": "​보통",
+      "polish": "Regularnie",
+      "brazilian": "Regular",
+      "russian": "Стандартн.",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​普通"
+     },
+     "points": 3.0,
+     "values": {
+      "DropsPerChunk": 0.5
+     }
+    },
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Off",
+      "german": "Aus",
+      "spanish": "No",
+      "french": "Non",
+      "italian": "No",
+      "japanese": "​オフ",
+      "korean": "​끄기",
+      "polish": "Wył.",
+      "brazilian": "Desligada",
+      "russian": "Выкл.",
+      "simplified_chinese": "​关",
+      "traditional_chinese": "​關"
+     },
+     "points": 6.0,
+     "values": {
+      "DropsPerChunk": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "VolcanoObsidianDeposits",
+   "loca": null,
+   "options": [
+    {
+     "id": "Plenty",
+     "loca": null,
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Medium",
+     "loca": null,
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Sparse",
+     "loca": null,
+     "points": 0.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "VolcanoIncidents",
+   "loca": {
+    "english": "Tremors",
+    "german": "Beben",
+    "spanish": "Temblores",
+    "french": "Impact des secousses",
+    "italian": "Terremoti",
+    "japanese": "​地震",
+    "korean": "​약진",
+    "polish": "Wstrząsy",
+    "brazilian": "Tremores",
+    "russian": "Подземные толчки",
+    "simplified_chinese": "​地​动",
+    "traditional_chinese": "​地震"
+   },
+   "options": [
+    {
+     "id": "Easy",
+     "loca": {
+      "english": "Easy",
+      "german": "Leicht",
+      "spanish": "Fáciles",
+      "french": "Faciles",
+      "italian": "Facile",
+      "japanese": "​簡単",
+      "korean": "​쉬움",
+      "polish": "Bardzo rzadkie",
+      "brazilian": "Fácil",
+      "russian": "Легко",
+      "simplified_chinese": "​简单",
+      "traditional_chinese": "​簡單"
+     },
+     "points": 0.0,
+     "values": {
+      "VolcanoIncidentIntervalFactor": 0.0,
+      "VolcanoIncidentIntensityFactor": 0.0,
+      "VolcanoIncidentAmountFactor": 0.5
+     }
+    },
+    {
+     "id": "Hard",
+     "loca": {
+      "english": "Hard",
+      "german": "Schwer",
+      "spanish": "Difíciles",
+      "french": "Difficiles",
+      "italian": "Difficile",
+      "japanese": "​難しい",
+      "korean": "​어려움",
+      "polish": "Bardzo częste",
+      "brazilian": "Difícil",
+      "russian": "Сложно",
+      "simplified_chinese": "​困难",
+      "traditional_chinese": "​困難"
+     },
+     "points": 10.0,
+     "values": {
+      "VolcanoIncidentIntervalFactor": 0.25,
+      "VolcanoIncidentIntensityFactor": 2.25,
+      "VolcanoIncidentAmountFactor": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "VolcanoSchedulerIntervalDuration",
+   "loca": null,
+   "options": [
+    {
+     "id": "Long",
+     "loca": null,
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Medium",
+     "loca": null,
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Inferno",
+     "loca": null,
+     "points": 0.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "VolcanoSchedulerEruptionLength",
+   "loca": null,
+   "options": [
+    {
+     "id": "Short",
+     "loca": null,
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Medium",
+     "loca": null,
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Long",
+     "loca": null,
+     "points": 0.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "TraderPassiveTradeStock",
+   "loca": {
+    "english": "Passive Trade Supply",
+    "german": "„Passiver Handel“-Versorgung",
+    "spanish": "Provisión de comercio pasivo",
+    "french": "Commerce passif : approvisionnement",
+    "italian": "Fornitura del commercio passivo",
+    "japanese": "​受動​貿易​の​供給",
+    "korean": "​수동 ​거래 ​공급",
+    "polish": "Zakres pasywnego handlu",
+    "brazilian": "Fornecimento de comércio passivo",
+    "russian": "Поставки пассивной торговли",
+    "simplified_chinese": "​被动​贸易​供应",
+    "traditional_chinese": "​被動​貿易​供給"
+   },
+   "options": [
+    {
+     "id": "AllGoods",
+     "loca": {
+      "english": "Unlimited",
+      "german": "Unbegrenzt",
+      "spanish": "Sin límite",
+      "french": "Illimitée",
+      "italian": "Nessun limite",
+      "japanese": "​制限​なし",
+      "korean": "​제한 ​없음",
+      "polish": "Nieograniczony",
+      "brazilian": "Ilimitado",
+      "russian": "Без ограничений",
+      "simplified_chinese": "​无限",
+      "traditional_chinese": "​沒有​限制"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Normal",
+     "loca": {
+      "english": "Normal",
+      "german": "Normal",
+      "spanish": "Normal",
+      "french": "Normal",
+      "italian": "Normale",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Normalny",
+      "brazilian": "Normal",
+      "russian": "Стандартно",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​正常"
+     },
+     "points": 30.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "TraderPassiveTradeBudget",
+   "loca": {
+    "english": "Passive Trade Budgets",
+    "german": "„Passiver Handel“-Budgets",
+    "spanish": "Presupuesto de comercio pasivo",
+    "french": "Commerce passif : budgets",
+    "italian": "Fondi del commercio passivo",
+    "japanese": "​受動​貿易​の​予算",
+    "korean": "​자동 ​무역 ​예산",
+    "polish": "Pasywne budżety handlowe",
+    "brazilian": "Orçamento de comércio passivo",
+    "russian": "Бюджеты пассивной торговли",
+    "simplified_chinese": "​被动​贸易​预算",
+    "traditional_chinese": "​被動​貿易​預算"
+   },
+   "options": [
+    {
+     "id": "VeryHigh",
+     "loca": {
+      "english": "Extravagant",
+      "german": "Extravagant",
+      "spanish": "Exuberante",
+      "french": "Extravagant",
+      "italian": "Stravagante",
+      "japanese": "​潤沢",
+      "korean": "​사치",
+      "polish": "Ekstrawaganckie",
+      "brazilian": "Extravagante",
+      "russian": "Расточительно",
+      "simplified_chinese": "​奢侈",
+      "traditional_chinese": "​揮霍"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Normal",
+     "loca": {
+      "english": "Normal",
+      "german": "Normal",
+      "spanish": "Normal",
+      "french": "Normal",
+      "italian": "Normale",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Normalne",
+      "brazilian": "Normal",
+      "russian": "Стандартно",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​正常"
+     },
+     "points": 20.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "TraderTradePrices",
+   "loca": {
+    "english": "Trade Prices",
+    "german": "Handelspreise",
+    "spanish": "Precios comerciales",
+    "french": "Prix commerciaux",
+    "italian": "Prezzi di scambio",
+    "japanese": "​貿易​価格",
+    "korean": "​무역 ​가격",
+    "polish": "Ceny rynkowe",
+    "brazilian": "Preços de Comércio",
+    "russian": "Торговые цены",
+    "simplified_chinese": "​贸易​价格",
+    "traditional_chinese": "​交易​價格"
+   },
+   "options": [
+    {
+     "id": "Low",
+     "loca": {
+      "english": "Low",
+      "german": "Niedrig",
+      "spanish": "Bajos",
+      "french": "Faible",
+      "italian": "Basso",
+      "japanese": "​低",
+      "korean": "​낮음",
+      "polish": "Niskie",
+      "brazilian": "Baixo",
+      "russian": "Низкие",
+      "simplified_chinese": "​低",
+      "traditional_chinese": "​低"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Normal",
+     "loca": {
+      "english": "Normal",
+      "german": "Normal",
+      "spanish": "Normales",
+      "french": "Normal",
+      "italian": "Normale",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Normalne",
+      "brazilian": "Normal",
+      "russian": "Стандартно",
+      "simplified_chinese": "​普通",
+      "traditional_chinese": "​正常"
+     },
+     "points": 10.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "EnableGameSeedInRacerAttributeCalculations",
+   "loca": {
+    "english": "Shuffle Charioteer Stats",
+    "german": "Zufallswerte für Wagenlenker",
+    "spanish": "Redistribuir estadísticas de aurigas",
+    "french": "Mélanger les statistiques des auriges",
+    "italian": "Statistiche dell'auriga casuali",
+    "japanese": "​戦車​御​者​の​ステータス​を​シャッフル",
+    "korean": "​전차 ​기수 ​스탯 ​무작위 ​설정",
+    "polish": "Losuj statystyki woźnicy",
+    "brazilian": "Aleatorizar Atributos do Auriga",
+    "russian": "Случайные характеристики колесничих",
+    "simplified_chinese": "​打​乱​战车​手​属性",
+    "traditional_chinese": "​隨機​戰車​騎手​數值"
+   },
+   "options": [
+    {
+     "id": "On",
+     "loca": {
+      "english": "On",
+      "german": "Ein",
+      "spanish": "Sí",
+      "french": "Oui",
+      "italian": "Sì",
+      "japanese": "​オン",
+      "korean": "​켜기",
+      "polish": "Wł.",
+      "brazilian": "Ligada",
+      "russian": "Вкл.",
+      "simplified_chinese": "​开",
+      "traditional_chinese": "​開"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Off",
+      "german": "Aus",
+      "spanish": "No",
+      "french": "Non",
+      "italian": "No",
+      "japanese": "​オフ",
+      "korean": "​끄기",
+      "polish": "Wył.",
+      "brazilian": "Desligada",
+      "russian": "Выкл.",
+      "simplified_chinese": "​关",
+      "traditional_chinese": "​關"
+     },
+     "points": 0.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "ShowHippodromeRacerStats",
+   "loca": {
+    "english": "Display Charioteer Stats",
+    "german": "Wagenlenker-Werte anzeigen",
+    "spanish": "Mostrar estadísticas de aurigas",
+    "french": "Afficher les statistiques des auriges",
+    "italian": "Mostra statistiche auriga",
+    "japanese": "​戦車​御​者​の​ステータス​を​表示",
+    "korean": "​전차 ​기수 ​스탯 ​표시",
+    "polish": "Wyświetl statystyki woźnicy",
+    "brazilian": "Exibir Atributos do Auriga",
+    "russian": "Отображение характеристик колесничих",
+    "simplified_chinese": "​显示​战车​手​属性",
+    "traditional_chinese": "​顯示​戰車​騎手​數值"
+   },
+   "options": [
+    {
+     "id": "On",
+     "loca": {
+      "english": "On",
+      "german": "Ein",
+      "spanish": "Sí",
+      "french": "Oui",
+      "italian": "Sì",
+      "japanese": "​オン",
+      "korean": "​켜기",
+      "polish": "Wł.",
+      "brazilian": "Ligada",
+      "russian": "Вкл.",
+      "simplified_chinese": "​开",
+      "traditional_chinese": "​開"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Off",
+      "german": "Aus",
+      "spanish": "No",
+      "french": "Non",
+      "italian": "No",
+      "japanese": "​オフ",
+      "korean": "​끄기",
+      "polish": "Wył.",
+      "brazilian": "Desligada",
+      "russian": "Выкл.",
+      "simplified_chinese": "​关",
+      "traditional_chinese": "​關"
+     },
+     "points": 0.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "HippodromeBetting",
+   "loca": null,
+   "options": [
+    {
+     "id": "On",
+     "loca": {
+      "english": "On",
+      "german": "Ein",
+      "spanish": "Sí",
+      "french": "Oui",
+      "italian": "Sì",
+      "japanese": "​オン",
+      "korean": "​켜기",
+      "polish": "Wł.",
+      "brazilian": "Ligada",
+      "russian": "Вкл.",
+      "simplified_chinese": "​开",
+      "traditional_chinese": "​開"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Off",
+      "german": "Aus",
+      "spanish": "No",
+      "french": "Non",
+      "italian": "No",
+      "japanese": "​オフ",
+      "korean": "​끄기",
+      "polish": "Wył.",
+      "brazilian": "Desligada",
+      "russian": "Выкл.",
+      "simplified_chinese": "​关",
+      "traditional_chinese": "​關"
+     },
+     "points": 0.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "DLC3MainStory",
+   "loca": {
+    "english": "Story Quest",
+    "german": "Story-Quest",
+    "spanish": "Misión de historia",
+    "french": "Quête narrative",
+    "italian": "Missione narrativa",
+    "japanese": "​ストーリー​クエスト",
+    "korean": "​스토리 ​퀘스트",
+    "polish": "Zadanie fabularne",
+    "brazilian": "Missão de História",
+    "russian": "Сюжетное задание",
+    "simplified_chinese": "​故事​任务",
+    "traditional_chinese": "​劇情​任務"
+   },
+   "options": [
+    {
+     "id": "On",
+     "loca": {
+      "english": "On",
+      "german": "Ein",
+      "spanish": "Sí",
+      "french": "Oui",
+      "italian": "Sì",
+      "japanese": "​オン",
+      "korean": "​켜기",
+      "polish": "Wł.",
+      "brazilian": "Ligada",
+      "russian": "Вкл.",
+      "simplified_chinese": "​开",
+      "traditional_chinese": "​開"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Off",
+      "german": "Aus",
+      "spanish": "No",
+      "french": "Non",
+      "italian": "No",
+      "japanese": "​オフ",
+      "korean": "​끄기",
+      "polish": "Wył.",
+      "brazilian": "Desligada",
+      "russian": "Выкл.",
+      "simplified_chinese": "​关",
+      "traditional_chinese": "​關"
+     },
+     "points": 0.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "OverSupplyBonus",
+   "loca": {
+    "english": "Abundance Effect",
+    "german": "Überflusseffekt",
+    "spanish": "Efecto de abundancia",
+    "french": "Effet d'abondance",
+    "italian": "Effetto abbondanza",
+    "japanese": "​豊穣​効果",
+    "korean": "​풍요 ​효과",
+    "polish": "Efekt obfitości",
+    "brazilian": "Efeito de Abundância",
+    "russian": "Эффекты избытка",
+    "simplified_chinese": "​丰富​效果",
+    "traditional_chinese": "​富足​效果"
+   },
+   "options": [
+    {
+     "id": "Inactive",
+     "loca": null,
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "On",
+     "loca": {
+      "english": "On",
+      "german": "Ein",
+      "spanish": "Sí",
+      "french": "Oui",
+      "italian": "Sì",
+      "japanese": "​オン",
+      "korean": "​켜기",
+      "polish": "Wł.",
+      "brazilian": "Ligada",
+      "russian": "Вкл.",
+      "simplified_chinese": "​开",
+      "traditional_chinese": "​開"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Off",
+      "german": "Aus",
+      "spanish": "No",
+      "french": "Non",
+      "italian": "No",
+      "japanese": "​オフ",
+      "korean": "​끄기",
+      "polish": "Wył.",
+      "brazilian": "Desligada",
+      "russian": "Выкл.",
+      "simplified_chinese": "​关",
+      "traditional_chinese": "​關"
+     },
+     "points": 10.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "GoodsOverflow",
+   "loca": null,
+   "options": [
+    {
+     "id": "Easy",
+     "loca": {
+      "english": "Easy",
+      "german": "Leicht",
+      "spanish": "Fáciles",
+      "french": "Faciles",
+      "italian": "Facile",
+      "japanese": "​簡単",
+      "korean": "​쉬움",
+      "polish": "Bardzo rzadkie",
+      "brazilian": "Fácil",
+      "russian": "Легко",
+      "simplified_chinese": "​简单",
+      "traditional_chinese": "​簡單"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Medium",
+      "german": "Mittel",
+      "spanish": "Normal",
+      "french": "Moyenne",
+      "italian": "Media",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Średnia",
+      "brazilian": "Médio",
+      "russian": "Средне",
+      "simplified_chinese": "​中等",
+      "traditional_chinese": "​中等"
+     },
+     "points": 3.0,
+     "values": {}
+    },
+    {
+     "id": "Hard",
+     "loca": {
+      "english": "Hard",
+      "german": "Schwer",
+      "spanish": "Difíciles",
+      "french": "Difficiles",
+      "italian": "Difficile",
+      "japanese": "​難しい",
+      "korean": "​어려움",
+      "polish": "Bardzo częste",
+      "brazilian": "Difícil",
+      "russian": "Сложно",
+      "simplified_chinese": "​困难",
+      "traditional_chinese": "​困難"
+     },
+     "points": 6.0,
+     "values": {}
+    }
+   ]
+  },
+  {
+   "id": "GoodsRemoval",
+   "loca": null,
+   "options": [
+    {
+     "id": "Off",
+     "loca": {
+      "english": "Off",
+      "german": "Aus",
+      "spanish": "No",
+      "french": "Non",
+      "italian": "No",
+      "japanese": "​オフ",
+      "korean": "​끄기",
+      "polish": "Wył.",
+      "brazilian": "Desligada",
+      "russian": "Выкл.",
+      "simplified_chinese": "​关",
+      "traditional_chinese": "​關"
+     },
+     "points": 0.0,
+     "values": {}
+    },
+    {
+     "id": "Medium",
+     "loca": {
+      "english": "Medium",
+      "german": "Mittel",
+      "spanish": "Normal",
+      "french": "Moyenne",
+      "italian": "Media",
+      "japanese": "​普通",
+      "korean": "​보통",
+      "polish": "Średnia",
+      "brazilian": "Médio",
+      "russian": "Средне",
+      "simplified_chinese": "​中等",
+      "traditional_chinese": "​中等"
+     },
+     "points": 3.0,
+     "values": {}
+    },
+    {
+     "id": "Hard",
+     "loca": {
+      "english": "Hard",
+      "german": "Schwer",
+      "spanish": "Difíciles",
+      "french": "Difficiles",
+      "italian": "Difficile",
+      "japanese": "​難しい",
+      "korean": "​어려움",
+      "polish": "Bardzo częste",
+      "brazilian": "Difícil",
+      "russian": "Сложно",
+      "simplified_chinese": "​困难",
+      "traditional_chinese": "​困難"
+     },
+     "points": 6.0,
+     "values": {}
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "guid": 141148,
+   "level": "Easy",
+   "loca": {
+    "english": "NORMAL",
+    "german": "NORMAL",
+    "spanish": "NORMAL",
+    "french": "NORMAL",
+    "italian": "NORMALE",
+    "japanese": "​ノーマル",
+    "korean": "​보통",
+    "polish": "ZWYKŁY",
+    "brazilian": "NORMAL",
+    "russian": "НОВИЧОК",
+    "simplified_chinese": "​普通",
+    "traditional_chinese": "​普通"
+   },
+   "choices": {
+    "ConstructionCostRefund": "Full",
+    "RelocateBuildings": "On",
+    "InactiveCosts": "Off",
+    "Taxes": "Spare",
+    "Maintenance": "Low",
+    "NegativeCityStatusAttributes": "Easy",
+    "SettlementCost": "Low",
+    "Incidents": "Easy",
+    "IncidentPrevention": "Easy",
+    "TraderRefillRate": "Plenty",
+    "ContractCooldown": "Often",
+    "MoneyBailout": "Once",
+    "MetaInventoryAccess": "Allow",
+    "IncludeShipsForAnnihilation": "On",
+    "StartShips": "OneShip",
+    "StartWithKontor": "Standard",
+    "StartCredits": "Plenty",
+    "StartGoods": "Plenty",
+    "DistributionWorkforce": "Plenty",
+    "RevealedMap": "Off",
+    "StartSessionIslandSize": "Large",
+    "StartSessionIslandDifficulty": "Normal",
+    "StartForestSize": "Large",
+    "RawMaterials": "High",
+    "NeedConsumption": "Medium",
+    "LossCondition": "BailoutWithSlowLiquidation",
+    "VictoryConditionMonuments": "None",
+    "VictoryConditionInvestors": "None",
+    "VictoryConditionPopulation": "None",
+    "VictoryConditionWealth": "None",
+    "VictoryConditionIncome": "None",
+    "VictoryConditionAllOrOne": "Off",
+    "VictoryConditionDiplomacy": "Off",
+    "ResearchSpeed": "Medium",
+    "ContinentalIslandSettlementCosts": "Normal",
+    "ContinentalIslandStart": "Regular",
+    "ContinentalIslandAllowRivalSettling": "No",
+    "VolcanoEruptionActive": "On",
+    "VolcanoObsidianDrops": "Plenty",
+    "VolcanoObsidianDeposits": "Plenty",
+    "VolcanoIncidents": "Easy",
+    "VolcanoSchedulerIntervalDuration": "Long",
+    "VolcanoSchedulerEruptionLength": "Short",
+    "TraderPassiveTradeStock": "Normal",
+    "TraderPassiveTradeBudget": "Normal",
+    "EnableGameSeedInRacerAttributeCalculations": "Off",
+    "ShowHippodromeRacerStats": "Off",
+    "HippodromeBetting": "On",
+    "DLC3MainStory": "On",
+    "OverSupplyBonus": "Inactive",
+    "GoodsOverflow": "Easy",
+    "GoodsRemoval": "Off"
+   }
+  },
+  {
+   "guid": 141149,
+   "level": "Medium",
+   "loca": {
+    "english": "ADVANCED",
+    "german": "ERFAHREN",
+    "spanish": "AVANZADO",
+    "french": "AVANCÉ",
+    "italian": "AVANZATA",
+    "japanese": "​ハード",
+    "korean": "​어려움",
+    "polish": "ZAAWANS.",
+    "brazilian": "AVANÇADA",
+    "russian": "МАСТЕР",
+    "simplified_chinese": "​进​阶",
+    "traditional_chinese": "​進​階"
+   },
+   "choices": {
+    "ConstructionCostRefund": "Half",
+    "RelocateBuildings": "PayCredits",
+    "InactiveCosts": "Half",
+    "Taxes": "Medium",
+    "Maintenance": "Medium",
+    "NegativeCityStatusAttributes": "Medium",
+    "SettlementCost": "Medium",
+    "Incidents": "Medium",
+    "IncidentPrevention": "NoPrevention",
+    "TraderRefillRate": "Medium",
+    "ContractCooldown": "Normal",
+    "MoneyBailout": "Once",
+    "MetaInventoryAccess": "Allow",
+    "IncludeShipsForAnnihilation": "On",
+    "StartShips": "OneShip",
+    "StartWithKontor": "Standard",
+    "StartCredits": "Medium",
+    "StartGoods": "Standard",
+    "DistributionWorkforce": "Medium",
+    "RevealedMap": "Off",
+    "StartSessionIslandSize": "Medium",
+    "StartSessionIslandDifficulty": "Normal",
+    "StartForestSize": "Medium",
+    "RawMaterials": "Medium",
+    "NeedConsumption": "High",
+    "LossCondition": "BailoutWithFastLiquidation",
+    "VictoryConditionMonuments": "None",
+    "VictoryConditionInvestors": "None",
+    "VictoryConditionPopulation": "None",
+    "VictoryConditionWealth": "None",
+    "VictoryConditionIncome": "None",
+    "VictoryConditionAllOrOne": "Off",
+    "VictoryConditionDiplomacy": "Off",
+    "ResearchSpeed": "Medium",
+    "ContinentalIslandSettlementCosts": "Normal",
+    "ContinentalIslandStart": "Regular",
+    "ContinentalIslandAllowRivalSettling": "No",
+    "VolcanoEruptionActive": "On",
+    "VolcanoObsidianDrops": "Medium",
+    "VolcanoObsidianDeposits": "Plenty",
+    "VolcanoIncidents": "Easy",
+    "VolcanoSchedulerIntervalDuration": "Long",
+    "VolcanoSchedulerEruptionLength": "Short",
+    "TraderPassiveTradeStock": "Normal",
+    "TraderPassiveTradeBudget": "Normal",
+    "EnableGameSeedInRacerAttributeCalculations": "Off",
+    "ShowHippodromeRacerStats": "Off",
+    "HippodromeBetting": "On",
+    "DLC3MainStory": "On",
+    "OverSupplyBonus": "Inactive",
+    "GoodsOverflow": "Medium",
+    "GoodsRemoval": "Medium"
+   }
+  },
+  {
+   "guid": 141150,
+   "level": "Hard",
+   "loca": {
+    "english": "VETERAN",
+    "german": "VETERAN",
+    "spanish": "VETERANO",
+    "french": "VÉTÉRAN",
+    "italian": "VETERANI",
+    "japanese": "​ベテラン",
+    "korean": "​베테랑",
+    "polish": "WETERAN",
+    "brazilian": "VETERANA",
+    "russian": "ВЕТЕРАН",
+    "simplified_chinese": "​困难",
+    "traditional_chinese": "​老手"
+   },
+   "choices": {
+    "ConstructionCostRefund": "None",
+    "RelocateBuildings": "PayCredits",
+    "InactiveCosts": "Half",
+    "Taxes": "Plenty",
+    "Maintenance": "High",
+    "NegativeCityStatusAttributes": "Hard",
+    "SettlementCost": "High",
+    "Incidents": "Hard",
+    "IncidentPrevention": "NoPrevention",
+    "TraderRefillRate": "Sparse",
+    "ContractCooldown": "Rare",
+    "MoneyBailout": "Off",
+    "MetaInventoryAccess": "Allow",
+    "IncludeShipsForAnnihilation": "Off",
+    "StartShips": "OneShip",
+    "StartWithKontor": "Off",
+    "StartCredits": "Spare",
+    "StartGoods": "Little",
+    "DistributionWorkforce": "Spare",
+    "RevealedMap": "Off",
+    "StartSessionIslandSize": "Small",
+    "StartSessionIslandDifficulty": "Normal",
+    "StartForestSize": "Small",
+    "RawMaterials": "Low",
+    "NeedConsumption": "VeryHigh",
+    "LossCondition": "Bankrupt",
+    "VictoryConditionMonuments": "None",
+    "VictoryConditionInvestors": "None",
+    "VictoryConditionPopulation": "None",
+    "VictoryConditionWealth": "None",
+    "VictoryConditionIncome": "None",
+    "VictoryConditionAllOrOne": "Off",
+    "VictoryConditionDiplomacy": "Off",
+    "ResearchSpeed": "Medium",
+    "ContinentalIslandSettlementCosts": "Normal",
+    "ContinentalIslandStart": "Regular",
+    "ContinentalIslandAllowRivalSettling": "Yes",
+    "VolcanoEruptionActive": "On",
+    "VolcanoObsidianDrops": "Off",
+    "VolcanoObsidianDeposits": "Plenty",
+    "VolcanoIncidents": "Hard",
+    "VolcanoSchedulerIntervalDuration": "Long",
+    "VolcanoSchedulerEruptionLength": "Short",
+    "TraderPassiveTradeStock": "Normal",
+    "TraderPassiveTradeBudget": "Normal",
+    "EnableGameSeedInRacerAttributeCalculations": "Off",
+    "ShowHippodromeRacerStats": "Off",
+    "HippodromeBetting": "On",
+    "DLC3MainStory": "On",
+    "OverSupplyBonus": "Inactive",
+    "GoodsOverflow": "Hard",
+    "GoodsRemoval": "Hard"
+   }
+  }
+ ]
+}

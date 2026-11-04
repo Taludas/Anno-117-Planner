@@ -1,0 +1,5487 @@
+{
+ "ships": [
+  {
+   "guid": 37222,
+   "name": "Roman ModularShip Penteconter",
+   "loca": {
+    "english": "Penteconter",
+    "german": "Penteconter",
+    "spanish": "Pentecóntero",
+    "french": "Pentécontère",
+    "italian": "Pentecontera",
+    "japanese": "​ペン​テコ​ン​ター",
+    "korean": "​펜테콘터",
+    "polish": "Pentekontera",
+    "brazilian": "Penteconter",
+    "russian": "Пентеконтера",
+    "simplified_chinese": "​五十​桨​战​船",
+    "traditional_chinese": "​五十​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_penteconter_civil.png",
+   "speed": 4.77,
+   "slots": 3,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 2,
+   "modules": {
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 31649,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 1
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 2
+    },
+    "Catapult": {
+     "module": 31653,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 300.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 15.0
+    },
+    {
+     "product": 2181,
+     "amount": 3.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 15.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  {
+   "guid": 37223,
+   "name": "Roman ModularShip Trireme",
+   "loca": {
+    "english": "Trireme",
+    "german": "Trireme",
+    "spanish": "Trirreme",
+    "french": "Trirème",
+    "italian": "Trireme",
+    "japanese": "​トライリーメ",
+    "korean": "​3​단 ​갤리선",
+    "polish": "Trirema",
+    "brazilian": "Trirreme",
+    "russian": "Трирема",
+    "simplified_chinese": "​三​列​桨​船",
+    "traditional_chinese": "​三​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_trireme_civil.png",
+   "speed": 4.3,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 31649,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 2
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 3
+    },
+    "Catapult": {
+     "module": 31653,
+     "max": 2
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 480.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 50.0
+    },
+    {
+     "product": 2181,
+     "amount": 7.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 4000.0
+    },
+    {
+     "product": 2174,
+     "amount": 25.0
+    },
+    {
+     "product": 2171,
+     "amount": 15.0
+    },
+    {
+     "product": 2172,
+     "amount": 15.0
+    }
+   ]
+  },
+  {
+   "guid": 37224,
+   "name": "Roman ModularShip Quinquireme",
+   "loca": {
+    "english": "Quinquireme",
+    "german": "Quinquereme",
+    "spanish": "Quinquerreme",
+    "french": "Quinquérème",
+    "italian": "Quinquereme",
+    "japanese": "​クィンクェレメ",
+    "korean": "​5​단 ​갤리선",
+    "polish": "Pentera",
+    "brazilian": "Quinquireme",
+    "russian": "Квинквирема",
+    "simplified_chinese": "​五​列​桨​船",
+    "traditional_chinese": "​五​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_civil.png",
+   "speed": 3.82,
+   "slots": 7,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 4,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 31649,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 2
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 4
+    },
+    "Catapult": {
+     "module": 31653,
+     "max": 2
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 600.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 100.0
+    },
+    {
+     "product": 2181,
+     "amount": 15.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 8000.0
+    },
+    {
+     "product": 2174,
+     "amount": 40.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 20.0
+    }
+   ]
+  },
+  {
+   "guid": 5473,
+   "name": "Latium Flagship",
+   "loca": {
+    "english": "Flagship",
+    "german": "Flaggschiff",
+    "spanish": "Barco insignia",
+    "french": "Navire amiral",
+    "italian": "Nave ammiraglia",
+    "japanese": "​旗艦",
+    "korean": "​기함",
+    "polish": "Okręt flagowy",
+    "brazilian": "Nau capitânia",
+    "russian": "Флагман",
+    "simplified_chinese": "​指挥​舰",
+    "traditional_chinese": "​指揮​艦"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_flagship.png",
+   "speed": 5.2,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 1
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 1.4,
+    "against": 0.7
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 600.0,
+   "maintenance": [],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1000.0
+    },
+    {
+     "product": 2174,
+     "amount": 30.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  {
+   "guid": 154038,
+   "name": "Egyptian RiverShip Felluca",
+   "loca": {
+    "english": "Epholkion (Nile Skiff)",
+    "german": "Epholkion (Nilbarke)",
+    "spanish": "Epholkion (esquife del Nilo)",
+    "french": "Epholkion (esquif du Nil)",
+    "italian": "Epholkion (barca del Nilo)",
+    "japanese": "​エポルキオン​（ナイル​の​小舟）",
+    "korean": "​에폴키온​(나일강 ​작은 ​배)",
+    "polish": "Epholkion (łódź nilowa)",
+    "brazilian": "Epholkion (Esquife do Nilo)",
+    "russian": "Эфолкион (нильская лодка)",
+    "simplified_chinese": "​埃​福尔​基​翁​（尼罗​河​轻​艇）",
+    "traditional_chinese": "​埃​福爾​基​翁​（尼羅河​小船）"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/ship/icon_3d_ship_small_rivership.png",
+   "speed": 4.77,
+   "slots": 3,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 0,
+   "modules": {},
+   "wind": {
+    "affected": true,
+    "favorable": 0.5,
+    "unfavorable": 0.1,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 1.4,
+    "against": 0.7
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 300.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 10.0
+    },
+    {
+     "product": 149685,
+     "amount": 1.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2103,
+     "amount": 15.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  {
+   "guid": 150441,
+   "name": "Egyptian ModularShip Penteconter",
+   "loca": {
+    "english": "Penteconter",
+    "german": "Penteconter",
+    "spanish": "Pentecóntero",
+    "french": "Pentécontère",
+    "italian": "Pentecontera",
+    "japanese": "​ペン​テコ​ン​ター",
+    "korean": "​펜테콘터",
+    "polish": "Pentekontera",
+    "brazilian": "Penteconter",
+    "russian": "Пентеконтера",
+    "simplified_chinese": "​五十​桨​战​船",
+    "traditional_chinese": "​五十​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_penteconter_civil.png",
+   "speed": 4.77,
+   "slots": 3,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 2,
+   "modules": {
+    "Rows": {
+     "module": 157319,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 157320,
+     "max": 1
+    },
+    "Archers": {
+     "module": 157321,
+     "max": 1
+    },
+    "Scorpion": {
+     "module": 157322,
+     "max": 2
+    },
+    "Catapult": {
+     "module": 157323,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 300.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 15.0
+    },
+    {
+     "product": 149685,
+     "amount": 3.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 15.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  {
+   "guid": 150443,
+   "name": "Egyptian ModularShip Quinquireme",
+   "loca": {
+    "english": "Quinquireme",
+    "german": "Quinquereme",
+    "spanish": "Quinquerreme",
+    "french": "Quinquérème",
+    "italian": "Quinquereme",
+    "japanese": "​クィンクェレメ",
+    "korean": "​5​단 ​갤리선",
+    "polish": "Pentera",
+    "brazilian": "Quinquireme",
+    "russian": "Квинквирема",
+    "simplified_chinese": "​五​列​桨​船",
+    "traditional_chinese": "​五​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_civil.png",
+   "speed": 3.82,
+   "slots": 7,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 4,
+   "modules": {
+    "Mast": {
+     "module": 157318,
+     "max": 1
+    },
+    "Rows": {
+     "module": 157319,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 157320,
+     "max": 1
+    },
+    "Archers": {
+     "module": 157321,
+     "max": 2
+    },
+    "Scorpion": {
+     "module": 157322,
+     "max": 4
+    },
+    "Catapult": {
+     "module": 157323,
+     "max": 2
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 600.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 100.0
+    },
+    {
+     "product": 149685,
+     "amount": 15.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 8000.0
+    },
+    {
+     "product": 2174,
+     "amount": 40.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 20.0
+    }
+   ]
+  },
+  {
+   "guid": 178644,
+   "name": "Egyptian RiverShip Dahabiya Civil",
+   "loca": {
+    "english": "Aba (Nile Galley)",
+    "german": "Aba (Nilgaleere)",
+    "spanish": "Aba (galera del Nilo)",
+    "french": "Aba (galère du Nil)",
+    "italian": "Aba (Galeone del Nilo)",
+    "japanese": "​アバ​（ナイル​の​ガレー​船）",
+    "korean": "​아바​(나일강 ​갤리선)",
+    "polish": "Aba (galera nilowa)",
+    "brazilian": "Aba (Galé do Nilo)",
+    "russian": "Аба (нильская галера)",
+    "simplified_chinese": "​阿巴​船​（尼罗​河​桨​帆船）",
+    "traditional_chinese": "​阿巴​（尼羅河​槳​帆船）"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/ship/icon_3d_ship_medium_rivership.png",
+   "speed": 4.3,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 0,
+   "modules": {},
+   "wind": {
+    "affected": true,
+    "favorable": 0.5,
+    "unfavorable": 0.1,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 1.4,
+    "against": 0.7
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 480.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 35.0
+    },
+    {
+     "product": 149685,
+     "amount": 3.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 3000.0
+    },
+    {
+     "product": 2103,
+     "amount": 30.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 20.0
+    }
+   ]
+  },
+  {
+   "guid": 39570,
+   "name": "Celtic ModularShip Quinquireme",
+   "loca": {
+    "english": "Quinquireme",
+    "german": "Quinquereme",
+    "spanish": "Quinquerreme",
+    "french": "Quinquérème",
+    "italian": "Quinquereme",
+    "japanese": "​クィンクェレメ",
+    "korean": "​5​단 ​갤리선",
+    "polish": "Pentera",
+    "brazilian": "Quinquireme",
+    "russian": "Квинквирема",
+    "simplified_chinese": "​五​列​桨​船",
+    "traditional_chinese": "​五​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_civil.png",
+   "speed": 3.82,
+   "slots": 7,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 4,
+   "modules": {
+    "Mast": {
+     "module": 39574,
+     "max": 1
+    },
+    "Rows": {
+     "module": 39575,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 39576,
+     "max": 1
+    },
+    "Archers": {
+     "module": 39577,
+     "max": 2
+    },
+    "Scorpion": {
+     "module": 39578,
+     "max": 4
+    },
+    "Catapult": {
+     "module": 39579,
+     "max": 2
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 600.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 100.0
+    },
+    {
+     "product": 2192,
+     "amount": 15.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 8000.0
+    },
+    {
+     "product": 2174,
+     "amount": 40.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 20.0
+    }
+   ]
+  },
+  {
+   "guid": 39571,
+   "name": "Celtic ModularShip Trireme",
+   "loca": {
+    "english": "Trireme",
+    "german": "Trireme",
+    "spanish": "Trirreme",
+    "french": "Trirème",
+    "italian": "Trireme",
+    "japanese": "​トライリーメ",
+    "korean": "​3​단 ​갤리선",
+    "polish": "Trirema",
+    "brazilian": "Trirreme",
+    "russian": "Трирема",
+    "simplified_chinese": "​三​列​桨​船",
+    "traditional_chinese": "​三​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_trireme_civil.png",
+   "speed": 4.3,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Mast": {
+     "module": 39574,
+     "max": 1
+    },
+    "Rows": {
+     "module": 39575,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 39576,
+     "max": 1
+    },
+    "Archers": {
+     "module": 39577,
+     "max": 2
+    },
+    "Scorpion": {
+     "module": 39578,
+     "max": 3
+    },
+    "Catapult": {
+     "module": 39579,
+     "max": 2
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 480.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 50.0
+    },
+    {
+     "product": 2192,
+     "amount": 7.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 4000.0
+    },
+    {
+     "product": 2174,
+     "amount": 25.0
+    },
+    {
+     "product": 2171,
+     "amount": 15.0
+    },
+    {
+     "product": 2172,
+     "amount": 15.0
+    }
+   ]
+  },
+  {
+   "guid": 39572,
+   "name": "Celtic ModularShip Penteconter",
+   "loca": {
+    "english": "Penteconter",
+    "german": "Penteconter",
+    "spanish": "Pentecóntero",
+    "french": "Pentécontère",
+    "italian": "Pentecontera",
+    "japanese": "​ペン​テコ​ン​ター",
+    "korean": "​펜테콘터",
+    "polish": "Pentekontera",
+    "brazilian": "Penteconter",
+    "russian": "Пентеконтера",
+    "simplified_chinese": "​五十​桨​战​船",
+    "traditional_chinese": "​五十​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_penteconter_civil.png",
+   "speed": 4.77,
+   "slots": 3,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 2,
+   "modules": {
+    "Rows": {
+     "module": 39575,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 39576,
+     "max": 1
+    },
+    "Archers": {
+     "module": 39577,
+     "max": 1
+    },
+    "Scorpion": {
+     "module": 39578,
+     "max": 2
+    },
+    "Catapult": {
+     "module": 39579,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 300.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 15.0
+    },
+    {
+     "product": 2192,
+     "amount": 3.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 15.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  {
+   "guid": 39573,
+   "name": "Albion Flagship",
+   "loca": {
+    "english": "Flagship",
+    "german": "Flaggschiff",
+    "spanish": "Barco insignia",
+    "french": "Navire amiral",
+    "italian": "Nave ammiraglia",
+    "japanese": "​旗艦",
+    "korean": "​기함",
+    "polish": "Okręt flagowy",
+    "brazilian": "Nau capitânia",
+    "russian": "Флагман",
+    "simplified_chinese": "​指挥​舰",
+    "traditional_chinese": "​指揮​艦"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_flagship.png",
+   "speed": 5.2,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 1
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 1.4,
+    "against": 0.7
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 600.0,
+   "maintenance": [],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1000.0
+    },
+    {
+     "product": 2174,
+     "amount": 30.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  {
+   "guid": 150440,
+   "name": "Egyptian Flagship",
+   "loca": {
+    "english": "Flagship",
+    "german": "Flaggschiff",
+    "spanish": "Barco insignia",
+    "french": "Navire amiral",
+    "italian": "Nave ammiraglia",
+    "japanese": "​旗艦",
+    "korean": "​기함",
+    "polish": "Okręt flagowy",
+    "brazilian": "Nau capitânia",
+    "russian": "Флагман",
+    "simplified_chinese": "​指挥​舰",
+    "traditional_chinese": "​指揮​艦"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_flagship.png",
+   "speed": 5.2,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 1
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 1.4,
+    "against": 0.7
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 600.0,
+   "maintenance": [],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1000.0
+    },
+    {
+     "product": 2174,
+     "amount": 30.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  {
+   "guid": 150442,
+   "name": "Egyptian ModularShip Trireme",
+   "loca": {
+    "english": "Trireme",
+    "german": "Trireme",
+    "spanish": "Trirreme",
+    "french": "Trirème",
+    "italian": "Trireme",
+    "japanese": "​トライリーメ",
+    "korean": "​3​단 ​갤리선",
+    "polish": "Trirema",
+    "brazilian": "Trirreme",
+    "russian": "Трирема",
+    "simplified_chinese": "​三​列​桨​船",
+    "traditional_chinese": "​三​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_trireme_civil.png",
+   "speed": 4.3,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Mast": {
+     "module": 157318,
+     "max": 1
+    },
+    "Rows": {
+     "module": 157319,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 157320,
+     "max": 1
+    },
+    "Archers": {
+     "module": 157321,
+     "max": 2
+    },
+    "Scorpion": {
+     "module": 157322,
+     "max": 3
+    },
+    "Catapult": {
+     "module": 157323,
+     "max": 2
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 480.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 50.0
+    },
+    {
+     "product": 149685,
+     "amount": 7.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 4000.0
+    },
+    {
+     "product": 2174,
+     "amount": 25.0
+    },
+    {
+     "product": 2171,
+     "amount": 15.0
+    },
+    {
+     "product": 2172,
+     "amount": 15.0
+    }
+   ]
+  }
+ ],
+ "transferBalancing": {
+  "referenceSpeed": 5.348,
+  "maxLeaveDistance": 150.0
+ },
+ "modules": {
+  "31648": {
+   "guid": 31648,
+   "name": "Roman ShipModule Rows",
+   "loca": {
+    "english": "Ship Oars",
+    "german": "Schiffsruder",
+    "spanish": "Remos de barco",
+    "french": "Rames",
+    "italian": "Remi",
+    "japanese": "​オール",
+    "korean": "​함선용 ​노",
+    "polish": "Wiosła okrętowe",
+    "brazilian": "Remos de Navio",
+    "russian": "Весла",
+    "simplified_chinese": "​船桨",
+    "traditional_chinese": "​船槳"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_rudders.png",
+   "type": "Rows",
+   "buffs": [
+    31681
+   ],
+   "description": {
+    "english": "Oars must be operated by a dedicated crew of oarsmen, but increase maneuverability and reduce reliance on wind.",
+    "german": "Die Ruder müssen von einer speziellen Mannschaft von Ruderern bedient werden, erhöhen aber die Manövrierfähigkeit und die Unabhängigkeit vom Wind.",
+    "spanish": "Los remos debe manejarlos una tripulación especializada de remeros, pero aumentan la maniobrabilidad y reducen la dependencia del viento.",
+    "french": "Les rames exigent un équipage dédié, mais offrent une meilleure manœuvrabilité et réduisent la dépendance au vent.",
+    "italian": "I remi devono essere utilizzati da un gruppo di rematori specializzati, ma aumentano la manovrabilità e riducono la dipendenza dal vento.",
+    "japanese": "​扱う​に​は​専門​の​漕​ぎ​手​が​必要​に​なる​が、​船​の​操縦​性​が​高まり​風​へ​の​依存​が​減る。",
+    "korean": "​노는 ​전담 ​노꾼들이 ​조종해야 ​하지만, ​항해 ​시 ​기동성을 ​높이고 ​바람 ​의존도를 ​낮춰줍니다.",
+    "polish": "Wiosła muszą być obsługiwane przez oddzielną załogę wioślarzy, ale zwiększają zwrotność jednostki i zmniejszają jej zależność od wiatru",
+    "brazilian": "Remos devem ser operados por uma tripulação dedicada de remadores, mas aumentam a dirigibilidade e reduzem a dependência do vento.",
+    "russian": "Чтобы использовать весла, на корабле должна быть отдельная команда гребцов, – зато это позволяет увеличить маневренность корабля и меньше полагаться на ветер.",
+    "simplified_chinese": "​船桨​必须​由​专门​的​船桨​手​操作，​但​能​提升​船只​的​机动​性，​并​减少​对​风​的​依赖。",
+    "traditional_chinese": "​船槳​必須​由​專門​的​槳​手​來​操作，​提升​移動​能力​並​降低​風​阻。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 5.0
+    },
+    {
+     "product": 2181,
+     "amount": 8.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 500.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    }
+   ]
+  },
+  "31649": {
+   "guid": 31649,
+   "name": "Roman ShipModule Hull",
+   "loca": {
+    "english": "Ship Hull",
+    "german": "Schiffsrumpf",
+    "spanish": "Casco de barco",
+    "french": "Coque",
+    "italian": "Scafo della nave",
+    "japanese": "​船体​装甲",
+    "korean": "​선체",
+    "polish": "Kadłub statku",
+    "brazilian": "Casco de Navio",
+    "russian": "Корпус корабля",
+    "simplified_chinese": "​船体",
+    "traditional_chinese": "​船體"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_metal_plating.png",
+   "type": "AdditionalHull",
+   "buffs": [
+    31678
+   ],
+   "description": {
+    "english": "Armoured plating on the outer hull of a ship makes it more resilient to damage.",
+    "german": "Panzerungen am äußeren Rumpf eines Schiffes machen es widerstandsfähiger gegen Schäden.",
+    "spanish": "Acorazar el casco exterior de un barco lo hace más resistente a los daños.",
+    "french": "Le blindage de la coque extérieure permet au navire de mieux résister aux dégâts.",
+    "italian": "La corazza metallica sullo scafo esterno di una nave la rende più resistente ai danni.",
+    "japanese": "​船体​外部​に​取りつける​装甲。​船​の​耐久​力​を​高める。",
+    "korean": "​선체 ​외부에 ​장갑판을 ​부착해 ​함선의 ​내구도를 ​높일 ​수 ​있습니다.",
+    "polish": "Pancerne płyty, montowane na kadłubie statku, czynią go bardziej odpornym na uszkodzenia.",
+    "brazilian": "Blindagem no casco externo de um navio o torna mais resistente a dano.",
+    "russian": "Корпус корабля, покрытый металлическими пластинами, более устойчив к урону.",
+    "simplified_chinese": "​船体​的​护​甲板​能​提升​船只​的​抗​损​能力，​让​船只​更能​承受​损伤。",
+    "traditional_chinese": "​船體​的​裝甲​板​能​提升​船隻​的​抗​損​能力，​讓​船隻​更能​承受​損傷。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 10.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 500.0
+    },
+    {
+     "product": 13810,
+     "amount": 15.0
+    }
+   ]
+  },
+  "31651": {
+   "guid": 31651,
+   "name": "Roman ShipModule Archers",
+   "loca": {
+    "english": "Ship Archers",
+    "german": "Schiffs­schützen",
+    "spanish": "Arqueros navales",
+    "french": "Archers embarqués",
+    "italian": "Arcieri navali",
+    "japanese": "​船上​弓​兵",
+    "korean": "​함선 ​궁수",
+    "polish": "Łucznicy okrętowi",
+    "brazilian": "Arqueiros Navais",
+    "russian": "Корабельные лучники",
+    "simplified_chinese": "​船​载​弓箭​手",
+    "traditional_chinese": "​船​載​弓箭​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_archer_tower_with_archer.png",
+   "type": "Archers",
+   "buffs": [],
+   "description": {
+    "english": "Archers have low range but high fire rate. Excellent for Ship-to-Ship combat.",
+    "german": "Bogenschützen haben eine geringe Reichweite, aber eine hohe Feuerrate. Hervorragend geeignet für Schiff-gegen-Schiff-Kämpfe.",
+    "spanish": "Los arqueros tienen poco alcance, pero mucha cadencia de disparo. Excelentes para los combates navales.",
+    "french": "Les archers ont une portée réduite, mais une cadence de tir élevée. Efficaces en combat naval.",
+    "italian": "Gli arcieri colpiscono a breve distanza ma hanno un'elevata cadenza di fuoco, che li rende perfetti per i combattimenti navali.",
+    "japanese": "​射程​は​短い​ものの​攻撃​速度​が​早い。​船​同士​の​戦闘​で​非常​に​強力。",
+    "korean": "​궁수는 ​사거리는 ​짧지만 ​발사 ​속도가 ​빠릅니다. ​함선 ​간 ​전투에 ​탁월합니다.",
+    "polish": "Łucznicy mają niewielki zasięg ostrzału, ale wysoką szybkostrzelność. Doskonale sprawdzają się podczas bitew morskich.",
+    "brazilian": "Arqueiros têm baixo alcance mas alta velocidade de disparo. Excelentes para combates navais.",
+    "russian": "Корабельные лучники стреляют недалеко, но быстро. Отлично проявляют себя в морских сражениях.",
+    "simplified_chinese": "​弓箭​手​射程​较​短，​但​射​速​极​快，​非常​适合​船​对​船​的​战斗。",
+    "traditional_chinese": "​弓箭​手​射程​較​短，​但​射​速​極​快，​非常​適合​船​對​船​的​戰鬥。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 15.0
+    },
+    {
+     "product": 2181,
+     "amount": 20.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1000.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    },
+    {
+     "product": 2173,
+     "amount": 3.0
+    }
+   ]
+  },
+  "31652": {
+   "guid": 31652,
+   "name": "Roman ShipModule Scorpion",
+   "loca": {
+    "english": "Ship Scorpion",
+    "german": "Schiffsscorpio",
+    "spanish": "Escorpión naval",
+    "french": "Scorpion embarqué",
+    "italian": "Scorpione navale",
+    "japanese": "​船上​バリスタ",
+    "korean": "​함선 ​스콜피오",
+    "polish": "Skorpion okrętowy",
+    "brazilian": "Escorpião Naval",
+    "russian": "Бортовые скорпионы",
+    "simplified_chinese": "​船​载​蝎​弩",
+    "traditional_chinese": "​船用​蠍​式​弩​砲"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_ballista.png",
+   "type": "Scorpion",
+   "buffs": [],
+   "description": {
+    "english": "Scorpiones excel at medium-ranged combat. A most versatile weapon, they are useful for both naval and land assault.",
+    "german": "Scorpios eignen sich hervorragend für den Kampf auf mittlere Reichweite. Sie sind eine äußerst vielseitige Waffe und eignen sich sowohl für Angriffe zu Wasser als auch zu Lande.",
+    "spanish": "Los escorpiones son más efectivos en el combate a media distancia. Es un arma muy versátil que puede resultar útil tanto para el combate naval como para el terrestre.",
+    "french": "Le scorpion excelle au combat à moyenne portée. Cette arme des plus polyvalentes s'avère efficace aussi bien en mer qu'à terre.",
+    "italian": "Lo scorpione è perfetto per i combattimenti a media distanza. Un'arma molto versatile, utile per gli assalti navali e terrestri.",
+    "japanese": "​中距離​戦闘​で​無類​の​強​さ​を​誇り、​海上​戦​と​対​陸戦​の​どちら​でも​活躍​できる​万能​な​兵器。",
+    "korean": "​스콜피오는 ​중거리 ​전투에서 ​뛰어난 ​성능을 ​보입니다. ​매우 ​다재다능한 ​무기로, ​해상전과 ​지상전 ​모두에 ​유용합니다.",
+    "polish": "Skorpiony świetnie nadają się do walki na średnim dystansie. Ta nader wszechstronna broń sprawdza się tak w walce na morzu, jak i na lądzie.",
+    "brazilian": "Scorpiones são excelentes em combate a médio alcance. Uma arma extremamente versátil, eles são úteis tanto para ataques navais quanto contra alvos em terra.",
+    "russian": "Скорпионы – весьма универсальное оружие, которое отлично подходят для боя на средней дистанции. Их применяют как в море, так и на суше.",
+    "simplified_chinese": "​蝎​弩​擅长​中​距离​战斗，​是​多功能​的​武器，​适用​于​海​战​与​陆上​突袭。",
+    "traditional_chinese": "​蠍​式​弩​砲​擅長​中距離​戰鬥，​是​多功能​的​武器，​適用於​海戰​與​陸上​突襲。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 25.0
+    },
+    {
+     "product": 2184,
+     "amount": 8.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 5.0
+    },
+    {
+     "product": 2171,
+     "amount": 5.0
+    },
+    {
+     "product": 2173,
+     "amount": 8.0
+    }
+   ]
+  },
+  "31653": {
+   "guid": 31653,
+   "name": "Roman ShipModule Catapult",
+   "loca": {
+    "english": "Ship Catapult",
+    "german": "Schiffskatapult",
+    "spanish": "Catapulta naval",
+    "french": "Catapulte embarquée",
+    "italian": "Catapulta navale",
+    "japanese": "​船上​カタパルト",
+    "korean": "​함선 ​투석기",
+    "polish": "Katapulta okrętowa",
+    "brazilian": "Catapulta Naval",
+    "russian": "Бортовые катапульты",
+    "simplified_chinese": "​船用​投石机",
+    "traditional_chinese": "​船用​投石機"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_catapult.png",
+   "type": "Catapult",
+   "buffs": [],
+   "description": {
+    "english": "Catapults have high range but low fire rate. Best used against immobile targets for devastating results.",
+    "german": "Katapulte haben eine hohe Reichweite, aber eine niedrige Feuerrate. Sie werden am besten gegen unbewegliche Ziele eingesetzt, um verheerende Ergebnisse zu erzielen.",
+    "spanish": "Las catapultas tienen mucho alcance, pero poca cadencia de disparo. Producen resultados devastadores contra objetivos inmóviles.",
+    "french": "Les catapultes disposent d'une longue portée, mais tirent lentement. Elles donnent leur pleine mesure contre des cibles immobiles.",
+    "italian": "Le catapulte hanno una gittata ampia ma una bassa cadenza di fuoco. Sono ottime contro bersagli fissi, contro i quali risultano devastanti.",
+    "japanese": "​射程​は​長い​が​攻撃​速度​は​遅い。​動​か​ない​標的​に対して​は​これ​以上​ない​破壊​力​を​誇る。",
+    "korean": "​투석기는 ​사거리가 ​길지만 ​발사 ​속도는 ​느립니다. ​고정된 ​목표물에 ​사용하면 ​큰 ​효과를 ​거둘 ​수 ​있습니다.",
+    "polish": "Katapulty mają daleki zasięg, ale niską szybkostrzelność. Najlepiej stosować je przeciwko nieruchomym celom, którym mogą zadać druzgocące straty.",
+    "brazilian": "Catapultas têm grande alcance mas baixa velocidade de disparo. Melhor usadas contra alvos imóveis para resultados devastadores.",
+    "russian": "Катапульты стреляют далеко, но медленно. Особенно сокрушительны против неподвижных объектов.",
+    "simplified_chinese": "​投石机​射程​远，​但​射​速​较​低。​最​适合​用​来​攻击​固定​目标，​达成​毁灭​性的​效果。",
+    "traditional_chinese": "​投石機​射程​遠，​但​射​速​較低。​最適合​用來​攻擊​固定​目標，​達成​毀滅性​的​效果。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 20.0
+    },
+    {
+     "product": 2184,
+     "amount": 8.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1200.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    },
+    {
+     "product": 2171,
+     "amount": 5.0
+    },
+    {
+     "product": 2173,
+     "amount": 5.0
+    }
+   ]
+  },
+  "31647": {
+   "guid": 31647,
+   "name": "Roman ShipModule Mast",
+   "loca": {
+    "english": "Ship Mast",
+    "german": "Schiffsmast",
+    "spanish": "Mástil de barco",
+    "french": "Mât",
+    "italian": "Albero della nave",
+    "japanese": "​マスト",
+    "korean": "​함선 ​돛대",
+    "polish": "Maszt okrętowy",
+    "brazilian": "Mastro de Navio",
+    "russian": "Корабельная мачта",
+    "simplified_chinese": "​船只​桅杆",
+    "traditional_chinese": "​船隻​桅杆"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_extra_sail.png",
+   "type": "Mast",
+   "buffs": [
+    31679
+   ],
+   "description": {
+    "english": "An additional mast increases maximum speed when sailing with the wind. Best used on ships covering large distances.",
+    "german": "Ein zusätzlicher Mast erhöht die Höchstgeschwindigkeit beim Segeln mit dem Wind. Am besten geeignet für Schiffe, die große Entfernungen zurücklegen.",
+    "spanish": "Añadir un mástil adicional aumenta la velocidad máxima al navegar con el viento. Es más efectivo en barcos que recorren largas distancias.",
+    "french": "Un mât supplémentaire accroît la vitesse maximale lorsque le navire file vent portant. Idéal pour les longues traversées.",
+    "italian": "Un albero in più aumenta la velocità quando si naviga con il vento in poppa. Ottimo sulle navi che riescono a coprire lunghe distanze.",
+    "japanese": "​マスト​を​増設​する​こと​で、​風​を​受け​て​航行​する​際​の​最大​速度​が​向上​する。​長い​距離​を​航行​する​船​に​最適。",
+    "korean": "​돛대를 ​하나 ​더 ​달면 ​바람을 ​타고 ​항해할 ​때 ​최대 ​속도가 ​증가합니다. ​먼 ​거리를 ​이동하는 ​함선에 ​적합합니다.",
+    "polish": "Dodatkowy maszt zwiększa maksymalną prędkość podczas żeglugi z wiatrem. Najlepiej stosować go na statkach przemierzających duże odległości.",
+    "brazilian": "Um mastro adicional aumenta a velocidade máxima ao velejar com o vento. Melhor usado em navios que percorrem grandes distâncias.",
+    "russian": "Дополнительная мачта увеличивает максимальную скорость корабля при движении по ветру. Лучше всего использовать на кораблях, проходящих большие расстояния.",
+    "simplified_chinese": "​额外​的​桅杆​能​提升​顺风​航行​时​的​最高​速度，​最​适合​用于​需要​长​距离​航行​的​船只。",
+    "traditional_chinese": "​額外​的​桅杆​能​提升​順風​航行​時​的​最高​速度，​最適合​用於​需要​長距離​航行​的​船隻。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 10.0
+    },
+    {
+     "product": 2181,
+     "amount": 2.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 500.0
+    },
+    {
+     "product": 2174,
+     "amount": 5.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  "157319": {
+   "guid": 157319,
+   "name": "Greco-Roman ShipModule Rows",
+   "loca": {
+    "english": "Ship Oars",
+    "german": "Schiffsruder",
+    "spanish": "Remos de barco",
+    "french": "Rames",
+    "italian": "Remi",
+    "japanese": "​オール",
+    "korean": "​함선용 ​노",
+    "polish": "Wiosła okrętowe",
+    "brazilian": "Remos de Navio",
+    "russian": "Весла",
+    "simplified_chinese": "​船桨",
+    "traditional_chinese": "​船槳"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_rudders.png",
+   "type": "Rows",
+   "buffs": [
+    31681
+   ],
+   "description": {
+    "english": "Oars must be operated by a dedicated crew of oarsmen, but increase maneuverability and reduce reliance on wind.",
+    "german": "Die Ruder müssen von einer speziellen Mannschaft von Ruderern bedient werden, erhöhen aber die Manövrierfähigkeit und die Unabhängigkeit vom Wind.",
+    "spanish": "Los remos debe manejarlos una tripulación especializada de remeros, pero aumentan la maniobrabilidad y reducen la dependencia del viento.",
+    "french": "Les rames exigent un équipage dédié, mais offrent une meilleure manœuvrabilité et réduisent la dépendance au vent.",
+    "italian": "I remi devono essere utilizzati da un gruppo di rematori specializzati, ma aumentano la manovrabilità e riducono la dipendenza dal vento.",
+    "japanese": "​扱う​に​は​専門​の​漕​ぎ​手​が​必要​に​なる​が、​船​の​操縦​性​が​高まり​風​へ​の​依存​が​減る。",
+    "korean": "​노는 ​전담 ​노꾼들이 ​조종해야 ​하지만, ​항해 ​시 ​기동성을 ​높이고 ​바람 ​의존도를 ​낮춰줍니다.",
+    "polish": "Wiosła muszą być obsługiwane przez oddzielną załogę wioślarzy, ale zwiększają zwrotność jednostki i zmniejszają jej zależność od wiatru",
+    "brazilian": "Remos devem ser operados por uma tripulação dedicada de remadores, mas aumentam a dirigibilidade e reduzem a dependência do vento.",
+    "russian": "Чтобы использовать весла, на корабле должна быть отдельная команда гребцов, – зато это позволяет увеличить маневренность корабля и меньше полагаться на ветер.",
+    "simplified_chinese": "​船桨​必须​由​专门​的​船桨​手​操作，​但​能​提升​船只​的​机动​性，​并​减少​对​风​的​依赖。",
+    "traditional_chinese": "​船槳​必須​由​專門​的​槳​手​來​操作，​提升​移動​能力​並​降低​風​阻。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 5.0
+    },
+    {
+     "product": 149685,
+     "amount": 8.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 500.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    }
+   ]
+  },
+  "157320": {
+   "guid": 157320,
+   "name": "Greco-Roman ShipModule Hull",
+   "loca": {
+    "english": "Ship Hull",
+    "german": "Schiffsrumpf",
+    "spanish": "Casco de barco",
+    "french": "Coque",
+    "italian": "Scafo della nave",
+    "japanese": "​船体​装甲",
+    "korean": "​선체",
+    "polish": "Kadłub statku",
+    "brazilian": "Casco de Navio",
+    "russian": "Корпус корабля",
+    "simplified_chinese": "​船体",
+    "traditional_chinese": "​船體"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_metal_plating.png",
+   "type": "AdditionalHull",
+   "buffs": [
+    31678
+   ],
+   "description": {
+    "english": "Armoured plating on the outer hull of a ship makes it more resilient to damage.",
+    "german": "Panzerungen am äußeren Rumpf eines Schiffes machen es widerstandsfähiger gegen Schäden.",
+    "spanish": "Acorazar el casco exterior de un barco lo hace más resistente a los daños.",
+    "french": "Le blindage de la coque extérieure permet au navire de mieux résister aux dégâts.",
+    "italian": "La corazza metallica sullo scafo esterno di una nave la rende più resistente ai danni.",
+    "japanese": "​船体​外部​に​取りつける​装甲。​船​の​耐久​力​を​高める。",
+    "korean": "​선체 ​외부에 ​장갑판을 ​부착해 ​함선의 ​내구도를 ​높일 ​수 ​있습니다.",
+    "polish": "Pancerne płyty, montowane na kadłubie statku, czynią go bardziej odpornym na uszkodzenia.",
+    "brazilian": "Blindagem no casco externo de um navio o torna mais resistente a dano.",
+    "russian": "Корпус корабля, покрытый металлическими пластинами, более устойчив к урону.",
+    "simplified_chinese": "​船体​的​护​甲板​能​提升​船只​的​抗​损​能力，​让​船只​更能​承受​损伤。",
+    "traditional_chinese": "​船體​的​裝甲​板​能​提升​船隻​的​抗​損​能力，​讓​船隻​更能​承受​損傷。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 10.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 500.0
+    },
+    {
+     "product": 13810,
+     "amount": 15.0
+    }
+   ]
+  },
+  "157321": {
+   "guid": 157321,
+   "name": "Greco-Roman ShipModule Archers",
+   "loca": {
+    "english": "Ship Archers",
+    "german": "Schiffs­schützen",
+    "spanish": "Arqueros navales",
+    "french": "Archers embarqués",
+    "italian": "Arcieri navali",
+    "japanese": "​船上​弓​兵",
+    "korean": "​함선 ​궁수",
+    "polish": "Łucznicy okrętowi",
+    "brazilian": "Arqueiros Navais",
+    "russian": "Корабельные лучники",
+    "simplified_chinese": "​船​载​弓箭​手",
+    "traditional_chinese": "​船​載​弓箭​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_archer_tower_with_archer.png",
+   "type": "Archers",
+   "buffs": [],
+   "description": {
+    "english": "Archers have low range but high fire rate. Excellent for Ship-to-Ship combat.",
+    "german": "Bogenschützen haben eine geringe Reichweite, aber eine hohe Feuerrate. Hervorragend geeignet für Schiff-gegen-Schiff-Kämpfe.",
+    "spanish": "Los arqueros tienen poco alcance, pero mucha cadencia de disparo. Excelentes para los combates navales.",
+    "french": "Les archers ont une portée réduite, mais une cadence de tir élevée. Efficaces en combat naval.",
+    "italian": "Gli arcieri colpiscono a breve distanza ma hanno un'elevata cadenza di fuoco, che li rende perfetti per i combattimenti navali.",
+    "japanese": "​射程​は​短い​ものの​攻撃​速度​が​早い。​船​同士​の​戦闘​で​非常​に​強力。",
+    "korean": "​궁수는 ​사거리는 ​짧지만 ​발사 ​속도가 ​빠릅니다. ​함선 ​간 ​전투에 ​탁월합니다.",
+    "polish": "Łucznicy mają niewielki zasięg ostrzału, ale wysoką szybkostrzelność. Doskonale sprawdzają się podczas bitew morskich.",
+    "brazilian": "Arqueiros têm baixo alcance mas alta velocidade de disparo. Excelentes para combates navais.",
+    "russian": "Корабельные лучники стреляют недалеко, но быстро. Отлично проявляют себя в морских сражениях.",
+    "simplified_chinese": "​弓箭​手​射程​较​短，​但​射​速​极​快，​非常​适合​船​对​船​的​战斗。",
+    "traditional_chinese": "​弓箭​手​射程​較​短，​但​射​速​極​快，​非常​適合​船​對​船​的​戰鬥。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 15.0
+    },
+    {
+     "product": 149685,
+     "amount": 20.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1000.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    },
+    {
+     "product": 2173,
+     "amount": 3.0
+    }
+   ]
+  },
+  "157322": {
+   "guid": 157322,
+   "name": "Greco-Roman ShipModule Scorpion",
+   "loca": {
+    "english": "Ship Scorpion",
+    "german": "Schiffsscorpio",
+    "spanish": "Escorpión naval",
+    "french": "Scorpion embarqué",
+    "italian": "Scorpione navale",
+    "japanese": "​船上​バリスタ",
+    "korean": "​함선 ​스콜피오",
+    "polish": "Skorpion okrętowy",
+    "brazilian": "Escorpião Naval",
+    "russian": "Бортовые скорпионы",
+    "simplified_chinese": "​船​载​蝎​弩",
+    "traditional_chinese": "​船用​蠍​式​弩​砲"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_ballista.png",
+   "type": "Scorpion",
+   "buffs": [],
+   "description": {
+    "english": "Scorpiones excel at medium-ranged combat. A most versatile weapon, they are useful for both naval and land assault.",
+    "german": "Scorpios eignen sich hervorragend für den Kampf auf mittlere Reichweite. Sie sind eine äußerst vielseitige Waffe und eignen sich sowohl für Angriffe zu Wasser als auch zu Lande.",
+    "spanish": "Los escorpiones son más efectivos en el combate a media distancia. Es un arma muy versátil que puede resultar útil tanto para el combate naval como para el terrestre.",
+    "french": "Le scorpion excelle au combat à moyenne portée. Cette arme des plus polyvalentes s'avère efficace aussi bien en mer qu'à terre.",
+    "italian": "Lo scorpione è perfetto per i combattimenti a media distanza. Un'arma molto versatile, utile per gli assalti navali e terrestri.",
+    "japanese": "​中距離​戦闘​で​無類​の​強​さ​を​誇り、​海上​戦​と​対​陸戦​の​どちら​でも​活躍​できる​万能​な​兵器。",
+    "korean": "​스콜피오는 ​중거리 ​전투에서 ​뛰어난 ​성능을 ​보입니다. ​매우 ​다재다능한 ​무기로, ​해상전과 ​지상전 ​모두에 ​유용합니다.",
+    "polish": "Skorpiony świetnie nadają się do walki na średnim dystansie. Ta nader wszechstronna broń sprawdza się tak w walce na morzu, jak i na lądzie.",
+    "brazilian": "Scorpiones são excelentes em combate a médio alcance. Uma arma extremamente versátil, eles são úteis tanto para ataques navais quanto contra alvos em terra.",
+    "russian": "Скорпионы – весьма универсальное оружие, которое отлично подходят для боя на средней дистанции. Их применяют как в море, так и на суше.",
+    "simplified_chinese": "​蝎​弩​擅长​中​距离​战斗，​是​多功能​的​武器，​适用​于​海​战​与​陆上​突袭。",
+    "traditional_chinese": "​蠍​式​弩​砲​擅長​中距離​戰鬥，​是​多功能​的​武器，​適用於​海戰​與​陸上​突襲。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 25.0
+    },
+    {
+     "product": 150545,
+     "amount": 8.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 5.0
+    },
+    {
+     "product": 2171,
+     "amount": 5.0
+    },
+    {
+     "product": 2173,
+     "amount": 8.0
+    }
+   ]
+  },
+  "157323": {
+   "guid": 157323,
+   "name": "Greco-Roman ShipModule Catapult",
+   "loca": {
+    "english": "Ship Catapult",
+    "german": "Schiffskatapult",
+    "spanish": "Catapulta naval",
+    "french": "Catapulte embarquée",
+    "italian": "Catapulta navale",
+    "japanese": "​船上​カタパルト",
+    "korean": "​함선 ​투석기",
+    "polish": "Katapulta okrętowa",
+    "brazilian": "Catapulta Naval",
+    "russian": "Бортовые катапульты",
+    "simplified_chinese": "​船用​投石机",
+    "traditional_chinese": "​船用​投石機"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_catapult.png",
+   "type": "Catapult",
+   "buffs": [],
+   "description": {
+    "english": "Catapults have high range but low fire rate. Best used against immobile targets for devastating results.",
+    "german": "Katapulte haben eine hohe Reichweite, aber eine niedrige Feuerrate. Sie werden am besten gegen unbewegliche Ziele eingesetzt, um verheerende Ergebnisse zu erzielen.",
+    "spanish": "Las catapultas tienen mucho alcance, pero poca cadencia de disparo. Producen resultados devastadores contra objetivos inmóviles.",
+    "french": "Les catapultes disposent d'une longue portée, mais tirent lentement. Elles donnent leur pleine mesure contre des cibles immobiles.",
+    "italian": "Le catapulte hanno una gittata ampia ma una bassa cadenza di fuoco. Sono ottime contro bersagli fissi, contro i quali risultano devastanti.",
+    "japanese": "​射程​は​長い​が​攻撃​速度​は​遅い。​動​か​ない​標的​に対して​は​これ​以上​ない​破壊​力​を​誇る。",
+    "korean": "​투석기는 ​사거리가 ​길지만 ​발사 ​속도는 ​느립니다. ​고정된 ​목표물에 ​사용하면 ​큰 ​효과를 ​거둘 ​수 ​있습니다.",
+    "polish": "Katapulty mają daleki zasięg, ale niską szybkostrzelność. Najlepiej stosować je przeciwko nieruchomym celom, którym mogą zadać druzgocące straty.",
+    "brazilian": "Catapultas têm grande alcance mas baixa velocidade de disparo. Melhor usadas contra alvos imóveis para resultados devastadores.",
+    "russian": "Катапульты стреляют далеко, но медленно. Особенно сокрушительны против неподвижных объектов.",
+    "simplified_chinese": "​投石机​射程​远，​但​射​速​较​低。​最​适合​用​来​攻击​固定​目标，​达成​毁灭​性的​效果。",
+    "traditional_chinese": "​投石機​射程​遠，​但​射​速​較低。​最適合​用來​攻擊​固定​目標，​達成​毀滅性​的​效果。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 20.0
+    },
+    {
+     "product": 150545,
+     "amount": 8.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1200.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    },
+    {
+     "product": 2171,
+     "amount": 5.0
+    },
+    {
+     "product": 2173,
+     "amount": 5.0
+    }
+   ]
+  },
+  "157318": {
+   "guid": 157318,
+   "name": "Greco-Roman ShipModule Mast",
+   "loca": {
+    "english": "Ship Mast",
+    "german": "Schiffsmast",
+    "spanish": "Mástil de barco",
+    "french": "Mât",
+    "italian": "Albero della nave",
+    "japanese": "​マスト",
+    "korean": "​함선 ​돛대",
+    "polish": "Maszt okrętowy",
+    "brazilian": "Mastro de Navio",
+    "russian": "Корабельная мачта",
+    "simplified_chinese": "​船只​桅杆",
+    "traditional_chinese": "​船隻​桅杆"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_extra_sail.png",
+   "type": "Mast",
+   "buffs": [
+    31679
+   ],
+   "description": {
+    "english": "An additional mast increases maximum speed when sailing with the wind. Best used on ships covering large distances.",
+    "german": "Ein zusätzlicher Mast erhöht die Höchstgeschwindigkeit beim Segeln mit dem Wind. Am besten geeignet für Schiffe, die große Entfernungen zurücklegen.",
+    "spanish": "Añadir un mástil adicional aumenta la velocidad máxima al navegar con el viento. Es más efectivo en barcos que recorren largas distancias.",
+    "french": "Un mât supplémentaire accroît la vitesse maximale lorsque le navire file vent portant. Idéal pour les longues traversées.",
+    "italian": "Un albero in più aumenta la velocità quando si naviga con il vento in poppa. Ottimo sulle navi che riescono a coprire lunghe distanze.",
+    "japanese": "​マスト​を​増設​する​こと​で、​風​を​受け​て​航行​する​際​の​最大​速度​が​向上​する。​長い​距離​を​航行​する​船​に​最適。",
+    "korean": "​돛대를 ​하나 ​더 ​달면 ​바람을 ​타고 ​항해할 ​때 ​최대 ​속도가 ​증가합니다. ​먼 ​거리를 ​이동하는 ​함선에 ​적합합니다.",
+    "polish": "Dodatkowy maszt zwiększa maksymalną prędkość podczas żeglugi z wiatrem. Najlepiej stosować go na statkach przemierzających duże odległości.",
+    "brazilian": "Um mastro adicional aumenta a velocidade máxima ao velejar com o vento. Melhor usado em navios que percorrem grandes distâncias.",
+    "russian": "Дополнительная мачта увеличивает максимальную скорость корабля при движении по ветру. Лучше всего использовать на кораблях, проходящих большие расстояния.",
+    "simplified_chinese": "​额外​的​桅杆​能​提升​顺风​航行​时​的​最高​速度，​最​适合​用于​需要​长​距离​航行​的​船只。",
+    "traditional_chinese": "​額外​的​桅杆​能​提升​順風​航行​時​的​最高​速度，​最適合​用於​需要​長距離​航行​的​船隻。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 10.0
+    },
+    {
+     "product": 149685,
+     "amount": 2.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 500.0
+    },
+    {
+     "product": 2174,
+     "amount": 5.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  "39574": {
+   "guid": 39574,
+   "name": "Celtic ShipModule Mast",
+   "loca": {
+    "english": "Ship Mast",
+    "german": "Schiffsmast",
+    "spanish": "Mástil de barco",
+    "french": "Mât",
+    "italian": "Albero della nave",
+    "japanese": "​マスト",
+    "korean": "​함선 ​돛대",
+    "polish": "Maszt okrętowy",
+    "brazilian": "Mastro de Navio",
+    "russian": "Корабельная мачта",
+    "simplified_chinese": "​船只​桅杆",
+    "traditional_chinese": "​船隻​桅杆"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_extra_sail.png",
+   "type": "Mast",
+   "buffs": [
+    31679
+   ],
+   "description": {
+    "english": "An additional mast increases maximum speed when sailing with the wind. Best used on ships covering large distances.",
+    "german": "Ein zusätzlicher Mast erhöht die Höchstgeschwindigkeit beim Segeln mit dem Wind. Am besten geeignet für Schiffe, die große Entfernungen zurücklegen.",
+    "spanish": "Añadir un mástil adicional aumenta la velocidad máxima al navegar con el viento. Es más efectivo en barcos que recorren largas distancias.",
+    "french": "Un mât supplémentaire accroît la vitesse maximale lorsque le navire file vent portant. Idéal pour les longues traversées.",
+    "italian": "Un albero in più aumenta la velocità quando si naviga con il vento in poppa. Ottimo sulle navi che riescono a coprire lunghe distanze.",
+    "japanese": "​マスト​を​増設​する​こと​で、​風​を​受け​て​航行​する​際​の​最大​速度​が​向上​する。​長い​距離​を​航行​する​船​に​最適。",
+    "korean": "​돛대를 ​하나 ​더 ​달면 ​바람을 ​타고 ​항해할 ​때 ​최대 ​속도가 ​증가합니다. ​먼 ​거리를 ​이동하는 ​함선에 ​적합합니다.",
+    "polish": "Dodatkowy maszt zwiększa maksymalną prędkość podczas żeglugi z wiatrem. Najlepiej stosować go na statkach przemierzających duże odległości.",
+    "brazilian": "Um mastro adicional aumenta a velocidade máxima ao velejar com o vento. Melhor usado em navios que percorrem grandes distâncias.",
+    "russian": "Дополнительная мачта увеличивает максимальную скорость корабля при движении по ветру. Лучше всего использовать на кораблях, проходящих большие расстояния.",
+    "simplified_chinese": "​额外​的​桅杆​能​提升​顺风​航行​时​的​最高​速度，​最​适合​用于​需要​长​距离​航行​的​船只。",
+    "traditional_chinese": "​額外​的​桅杆​能​提升​順風​航行​時​的​最高​速度，​最適合​用於​需要​長距離​航行​的​船隻。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 10.0
+    },
+    {
+     "product": 2192,
+     "amount": 2.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 500.0
+    },
+    {
+     "product": 2174,
+     "amount": 5.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  "39575": {
+   "guid": 39575,
+   "name": "Celtic ShipModule Rows",
+   "loca": {
+    "english": "Ship Oars",
+    "german": "Schiffsruder",
+    "spanish": "Remos de barco",
+    "french": "Rames",
+    "italian": "Remi",
+    "japanese": "​オール",
+    "korean": "​함선용 ​노",
+    "polish": "Wiosła okrętowe",
+    "brazilian": "Remos de Navio",
+    "russian": "Весла",
+    "simplified_chinese": "​船桨",
+    "traditional_chinese": "​船槳"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_rudders.png",
+   "type": "Rows",
+   "buffs": [
+    31681
+   ],
+   "description": {
+    "english": "Oars must be operated by a dedicated crew of oarsmen, but increase maneuverability and reduce reliance on wind.",
+    "german": "Die Ruder müssen von einer speziellen Mannschaft von Ruderern bedient werden, erhöhen aber die Manövrierfähigkeit und die Unabhängigkeit vom Wind.",
+    "spanish": "Los remos debe manejarlos una tripulación especializada de remeros, pero aumentan la maniobrabilidad y reducen la dependencia del viento.",
+    "french": "Les rames exigent un équipage dédié, mais offrent une meilleure manœuvrabilité et réduisent la dépendance au vent.",
+    "italian": "I remi devono essere utilizzati da un gruppo di rematori specializzati, ma aumentano la manovrabilità e riducono la dipendenza dal vento.",
+    "japanese": "​扱う​に​は​専門​の​漕​ぎ​手​が​必要​に​なる​が、​船​の​操縦​性​が​高まり​風​へ​の​依存​が​減る。",
+    "korean": "​노는 ​전담 ​노꾼들이 ​조종해야 ​하지만, ​항해 ​시 ​기동성을 ​높이고 ​바람 ​의존도를 ​낮춰줍니다.",
+    "polish": "Wiosła muszą być obsługiwane przez oddzielną załogę wioślarzy, ale zwiększają zwrotność jednostki i zmniejszają jej zależność od wiatru",
+    "brazilian": "Remos devem ser operados por uma tripulação dedicada de remadores, mas aumentam a dirigibilidade e reduzem a dependência do vento.",
+    "russian": "Чтобы использовать весла, на корабле должна быть отдельная команда гребцов, – зато это позволяет увеличить маневренность корабля и меньше полагаться на ветер.",
+    "simplified_chinese": "​船桨​必须​由​专门​的​船桨​手​操作，​但​能​提升​船只​的​机动​性，​并​减少​对​风​的​依赖。",
+    "traditional_chinese": "​船槳​必須​由​專門​的​槳​手​來​操作，​提升​移動​能力​並​降低​風​阻。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 5.0
+    },
+    {
+     "product": 2192,
+     "amount": 8.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 500.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    }
+   ]
+  },
+  "39576": {
+   "guid": 39576,
+   "name": "Celtic ShipModule Hull",
+   "loca": {
+    "english": "Ship Hull",
+    "german": "Schiffsrumpf",
+    "spanish": "Casco de barco",
+    "french": "Coque",
+    "italian": "Scafo della nave",
+    "japanese": "​船体​装甲",
+    "korean": "​선체",
+    "polish": "Kadłub statku",
+    "brazilian": "Casco de Navio",
+    "russian": "Корпус корабля",
+    "simplified_chinese": "​船体",
+    "traditional_chinese": "​船體"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_metal_plating.png",
+   "type": "AdditionalHull",
+   "buffs": [
+    31678
+   ],
+   "description": {
+    "english": "Armoured plating on the outer hull of a ship makes it more resilient to damage.",
+    "german": "Panzerungen am äußeren Rumpf eines Schiffes machen es widerstandsfähiger gegen Schäden.",
+    "spanish": "Acorazar el casco exterior de un barco lo hace más resistente a los daños.",
+    "french": "Le blindage de la coque extérieure permet au navire de mieux résister aux dégâts.",
+    "italian": "La corazza metallica sullo scafo esterno di una nave la rende più resistente ai danni.",
+    "japanese": "​船体​外部​に​取りつける​装甲。​船​の​耐久​力​を​高める。",
+    "korean": "​선체 ​외부에 ​장갑판을 ​부착해 ​함선의 ​내구도를 ​높일 ​수 ​있습니다.",
+    "polish": "Pancerne płyty, montowane na kadłubie statku, czynią go bardziej odpornym na uszkodzenia.",
+    "brazilian": "Blindagem no casco externo de um navio o torna mais resistente a dano.",
+    "russian": "Корпус корабля, покрытый металлическими пластинами, более устойчив к урону.",
+    "simplified_chinese": "​船体​的​护​甲板​能​提升​船只​的​抗​损​能力，​让​船只​更能​承受​损伤。",
+    "traditional_chinese": "​船體​的​裝甲​板​能​提升​船隻​的​抗​損​能力，​讓​船隻​更能​承受​損傷。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 10.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 500.0
+    },
+    {
+     "product": 13810,
+     "amount": 15.0
+    }
+   ]
+  },
+  "39577": {
+   "guid": 39577,
+   "name": "Celtic ShipModule Archers",
+   "loca": {
+    "english": "Ship Archers",
+    "german": "Schiffs­schützen",
+    "spanish": "Arqueros navales",
+    "french": "Archers embarqués",
+    "italian": "Arcieri navali",
+    "japanese": "​船上​弓​兵",
+    "korean": "​함선 ​궁수",
+    "polish": "Łucznicy okrętowi",
+    "brazilian": "Arqueiros Navais",
+    "russian": "Корабельные лучники",
+    "simplified_chinese": "​船​载​弓箭​手",
+    "traditional_chinese": "​船​載​弓箭​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_archer_tower_with_archer.png",
+   "type": "Archers",
+   "buffs": [],
+   "description": {
+    "english": "Archers have low range but high fire rate. Excellent for Ship-to-Ship combat.",
+    "german": "Bogenschützen haben eine geringe Reichweite, aber eine hohe Feuerrate. Hervorragend geeignet für Schiff-gegen-Schiff-Kämpfe.",
+    "spanish": "Los arqueros tienen poco alcance, pero mucha cadencia de disparo. Excelentes para los combates navales.",
+    "french": "Les archers ont une portée réduite, mais une cadence de tir élevée. Efficaces en combat naval.",
+    "italian": "Gli arcieri colpiscono a breve distanza ma hanno un'elevata cadenza di fuoco, che li rende perfetti per i combattimenti navali.",
+    "japanese": "​射程​は​短い​ものの​攻撃​速度​が​早い。​船​同士​の​戦闘​で​非常​に​強力。",
+    "korean": "​궁수는 ​사거리는 ​짧지만 ​발사 ​속도가 ​빠릅니다. ​함선 ​간 ​전투에 ​탁월합니다.",
+    "polish": "Łucznicy mają niewielki zasięg ostrzału, ale wysoką szybkostrzelność. Doskonale sprawdzają się podczas bitew morskich.",
+    "brazilian": "Arqueiros têm baixo alcance mas alta velocidade de disparo. Excelentes para combates navais.",
+    "russian": "Корабельные лучники стреляют недалеко, но быстро. Отлично проявляют себя в морских сражениях.",
+    "simplified_chinese": "​弓箭​手​射程​较​短，​但​射​速​极​快，​非常​适合​船​对​船​的​战斗。",
+    "traditional_chinese": "​弓箭​手​射程​較​短，​但​射​速​極​快，​非常​適合​船​對​船​的​戰鬥。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 15.0
+    },
+    {
+     "product": 2192,
+     "amount": 20.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1000.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    },
+    {
+     "product": 2173,
+     "amount": 3.0
+    }
+   ]
+  },
+  "39578": {
+   "guid": 39578,
+   "name": "Celtic ShipModule Scorpion",
+   "loca": {
+    "english": "Ship Scorpion",
+    "german": "Schiffsscorpio",
+    "spanish": "Escorpión naval",
+    "french": "Scorpion embarqué",
+    "italian": "Scorpione navale",
+    "japanese": "​船上​バリスタ",
+    "korean": "​함선 ​스콜피오",
+    "polish": "Skorpion okrętowy",
+    "brazilian": "Escorpião Naval",
+    "russian": "Бортовые скорпионы",
+    "simplified_chinese": "​船​载​蝎​弩",
+    "traditional_chinese": "​船用​蠍​式​弩​砲"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_ballista.png",
+   "type": "Scorpion",
+   "buffs": [],
+   "description": {
+    "english": "Scorpiones excel at medium-ranged combat. A most versatile weapon, they are useful for both naval and land assault.",
+    "german": "Scorpios eignen sich hervorragend für den Kampf auf mittlere Reichweite. Sie sind eine äußerst vielseitige Waffe und eignen sich sowohl für Angriffe zu Wasser als auch zu Lande.",
+    "spanish": "Los escorpiones son más efectivos en el combate a media distancia. Es un arma muy versátil que puede resultar útil tanto para el combate naval como para el terrestre.",
+    "french": "Le scorpion excelle au combat à moyenne portée. Cette arme des plus polyvalentes s'avère efficace aussi bien en mer qu'à terre.",
+    "italian": "Lo scorpione è perfetto per i combattimenti a media distanza. Un'arma molto versatile, utile per gli assalti navali e terrestri.",
+    "japanese": "​中距離​戦闘​で​無類​の​強​さ​を​誇り、​海上​戦​と​対​陸戦​の​どちら​でも​活躍​できる​万能​な​兵器。",
+    "korean": "​스콜피오는 ​중거리 ​전투에서 ​뛰어난 ​성능을 ​보입니다. ​매우 ​다재다능한 ​무기로, ​해상전과 ​지상전 ​모두에 ​유용합니다.",
+    "polish": "Skorpiony świetnie nadają się do walki na średnim dystansie. Ta nader wszechstronna broń sprawdza się tak w walce na morzu, jak i na lądzie.",
+    "brazilian": "Scorpiones são excelentes em combate a médio alcance. Uma arma extremamente versátil, eles são úteis tanto para ataques navais quanto contra alvos em terra.",
+    "russian": "Скорпионы – весьма универсальное оружие, которое отлично подходят для боя на средней дистанции. Их применяют как в море, так и на суше.",
+    "simplified_chinese": "​蝎​弩​擅长​中​距离​战斗，​是​多功能​的​武器，​适用​于​海​战​与​陆上​突袭。",
+    "traditional_chinese": "​蠍​式​弩​砲​擅長​中距離​戰鬥，​是​多功能​的​武器，​適用於​海戰​與​陸上​突襲。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 25.0
+    },
+    {
+     "product": 2198,
+     "amount": 8.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 5.0
+    },
+    {
+     "product": 2171,
+     "amount": 5.0
+    },
+    {
+     "product": 2173,
+     "amount": 8.0
+    }
+   ]
+  },
+  "39579": {
+   "guid": 39579,
+   "name": "Celtic ShipModule Catapult",
+   "loca": {
+    "english": "Ship Catapult",
+    "german": "Schiffskatapult",
+    "spanish": "Catapulta naval",
+    "french": "Catapulte embarquée",
+    "italian": "Catapulta navale",
+    "japanese": "​船上​カタパルト",
+    "korean": "​함선 ​투석기",
+    "polish": "Katapulta okrętowa",
+    "brazilian": "Catapulta Naval",
+    "russian": "Бортовые катапульты",
+    "simplified_chinese": "​船用​投石机",
+    "traditional_chinese": "​船用​投石機"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_catapult.png",
+   "type": "Catapult",
+   "buffs": [],
+   "description": {
+    "english": "Catapults have high range but low fire rate. Best used against immobile targets for devastating results.",
+    "german": "Katapulte haben eine hohe Reichweite, aber eine niedrige Feuerrate. Sie werden am besten gegen unbewegliche Ziele eingesetzt, um verheerende Ergebnisse zu erzielen.",
+    "spanish": "Las catapultas tienen mucho alcance, pero poca cadencia de disparo. Producen resultados devastadores contra objetivos inmóviles.",
+    "french": "Les catapultes disposent d'une longue portée, mais tirent lentement. Elles donnent leur pleine mesure contre des cibles immobiles.",
+    "italian": "Le catapulte hanno una gittata ampia ma una bassa cadenza di fuoco. Sono ottime contro bersagli fissi, contro i quali risultano devastanti.",
+    "japanese": "​射程​は​長い​が​攻撃​速度​は​遅い。​動​か​ない​標的​に対して​は​これ​以上​ない​破壊​力​を​誇る。",
+    "korean": "​투석기는 ​사거리가 ​길지만 ​발사 ​속도는 ​느립니다. ​고정된 ​목표물에 ​사용하면 ​큰 ​효과를 ​거둘 ​수 ​있습니다.",
+    "polish": "Katapulty mają daleki zasięg, ale niską szybkostrzelność. Najlepiej stosować je przeciwko nieruchomym celom, którym mogą zadać druzgocące straty.",
+    "brazilian": "Catapultas têm grande alcance mas baixa velocidade de disparo. Melhor usadas contra alvos imóveis para resultados devastadores.",
+    "russian": "Катапульты стреляют далеко, но медленно. Особенно сокрушительны против неподвижных объектов.",
+    "simplified_chinese": "​投石机​射程​远，​但​射​速​较​低。​最​适合​用​来​攻击​固定​目标，​达成​毁灭​性的​效果。",
+    "traditional_chinese": "​投石機​射程​遠，​但​射​速​較低。​最適合​用來​攻擊​固定​目標，​達成​毀滅性​的​效果。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 20.0
+    },
+    {
+     "product": 2198,
+     "amount": 8.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1200.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    },
+    {
+     "product": 2171,
+     "amount": 5.0
+    },
+    {
+     "product": 2173,
+     "amount": 5.0
+    }
+   ]
+  }
+ },
+ "buffs": {
+  "71184": {
+   "cargoImpact": 20.0,
+   "slots": 2.0
+  },
+  "82163": {
+   "speed": 5.0,
+   "headwind": 20.0
+  },
+  "68783": {
+   "loading": 25.0
+  },
+  "108761": {
+   "loading": 25.0
+  },
+  "52116": {
+   "maintenance": -100.0,
+   "workforce": -100.0
+  },
+  "127580": {
+   "speed": -30.0
+  },
+  "98766": {
+   "speed": 20.0
+  },
+  "94042": {
+   "speed": 10.0
+  },
+  "94205": {
+   "speed": 20.0
+  },
+  "30870": {
+   "maintenance": -1.0
+  },
+  "43474": {
+   "speed": 10.0
+  },
+  "42626": {
+   "speed": 15.0,
+   "windAngle": 45.0
+  },
+  "113072": {
+   "speed": 20.0,
+   "windAngle": 60.0
+  },
+  "96816": {
+   "speed": -20.0
+  },
+  "83554": {
+   "cargoImpact": 30.0
+  },
+  "121726": {
+   "transfer": 30.0,
+   "maintenance": -25.0
+  },
+  "121728": {
+   "cargoImpact": 25.0
+  },
+  "71551": {
+   "speed": 10.0
+  },
+  "106709": {
+   "loading": 25.0
+  },
+  "71539": {
+   "speed": 5.0,
+   "windAngle": 25.0
+  },
+  "71553": {
+   "headwind": 50.0,
+   "windAngle": 10.0
+  },
+  "71555": {
+   "speed": 15.0
+  },
+  "42621": {
+   "speed": 10.0
+  },
+  "71541": {
+   "speed": 10.0,
+   "loading": 40.0
+  },
+  "71557": {
+   "cargoImpact": 50.0,
+   "workforce": -40.0
+  },
+  "71559": {
+   "speed": 15.0,
+   "headwind": 75.0
+  },
+  "71561": {
+   "speed": 15.0
+  },
+  "42620": {
+   "speed": 10.0,
+   "cargoImpact": 75.0,
+   "workforce": -80.0
+  },
+  "71496": {
+   "speed": 15.0,
+   "cargoImpact": 90.0,
+   "workforce": -90.0
+  },
+  "71563": {
+   "speed": 20.0,
+   "headwind": 80.0,
+   "windAngle": 45.0
+  },
+  "71567": {
+   "speed": 25.0,
+   "headwind": 100.0,
+   "windAngle": 90.0
+  },
+  "44192": {
+   "speed": 5.0
+  },
+  "44181": {
+   "cargoImpact": 40.0
+  },
+  "71534": {
+   "cargoImpact": 70.0,
+   "loading": 60.0
+  },
+  "71520": {
+   "speed": 15.0
+  },
+  "71528": {
+   "maintenance": -60.0
+  },
+  "71607": {
+   "maintenance": -75.0
+  },
+  "71522": {
+   "cargoImpact": -65.0,
+   "headwind": -65.0,
+   "windAngle": 30.0
+  },
+  "71606": {
+   "cargoImpact": -75.0,
+   "headwind": -75.0,
+   "windAngle": 45.0
+  },
+  "71536": {
+   "transfer": 50.0,
+   "loading": 75.0
+  },
+  "71608": {
+   "transfer": 60.0,
+   "loading": 80.0
+  },
+  "79630": {
+   "cargoImpact": 80.0,
+   "headwind": 100.0
+  },
+  "79635": {
+   "cargoImpact": 100.0,
+   "headwind": 100.0
+  },
+  "106707": {
+   "speed": 15.0,
+   "transfer": 30.0
+  },
+  "71594": {
+   "speed": 10.0
+  },
+  "71603": {
+   "speed": 15.0
+  },
+  "79633": {
+   "speed": 10.0
+  },
+  "79634": {
+   "speed": 15.0
+  },
+  "106703": {
+   "cargoImpact": 25.0
+  },
+  "44180": {
+   "loading": 100.0
+  },
+  "71547": {
+   "cargoImpact": 40.0,
+   "maintenance": -50.0
+  },
+  "71566": {
+   "cargoImpact": 60.0,
+   "maintenance": -60.0
+  },
+  "71537": {
+   "transfer": 20.0,
+   "loading": 15.0
+  },
+  "106715": {
+   "transfer": 20.0,
+   "headwind": 60.0,
+   "windAngle": 25.0
+  },
+  "106705": {
+   "speed": 10.0,
+   "transfer": 20.0
+  },
+  "106711": {
+   "transfer": 15.0,
+   "loading": 40.0,
+   "workforce": -25.0
+  },
+  "71545": {
+   "speed": 10.0,
+   "transfer": 25.0,
+   "cargoImpact": 50.0
+  },
+  "106713": {
+   "transfer": 30.0,
+   "loading": 60.0
+  },
+  "71549": {
+   "speed": 15.0,
+   "transfer": 15.0,
+   "loading": 80.0,
+   "maintenance": -90.0
+  },
+  "71565": {
+   "speed": 20.0,
+   "transfer": 30.0,
+   "loading": 100.0,
+   "maintenance": -100.0
+  },
+  "106717": {
+   "speed": 15.0,
+   "transfer": 40.0
+  },
+  "108880": {
+   "speed": 20.0,
+   "transfer": 50.0
+  },
+  "51285": {
+   "speed": 10.0,
+   "transfer": 40.0,
+   "headwind": 70.0
+  },
+  "54667": {
+   "speed": 15.0,
+   "transfer": 50.0,
+   "headwind": 80.0
+  },
+  "110138": {
+   "speed": 20.0
+  },
+  "114142": {
+   "speed": 20.0
+  },
+  "147513": {
+   "speed": 20.0
+  },
+  "147648": {
+   "speed": 40.0
+  },
+  "49751": {
+   "workforce": -100.0
+  },
+  "180817": {
+   "cargoImpact": 20.0,
+   "current": 20.0
+  },
+  "156754": {
+   "speed": 15.0,
+   "cargoImpact": 50.0,
+   "loading": 50.0
+  },
+  "159510": {
+   "speed": 10.0,
+   "current": 10.0
+  },
+  "181029": {
+   "current": 20.0
+  },
+  "179664": {
+   "loading": 33.0
+  },
+  "179666": {
+   "cargoImpact": 30.0
+  },
+  "181025": {
+   "current": 100.0
+  },
+  "184796": {
+   "windAngle": 45.0
+  },
+  "180889": {
+   "current": 50.0
+  },
+  "180890": {
+   "current": 100.0
+  },
+  "31679": {
+   "tailwind": -75.0
+  },
+  "31678": {
+   "speed": -5.0
+  },
+  "31681": {
+   "headwind": 100.0,
+   "current": 42.0
+  }
+ },
+ "effects": {
+  "71183": {
+   "guid": 71183,
+   "name": "TechEffect Flagship Cargo",
+   "loca": {
+    "english": "Quartermastery",
+    "german": "Quartiermeisterei",
+    "spanish": "Gestión de camarotes",
+    "french": "Intendance",
+    "italian": "Stiva profonda",
+    "japanese": "​補給​の​極意",
+    "korean": "​병참술",
+    "polish": "Kwatermistrzostwo",
+    "brazilian": "Intendência",
+    "russian": "Кают-компания",
+    "simplified_chinese": "​军需补给",
+    "traditional_chinese": "​軍需​補給"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_flagship.png",
+   "description": {
+    "english": "Increases the number of cargo slots on your flagship.",
+    "german": "Erhöht die Anzahl der Frachtplätze auf deinem Flaggschiff.",
+    "spanish": "Aumenta el número de ranuras de cargamento de tu barco insignia.",
+    "french": "Augmente le nombre d'emplacements de cargaison sur votre navire amiral.",
+    "italian": "Aumenta il numero dei vani per le merci nella nave ammiraglia.",
+    "japanese": "​旗艦​の​積荷​スロット​数​が​増加​する。",
+    "korean": "​기함의 ​화물 ​슬롯 ​수가 ​증가합니다.",
+    "polish": "Zwiększa liczbę miejsc ładunkowych na twoim okręcie flagowym.",
+    "brazilian": "Aumenta a quantidade de espaços de carga na sua nau capitânia.",
+    "russian": "Увеличивает количество ячеек для груза на флагмане.",
+    "simplified_chinese": "​提升​你​指挥​舰​的​货物​槽​位​数量。",
+    "traditional_chinese": "​提升​你​指揮​艦​的​貨物​欄位​數量。"
+   },
+   "scope": "ObjectsInMeta",
+   "sources": [
+    {
+     "type": "tech",
+     "guid": 37891
+    }
+   ],
+   "buffs": [
+    71184
+   ],
+   "targets": [
+    5473,
+    39573,
+    150440
+   ]
+  },
+  "82162": {
+   "guid": 82162,
+   "name": "TechEffect Ship Speed",
+   "loca": {
+    "english": "Tacking",
+    "german": "Wenden",
+    "spanish": "Viraje",
+    "french": "Virée de bord",
+    "italian": "Bordata",
+    "japanese": "​上​手回し",
+    "korean": "​태킹",
+    "polish": "Halsowanie",
+    "brazilian": "Cambada",
+    "russian": "Смена галса",
+    "simplified_chinese": "​抢​风​调​向",
+    "traditional_chinese": "​搶​風​調​向"
+   },
+   "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_wind_direction.png",
+   "description": {
+    "english": "Increases the maximum speed of your ships and decreases slowdown when facing the wind.",
+    "german": "Erhöht die Höchstgeschwindigkeit deiner Schiffe und verringert deren Verlangsamung, wenn sie gegen den Wind segeln.",
+    "spanish": "Aumenta la velocidad máxima de tus barcos y reduce la ralentización al estar de cara al viento.",
+    "french": "Augmente la vitesse maximale de vos navires et réduit leur ralentissement face au vent.",
+    "italian": "Aumenta la velocità massima delle tue navi e riduce il rallentamento quando c'è vento.",
+    "japanese": "​船​の​最大​速度​を​上げ、​向かい風​で​航行​する​際​の​速度​低下​を​抑える。",
+    "korean": "​함선의 ​최대 ​속도가 ​증가하고, ​역풍 ​시 ​속도 ​저하가 ​줄어듭니다.",
+    "polish": "Zwiększa maksymalną prędkość twoich statków i ogranicza utratę prędkości podczas żeglugi pod wiatr.",
+    "brazilian": "Aumenta a velocidade máxima dos seus navios e reduz a lentidão ao velejar contra o vento.",
+    "russian": "Увеличивает максимальную скорость ваших кораблей. Движение против ветра меньше влияет на скорость.",
+    "simplified_chinese": "​提升​船只​最大​速度，​且​在​逆​风​时​降低​减速​程度。",
+    "traditional_chinese": "​提升​船隻​最大​速度，​且​在​逆風​時​降低​減速​程度。"
+   },
+   "scope": "ObjectsInMeta",
+   "sources": [
+    {
+     "type": "tech",
+     "guid": 38707
+    }
+   ],
+   "buffs": [
+    82163
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573,
+    150440,
+    150441,
+    150442,
+    150443,
+    154038,
+    178644
+   ]
+  },
+  "87324": {
+   "guid": 87324,
+   "name": "StartShips NoMaintenance",
+   "loca": {
+    "english": "Free Maintenance",
+    "german": "Keine Unterhaltskosten",
+    "spanish": "Mantenimiento gratis",
+    "french": "Entretien gratuit",
+    "italian": "Manutenzione gratuita",
+    "japanese": "​維持​費​無料",
+    "korean": "​유지비 ​무료",
+    "polish": "Darmowa konserwacja",
+    "brazilian": "Manutenção Gratuita",
+    "russian": "Бесплатное содержание",
+    "simplified_chinese": "​免费​维护",
+    "traditional_chinese": "​免費​維護"
+   },
+   "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_generic_gift.png",
+   "description": {
+    "english": "A present from the Emperor",
+    "german": "Ein Geschenk des Kaisers",
+    "spanish": "Regalo del emperador",
+    "french": "Un cadeau de l'empereur.",
+    "italian": "Un regalo dall'imperatore",
+    "japanese": "​皇帝​から​の​賜り物",
+    "korean": "​황제의 ​선물",
+    "polish": "Prezent od cesarza",
+    "brazilian": "Um presente do imperador",
+    "russian": "Дар от императора",
+    "simplified_chinese": "​皇帝​送​的​礼物",
+    "traditional_chinese": "​來自​皇帝​的​禮物"
+   },
+   "scope": "Local",
+   "sources": [],
+   "buffs": [
+    52116
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573,
+    150440,
+    150441,
+    150442,
+    150443,
+    154038,
+    178644
+   ]
+  },
+  "127589": {
+   "guid": 127589,
+   "name": "Side Quest Ship Slowdown Effect",
+   "loca": null,
+   "icon": null,
+   "description": null,
+   "scope": "Local",
+   "sources": [],
+   "buffs": [
+    127580
+   ],
+   "targets": [
+    37223,
+    37224
+   ]
+  },
+  "94044": {
+   "guid": 94044,
+   "name": "Effect Ships Option 0 ND 020 Training for War",
+   "loca": {
+    "english": "Training for War",
+    "german": "Kriegsausbildung",
+    "spanish": "Entrenamiento bélico",
+    "french": "Entraînement guerrier",
+    "italian": "Addestramento bellico",
+    "japanese": "​軍事​訓練",
+    "korean": "​전쟁 ​훈련",
+    "polish": "Szkolenie wojenne",
+    "brazilian": "Treinamento para a Guerra",
+    "russian": "Подготовка к войне",
+    "simplified_chinese": "​战备​训练",
+    "traditional_chinese": "​戰爭​訓練"
+   },
+   "icon": "data/ui/fhd/base/icon_content/colosseum/icon_2d_colosseum_phase_base.png",
+   "description": {
+    "english": "By dedicating the naumachia to war exercises, your ships have increased in power and effectiveness.",
+    "german": "Da du die Naumachie für Kriegsübungen zur Verfügung gestellt hast, konnten deine Schiffe an Stärke und Wirksamkeit dazugewinnen.",
+    "spanish": "Al dedicar las batallas de naumaquia para el entrenamiento bélico, tus barcos han aumentado su poder y efectividad.",
+    "french": "En consacrant la naumachie aux exercices militaires, vos navires ont gagné en puissance et en efficacité.",
+    "italian": "Dedicando la naumachia alle esercitazioni di guerra, hai aumentato potenza ed efficacia delle tue navi.",
+    "japanese": "​模擬​海戦​を​軍事演習​の​場​に​する​こと​で、​船​の​力​と​効率​が​増加​する。",
+    "korean": "​모의 ​해전을 ​전쟁 ​훈련용으로 ​전환하자, ​함선의 ​힘과 ​효율성이 ​증가했습니다.",
+    "polish": "Dzięki przeprowadzonym w trakcie naumachii ćwiczeniom, twoje okręty zwiększyły swoją siłę i skuteczność.",
+    "brazilian": "Ao dedicar a naumachia a exercícios de guerra, seus navios aumentaram em poder e eficácia.",
+    "russian": "Благодаря тому, что навмахия посвящена боевой подготовке, мощь и эффективность ваших кораблей повысились.",
+    "simplified_chinese": "​将​海​战​表演​用于​军事​训练​后，​你​舰队​的​战斗​力​和​作战​效能​大大​提升。",
+    "traditional_chinese": "​透過​將​海戰​比賽​用於​軍事演習，​你的​船隻​在​力量​與​效率​上​都有​所​提升。"
+   },
+   "scope": "ObjectsInSession",
+   "sources": [],
+   "buffs": [
+    94042
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573,
+    150440,
+    150441,
+    150442,
+    150443,
+    154038,
+    178644
+   ]
+  },
+  "94204": {
+   "guid": 94204,
+   "name": "Effect Ships Option 1 ND 020 Training for War",
+   "loca": {
+    "english": "Training for War",
+    "german": "Kriegsausbildung",
+    "spanish": "Entrenamiento bélico",
+    "french": "Entraînement guerrier",
+    "italian": "Addestramento bellico",
+    "japanese": "​軍事​訓練",
+    "korean": "​전쟁 ​훈련",
+    "polish": "Szkolenie wojenne",
+    "brazilian": "Treinamento para a Guerra",
+    "russian": "Подготовка к войне",
+    "simplified_chinese": "​战备​训练",
+    "traditional_chinese": "​戰爭​訓練"
+   },
+   "icon": "data/ui/fhd/base/icon_content/colosseum/icon_2d_colosseum_phase_base.png",
+   "description": {
+    "english": "By dedicating the naumachia to war exercises, your ships have increased in power and effectiveness.",
+    "german": "Da du die Naumachie für Kriegsübungen zur Verfügung gestellt hast, konnten deine Schiffe an Stärke und Wirksamkeit dazugewinnen.",
+    "spanish": "Al dedicar las batallas de naumaquia para el entrenamiento bélico, tus barcos han aumentado su poder y efectividad.",
+    "french": "En consacrant la naumachie aux exercices militaires, vos navires ont gagné en puissance et en efficacité.",
+    "italian": "Dedicando la naumachia alle esercitazioni di guerra, hai aumentato potenza ed efficacia delle tue navi.",
+    "japanese": "​模擬​海戦​を​軍事演習​の​場​に​する​こと​で、​船​の​力​と​効率​が​増加​する。",
+    "korean": "​모의 ​해전을 ​전쟁 ​훈련용으로 ​전환하자, ​함선의 ​힘과 ​효율성이 ​증가했습니다.",
+    "polish": "Dzięki przeprowadzonym w trakcie naumachii ćwiczeniom, twoje okręty zwiększyły swoją siłę i skuteczność.",
+    "brazilian": "Ao dedicar a naumachia a exercícios de guerra, seus navios aumentaram em poder e eficácia.",
+    "russian": "Благодаря тому, что навмахия посвящена боевой подготовке, мощь и эффективность ваших кораблей повысились.",
+    "simplified_chinese": "​将​海​战​表演​用于​军事​训练​后，​你​舰队​的​战斗​力​和​作战​效能​大大​提升。",
+    "traditional_chinese": "​透過​將​海戰​比賽​用於​軍事演習，​你的​船隻​在​力量​與​效率​上​都有​所​提升。"
+   },
+   "scope": "ObjectsInSession",
+   "sources": [],
+   "buffs": [
+    94205
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573,
+    150440,
+    150441,
+    150442,
+    150443,
+    154038,
+    178644
+   ]
+  },
+  "30871": {
+   "guid": 30871,
+   "name": "NeptunShipBuildEffect HP",
+   "loca": {
+    "english": "Essence of Hippocampus",
+    "german": "Essenz des Hippokampos",
+    "spanish": "Esencia de hipocampo",
+    "french": "Essence d'Hippocampe",
+    "italian": "Essenza di ippocampo",
+    "japanese": "​タツノオトシゴ​の​雫",
+    "korean": "​히포캄푸스의 ​정수",
+    "polish": "Esencja Hippokampa",
+    "brazilian": "Essência do Hipocampo",
+    "russian": "Дух гиппокампа",
+    "simplified_chinese": "​海​骏​的​精华",
+    "traditional_chinese": "​馬頭​魚尾​獸​精華"
+   },
+   "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_deity_neptune.png",
+   "description": null,
+   "scope": "Local",
+   "sources": [
+    {
+     "type": "patron-local",
+     "guid": 27899
+    }
+   ],
+   "buffs": [
+    30870
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573,
+    150440,
+    150441,
+    150442,
+    150443,
+    154038,
+    178644
+   ]
+  },
+  "27985": {
+   "guid": 27985,
+   "name": "NeptunShipEffect",
+   "loca": {
+    "english": "Boon of Neptune:\nTriton's Conch",
+    "german": "Neptuns Segen:\nTritons Meeresschnecke",
+    "spanish": "Don de Neptuno:\nTrompeta de Tritón",
+    "french": "Don de Neptune :\nConque de Triton",
+    "italian": "Dono di Nettuno:\nConchiglia di Tritone",
+    "japanese": "​ネプトゥーヌス​の​恵み:\n​トリ​トン​の​法螺貝",
+    "korean": "​넵튠의 ​은총:\n​트리톤의 ​소라",
+    "polish": "Łaska Neptuna:\nKoncha Trytona",
+    "brazilian": "Bênção de Netuno:\nConcha de Tritão",
+    "russian": "Дар Нептуна:\nРаковина Тритона",
+    "simplified_chinese": "​涅​普​顿​的​恩惠：\n​特里​同​的​海螺",
+    "traditional_chinese": "​海神​的​恩惠：\n​特里​頓​的​號角"
+   },
+   "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_deity_neptune.png",
+   "description": null,
+   "scope": "ObjectsInMeta",
+   "sources": [
+    {
+     "type": "patron-dominant",
+     "guid": 27899
+    }
+   ],
+   "buffs": [
+    43474
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573,
+    150440,
+    150441,
+    150442,
+    150443,
+    154038,
+    178644
+   ]
+  },
+  "110136": {
+   "guid": 110136,
+   "name": "Ship Effect",
+   "loca": {
+    "english": "Rex Undarum",
+    "german": "Rex undarum",
+    "spanish": "Rey de las olas",
+    "french": "Rex Undarum",
+    "italian": "Rex Undarum",
+    "japanese": "​大​海原​の​王者",
+    "korean": "​파도의 ​왕",
+    "polish": "Rex Undarum",
+    "brazilian": "Rex Undarum",
+    "russian": "Владыка морей",
+    "simplified_chinese": "​波涛​之​王",
+    "traditional_chinese": "​浪潮​之​王"
+   },
+   "icon": "data/ui/fhd/base/icon_content/sidequest/icon_3d_sidequest_sail.png",
+   "description": {
+    "english": "With sailor morale high, the ship speeds across the water.",
+    "german": "Mit guter Stimmung an Bord gleitet das Schiff über das Wasser.",
+    "spanish": "El barco navega viento en popa gracias a la alta moral de los marineros.",
+    "french": "Le moral des marins au plus haut, le navire cingle à vive allure sur les flots.",
+    "italian": "Il morale dei marinai è alto e la nave scivola rapida sull'acqua.",
+    "japanese": "​船乗り​たち​の​士気​は​高​く、​船​は​海​を​疾走​する。",
+    "korean": "​선원들의 ​사기가 ​높아 ​함선이 ​물살을 ​가르며 ​질주합니다.",
+    "polish": "Gdy żeglarze są mocni duchem, statek mknie po wodzie.",
+    "brazilian": "Com o moral dos marinheiros alto, o navio avança rapidamente pela água.",
+    "russian": "В приподнятом духе матросы резво ведут корабль по волнам.",
+    "simplified_chinese": "​水手​士气​高涨，​船只​破浪​疾驰。",
+    "traditional_chinese": "​水手​士氣​高昂，​船隻​也​飛速​駛​過​海面。"
+   },
+   "scope": "ObjectsInSession",
+   "sources": [],
+   "buffs": [
+    110138
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573
+   ]
+  },
+  "114139": {
+   "guid": 114139,
+   "name": "Ship Effect",
+   "loca": {
+    "english": "Rex Undarum",
+    "german": "Rex undarum",
+    "spanish": "Rey de las olas",
+    "french": "Rex Undarum",
+    "italian": "Rex Undarum",
+    "japanese": "​大​海原​の​王者",
+    "korean": "​파도의 ​왕",
+    "polish": "Rex Undarum",
+    "brazilian": "Rex Undarum",
+    "russian": "Владыка морей",
+    "simplified_chinese": "​波涛​之​王",
+    "traditional_chinese": "​浪潮​之​王"
+   },
+   "icon": "data/ui/fhd/base/icon_content/sidequest/icon_3d_sidequest_sail.png",
+   "description": {
+    "english": "With sailor morale high, the ship speeds across the water.",
+    "german": "Mit guter Stimmung an Bord gleitet das Schiff über das Wasser.",
+    "spanish": "El barco navega viento en popa gracias a la alta moral de los marineros.",
+    "french": "Le moral des marins au plus haut, le navire cingle à vive allure sur les flots.",
+    "italian": "Il morale dei marinai è alto e la nave scivola rapida sull'acqua.",
+    "japanese": "​船乗り​たち​の​士気​は​高​く、​船​は​海​を​疾走​する。",
+    "korean": "​선원들의 ​사기가 ​높아 ​함선이 ​물살을 ​가르며 ​질주합니다.",
+    "polish": "Gdy żeglarze są mocni duchem, statek mknie po wodzie.",
+    "brazilian": "Com o moral dos marinheiros alto, o navio avança rapidamente pela água.",
+    "russian": "В приподнятом духе матросы резво ведут корабль по волнам.",
+    "simplified_chinese": "​水手​士气​高涨，​船只​破浪​疾驰。",
+    "traditional_chinese": "​水手​士氣​高昂，​船隻​也​飛速​駛​過​海面。"
+   },
+   "scope": "ObjectsInSession",
+   "sources": [],
+   "buffs": [
+    114142
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573
+   ]
+  },
+  "147512": {
+   "guid": 147512,
+   "name": "Ship Effect",
+   "loca": {
+    "english": "Rex Undarum",
+    "german": "Rex undarum",
+    "spanish": "Rey de las olas",
+    "french": "Rex Undarum",
+    "italian": "Rex Undarum",
+    "japanese": "​大​海原​の​王者",
+    "korean": "​파도의 ​왕",
+    "polish": "Rex Undarum",
+    "brazilian": "Rex Undarum",
+    "russian": "Владыка морей",
+    "simplified_chinese": "​波涛​之​王",
+    "traditional_chinese": "​浪潮​之​王"
+   },
+   "icon": "data/ui/fhd/base/icon_content/sidequest/icon_3d_sidequest_sail.png",
+   "description": {
+    "english": "With sailor morale high, the ship speeds across the water.",
+    "german": "Mit guter Stimmung an Bord gleitet das Schiff über das Wasser.",
+    "spanish": "El barco navega viento en popa gracias a la alta moral de los marineros.",
+    "french": "Le moral des marins au plus haut, le navire cingle à vive allure sur les flots.",
+    "italian": "Il morale dei marinai è alto e la nave scivola rapida sull'acqua.",
+    "japanese": "​船乗り​たち​の​士気​は​高​く、​船​は​海​を​疾走​する。",
+    "korean": "​선원들의 ​사기가 ​높아 ​함선이 ​물살을 ​가르며 ​질주합니다.",
+    "polish": "Gdy żeglarze są mocni duchem, statek mknie po wodzie.",
+    "brazilian": "Com o moral dos marinheiros alto, o navio avança rapidamente pela água.",
+    "russian": "В приподнятом духе матросы резво ведут корабль по волнам.",
+    "simplified_chinese": "​水手​士气​高涨，​船只​破浪​疾驰。",
+    "traditional_chinese": "​水手​士氣​高昂，​船隻​也​飛速​駛​過​海面。"
+   },
+   "scope": "ObjectsInSession",
+   "sources": [],
+   "buffs": [
+    114142
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573
+   ]
+  },
+  "147647": {
+   "guid": 147647,
+   "name": "Ship Effect",
+   "loca": {
+    "english": "Rex Undarum",
+    "german": "Rex undarum",
+    "spanish": "Rey de las olas",
+    "french": "Rex Undarum",
+    "italian": "Rex Undarum",
+    "japanese": "​大​海原​の​王者",
+    "korean": "​파도의 ​왕",
+    "polish": "Rex Undarum",
+    "brazilian": "Rex Undarum",
+    "russian": "Владыка морей",
+    "simplified_chinese": "​波涛​之​王",
+    "traditional_chinese": "​浪潮​之​王"
+   },
+   "icon": "data/ui/fhd/base/icon_content/sidequest/icon_3d_sidequest_sail.png",
+   "description": {
+    "english": "With sailor morale high, the ship speeds across the water.",
+    "german": "Mit guter Stimmung an Bord gleitet das Schiff über das Wasser.",
+    "spanish": "El barco navega viento en popa gracias a la alta moral de los marineros.",
+    "french": "Le moral des marins au plus haut, le navire cingle à vive allure sur les flots.",
+    "italian": "Il morale dei marinai è alto e la nave scivola rapida sull'acqua.",
+    "japanese": "​船乗り​たち​の​士気​は​高​く、​船​は​海​を​疾走​する。",
+    "korean": "​선원들의 ​사기가 ​높아 ​함선이 ​물살을 ​가르며 ​질주합니다.",
+    "polish": "Gdy żeglarze są mocni duchem, statek mknie po wodzie.",
+    "brazilian": "Com o moral dos marinheiros alto, o navio avança rapidamente pela água.",
+    "russian": "В приподнятом духе матросы резво ведут корабль по волнам.",
+    "simplified_chinese": "​水手​士气​高涨，​船只​破浪​疾驰。",
+    "traditional_chinese": "​水手​士氣​高昂，​船隻​也​飛速​駛​過​海面。"
+   },
+   "scope": "ObjectsInSession",
+   "sources": [],
+   "buffs": [
+    147648
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573
+   ]
+  },
+  "49750": {
+   "guid": 49750,
+   "name": "Local Ship Effect No Workforce",
+   "loca": {
+    "english": "Exiled Crew",
+    "german": "Verbannte Mannschaft",
+    "spanish": "Tripulación exiliada",
+    "french": "Équipage en exil",
+    "italian": "Gruppo esiliato",
+    "japanese": "​追放​さ​れ​た​乗​組員",
+    "korean": "​추방된 ​선원",
+    "polish": "Wygnana załoga",
+    "brazilian": "Tripulação Exilada",
+    "russian": "Команда изгнанников",
+    "simplified_chinese": "​流放​船员",
+    "traditional_chinese": "​流放​船員"
+   },
+   "icon": "data/ui/fhd/base/icon_content/diplomacy/icon_2d_war_total.png",
+   "description": null,
+   "scope": "Local",
+   "sources": [],
+   "buffs": [
+    49751
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573,
+    150440,
+    150441,
+    150442,
+    150443,
+    154038,
+    178644
+   ]
+  },
+  "180816": {
+   "guid": 180816,
+   "name": "TechEffect Ship SpeedLaden",
+   "loca": {
+    "english": "Nilotic Navigation",
+    "german": "Nilotische Navigation",
+    "spanish": "Navegación nilótica",
+    "french": "Navigation nilotique",
+    "italian": "Navigazione nilotica",
+    "japanese": "​ナイル​川​の​航海",
+    "korean": "​나일강 ​항법",
+    "polish": "Żegluga nilowa",
+    "brazilian": "Navegação Nilótica",
+    "russian": "Нилотская навигация",
+    "simplified_chinese": "​尼罗​河​航行​术",
+    "traditional_chinese": "​尼羅河​航行"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/tech_tree/icon_2d_techtree_winds_of_trade.png",
+   "description": {
+    "english": "Decreases the impact of Cargo on ship speed and reduces penalties for sailing upriver.",
+    "german": "Verringert den Einfluss der Fracht auf die Schiffsgeschwindigkeit und reduziert Abzüge beim Flussaufwärtsfahren.",
+    "spanish": "Reduce la influencia del cargamento en la velocidad del barco, así como las penalizaciones por navegar río arriba.",
+    "french": "Réduit l'impact de la cargaison sur la vitesse des navires et les malus liés à la navigation à contre-courant.",
+    "italian": "Riduce l'impatto del carico sulla velocità delle navi e le penalità per la navigazione controcorrente.",
+    "japanese": "​積荷​が​船​の​速度​に​与える​影響​を​軽減​し、​上流​へ​の​航行​時​の​ペナルティ​を​減らす。",
+    "korean": "​화물이 ​함선 ​속도에 ​미치는 ​영향이 ​줄고, ​상류 ​항해 ​시 ​받는 ​불이익이 ​감소합니다.",
+    "polish": "Zmniejsza wpływ ładunku na prędkość statku, jak również kary za żeglowanie w górę rzeki.",
+    "brazilian": "Diminui o impacto da Carga na velocidade do navio e reduz penalidades por navegar contra a corrente.",
+    "russian": "Снижает влияние груза на скорость корабля и снижает штрафы за плавание вверх по реке.",
+    "simplified_chinese": "​降低​货物​对​船​速​的​影响，​并​减少​逆流​航行​的​惩罚。",
+    "traditional_chinese": "​降低​貨物​對​船​速​的​影響，​並​減少​逆流而上​的​速度​懲罰。"
+   },
+   "scope": "ObjectsInMeta",
+   "sources": [
+    {
+     "type": "tech",
+     "guid": 153945
+    }
+   ],
+   "buffs": [
+    180817
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573,
+    150440,
+    150441,
+    150442,
+    150443,
+    154038,
+    178644
+   ]
+  },
+  "156753": {
+   "guid": 156753,
+   "name": "DecisionEffect Phase 3 ShipBoost Effect",
+   "loca": {
+    "english": "Surf or Turf",
+    "german": "Land oder See",
+    "spanish": "Mar o montaña",
+    "french": "Sur terre ou sur mer",
+    "italian": "Terra e mare",
+    "japanese": "​海​か​陸​か",
+    "korean": "​육로냐 ​해로냐",
+    "polish": "Morze czy ląd",
+    "brazilian": "Mar ou terra",
+    "russian": "Ты на суше, я на море",
+    "simplified_chinese": "​海洋​还是​陆地",
+    "traditional_chinese": "​海陸​之​選"
+   },
+   "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_nautical.png",
+   "description": null,
+   "scope": "ObjectsInMeta",
+   "sources": [],
+   "buffs": [
+    156754
+   ],
+   "targets": [
+    5473,
+    37222,
+    37223,
+    37224,
+    39570,
+    39571,
+    39572,
+    39573,
+    150440,
+    150441,
+    150442,
+    150443,
+    154038,
+    178644
+   ]
+  }
+ },
+ "captains": [
+  {
+   "guid": 96815,
+   "name": "Captain Colosseum Gigantulas",
+   "loca": {
+    "english": "Gigantulas, Polyphemian Captain",
+    "german": "Gigantulas, polyphemischer Kapitän",
+    "spanish": "Gigántula, capitán polifémico",
+    "french": "Gigantulas, capitaine polyphéméen",
+    "italian": "Gigantulas, capitano polifemo",
+    "japanese": "​ポリュペーモス​の​よう​な​船長-​ギガンチュラス",
+    "korean": "​기간툴라스, ​거대한 ​선장",
+    "polish": "Gigantulas, kapitan Polifem",
+    "brazilian": "Gigantulas, capitão polifêmico",
+    "russian": "Гигантул, капитан, сложенный, как Полифем",
+    "simplified_chinese": "​“巨人​图​拉​斯”​波​吕​斐​摩斯​号​船长",
+    "traditional_chinese": "​「巨人​船長」​圖​拉​斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_024.png",
+   "rarity": "Epic",
+   "itemType": "Captains",
+   "buffs": [
+    96816
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 83553,
+   "name": "Captain HL 025 Philantropic Patron",
+   "loca": {
+    "english": "Philanthropic Patron",
+    "german": "Philanthropischer Förderer",
+    "spanish": "Patrón filantrópico",
+    "french": "Mécène philanthrope",
+    "italian": "Patrono filantropico",
+    "japanese": "​慈善家​の​祭神",
+    "korean": "​자애로운 ​수호신",
+    "polish": "Dobroczynny patron",
+    "brazilian": "Patrono filantrópico",
+    "russian": "Покровитель-филантроп",
+    "simplified_chinese": "​乐善​好​施​的​赞助​人",
+    "traditional_chinese": "​慈善​守護"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_unique_002_philanthropic_patron.png",
+   "rarity": "Rare",
+   "itemType": "Captains",
+   "buffs": [
+    83554
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 121725,
+   "name": "Captain Quest Licia E",
+   "loca": {
+    "english": "Gan Ye, Envoy to Haixi",
+    "german": "Gan Ye, Gesandter von Haixi",
+    "spanish": "Gan Ye, enviada de Haixi",
+    "french": "Gan Ye, émissaire auprès du Haixi",
+    "italian": "Gan Ye, emissario di Haixi",
+    "japanese": "​海​西​へ​の​使節-​ガン・​イェ、",
+    "korean": "​간 ​예, ​하이시의 ​사절",
+    "polish": "Gan Ye, wysłannik do Haixi",
+    "brazilian": "Gan Ye, emissário para Haixi",
+    "russian": "Гань Е, посланник в Хайси",
+    "simplified_chinese": "​海​西​使节​甘​英",
+    "traditional_chinese": "​甘​燁，​海​西​的​使者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_034.png",
+   "rarity": "Epic",
+   "itemType": "Captains",
+   "buffs": [
+    121726
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 121727,
+   "name": "Captain Quest Licia R",
+   "loca": {
+    "english": "Serican Smuggler",
+    "german": "Serikanischer Schmuggler",
+    "spanish": "Contrabandista de Seres",
+    "french": "Contrebandier sère",
+    "italian": "Contrabbandiere sericano",
+    "japanese": "​東方​の​密輸​人",
+    "korean": "​세리카 ​밀수업자",
+    "polish": "Serikański przemytnik",
+    "brazilian": "Contrabandista sericano",
+    "russian": "Перевозчик из Сереса",
+    "simplified_chinese": "​丝​国​走私​者",
+    "traditional_chinese": "​絲綢​走私​者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_033.png",
+   "rarity": "Rare",
+   "itemType": "Captains",
+   "buffs": [
+    121728
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 71552,
+   "name": "Captain Nautics C Speed",
+   "loca": {
+    "english": "Steerswoman",
+    "german": "Steuerfrau",
+    "spanish": "Timonera",
+    "french": "Pilote",
+    "italian": "Guida",
+    "japanese": "​女性​操舵​手",
+    "korean": "​조타수",
+    "polish": "Sterniczka",
+    "brazilian": "Timoneira",
+    "russian": "Рулевая",
+    "simplified_chinese": "​掌舵​者",
+    "traditional_chinese": "​掌舵​者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_female/icon_3d_roman_female_024.png",
+   "rarity": "Common",
+   "itemType": "Captains",
+   "buffs": [
+    71551
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 106708,
+   "name": "Captain Nautics C Loading",
+   "loca": {
+    "english": "Aggregator",
+    "german": "Sammlerin",
+    "spanish": "Agregador",
+    "french": "Agrégatrice",
+    "italian": "Aggregatrice",
+    "japanese": "​集計​者",
+    "korean": "​집계자",
+    "polish": "Kolekcjonerka",
+    "brazilian": "Agregadora",
+    "russian": "Составитель",
+    "simplified_chinese": "​统​揽​者",
+    "traditional_chinese": "​整合​者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/celtic_female/icon_3d_celtic_female_043.png",
+   "rarity": "Common",
+   "itemType": "Captains",
+   "buffs": [
+    106709
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 71540,
+   "name": "Captain Nautics C Angle",
+   "loca": {
+    "english": "Tacker",
+    "german": "Kreuzer",
+    "spanish": "Proel",
+    "french": "Cloueur",
+    "italian": "Localizzatore",
+    "japanese": "​風見​屋",
+    "korean": "​침로 ​조타수",
+    "polish": "Sztukarz",
+    "brazilian": "Amurador",
+    "russian": "Лавирователь",
+    "simplified_chinese": "​定​帆​者",
+    "traditional_chinese": "​定​帆​者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_male/icon_3d_roman_male_044.png",
+   "rarity": "Common",
+   "itemType": "Captains",
+   "buffs": [
+    71539
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 71554,
+   "name": "Captain Nautics C Wind",
+   "loca": {
+    "english": "Windbreaker",
+    "german": "Windbrecherin",
+    "spanish": "Rompevientos",
+    "french": "Brise-Vent",
+    "italian": "Spezzavento",
+    "japanese": "​風​破り",
+    "korean": "​윈드브레이커",
+    "polish": "Wiatrołamacz",
+    "brazilian": "Quebra-vento",
+    "russian": "Рассекатель ветра",
+    "simplified_chinese": "​破​风​者",
+    "traditional_chinese": "​破風​者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/celtic_female/icon_3d_celtic_female_033.png",
+   "rarity": "Common",
+   "itemType": "Captains",
+   "buffs": [
+    71553
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 71556,
+   "name": "Captain Nautics R Speed",
+   "loca": {
+    "english": "Irascible Navigator",
+    "german": "Reizbarer Navigator",
+    "spanish": "Navegante irascible",
+    "french": "Navigateur irascible",
+    "italian": "Navigatore irascibile",
+    "japanese": "​短気​な​航海​士",
+    "korean": "​성마른 ​항해사",
+    "polish": "Krewki nawigator",
+    "brazilian": "Navegador irascível",
+    "russian": "Гневливый мореход",
+    "simplified_chinese": "​易怒​领​航​员",
+    "traditional_chinese": "​易怒​領航員"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_male/icon_3d_roman_male_028.png",
+   "rarity": "Rare",
+   "itemType": "Captains",
+   "buffs": [
+    71555
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 42618,
+   "name": "Captain Nautics R Vision",
+   "loca": {
+    "english": "Collegiate of Aeneas",
+    "german": "Collegiatus von Aeneas",
+    "spanish": "Colegiado de Eneas",
+    "french": "Émule d'Énéas",
+    "italian": "Ammiratore di Enea",
+    "japanese": "​アイネイアス​の​信奉​者",
+    "korean": "​아이네아스의 ​후예",
+    "polish": "Kolegium Eneasza",
+    "brazilian": "Colegiado de Eneias",
+    "russian": "Ученик Энея",
+    "simplified_chinese": "​艾​尼亚​斯​学者",
+    "traditional_chinese": "​伊​尼亞​斯​的​學院"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_male/icon_3d_roman_male_003.png",
+   "rarity": "Rare",
+   "itemType": "Captains",
+   "buffs": [
+    42621
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 71542,
+   "name": "Captain Nautics R Transfer",
+   "loca": {
+    "english": "Swift Offloader",
+    "german": "Eifriger Verlader",
+    "spanish": "Descargador célere",
+    "french": "Débardeur véloce",
+    "italian": "Scaricatore rapido",
+    "japanese": "​高速​積み下ろし​機",
+    "korean": "​신속한 ​하역꾼",
+    "polish": "Szybki wyładowywacz",
+    "brazilian": "Descarregador rápido",
+    "russian": "Шустрый разгрузчик",
+    "simplified_chinese": "​疾​速​卸货​员",
+    "traditional_chinese": "​疾​速​卸貨​員"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_012.png",
+   "rarity": "Rare",
+   "itemType": "Captains",
+   "buffs": [
+    71541
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 71558,
+   "name": "Captain Nautics R Workforce",
+   "loca": {
+    "english": "Unburdened Beneficarius",
+    "german": "Unbelasteter Beneficarius",
+    "spanish": "Beneficario aligerado",
+    "french": "Beneficarius allégé",
+    "italian": "Beneficarius leggero",
+    "japanese": "​自由​な​将校",
+    "korean": "​근심 ​없는 ​베네피카리우스",
+    "polish": "Lekki beneficarius",
+    "brazilian": "Beneficarius desenfardado",
+    "russian": "Необремененный бенефициарий",
+    "simplified_chinese": "​无​负担​的​受益​者",
+    "traditional_chinese": "​無​負擔​的​受益​者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_005.png",
+   "rarity": "Rare",
+   "itemType": "Captains",
+   "buffs": [
+    71557
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 71560,
+   "name": "Captain Nautics E Wind",
+   "loca": {
+    "english": "Aisling Sídhbe, Of The Wind-Folk",
+    "german": "Aisling Sídhbe, vom Windvolk",
+    "spanish": "Aisling Sídhbe, del pueblo del Viento",
+    "french": "Aisling Sídhbe, du Peuple du Vent",
+    "italian": "Aisling Sídhbe, del popolo del vento",
+    "japanese": "​風​の​民-​アイス​リング・​シドベ",
+    "korean": "​애쉴링 ​시드베, ​바람의 ​민족",
+    "polish": "Aisling Sídhbe, z Wichrowego Ludu",
+    "brazilian": "Aisling Sídhbe, do povo do vento",
+    "russian": "Эшлин Шибе из народа ветров",
+    "simplified_chinese": "​“风​之​族裔”​艾​丝​琳​·​西德​贝",
+    "traditional_chinese": "​「風​之​族裔」​艾​絲​琳．​西德​貝"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/celtic_female/icon_3d_celtic_female_018.png",
+   "rarity": "Epic",
+   "itemType": "Captains",
+   "buffs": [
+    71559
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 71562,
+   "name": "Captain Nautics E Speed",
+   "loca": {
+    "english": "Caelus Laecanius, Unbreakable Back",
+    "german": "Caelus Laecanius, der Ungebrochene",
+    "spanish": "Caelus Laecanius, el de la Espalda Irrompible",
+    "french": "Caelus Laecanius, l'échine d'airain",
+    "italian": "Caelo Laecanio, schiena di ferro",
+    "japanese": "​不屈​の​背中-​ケラス・​ラエカニウス",
+    "korean": "​카엘루스 ​라에카니우스, ​불굴의 ​등",
+    "polish": "Caelus Laecanius, Niezłomny Grzbiet",
+    "brazilian": "Caelus Laecanius, costas inquebráveis",
+    "russian": "Келус Леканий, несломленный",
+    "simplified_chinese": "​“坚​挺​的​脊梁”​凯​卢​斯​·​勒​卡​尼​乌​斯",
+    "traditional_chinese": "​「堅挺​的​脊梁」​凱​盧​斯．​勒​卡​尼​烏​斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_male/icon_3d_roman_male_011.png",
+   "rarity": "Epic",
+   "itemType": "Captains",
+   "buffs": [
+    71561
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 44191,
+   "name": "Captain Durability C Speed",
+   "loca": {
+    "english": "Bailer",
+    "german": "Schöpfer",
+    "spanish": "Achicador",
+    "french": "Écopeur",
+    "italian": "Gottazza",
+    "japanese": "​ベイラー",
+    "korean": "​양수 ​담당",
+    "polish": "Czerpak",
+    "brazilian": "Baldeiro",
+    "russian": "Вычерпыватель",
+    "simplified_chinese": "​舀水​工",
+    "traditional_chinese": "​舀水​器"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_004.png",
+   "rarity": "Common",
+   "itemType": "Captains",
+   "buffs": [
+    44192
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 44179,
+   "name": "Captain Durability R Cargo",
+   "loca": {
+    "english": "Judicious Rigger",
+    "german": "Besonnener Takler",
+    "spanish": "Aparejador prudente",
+    "french": "Gréeur avisé",
+    "italian": "Attrezzatore giudizioso",
+    "japanese": "​慎重​な​索具​作業員",
+    "korean": "​신중한 ​정비공",
+    "polish": "Rozsądny cieśla",
+    "brazilian": "Cordoeiro Judicioso",
+    "russian": "Основательный оснастчик",
+    "simplified_chinese": "​睿智​船​匠",
+    "traditional_chinese": "​聰明​索具​工"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_006.png",
+   "rarity": "Rare",
+   "itemType": "Captains",
+   "buffs": [
+    44181
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 71533,
+   "name": "Captain Durability E Cargo",
+   "loca": {
+    "english": "Aelia Avita, Tender Tender",
+    "german": "Aelia Avita, die niemals Untätige",
+    "spanish": "Aelia Avita, atendedora atenta",
+    "french": "Aelia Avita, tendre intendante",
+    "italian": "Aelia Avita, l'occupata",
+    "japanese": "​優しい​整備​人-​アエリア・​アヴィタ",
+    "korean": "​아엘리아 ​아비타, ​상냥한 ​치료사",
+    "polish": "Aelia Avita, kobieta pracująca",
+    "brazilian": "Aelia Avita, cuidadora cuidadosa",
+    "russian": "Аэлия Авита, ласковая латательница",
+    "simplified_chinese": "​“体贴​看顾​者”​艾​莉​亚​·​艾​维​塔",
+    "traditional_chinese": "​「體貼​看顧​者」​艾​莉​亞．​艾​維​塔"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_female/icon_3d_roman_female_020.png",
+   "rarity": "Epic",
+   "itemType": "Captains",
+   "buffs": [
+    71534
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 71519,
+   "name": "Captain Durability E SelfHeal",
+   "loca": {
+    "english": "Naomh Óg, Wave-Sweeper",
+    "german": "Naomh Óg, die Wellenreiterin",
+    "spanish": "Naomh Óg, la Surcadora de Olas",
+    "french": "Naomh Óg, celui qui fend les vagues",
+    "italian": "Naomh Óg, spazzina delle onde",
+    "japanese": "​波​の​掃​き​手-​ナ​オム・​オグ",
+    "korean": "​나옴 ​오그, ​파도를 ​휩쓰는 ​자.",
+    "polish": "Naomh Óg, przesiewacz fal",
+    "brazilian": "Naomh Óg, varredora de ondas",
+    "russian": "Нэв Ог, рассекательница волн",
+    "simplified_chinese": "​“扫​浪​者”​纳​姆​·​奥​格",
+    "traditional_chinese": "​「掃​浪​者」​納​姆．​奧​格"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/celtic_female/icon_3d_celtic_female_016.png",
+   "rarity": "Epic",
+   "itemType": "Captains",
+   "buffs": [
+    71520
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 106706,
+   "name": "Captain Combat E Archers",
+   "loca": {
+    "english": "Cathubodua, Battle-Crow",
+    "german": "Cathubodua, Kampfkrähe",
+    "spanish": "Cathubodua, cuervo de batalla",
+    "french": "Cathubodua, la Corneille guerrière",
+    "italian": "Cathubodua, Corvo Guerriero",
+    "japanese": "​戦​烏-​カスボーダ",
+    "korean": "​전투의 ​까마귀 ​카투보두아",
+    "polish": "Cathubodua, Bitewna Wrona",
+    "brazilian": "Cathubodua, corvo de batalha",
+    "russian": "Катубодия, ворон битвы",
+    "simplified_chinese": "​“战​鸦”​卡​胡​布​多​娃",
+    "traditional_chinese": "​「戰​鴉」​卡​圖​博​杜​亞"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/celtic_female/icon_3d_celtic_female_044.png",
+   "rarity": "Epic",
+   "itemType": "Captains",
+   "buffs": [
+    106707
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 106702,
+   "name": "Captain Trading C Price",
+   "loca": {
+    "english": "Unburdener",
+    "german": "Entlaster",
+    "spanish": "Aligerador",
+    "french": "Débarrasseur",
+    "italian": "Alleggeritore",
+    "japanese": "​重荷​を​下ろす​者",
+    "korean": "​두려움이 ​없는 ​자",
+    "polish": "Odciążacz",
+    "brazilian": "Descarregador",
+    "russian": "Облегчитель",
+    "simplified_chinese": "​卸​负​者",
+    "traditional_chinese": "​卸​負​者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/nonbinary/icon_3d_roman_nb_04.png",
+   "rarity": "Common",
+   "itemType": "Captains",
+   "buffs": [
+    106703
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 44178,
+   "name": "Captain Trading E Price",
+   "loca": {
+    "english": "Prima Quartienus, Master of Quarters",
+    "german": "Prima Quartienus, Quartiermeisterin",
+    "spanish": "Prima Quartiena, maestra de los cuartos",
+    "french": "Prima Quartienus, maîtresse des quarts",
+    "italian": "Prima Quartienus, quartiermastra",
+    "japanese": "​四​分割​の​達人-​プリマ・​クアルティエヌス",
+    "korean": "​프리마 ​콰르티에누스, ​정리의 ​달인",
+    "polish": "Prima Quartienus, Mistrzyni Kwaterowania",
+    "brazilian": "Prima Quartienus, Mestre dos Quartos",
+    "russian": "Прима Квартиния, главная по четвертям",
+    "simplified_chinese": "​“四步”​大师​普​利​玛​·​夸​提​努​斯",
+    "traditional_chinese": "​「軍需​大師」​普​里​瑪．​昆​提​烏​斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_female/icon_3d_roman_female_004.png",
+   "rarity": "Epic",
+   "itemType": "Captains",
+   "buffs": [
+    44180
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 71538,
+   "name": "Captain Transfer C Loading",
+   "loca": {
+    "english": "Impeller",
+    "german": "Antreiber",
+    "spanish": "Impulsor",
+    "french": "Impulseur",
+    "italian": "Incitatore",
+    "japanese": "​推進​器",
+    "korean": "​추진자",
+    "polish": "Inspirator",
+    "brazilian": "Impulsor",
+    "russian": "Движитель",
+    "simplified_chinese": "​推进​者",
+    "traditional_chinese": "​推進​者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_020.png",
+   "rarity": "Common",
+   "itemType": "Captains",
+   "buffs": [
+    71537
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 106714,
+   "name": "Captain Transfer R Wind",
+   "loca": {
+    "english": "Abiding Closehauler",
+    "german": "Beständiger Windsegler",
+    "spanish": "Porteador de confianza",
+    "french": "Fidèle louvoyeur",
+    "italian": "Navigatore instancabile",
+    "japanese": "​帆​を​詰め​開き​に​保つ​船乗り",
+    "korean": "​굳건한 ​근접 ​항해사",
+    "polish": "Nieugięty przewoźnik",
+    "brazilian": "Transportador de cargas assíduo",
+    "russian": "Кроткий веревковей",
+    "simplified_chinese": "​坚定​的​逆​风​航行​者",
+    "traditional_chinese": "​堅毅​控​帆​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/celtic_male/icon_3d_celtic_male_017.png",
+   "rarity": "Rare",
+   "itemType": "Captains",
+   "buffs": [
+    106715
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 106704,
+   "name": "Captain Transfer R Speed",
+   "loca": {
+    "english": "Brisk Boater",
+    "german": "Flotte Bootsfrau",
+    "spanish": "Barquero brioso",
+    "french": "Batelière pressée",
+    "italian": "Navigante veloce",
+    "japanese": "​機敏​な​船乗り",
+    "korean": "​재빠른 ​뱃사람",
+    "polish": "Energiczna wioślarka",
+    "brazilian": "Velejadora veloz",
+    "russian": "Бойкий лодочник",
+    "simplified_chinese": "​迅捷​的​船夫",
+    "traditional_chinese": "​敏捷​船夫"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/other_female/icon_3d_other_female_022.png",
+   "rarity": "Rare",
+   "itemType": "Captains",
+   "buffs": [
+    106705
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 106710,
+   "name": "Captain Transfer R Loading",
+   "loca": {
+    "english": "High-strung Conductor",
+    "german": "Angespannter Leiter",
+    "spanish": "Inspector tenso",
+    "french": "Commandant au cordeau",
+    "italian": "Conduttore teso",
+    "japanese": "​神経質​な​監督",
+    "korean": "​긴장한 ​지휘자",
+    "polish": "Napięty dowódca",
+    "brazilian": "Condutor de alta tensão",
+    "russian": "Самоотверженный проводник",
+    "simplified_chinese": "​高度​紧张​的​指挥",
+    "traditional_chinese": "​緊繃​指揮​家"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/celtic_male/icon_3d_celtic_male_44.png",
+   "rarity": "Rare",
+   "itemType": "Captains",
+   "buffs": [
+    106711
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 71546,
+   "name": "Captain Transfer E Speed",
+   "loca": {
+    "english": "Lars Farsuleius, Wind-Swift Wharfie",
+    "german": "Lars Farsuleius, windflinker Hafenarbeiter",
+    "spanish": "Laurentus Farsuleius, barquero eólico",
+    "french": "Lars Farsuleius, débardeur diligent",
+    "italian": "Lars Farsuleio, portuale veloce come il vento",
+    "japanese": "​疾風​の​港湾​作業員-​ラ​ーズ・​ファルスレイウス",
+    "korean": "​라르스 ​파르술레이우스, ​바람처럼 ​빠른 ​부두 ​노동자",
+    "polish": "Lars Farsuleius, Wiatronogi doker",
+    "brazilian": "Lars Farsuleius, estivador ligeiro",
+    "russian": "Ларс Фарсулей, быстроногий грузчик",
+    "simplified_chinese": "​“疾风​码头​工”​拉​斯​·​法​苏​莱​乌​斯",
+    "traditional_chinese": "​「疾風​碼頭​工」​拉​斯．​法​蘇​萊​烏​斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_male/icon_3d_roman_male_012.png",
+   "rarity": "Epic",
+   "itemType": "Captains",
+   "buffs": [
+    71545
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 106712,
+   "name": "Captain Transfer E Vision",
+   "loca": {
+    "english": "Farah, Iconic Emissary",
+    "german": "Farah, berühmte Gesandte",
+    "spanish": "Farah, emisaria icónica",
+    "french": "Farah, émissaire à fossettes",
+    "italian": "Farah, iconico emissario",
+    "japanese": "​高​名​な​使者-​ファ​ラ",
+    "korean": "​상징적인 ​사절, ​파라",
+    "polish": "Farah, łowca ikon",
+    "brazilian": "Farah, emissária icônica",
+    "russian": "Фара, культовая посланница",
+    "simplified_chinese": "​“传奇​使者”​法拉",
+    "traditional_chinese": "​「典範​使者」​法拉"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_unique_004_farah.png",
+   "rarity": "Epic",
+   "itemType": "Captains",
+   "buffs": [
+    106713
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 159509,
+   "name": "DLC03 CaptainThresher River Speed",
+   "loca": {
+    "english": "Nilote",
+    "german": "Nilote",
+    "spanish": "Nilota",
+    "french": "Nilote",
+    "italian": "Nilota",
+    "japanese": "​ナイル​の​民",
+    "korean": "​나일강 ​원주민",
+    "polish": "Nilota",
+    "brazilian": "Nilota",
+    "russian": "Нилотка",
+    "simplified_chinese": "​尼罗​河​住民",
+    "traditional_chinese": "​尼​羅​人"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_22.png",
+   "rarity": "Common",
+   "itemType": "Specialist",
+   "buffs": [
+    159510
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 181028,
+   "name": "DLC03 Captain C RiverImpact",
+   "loca": {
+    "english": "Oarsman",
+    "german": "Ruderer",
+    "spanish": "Remero",
+    "french": "Rameur",
+    "italian": "Vogatore",
+    "japanese": "​漕​ぎ​手",
+    "korean": "​노잡이",
+    "polish": "Wioślarz",
+    "brazilian": "Remador",
+    "russian": "Гребец",
+    "simplified_chinese": "​桨​手",
+    "traditional_chinese": "​槳​手"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_37.png",
+   "rarity": "Common",
+   "itemType": "Specialist",
+   "buffs": [
+    181029
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 179663,
+   "name": "DLC03 Captain Transfer C Loading",
+   "loca": {
+    "english": "Cowlifter",
+    "german": "Kuhheber",
+    "spanish": "Cuatrero",
+    "french": "Porte-capuche",
+    "italian": "Alzabestiame",
+    "japanese": "​牛​担​ぎ",
+    "korean": "​소 ​인양기",
+    "polish": "Ładowacz",
+    "brazilian": "Braço de Vaca",
+    "russian": "Подниматель коров",
+    "simplified_chinese": "​扛​牛​工",
+    "traditional_chinese": "​搬運​工"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_22.png",
+   "rarity": "Common",
+   "itemType": "Captains",
+   "buffs": [
+    179664
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 179665,
+   "name": "DLC03 Captain Trading C Price",
+   "loca": {
+    "english": "Smuggler",
+    "german": "Schmuggler",
+    "spanish": "Contrabandista",
+    "french": "Contrebandier",
+    "italian": "Contrabbandiere",
+    "japanese": "​密輸​人",
+    "korean": "​밀수꾼",
+    "polish": "Przemytnik",
+    "brazilian": "Contrabandista",
+    "russian": "Контрабандист",
+    "simplified_chinese": "​走私​者",
+    "traditional_chinese": "​走私​者"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_23.png",
+   "rarity": "Common",
+   "itemType": "Captains",
+   "buffs": [
+    179666
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 181024,
+   "name": "DLC03 Captain Combat E Siege",
+   "loca": {
+    "english": "Antipater, Nabatu Chief Conspirator",
+    "german": "Antipater, der oberste Verschwörer der Nabatu",
+    "spanish": "Antipater, jefe conspirador de los nabateos",
+    "french": "Antipater, principal conspirateur des Nabatu",
+    "italian": "Antipater, capo cospiratore dei Nabatu",
+    "japanese": "​アンティパテル、​ナバテア​の​首謀者",
+    "korean": "​안티파테르, ​나바투족 ​최고 ​공모자",
+    "polish": "Antipater, główny konspirator Nabatu",
+    "brazilian": "Antipater, Chefe Conspirador Nabateu",
+    "russian": "Антипатер, главный набатейский заговорщик",
+    "simplified_chinese": "​安​提​帕​特，​纳​巴​泰​主​谋",
+    "traditional_chinese": "​「納​巴​圖​首席​陰謀​家」​安​提​帕​特"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_10.png",
+   "rarity": "Epic",
+   "itemType": "Captains",
+   "buffs": [
+    181025
+   ],
+   "boostBuffs": [],
+   "boostHint": null
+  },
+  {
+   "guid": 42625,
+   "name": "Captain HallOfFame Explorer",
+   "loca": {
+    "english": "Merypath, Gromatic Surveyor",
+    "german": "Merypath, Gromaticus-Vermesser",
+    "spanish": "Merypath, topógrafa gromática",
+    "french": "Merypath, experte des mesures gromatiques",
+    "italian": "Merypath, geometra gromatica",
+    "japanese": "​ローマ​の​測量​士-​メリー​パス",
+    "korean": "​메리패스, ​토지 ​측량사",
+    "polish": "Merypath, Nadzorczyni geodetów",
+    "brazilian": "Merypath, topógrafa gromática",
+    "russian": "Мерипата, инспектор-громатик",
+    "simplified_chinese": "​“地形​探测​员”​梅里​帕斯",
+    "traditional_chinese": "​「地形​探測​員」​梅里​帕斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_unique_hof_003_seafaring.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    42626
+   ],
+   "boostBuffs": [
+    113072
+   ],
+   "boostHint": {
+    "english": "Yearns for the loneliness at sea",
+    "german": "Sehnt sich nach der Einsamkeit des Meeres",
+    "spanish": "Ansía la soledad del mar.",
+    "french": "Aspire à la solitude des flots",
+    "italian": "Anela la solitudine in mare",
+    "japanese": "​孤独​な​航海​に​憧​れ​て​いる",
+    "korean": "​바다에서 ​고독을 ​갈망합니다.",
+    "polish": "Tęskni za samotnością na morzu",
+    "brazilian": "Anseia pela solidão no mar",
+    "russian": "Тоскует по одиночеству в море",
+    "simplified_chinese": "​渴望​海上​的​孤独",
+    "traditional_chinese": "​渴望​海上​的​孤寂"
+   }
+  },
+  {
+   "guid": 42617,
+   "name": "Captain Nautics L Workforce",
+   "loca": {
+    "english": "Connmhach, Bodhrán Beater",
+    "german": "Connmhach, Bodhrán-Trommler",
+    "spanish": "Connmhach, atizador de bodhrán",
+    "french": "Connmhach, batteur de Bodhrán",
+    "italian": "Connghach, suonatore di Bodhrán",
+    "japanese": "​ボドラン​を​叩く​者-​コンムハッホ",
+    "korean": "​콘마흐, ​보드란 ​북 ​연주자",
+    "polish": "Connmhach, Bębniarz Bodhrána",
+    "brazilian": "Connmhach, Percussionista de Bodhrán",
+    "russian": "Коннвах, ударник по боурану",
+    "simplified_chinese": "​宝​思​兰​鼓鼓​手​康​马赫",
+    "traditional_chinese": "​「寶​德​蘭​鼓手」​康​沃​荷"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_male/icon_3d_roman_male_65.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    42620
+   ],
+   "boostBuffs": [
+    71496
+   ],
+   "boostHint": {
+    "english": "Works well with rowers",
+    "german": "Kommt gut mit Ruderern klar",
+    "spanish": "Se adapta bien a los remeros",
+    "french": "S'accorde parfaitement avec les rameurs.",
+    "italian": "Funziona bene con i vogatori",
+    "japanese": "​漕​ぎ​手​と​の​相性​が​良い",
+    "korean": "​뱃사공들과 ​궁합이 ​좋습니다.",
+    "polish": "Dobrze współpracuje z wioślarzami",
+    "brazilian": "Funciona bem com remadores.",
+    "russian": "Прекрасно управляется с гребными судами",
+    "simplified_chinese": "​擅长​与​划船​者​合作",
+    "traditional_chinese": "​擅長​與​划船​者​合作"
+   }
+  },
+  {
+   "guid": 71564,
+   "name": "Captain Nautics L Wind",
+   "loca": {
+    "english": "Shuemsaf, Beloved By the Wind",
+    "german": "Shuemsaf, vom Wind geliebt",
+    "spanish": "Shuemsaf, el Preferido de los Vientos",
+    "french": "Shuemsaf, aimé par le vent",
+    "italian": "Shuemsaf, amato dal vento",
+    "japanese": "​風​に​愛​さ​れ​し​者-​シュエムサフ",
+    "korean": "​슈엠사프, ​바람의 ​총아",
+    "polish": "Shuemsaf, Ulubieniec Wiatru",
+    "brazilian": "Shuemsaf, amado pelo vento",
+    "russian": "Шуемсаф, любимец ветра",
+    "simplified_chinese": "​“受​风​的​眷顾”​苏​姆​萨​夫",
+    "traditional_chinese": "​「受​風​的​眷顧」​蘇​姆​薩​夫"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_unique_008_shuemsaf.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    71563
+   ],
+   "boostBuffs": [
+    71567
+   ],
+   "boostHint": {
+    "english": "Venerates those who venerate Mercury",
+    "german": "Achtet alle, die Merkur achten",
+    "spanish": "Venera a quienes veneran a Mercurio",
+    "french": "Vénère ceux qui vénèrent Mercure.",
+    "italian": "Venera coloro che venerano Mercurio",
+    "japanese": "​メルクリウス​を​崇拝​する​者​に​敬意​を​払う",
+    "korean": "​메르쿠리우스를 ​숭배하는 ​자들을 ​숭배합니다.",
+    "polish": "Szanuje tych, którzy szanują Merkurego",
+    "brazilian": "Venera aqueles que veneram Mercúrio.",
+    "russian": "Почитает тех, кто почитает Меркурия",
+    "simplified_chinese": "​崇敬​那些​崇敬​墨​丘​利​的​人。",
+    "traditional_chinese": "​崇敬​那些​崇敬​墨​丘​利​的​人。"
+   }
+  },
+  {
+   "guid": 71527,
+   "name": "Captain Durability L Hitpoints",
+   "loca": {
+    "english": "Keincaled, Hardy Buck",
+    "german": "Keincaled, die Zähe",
+    "spanish": "Keincaled, la Dura de Pelar",
+    "french": "Keincaled, vaillant gaillard",
+    "italian": "Keincaled, la robusta cerva",
+    "japanese": "​屈強​な​若者-​ケインケルド",
+    "korean": "​케인칼레드, ​강인한 ​수사슴",
+    "polish": "Keincaled, wzór wytrzymałości",
+    "brazilian": "Keincaled, dura de roer",
+    "russian": "Кеинкалед, всему опора",
+    "simplified_chinese": "​“坚韧​不屈​者”​凯​因​卡​雷​德",
+    "traditional_chinese": "​「堅韌​不屈​者」​凱​因​卡​雷​德"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/celtic_female/icon_3d_celtic_female_020.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    71528
+   ],
+   "boostBuffs": [
+    71607
+   ],
+   "boostHint": {
+    "english": "Cherishes strong navies",
+    "german": "Schätzt starke Flotten",
+    "spanish": "Adora los navíos recios",
+    "french": "Adore les flottes puissantes.",
+    "italian": "Ama le flotte forti",
+    "japanese": "​強力​な​海軍​を​重視​する",
+    "korean": "​강력한 ​해군을 ​중요시 ​합니다.",
+    "polish": "Ceni silną flotę",
+    "brazilian": "Preza marinhas fortes.",
+    "russian": "Печется о могучих флотилиях",
+    "simplified_chinese": "​珍​视​强大​海军",
+    "traditional_chinese": "​珍視​強大​海軍"
+   }
+  },
+  {
+   "guid": 71521,
+   "name": "Captain Durability L Wind",
+   "loca": {
+    "english": "Déaglán Donnchadh, Gaothoir Órga",
+    "german": "Déaglán Donnchadh, Gaothoir Órga",
+    "spanish": "Déaglán Donnchadh, el Gaothoir Órga",
+    "french": "Déaglán Donnchadh, Gaothoir Órga",
+    "italian": "Deaglán Donnchadh, cavalcavento",
+    "japanese": "​黄金​の​風-​デアグラン・​ドンチャッド",
+    "korean": "​데아글란 ​돈차드, ​가오토이르 ​오르가",
+    "polish": "Déaglán Donnchadh, Gaothoir Órga",
+    "brazilian": "Déaglán Donnchadh, Gaothoir Órga",
+    "russian": "Деглан Доннха, Золотой Ветер",
+    "simplified_chinese": "​“金色​守护者”​戴​格​兰​·​邓​肯",
+    "traditional_chinese": "​「金色​守護者」​戴​格​蘭．​鄧肯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_unique_021_deaglan_donnchadh.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    71522
+   ],
+   "boostBuffs": [
+    71606
+   ],
+   "boostHint": {
+    "english": "Venerates those who venerate Cernunnos",
+    "german": "Achtet alle, die Cernunnos achten",
+    "spanish": "Venera a quienes veneran a Cernunnos",
+    "french": "Vénère ceux qui vénèrent Cernunnos.",
+    "italian": "Venera coloro che venerano Cernunnos",
+    "japanese": "​ケルヌンノス​を​崇拝​する​者​に​敬意​を​払う",
+    "korean": "​케르눈노스를 ​숭배하는 ​자들을 ​숭배합니다.",
+    "polish": "Szanuje tych, którzy szanują Cernunnosa",
+    "brazilian": "Venera aqueles que veneram Cernunnos.",
+    "russian": "Почитает тех, кто почитает Цернунна",
+    "simplified_chinese": "​崇敬​那些​崇敬​科尔​努​诺​斯​的​人。",
+    "traditional_chinese": "​崇敬​那些​崇敬​自然​之​神​的​人。"
+   }
+  },
+  {
+   "guid": 71535,
+   "name": "Captain Durability L SelfHeal",
+   "loca": {
+    "english": "Íosa Ó Iona, Invincible Adamantine",
+    "german": "Íosa Ó Iona, hart wie Diamant",
+    "spanish": "Íosa Ó Iona, adamantina invencible",
+    "french": "Íosa Ó Iona, invincible adamante",
+    "italian": "Íosa Ó Iona, invincibile adamantina",
+    "japanese": "​不撓​不屈-​イオサ・​オ・​イオナ",
+    "korean": "​이오사 ​오 ​이오나, ​불패의 ​강철",
+    "polish": "Íosa Ó Iona, nieugięta niezłomność",
+    "brazilian": "Íosa Ó Iona, adamantina invencível",
+    "russian": "Иса-о-Ина, несокрушимый алмаз",
+    "simplified_chinese": "​“金刚​不​坏​者”​伊​欧​莎​·​奥​·​伊​奥​纳",
+    "traditional_chinese": "​「金剛​不壞​者」​伊​歐​莎．​奧．​伊​奧​納"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_unique_011_iosa_o_iona.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    71536
+   ],
+   "boostBuffs": [
+    71608
+   ],
+   "boostHint": {
+    "english": "Is a favourite of the emperor...",
+    "german": "Ist eine Favoritin des Kaisers ...",
+    "spanish": "El emperador le tiene cariño...",
+    "french": "A les faveurs de l'empereur...",
+    "italian": "È tra i preferiti dell'imperatore...",
+    "japanese": "​皇帝​の​お気に入り​だ…",
+    "korean": "​황제의 ​총애를 ​받고 ​있습니다...",
+    "polish": "Zalicza się do ulubieńców cesarza...",
+    "brazilian": "É o favorito do imperador...",
+    "russian": "Фаворит императора…",
+    "simplified_chinese": "​是​皇帝​的​宠​儿……",
+    "traditional_chinese": "​這是​陛下​的​最愛……"
+   }
+  },
+  {
+   "guid": 79629,
+   "name": "Captain Durability L Slowdown",
+   "loca": {
+    "english": "Captain Achab of the Miolmór",
+    "german": "Kapitän Achab von Miolmór",
+    "spanish": "Capitán Achab de los miolmór",
+    "french": "Capitaine Achab des Miolmór",
+    "italian": "Il capitano Achab dei Miolmór",
+    "japanese": "​ミオルモール​の​船長-​アチャブ",
+    "korean": "​미올모르 ​호의 ​아카브 ​선장",
+    "polish": "Kapitan Achab z Miolmóra",
+    "brazilian": "Capitão Achab de Miolmór",
+    "russian": "Капитан Ахаб из Милмора",
+    "simplified_chinese": "​米​欧​莫​尔​号​的​亚​哈​布​船长",
+    "traditional_chinese": "​米​歐​莫爾​號​的​亞​哈​布​船長"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_male/icon_3d_roman_male_85.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    79630
+   ],
+   "boostBuffs": [
+    79635
+   ],
+   "boostHint": {
+    "english": "A Trade Route enthusiast",
+    "german": "Enthusiast von Handelsrouten",
+    "spanish": "Le entusiasman las rutas comerciales",
+    "french": "Adepte des routes commerciales.",
+    "italian": "Un appassionato di rotte commerciali",
+    "japanese": "​交易​路​に​目​が​ない",
+    "korean": "​무역로 ​애호가입니다.",
+    "polish": "Wielbiciel szlaków handlowych",
+    "brazilian": "Um entusiasta de rotas comerciais.",
+    "russian": "Восторженный почитатель торговых путей",
+    "simplified_chinese": "​贸易​路线​爱好​者",
+    "traditional_chinese": "​貿易​路線​愛好者"
+   }
+  },
+  {
+   "guid": 71593,
+   "name": "Captain Combat L Raider",
+   "loca": {
+    "english": "Caemgen Sciathóir, Wielder of Blades",
+    "german": "Caemgen Sciathóir, Klingenwunder",
+    "spanish": "Caemgen Sciathóir, portante de hojas",
+    "french": "Caemgen Sciathóir, manieur de lames",
+    "italian": "Caemgen Sciathóir, che brandisce le lame",
+    "japanese": "​剣​の​使い手-​ケムゲン・​シア​トール",
+    "korean": "​캠겐 ​시아토르, ​검의 ​지배자",
+    "polish": "Caemgen Sciathóir, dzierżyciel ostrzy",
+    "brazilian": "Caemgen Sciathóir, possuinte de lâminas",
+    "russian": "Кэмгень Скиахорь, мастер меча",
+    "simplified_chinese": "​“剑术​大师”​凯​姆​根​·​斯​奇​亚​索尔",
+    "traditional_chinese": "​「劍術​大師」​凱​姆​根．​斯​奇​亞​索爾"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/nonbinary/icon_3d_celtic_nb_01.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    71594
+   ],
+   "boostBuffs": [
+    71603
+   ],
+   "boostHint": {
+    "english": "Trusts reliable Contractors",
+    "german": "Vertraut auf bewährte Auftragnehmer",
+    "spanish": "Confía en contratistas solventes",
+    "french": "S'en remet aux partenaires de confiance.",
+    "italian": "Si affida ad appaltatori di fiducia",
+    "japanese": "​頼り​に​なる​契約​履行​者​を​信頼​する",
+    "korean": "​신뢰할 ​수 ​있는 ​계약자들을 ​믿습니다.",
+    "polish": "Ufa rzetelnym wykonawcom",
+    "brazilian": "Confia em empreiteiros confiáveis.",
+    "russian": "Ценит надежность и верность контрактам в тех, с кем имеет дело",
+    "simplified_chinese": "​值得​信赖​的​可靠​契约​者",
+    "traditional_chinese": "​值得​信賴​的​可靠​委託​者"
+   }
+  },
+  {
+   "guid": 79631,
+   "name": "Captain Combat L SinkReward",
+   "loca": {
+    "english": "Cuilionn Ní Aife, Formerly Of The Scathach",
+    "german": "Cuilionn Ní Aife, ehemals von den Scáthach",
+    "spanish": "Cuilionn Ní Aife, exmiembro de los scáthach",
+    "french": "Cuilionn Ní Aife, anciennement des Scáthach",
+    "italian": "Cuilionn Ní Aife, un tempo una Scathach",
+    "japanese": "​かつて​の​スカアハ​族-​キュリオン・​ニー・​アイフェ",
+    "korean": "​스카하크 ​출신의 ​쿠일리온 ​니 ​아이페",
+    "polish": "Cuilionn Ní Aife, kiedyś z plemienia Scathach",
+    "brazilian": "Cuilionn Ní Aife, ex-scathach",
+    "russian": "Килинн-ни-Афе, некогда из скатах",
+    "simplified_chinese": "​“曾​效忠​斯​卡​萨​赫”​库​伊​伦​·​尼​·​艾​菲",
+    "traditional_chinese": "​「曾​效忠​斯​卡​薩​赫」​庫​伊​倫．​尼．​艾​菲"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_female/icon_3d_roman_female_017.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    79633
+   ],
+   "boostBuffs": [
+    79634
+   ],
+   "boostHint": {
+    "english": "Might be holding a grudge",
+    "german": "Könnte einen Groll hegen",
+    "spanish": "Puede estar guardando rencor",
+    "french": "Risque de garder rancune",
+    "italian": "Potrebbe portare rancore",
+    "japanese": "​恨み​を​持​って​いるか​もし​れ​ない",
+    "korean": "​원한을 ​품고 ​있을 ​수 ​있습니다.",
+    "polish": "Może żywić urazę",
+    "brazilian": "Pode estar guardando rancor",
+    "russian": "Возможно, таит обиду",
+    "simplified_chinese": "​或许​正​怀恨​在​心。",
+    "traditional_chinese": "​可能​懷恨在心"
+   }
+  },
+  {
+   "guid": 71548,
+   "name": "Captain Trading L Price",
+   "loca": {
+    "english": "Copia Abundantia, The Virtuous And Prosperous",
+    "german": "Copia Abundantia, die Tugendhafte und Wohlhabende",
+    "spanish": "Copia Abundantia, la Próspera y Virtuosa",
+    "french": "Copia Abundantia, la Vertueuse et Prospère",
+    "italian": "Copia Abundantia, la virtuosa e prospera",
+    "japanese": "​徳​と​繁栄​の​象徴-​コピア・​アブンダンティア",
+    "korean": "​코피아 ​아분단티아, ​선하고 ​흥하는 ​자",
+    "polish": "Copia Abundantia, Cnotliwa i zamożna",
+    "brazilian": "Copia abundantia, a virtuosa e próspera",
+    "russian": "Копития Изобилия, почтенная и успешная",
+    "simplified_chinese": "​“美德​与​繁荣​的​代表”​科​比亚​·​艾​本​丹​提​亚",
+    "traditional_chinese": "​「美德​與​繁榮​的​代表」​科​比亞．​艾​本​丹​提​亞"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_female/icon_3d_roman_female_025.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    71547
+   ],
+   "boostBuffs": [
+    71566
+   ],
+   "boostHint": {
+    "english": "Stimulated by bustling provinces",
+    "german": "Blüht in belebten Provinzen auf",
+    "spanish": "Le llaman la atención las provincias prósperas",
+    "french": "Stimulé par les provinces florissantes.",
+    "italian": "Stimolato dalle province vivaci",
+    "japanese": "​活気​ある​属​州​に​刺激​を​感じ​て​いる",
+    "korean": "​번화한 ​속주들로 ​인해 ​활기를 ​찾았습니다.",
+    "polish": "Ciągnie go do tętniących życiem prowincji",
+    "brazilian": "Estimulado por províncias movimentadas.",
+    "russian": "Любит шумные провинции",
+    "simplified_chinese": "​受​繁忙​行​省​贸易​状况​影响​波动。",
+    "traditional_chinese": "​受​繁忙​省​分​刺激。"
+   }
+  },
+  {
+   "guid": 71550,
+   "name": "Captain Transfer L Upkeep",
+   "loca": {
+    "english": "Paullus Julius Frigoris, Man Out of Time",
+    "german": "Paullus Julius Frigoris, der Rastlose",
+    "spanish": "Paullus Julius Frigoris, el Apurado",
+    "french": "Paullus Julius Frigoris, l'intemporel",
+    "italian": "Paolo Giulio Frigoris, l'uomo fuori dal tempo",
+    "japanese": "​巻き​の​男-​パウッルス・​ユリウス・​フリゴリス",
+    "korean": "​파울루스 ​율리우스 ​프리고리스, ​시대에서 ​도태된 ​남자",
+    "polish": "Paullus Julius Frigoris, Wiecznie spóźniony",
+    "brazilian": "Paullus Julius Frigoris, homem extemporâneo",
+    "russian": "Филл Дурий Фригорий, человек будущего",
+    "simplified_chinese": "​“过时​者”​保​卢​斯​·​朱​利​乌​斯​·​弗​里​戈​里斯",
+    "traditional_chinese": "​「過時​者」​保​盧​斯．​朱​利​烏​斯．​弗​里​戈​里斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_unique_022_paullus_julius_frigoris.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    71549
+   ],
+   "boostBuffs": [
+    71565
+   ],
+   "boostHint": {
+    "english": "Wants their ship to be special",
+    "german": "Will ein ganz spezielles Schiff",
+    "spanish": "Quiere que su barco sea especial.",
+    "french": "Tient à ce que son navire sorte du l'eau",
+    "italian": "Vuole che la sua nave sia speciale",
+    "japanese": "​特別​な​船​を​希望​する",
+    "korean": "​자신의 ​함선이 ​특별하기를 ​원합니다.",
+    "polish": "Chce mieć wyjątkowy statek",
+    "brazilian": "Quer que seu navio seja especial",
+    "russian": "Хочет особенный корабль",
+    "simplified_chinese": "​希望​他们​的​船只​与众不同",
+    "traditional_chinese": "​希望​自己​的​船​與眾不同"
+   }
+  },
+  {
+   "guid": 106716,
+   "name": "Captain Transfer L Hitpoints",
+   "loca": {
+    "english": "Amulius Ignius Serranus, Thysdrian Praetor",
+    "german": "Amulius Ignius Serranus, thysdrianischer Praetor",
+    "spanish": "Amulius Ignius Serranus, pretor tisdrano",
+    "french": "Amulius Ignius Serranus, praetor thysdrien",
+    "italian": "Amulius Ignius Serranus, pretore tisdriano",
+    "japanese": "​ティスドルス​の​法務​官-​アムリウス・​イグニウス・​セラヌス",
+    "korean": "​티스드리아의 ​법무관, ​아물리우스 ​이그니우스 ​세라누스",
+    "polish": "Amulius Ignius Serranus, thysdriański pretor",
+    "brazilian": "Amulius Ignius Serranus, Pretor Thysdriano",
+    "russian": "Амилий Игний Серран, претор из Тисдра",
+    "simplified_chinese": "​提​斯​德​鲁​斯​民选​官​阿​穆​利​乌​斯​·​伊​格​尼​乌​斯​·​塞​拉​努​斯",
+    "traditional_chinese": "​「提​斯​德​魯​斯​民選​官」​阿​穆​利​烏​斯．​伊​格​尼​烏​斯．​塞​拉​努​斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_027.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    106717
+   ],
+   "boostBuffs": [
+    108880
+   ],
+   "boostHint": {
+    "english": "appreciates protection from archers",
+    "german": "Weiß Schutz von Bogenschützen zu schätzen",
+    "spanish": "Agradece protección contra los arqueros.",
+    "french": "Apprécie d'être protégé contre les archers.",
+    "italian": "Apprezza la protezione dagli arcieri",
+    "japanese": "​弓​兵​から​守​られる​こと​を​好む",
+    "korean": "​보호에 ​있어 ​궁수의 ​진가를 ​잘 ​알고 ​있습니다.",
+    "polish": "ceni sobie ochronę łuczników",
+    "brazilian": "aprecia a proteção dos arqueiros",
+    "russian": "Ценит поддержку лучников",
+    "simplified_chinese": "​欣赏​来自​弓箭​手​的​保护",
+    "traditional_chinese": "​感激​弓箭​手​的​保護"
+   }
+  },
+  {
+   "guid": 51284,
+   "name": "Captain Transfer L Vision",
+   "loca": {
+    "english": "Marinus of Sidon, Meridian Cartographer",
+    "german": "Marinus of Sidon, Meridian-Kartograph",
+    "spanish": "Marinus de Sidón, cartógrafo meridional",
+    "french": "Marinus de Sidon, cartographe des méridiens",
+    "italian": "Marino di Sidone, cartografo di Meridiana",
+    "japanese": "​地図​製作​者-​シ​ドン​の​マリヌス",
+    "korean": "​시돈의 ​마리누스, ​자오선 ​지도 ​제작자",
+    "polish": "Marinus z Sydonu, Kartograf z południa",
+    "brazilian": "Marinus de Sídon, cartógrafo meridiano",
+    "russian": "Марин из Сидона, картограф меридиана",
+    "simplified_chinese": "​“子午线​制图​师”​塞​冬​的​马里​努​斯",
+    "traditional_chinese": "​「子午線​製圖​師」​塞​冬​的​馬裡​努​斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_male/icon_3d_roman_male_007.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    51285
+   ],
+   "boostBuffs": [
+    54667
+   ],
+   "boostHint": {
+    "english": "Delighted by complete maps",
+    "german": "Erfreut über vollständige Karten",
+    "spanish": "Le fascinan los mapas completos",
+    "french": "Se régale de cartes exhaustives.",
+    "italian": "Per lui la felicità risiede in una mappa completa",
+    "japanese": "​地図​を​埋​め​て​喜び​を​感じる",
+    "korean": "​완성된 ​지도에 ​기뻐합니다.",
+    "polish": "Uwielbia dokładne mapy",
+    "brazilian": "Encantado com mapas completos.",
+    "russian": "Радуется заполненным картам",
+    "simplified_chinese": "​地图​齐全​令人​欣喜",
+    "traditional_chinese": "​地圖​齊全​令人​欣喜"
+   }
+  },
+  {
+   "guid": 184794,
+   "name": "DLC03 Captain Combat L SelfHeal",
+   "loca": {
+    "english": "Marcus Traius Bellona, Wardrummer",
+    "german": "Marcus Traius Bellona, Kriegstrommler",
+    "spanish": "Marcus Traius Bellona, tamborilero de guerra",
+    "french": "Marcus Traius Bellona, tambour de guerre",
+    "italian": "Marcus Traius Bellona, tamburino",
+    "japanese": "​マルクス・​トライウス・​ベローナ、​戦​太鼓​奏者",
+    "korean": "​마르쿠스 ​트라이우스 ​벨로나, ​전투 ​신호병",
+    "polish": "Marcus Traius Bellona, bębniarz wojenny",
+    "brazilian": "Marcus Traius Bellona, Tambor de Guerra",
+    "russian": "Марк Трай Беллона, барабанщик",
+    "simplified_chinese": "​马​库​斯​·​特​拉​乌​斯​·​贝​罗​纳，​战​鼓手",
+    "traditional_chinese": "​「戰鼓​手」​馬​庫​斯．​特​拉​伊​烏​斯．​貝​隆​納"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_49.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [],
+   "boostBuffs": [
+    184796
+   ],
+   "boostHint": {
+    "english": "likes his ship to be well-armed",
+    "german": "Mag es, wenn sein Schiff schwer bewaffnet ist",
+    "spanish": "Le gusta que su barco esté bien armado.",
+    "french": "Préfère que son navire soit bien armé.",
+    "italian": "Apprezza che la sua nave sia ben armata.",
+    "japanese": "​自ら​の​船​を​武装​で​固める​こと​を​好む",
+    "korean": "​함선에 ​무장이 ​제대로 ​갖춰진 ​것을 ​좋아합니다.",
+    "polish": "lubi, gdy jego statek jest solidnie uzbrojony",
+    "brazilian": "gosta que seu navio esteja bem armado",
+    "russian": "Любит, когда его корабль хорошо вооружен",
+    "simplified_chinese": "​喜欢​他的​船只​装备​精良",
+    "traditional_chinese": "​喜歡​自己​的​船​配備​齊全"
+   }
+  },
+  {
+   "guid": 180888,
+   "name": "DLC03 Captain Combat L SinkReward Croc",
+   "loca": {
+    "english": "Nymphivorus, Death From Below",
+    "german": "Nymphivorus, Tod aus der Tiefe",
+    "spanish": "Ninfívoro, la muerte de las profundidades",
+    "french": "Nymphivorus, la Mort venue des profondeurs",
+    "italian": "Ninfivoro, morte dal basso",
+    "japanese": "​ニュンピウォルス、​下​から​死​を​もたらす​者",
+    "korean": "​님피보루스, ​수면 ​아래의 ​죽음",
+    "polish": "Nymphivorus, Śmierć z Głębin",
+    "brazilian": "Nymphivorus, a Morte vinda de Baixo",
+    "russian": "Нимфивор, смерть из глубин",
+    "simplified_chinese": "​宁​斐​厄​鲁​斯，​深水​死神",
+    "traditional_chinese": "​「水中​死神」​寧​芙​捕食​者"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_50.png",
+   "rarity": "Legendary",
+   "itemType": "Captains",
+   "buffs": [
+    180889
+   ],
+   "boostBuffs": [
+    180890
+   ],
+   "boostHint": {
+    "english": "Shares a special bond with Sobek",
+    "german": "Hat eine besondere Verbindung zu Sobek.",
+    "spanish": "Mantiene un vínculo especial con Sobek",
+    "french": "Entretient un lien particulier avec Sobek.",
+    "italian": "Condivide un legame speciale con Sobek",
+    "japanese": "​セベク​と​特別​な​絆​で​結​ば​れ​て​いる",
+    "korean": "​세베크와 ​특별한 ​유대를 ​맺고 ​있습니다.",
+    "polish": "Łączy go wyjątkowa więź z Sobkiem",
+    "brazilian": "Compartilha um laço especial com Sobek.",
+    "russian": "Может похвастать особой связью с Себеком",
+    "simplified_chinese": "​与​索​贝克​有​特殊​联系",
+    "traditional_chinese": "​與​索​貝克​有著​特殊​的​羈絆"
+   }
+  }
+ ],
+ "harbours": [
+  {
+   "guid": 3402,
+   "name": "Harbor Warehouse Roman 01",
+   "loca": {
+    "english": "Trading Post",
+    "german": "Kontor",
+    "spanish": "Puesto comercial",
+    "french": "Comptoir",
+    "italian": "Avamposto commerciale",
+    "japanese": "​交易所",
+    "korean": "​교역소",
+    "polish": "Faktoria handlowa",
+    "brazilian": "Posto Comercial",
+    "russian": "Торговый пост",
+    "simplified_chinese": "​贸易​站",
+    "traditional_chinese": "​貿易​站"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_kontor.png",
+   "region": "Roman",
+   "loadingSpeed": 2.0,
+   "piers": 2
+  },
+  {
+   "guid": 3403,
+   "name": "Harbor Warehouse Roman 02",
+   "loca": {
+    "english": "Improved Trading Post",
+    "german": "Verbessertes Kontor",
+    "spanish": "Puesto comercial mejorado",
+    "french": "Comptoir amélioré",
+    "italian": "Avamposto commerciale migliorato",
+    "japanese": "​改良​型​交易所",
+    "korean": "​개선된 ​교역소",
+    "polish": "Rozbudowana faktoria handlowa",
+    "brazilian": "Posto Comercial Melhorado",
+    "russian": "Улучшенный торговый пост",
+    "simplified_chinese": "​改良​的​贸易​站",
+    "traditional_chinese": "​改良​貿易​站"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_kontor.png",
+   "region": "Roman",
+   "loadingSpeed": 3.0,
+   "piers": 2
+  },
+  {
+   "guid": 3406,
+   "name": "Harbor Warehouse Roman 03",
+   "loca": {
+    "english": "Grand Trading Post",
+    "german": "Stattliches Kontor",
+    "spanish": "Puesto comercial enorme",
+    "french": "Comptoir grandiose",
+    "italian": "Avamposto commerciale imponente",
+    "japanese": "​交易所​（特大）",
+    "korean": "​웅장한 ​교역소",
+    "polish": "Wielka faktoria handlowa",
+    "brazilian": "Grande Posto Comercial",
+    "russian": "Внушительный торговый пост",
+    "simplified_chinese": "​大型​贸易​站",
+    "traditional_chinese": "​豪華​貿易​站"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_kontor.png",
+   "region": "Roman",
+   "loadingSpeed": 5.0,
+   "piers": 2
+  },
+  {
+   "guid": 149683,
+   "name": "River Harbor Warehouse Greco Roman 01",
+   "loca": {
+    "english": "Riverside Trading Post",
+    "german": "Kontor am Fluss",
+    "spanish": "Puesto comercial fluvial",
+    "french": "Comptoir riverain",
+    "italian": "Avamposto commerciale sul lungofiume",
+    "japanese": "​川岸​の​交易所",
+    "korean": "​강변 ​교역소",
+    "polish": "Nadrzeczna faktoria handlowa",
+    "brazilian": "Posto Comercial Ribeirinho",
+    "russian": "Приречный торговый пост",
+    "simplified_chinese": "​河畔​贸易​站",
+    "traditional_chinese": "​河畔​貿易​站"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_kontor.png",
+   "region": "Egyptian",
+   "loadingSpeed": 2.0,
+   "piers": 2
+  },
+  {
+   "guid": 150642,
+   "name": "River Harbor Warehouse Greco Roman 02",
+   "loca": {
+    "english": "Improved River Post",
+    "german": "Verbessertes Kontor am Fluss",
+    "spanish": "Puesto fluvial mejorado",
+    "french": "Comptoir riverain amélioré",
+    "italian": "Avamposto migliorato sul fiume",
+    "japanese": "​河川​交易所​（改良​型）",
+    "korean": "​개선된 ​강 ​교역소",
+    "polish": "Rozbudowana faktoria rzeczna",
+    "brazilian": "Posto Fluvial Melhorado",
+    "russian": "Улучшенный приречный пост",
+    "simplified_chinese": "​改良​河​运​站",
+    "traditional_chinese": "​改良​河港"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_kontor.png",
+   "region": "Egyptian",
+   "loadingSpeed": 3.0,
+   "piers": 2
+  },
+  {
+   "guid": 150645,
+   "name": "River Harbor Warehouse Greco Roman 03",
+   "loca": {
+    "english": "Grand River Post",
+    "german": "Stattliches Kontor am Fluss",
+    "spanish": "Puesto fluvial enorme",
+    "french": "Grand comptoir riverain",
+    "italian": "Avamposto grande sul fiume",
+    "japanese": "​河川​交易所​（特大）",
+    "korean": "​웅장한 ​강 ​교역소",
+    "polish": "Wielka faktoria rzeczna",
+    "brazilian": "Posto Fluvial Grande",
+    "russian": "Внушительный приречный пост",
+    "simplified_chinese": "​大型​河​运​站",
+    "traditional_chinese": "​大型​河港"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_kontor.png",
+   "region": "Egyptian",
+   "loadingSpeed": 5.0,
+   "piers": 2
+  },
+  {
+   "guid": 7037,
+   "name": "Harbor Warehouse Roman Celtic 01",
+   "loca": {
+    "english": "Trading Post",
+    "german": "Kontor",
+    "spanish": "Puesto comercial",
+    "french": "Comptoir",
+    "italian": "Avamposto commerciale",
+    "japanese": "​交易所",
+    "korean": "​교역소",
+    "polish": "Faktoria handlowa",
+    "brazilian": "Posto Comercial",
+    "russian": "Торговый пост",
+    "simplified_chinese": "​贸易​站",
+    "traditional_chinese": "​貿易​站"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_kontor.png",
+   "region": "Celtic",
+   "loadingSpeed": 2.0,
+   "piers": 2
+  },
+  {
+   "guid": 7038,
+   "name": "Harbor Warehouse Roman Celtic 02",
+   "loca": {
+    "english": "Improved Trading Post",
+    "german": "Verbessertes Kontor",
+    "spanish": "Puesto comercial mejorado",
+    "french": "Comptoir amélioré",
+    "italian": "Avamposto commerciale migliorato",
+    "japanese": "​改良​型​交易所",
+    "korean": "​개선된 ​교역소",
+    "polish": "Rozbudowana faktoria handlowa",
+    "brazilian": "Posto Comercial Melhorado",
+    "russian": "Улучшенный торговый пост",
+    "simplified_chinese": "​改良​的​贸易​站",
+    "traditional_chinese": "​改良​貿易​站"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_kontor.png",
+   "region": "Celtic",
+   "loadingSpeed": 3.0,
+   "piers": 2
+  },
+  {
+   "guid": 7039,
+   "name": "Harbor Warehouse Roman Celtic 03",
+   "loca": {
+    "english": "Grand Trading Post",
+    "german": "Stattliches Kontor",
+    "spanish": "Puesto comercial enorme",
+    "french": "Comptoir grandiose",
+    "italian": "Avamposto commerciale imponente",
+    "japanese": "​交易所​（特大）",
+    "korean": "​웅장한 ​교역소",
+    "polish": "Wielka faktoria handlowa",
+    "brazilian": "Grande Posto Comercial",
+    "russian": "Внушительный торговый пост",
+    "simplified_chinese": "​大型​贸易​站",
+    "traditional_chinese": "​豪華​貿易​站"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_kontor.png",
+   "region": "Celtic",
+   "loadingSpeed": 5.0,
+   "piers": 2
+  },
+  {
+   "guid": 31608,
+   "name": "Harbor Pier Roman",
+   "loca": {
+    "english": "Trading Pier",
+    "german": "Anlegestelle",
+    "spanish": "Muelle comercial",
+    "french": "Jetée marchande",
+    "italian": "Molo commerciale",
+    "japanese": "​交易​埠頭",
+    "korean": "​무역 ​부두",
+    "polish": "Nabrzeże handlowe",
+    "brazilian": "Cais Comercial",
+    "russian": "Торговый пирс",
+    "simplified_chinese": "​贸易​栈桥",
+    "traditional_chinese": "​貿易​棧橋"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_trading_pier.png",
+   "region": "Roman",
+   "loadingSpeed": 2.0,
+   "piers": 2
+  },
+  {
+   "guid": 31611,
+   "name": "Harbor Pier Roman Celtic",
+   "loca": {
+    "english": "Trading Pier",
+    "german": "Handelskai",
+    "spanish": "Muelle comercial",
+    "french": "Jetée marchande",
+    "italian": "Molo commerciale",
+    "japanese": "​交易​埠頭",
+    "korean": "​무역 ​부두",
+    "polish": "Nabrzeże handlowe",
+    "brazilian": "Cais Comercial",
+    "russian": "Торговый пирс",
+    "simplified_chinese": "​贸易​栈桥",
+    "traditional_chinese": "​貿易​棧橋"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_trading_pier.png",
+   "region": "Celtic",
+   "loadingSpeed": 2.0,
+   "piers": 2
+  },
+  {
+   "guid": 179570,
+   "name": "River Harbor Pier Greco Roman",
+   "loca": {
+    "english": "Trading Pier",
+    "german": "Anlegestelle",
+    "spanish": "Muelle comercial",
+    "french": "Jetée marchande",
+    "italian": "Molo commerciale",
+    "japanese": "​交易​埠頭",
+    "korean": "​무역 ​부두",
+    "polish": "Nabrzeże handlowe",
+    "brazilian": "Cais Comercial",
+    "russian": "Торговый пирс",
+    "simplified_chinese": "​贸易​栈桥",
+    "traditional_chinese": "​貿易​棧橋"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_trading_pier.png",
+   "region": "Egyptian",
+   "loadingSpeed": 2.0,
+   "piers": 2
+  }
+ ],
+ "harbourBuffs": {
+  "38563": 25.0,
+  "107593": -15.0,
+  "107617": -15.0,
+  "107621": -30.0,
+  "172290": 40.0,
+  "172291": 60.0,
+  "50318": 50.0
+ },
+ "harbourEffects": {
+  "38562": {
+   "guid": 38562,
+   "name": "TechEffect Warehouse Speed",
+   "loca": {
+    "english": "Hurried Horrea",
+    "german": "Hastige Horrea",
+    "spanish": "Hórreos apurados",
+    "french": "Entrepôts à la peine",
+    "italian": "Horrea organizzati",
+    "japanese": "​美​しき​動​線",
+    "korean": "​분주한 ​호레아",
+    "polish": "Pośpiech w horreum",
+    "brazilian": "Horrea Ligeiro",
+    "russian": "Гвалт в горреумах",
+    "simplified_chinese": "​忙碌​粮仓",
+    "traditional_chinese": "​忙碌​糧倉"
+   },
+   "icon": "data/ui/fhd/base/icon_content/tech_tree/economy/icon_3d_tech_warehouse_speed.png",
+   "description": {
+    "english": "Increases the speed that carts load/unload goods at all Warehouses.",
+    "german": "Erhöht die Geschwindigkeit, mit der Karren in allen Lagerhäusern Waren ein- und ausladen.",
+    "spanish": "Aumenta la velocidad a la que se cargan y descargan los productos en todos los almacenes.",
+    "french": "Accélère le chargement et le déchargement des marchandises par les chariots dans tous les entrepôts.",
+    "italian": "Aumenta la velocità con cui i carri caricano/scaricano in tutti i magazzini.",
+    "japanese": "​すべて​の​倉庫​の​荷車​の​積み込み/​積み下ろし​速度​が​向上​する。",
+    "korean": "​모든 ​창고에서 ​수레가 ​화물을 ​하역하는 ​속도가 ​증가합니다.",
+    "polish": "Zwiększa tempo, w jakim wozy załadowują/rozładowują towary we wszystkich magazynach.",
+    "brazilian": "Aumenta a velocidade de carga e descarga de mercadorias em carroças em todos os Armazéns.",
+    "russian": "Увеличивает скорость погрузки и разгрузки товаров на всех складах.",
+    "simplified_chinese": "​提升​所有​仓库​中​推车​装卸货物​的​速度。",
+    "traditional_chinese": "​提升​所有​倉庫​中​推車​裝卸貨物​的​速度。"
+   },
+   "scope": "ObjectsInMeta",
+   "sources": [
+    {
+     "type": "tech",
+     "guid": 38534
+    }
+   ],
+   "buffs": [
+    38563
+   ],
+   "targets": [
+    3310,
+    3311,
+    3312,
+    3313,
+    7055,
+    7056,
+    7057,
+    149842,
+    149848,
+    149849,
+    182646,
+    182647,
+    182648
+   ]
+  },
+  "107592": {
+   "guid": 107592,
+   "name": "Effect Option 0 DQ 050 The Flow of Trade",
+   "loca": {
+    "english": "The Flow of Trade",
+    "german": "Der Handelsfluss",
+    "spanish": "El flujo del comercio",
+    "french": "Le flot du commerce",
+    "italian": "Il flusso commerciale",
+    "japanese": "​貿易​の​流れ",
+    "korean": "​무역의 ​흐름",
+    "polish": "Przepływ handlu",
+    "brazilian": "O comércio deve fluir",
+    "russian": "Торговый поток",
+    "simplified_chinese": "​贸易​动脉",
+    "traditional_chinese": "​貿易​流動"
+   },
+   "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_ship.png",
+   "description": {
+    "english": "By dedicating resources, you've lessened the negative impacts of the silt on your harbour.",
+    "german": "Durch den Einsatz von Ressourcen hast du die negativen Auswirkungen des Schlicks auf deinen Hafen verringert.",
+    "spanish": "Has aprovechado tus recursos para disminuir los daños del cieno en tu puerto.",
+    "french": "En consacrant des ressources, vous avez réduit les effets néfastes du limon sur votre port.",
+    "italian": "Impiegando le tue risorse, hai ridotto l'impatto negativo del limo sul tuo porto.",
+    "japanese": "​資源​を​投入​した​こと​で、​湾​へ​の​沈​泥​の​悪影響​を​緩和​した。",
+    "korean": "​자원을 ​투입하여 ​토사가 ​항구에 ​미치는 ​부정적인 ​영향을 ​줄였습니다.",
+    "polish": "Przekazując zasoby, zmniejszasz negatywny wpływ, jaki zamulenie wywołuje w twoim porcie.",
+    "brazilian": "Ao dedicar recursos, você reduziu os impactos negativos do lodo no seu porto.",
+    "russian": "Выделив ресурсы, вы минимизировали ущерб от наносов в порту.",
+    "simplified_chinese": "​通过​投入​资源，​你​减轻​了​淤泥​对​港口​的​不利​影响。",
+    "traditional_chinese": "​透過​投入​資源，​你​減輕​了​淤泥​對​港口​的​負面​影響。"
+   },
+   "scope": "ObjectsInArea",
+   "sources": [],
+   "buffs": [
+    107593
+   ],
+   "targets": [
+    3402,
+    3403,
+    3406,
+    7037,
+    7038,
+    7039,
+    31608,
+    31611,
+    149683,
+    150642,
+    150645,
+    179570
+   ]
+  },
+  "107616": {
+   "guid": 107616,
+   "name": "Effect Option 1 DQ 050 The Flow of Trade",
+   "loca": {
+    "english": "The Flow of Trade",
+    "german": "Der Handelsfluss",
+    "spanish": "El flujo del comercio",
+    "french": "Le flot du commerce",
+    "italian": "Il flusso commerciale",
+    "japanese": "​貿易​の​流れ",
+    "korean": "​무역의 ​흐름",
+    "polish": "Przepływ handlu",
+    "brazilian": "O comércio deve fluir",
+    "russian": "Торговый поток",
+    "simplified_chinese": "​贸易​动脉",
+    "traditional_chinese": "​貿易​流動"
+   },
+   "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_ship.png",
+   "description": {
+    "english": "By dedicating resources, you've lessened the negative impacts of the silt on your harbour.",
+    "german": "Durch den Einsatz von Ressourcen hast du die negativen Auswirkungen des Schlicks auf deinen Hafen verringert.",
+    "spanish": "Has aprovechado tus recursos para disminuir los daños del cieno en tu puerto.",
+    "french": "En consacrant des ressources, vous avez réduit les effets néfastes du limon sur votre port.",
+    "italian": "Impiegando le tue risorse, hai ridotto l'impatto negativo del limo sul tuo porto.",
+    "japanese": "​資源​を​投入​した​こと​で、​湾​へ​の​沈​泥​の​悪影響​を​緩和​した。",
+    "korean": "​자원을 ​투입하여 ​토사가 ​항구에 ​미치는 ​부정적인 ​영향을 ​줄였습니다.",
+    "polish": "Przekazując zasoby, zmniejszasz negatywny wpływ, jaki zamulenie wywołuje w twoim porcie.",
+    "brazilian": "Ao dedicar recursos, você reduziu os impactos negativos do lodo no seu porto.",
+    "russian": "Выделив ресурсы, вы минимизировали ущерб от наносов в порту.",
+    "simplified_chinese": "​通过​投入​资源，​你​减轻​了​淤泥​对​港口​的​不利​影响。",
+    "traditional_chinese": "​透過​投入​資源，​你​減輕​了​淤泥​對​港口​的​負面​影響。"
+   },
+   "scope": "ObjectsInArea",
+   "sources": [],
+   "buffs": [
+    107617
+   ],
+   "targets": [
+    3402,
+    3403,
+    3406,
+    7037,
+    7038,
+    7039,
+    31608,
+    31611,
+    149683,
+    150642,
+    150645,
+    179570
+   ]
+  },
+  "107620": {
+   "guid": 107620,
+   "name": "Effect Option 2 DQ 050 The Flow of Trade",
+   "loca": {
+    "english": "The Flow of Trade",
+    "german": "Der Handelsfluss",
+    "spanish": "El flujo del comercio",
+    "french": "Le flot du commerce",
+    "italian": "Il flusso commerciale",
+    "japanese": "​貿易​の​流れ",
+    "korean": "​무역의 ​흐름",
+    "polish": "Przepływ handlu",
+    "brazilian": "O comércio deve fluir",
+    "russian": "Торговый поток",
+    "simplified_chinese": "​贸易​动脉",
+    "traditional_chinese": "​貿易​流動"
+   },
+   "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_ship.png",
+   "description": {
+    "english": "Due to excessive silt buildup, your workers need time to restore the harbour's normal operations.",
+    "german": "Aufgrund der übermäßigen Ablagerung von Schlick benötigen deine Arbeiter Zeit, um den normalen Betrieb des Hafens wiederherzustellen.",
+    "spanish": "Los trabajadores del puerto tardarán en restablecer el funcionamiento del puerto debido a la acumulación de cieno.",
+    "french": "À cause d'une accumulation excessive de limon, vos ouvriers ont besoin de temps pour rétablir le fonctionnement normal du port.",
+    "italian": "A causa dell'eccessivo accumulo di limo, i tuoi lavoratori hanno bisogno di tempo per ripristinare le normali operazioni del porto.",
+    "japanese": "​沈​泥​が​溜​まり​すぎ​て​いる。​港​を​通常​通り​稼働​させる​に​は、​労働​者​に​時間​を​与える​必要​が​ある。",
+    "korean": "​토사가 ​과도하게 ​쌓여 ​작업자들이 ​항구의 ​정상 ​운영을 ​복구하는 ​데 ​시간이 ​필요합니다.",
+    "polish": "Z powodu dużego nagromadzenia mułu, twoi robotnicy potrzebują czasu, aby przywrócić normalne funkcjonowanie portu.",
+    "brazilian": "Devido ao acúmulo excessivo de lodo, seus trabalhadores precisam de tempo para restaurar as operações normais do porto.",
+    "russian": "Из-за обширных наносов работникам потребуется время на восстановление работы порта.",
+    "simplified_chinese": "​因​淤泥​堆积​严重，​你的​工人​需要​些​时间​才能​恢复​港口​的​正常​运转。",
+    "traditional_chinese": "​淤泥​過度​堆積，​你的​工人​需要​時間​才能​恢復​港口​的​正常​運作。"
+   },
+   "scope": "ObjectsInArea",
+   "sources": [],
+   "buffs": [
+    107621
+   ],
+   "targets": [
+    3402,
+    3403,
+    3406,
+    7037,
+    7038,
+    7039,
+    31608,
+    31611,
+    149683,
+    150642,
+    150645,
+    179570
+   ]
+  },
+  "50317": {
+   "guid": 50317,
+   "name": "MercuryUnloadEffect",
+   "loca": {
+    "english": "Boon of Mercury-Lugus:\nStorecraft",
+    "german": "Merkur-Lugus‘ Segen:\nLagergeschick",
+    "spanish": "Don de Mercurio-Lugo:\nArte de la logística",
+    "french": "Don de Mercure-Lug :\nArt de la logistique",
+    "italian": "Dono di Mercurio-Lugus:\nArte della rivendita",
+    "japanese": "​メルクリウス・​ルグス​の​恵み:\n​貯蔵​術",
+    "korean": "​메르쿠리우스-​루구스의 ​은총:\n​상인의 ​기술",
+    "polish": "Łaska Merkurego-Lugusa\nZarządzanie",
+    "brazilian": "Bênção de Mercúrio-Lugus:\nOfício da Armazenagem",
+    "russian": "Дар Меркурия-Луга:\nДело хранения",
+    "simplified_chinese": "​墨​丘​利/​卢​格​斯​的​恩惠：\n​石材​加工​术",
+    "traditional_chinese": "​商​智之​神​的​恩惠：\n​行​商"
+   },
+   "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_deity_mercury.png",
+   "description": null,
+   "scope": "ObjectsInMeta",
+   "sources": [
+    {
+     "type": "patron-dominant",
+     "guid": 50311
+    }
+   ],
+   "buffs": [
+    50318
+   ],
+   "targets": [
+    3310,
+    3311,
+    3312,
+    3313,
+    3402,
+    3403,
+    3406,
+    7037,
+    7038,
+    7039,
+    7055,
+    7056,
+    7057,
+    31608,
+    31611,
+    149683,
+    149842,
+    149848,
+    149849,
+    150642,
+    150645,
+    179570,
+    182646,
+    182647,
+    182648
+   ]
+  }
+ },
+ "harbourItems": [
+  {
+   "guid": 172289,
+   "name": "DLC03 HoF Specialist L Harbormaster",
+   "loca": {
+    "english": "Julia Publica, Patrician of Portus",
+    "german": "Julia Publica, Patrizierin von Portus",
+    "spanish": "Julia Pública, patricia del Portus",
+    "french": "Julia Publica, Patricienne de Portus",
+    "italian": "Julia Publica, patrizia di Portus",
+    "japanese": "​ポルトゥス​の​パトリキ、​ユリア・​プブリカ",
+    "korean": "​포르투스의 ​파트리키, ​율리아 ​푸블리카",
+    "polish": "Julia Publica, patrycjuszka z Portus",
+    "brazilian": "Julia Publica, patrícia de Portus",
+    "russian": "Юлия Публика, патрицианка из Порта",
+    "simplified_chinese": "​茱​莉​亚​·​普​布​利​卡，​港口​贵族",
+    "traditional_chinese": "​「港口​貴族」​茱​莉​亞．​普​布​莉​卡"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_02.png",
+   "rarity": "Legendary",
+   "allocation": "Villa",
+   "buffs": [
+    172290
+   ],
+   "boostBuffs": [
+    172291
+   ],
+   "boostHint": {
+    "english": "Likes to see sails increase",
+    "german": "Freut sich über jedes einzelne Segel.",
+    "spanish": "Le complace ver cómo aumenta el número de velas",
+    "french": "Adore voir les voiles se gonfler.",
+    "italian": "Ama vedere le vele gonfiarsi",
+    "japanese": "​帆​が​増える​の​を​見る​こと​を​好む",
+    "korean": "​돛을 ​단 ​배가 ​늘어나는 ​걸 ​보는 ​것을 ​선호합니다.",
+    "polish": "Lubi patrzeć na stawiane żagle",
+    "brazilian": "Gosta de ver as velas subindo",
+    "russian": "Радуется, видя много кораблей",
+    "simplified_chinese": "​乐​于​见到​船只​增多",
+    "traditional_chinese": "​樂於​看到​船​帆​增加"
+   }
+  }
+ ],
+ "transfers": {
+  "3245": {
+   "6627": {
+    "seconds": 900.0,
+    "direction": "NorthWest"
+   },
+   "51243": {
+    "seconds": 180.0,
+    "direction": "NorthWest"
+   },
+   "3728": {
+    "seconds": 60.0,
+    "direction": "NorthWest"
+   },
+   "3729": {
+    "seconds": 60.0,
+    "direction": "NorthEast"
+   },
+   "8616": {
+    "seconds": 60.0,
+    "direction": "NorthEast"
+   },
+   "14722": {
+    "seconds": 60.0,
+    "direction": "NorthEast"
+   },
+   "149679": {
+    "seconds": 480.0,
+    "direction": "SouthEast"
+   }
+  },
+  "6627": {
+   "3245": {
+    "seconds": 900.0,
+    "direction": "SouthWest"
+   },
+   "51243": {
+    "seconds": 720.0,
+    "direction": "SouthWest"
+   },
+   "3728": {
+    "seconds": 60.0,
+    "direction": "SouthEast"
+   },
+   "3729": {
+    "seconds": 60.0,
+    "direction": "NorthEast"
+   },
+   "8616": {
+    "seconds": 60.0,
+    "direction": "NorthEast"
+   },
+   "14722": {
+    "seconds": 60.0,
+    "direction": "NorthEast"
+   },
+   "149679": {
+    "seconds": 1260.0,
+    "direction": "SouthWest"
+   }
+  },
+  "99273": {
+   "99274": {
+    "seconds": 65.0,
+    "direction": "NorthEast"
+   }
+  },
+  "99274": {
+   "99273": {
+    "seconds": 65.0,
+    "direction": "NorthEast"
+   }
+  },
+  "149679": {
+   "6627": {
+    "seconds": 1260.0,
+    "direction": "NorthEast"
+   },
+   "3245": {
+    "seconds": 480.0,
+    "direction": "NorthEast"
+   },
+   "51243": {
+    "seconds": 720.0,
+    "direction": "NorthEast"
+   },
+   "3728": {
+    "seconds": 60.0,
+    "direction": "NorthEast"
+   },
+   "3729": {
+    "seconds": 60.0,
+    "direction": "NorthEast"
+   }
+  }
+ },
+ "allShipsPool": 30827
+}

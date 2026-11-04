@@ -1,0 +1,945 @@
+# pyright: reportOptionalMemberAccess=false, reportOptionalSubscript=false, reportOptionalIterable=false, reportArgumentType=false, reportAttributeAccessIssue=false
+"""The wiki tab: data sets, the condition describer and the pages (built offscreen)."""
+
+import os
+
+import pytest
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+from paxplanner.model.gamedata import GameData
+from paxplanner.model.wiki import Describer, WikiData, duration, variable_quests
+
+
+@pytest.fixture(scope="module")
+def wiki() -> WikiData:
+    return WikiData(GameData().directory)
+
+
+def _describer(data: dict) -> Describer:
+    assets = data.get("assets", {})
+
+    def name(guid: int) -> str:
+        entry = assets.get(str(guid)) or {}
+        return (entry.get("loca") or {}).get("english") or entry.get("name") or str(guid)
+
+    def members(guid: int) -> list[int]:
+        return list((assets.get(str(guid)) or {}).get("members") or [])
+
+    return Describer(lambda key, **kw: key + str(sorted(kw.items())), name, members)
+
+
+def test_item_catalogue(wiki: WikiData) -> None:
+    items = {i["guid"]: i for i in wiki.items["items"]}
+    assert len(items) > 500
+    dorian = items[41350]
+    # the buff's percent flag: +25 % health, not +25
+    assert ("Health", "+25%") in [(line["text"]["english"], line["value"]) for line in dorian["effect"]["buffs"][0]["lines"]]
+    assert [s["kind"] for s in dorian["sources"]] == ["rival"]
+    kinds = {s["kind"] for i in items.values() for s in i["sources"]}
+    assert {"trader", "contract", "festival", "shipDrop", "visitors", "research", "quest", "hallOfFame"} <= kinds
+
+
+def test_achievement_conditions(wiki: WikiData) -> None:
+    data = wiki.achievements
+    assert len(data["sets"]) >= 14
+    by_guid = {a["guid"]: a for a in data["achievements"]}
+    lines = _describer(data).lines(by_guid[80641]["trigger"])  # "Cover 70 % of an island with farm fields"
+    assert len(lines) == 1 and lines[0].pools, "the farm field coverage only counts the farms of a pool"
+    pool = lines[0].pools[0]
+    assert len(data["assets"][str(pool)]["members"]) >= 10
+    # sub triggers (all) and "one of" groups
+    first = _describer(data).lines(by_guid[43806]["trigger"])
+    assert any(line.text.startswith("cond.oneOf") for line in first)
+
+
+def test_variable_quests() -> None:
+    quests = [
+        {
+            "guid": 1,
+            "nodes": [
+                {"actions": [{"type": "ActionModifyVariable", "props": {"ActionModifyVariable": {"VariableName": "Achievement_X"}}}]}
+            ],
+        }
+    ]
+    assert variable_quests(quests) == {"Achievement_X": [1]}
+    assert duration({"$time": 1020.0}) == "17 min" and duration({"$time": 86400.0}) == "24 h"
+
+
+def test_fertility_sets(wiki: WikiData) -> None:
+    sets = wiki.fertility_sets["sets"]
+    starters = [s for s in sets if s["slot"] == "1" and "Roman" in s["regions"] and "High" in s["resourceAmounts"]]
+    assert len(starters) == 1
+    assert all(str(g) in wiki.fertility_sets["pools"] or str(g) in wiki.fertility_sets["fertilities"] for g in starters[0]["entries"])
+
+
+def test_pages_build() -> None:
+    from PySide6.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])
+    from paxplanner.context import AppContext
+    from paxplanner.ui.widgets import Icons
+    from paxplanner.ui.wiki_tab import WikiTab
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    wiki = WikiTab(ctx, Icons(ctx.data))
+    for key in WikiTab.PAGES:
+        assert wiki.page(key) is not None
+    items = wiki.page("items")
+    items.search.setText("54025")
+    app.processEvents()
+    assert items.table.rowCount() == 1 and items.current == 54025
+    items.search.setText("41350")
+    app.processEvents()
+    assert items.current == 41350, "the details follow the filtered list"
+
+
+def test_city_status_game_value() -> None:
+    """The romanization blends the sets (0 % regional, 50 % mixed, 100 % Roman), plus the progress to the next status.
+    Checked against two Aegyptus islands in the game (the user's readings, values rounded to one decimal)."""
+    from PySide6.QtWidgets import QApplication
+
+    QApplication.instance() or QApplication([])
+    from paxplanner.context import AppContext
+    from paxplanner.model import city_status as cs
+    from paxplanner.ui.widgets import Icons
+    from paxplanner.ui.wiki_city_status import CityStatusView
+
+    assert cs.set_weights(0.26) == {"Regional": 0.48, "Mixed": 0.52}
+    weights = cs.set_weights(0.55)
+    assert abs(weights["Mixed"] - 0.9) < 1e-9 and abs(weights["Roman"] - 0.1) < 1e-9
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    statuses = ctx.data.city_status["Egyptian"]
+    readings = [
+        # status index, inhabitants, romanization, values shown in the game
+        (11, 21471, 0.26, {"Happiness": -12.9, "Health": -5.0, "FireSafety": -2.3, "Belief": 15.6, "Knowledge": 11.8, "Prestige": 8.4}),
+        (10, 18816, 0.55, {"Happiness": -14.7, "Health": -4.9, "FireSafety": -3.5, "Belief": 14.1, "Knowledge": 13.0, "Prestige": 7.7}),
+    ]
+    for index, inhabitants, romanization, shown in readings:
+        status, upcoming = statuses[index], statuses[index + 1]
+        values = cs.game_values(status, upcoming, cs.progress(status, upcoming, inhabitants), "Egyptian", romanization)
+        for attribute, value in shown.items():
+            assert abs(values[attribute] - value) < 0.1, (index, attribute, values[attribute], value)
+
+    # the wiki page shows the same in its "in game" columns (row of the current status)
+    view = CityStatusView(ctx, Icons(ctx.data))
+    egypt = next(i for i, r in enumerate(view.regions) if r["id"] == "Egyptian")
+    view.region_tabs.set_current(egypt)
+    view.difficulty.setCurrentIndex(max(0, view.difficulty.findData(ctx.engine().difficulty_choice("NegativeCityStatusAttributes"))))
+    view.romanization.setValue(55)
+    view.population.setValue(18816)
+    current, _ = view.current(statuses)
+    assert current == 10
+    cell = view.table.item(2 + current, view.table.columnCount() - 5)  # in-game group, Knowledge
+    assert cell is not None and cell.text() == "13"
+
+
+def test_item_catalogue_details(wiki: WikiData) -> None:
+    items = {i["guid"]: i for i in wiki.items["items"]}
+    assert 182642 not in items, "helper items (NonSocketable) are left out"
+    grapes = items[144850]
+    assert grapes["barterPrice"]["amount"] == round(grapes["tradePrice"] * 0.25 / 42)
+    assert any(line["text"]["english"].startswith("Additional fertility: Grape") for line in grapes["effect"]["buffs"][0]["lines"])
+    assert all(s.get("chance") is None or s["chance"] > 0 for i in items.values() for s in i["sources"])
+
+
+def test_round3_data(wiki: WikiData) -> None:
+    """Item origins, area effects once, fertility lines of DLC items, the emperor's relation zones."""
+    items = {i["guid"]: i for i in wiki.items["items"]}
+    ui = wiki.items["uiTexts"]
+    assert ui["origins"]["base"]["loca"]["english"] == "Base Game"
+    assert all(ui["origins"][f"DLC0{n}"]["icon"] for n in (1, 2, 3))
+    assert ui["keywords"]["areaEffect"]["english"] == "Area Effect"
+    assert ui["reputationZones"]["EffortZone"]["loca"]["english"] == "Supporter"
+    # the area effect is listed once (as the functional effect), not again among the buff's own lines
+    lupus = items[71438]["effect"]["buffs"][0]
+    assert lupus["functional"] and not any("Area Effect" in line["text"]["english"] for line in lupus["lines"])
+    # DLC01 specialists with an added fertility but no explicit percentage
+    shells = items[145260]["effect"]["buffs"][0]["lines"]
+    assert [line["kind"] for line in shells] == ["AddedFertility"]
+    # extra goods name their product
+    assert any(line.get("product") for b in items[156677]["effect"]["buffs"] for line in b["lines"])
+    # the condition of an emperor's-favour boost names the game's relation zones
+    describer = Describer(lambda key, **kw: f"{key}:{kw}", str, lambda _: [], zone=lambda z: ui["reputationZones"][z]["loca"]["english"])
+    lines = describer.lines(items[175089]["boost"]["condition"])
+    assert "Supporter" in lines[0].text and "Favourite" in lines[0].text
+
+
+def test_one_of_with_equal_lines(wiki: WikiData) -> None:
+    """Crook and Flail: the three Aba variants of the "one of" group read the same - one line, no "one of"."""
+    data = wiki.achievements
+    trigger = next(a for a in data["achievements"] if a["guid"] == 175004)["trigger"]
+    lines = _describer(data).lines(trigger)
+    assert not any(line.text.startswith("cond.oneOf") for line in lines)
+    assert sum("Aba" in line.text for line in lines) == 1
+    assert len({line.depth for line in lines}) == 1
+
+
+def test_religion_data() -> None:
+    data = GameData()
+    lines = data.patron_effect_lines
+    thoth = [line["text"]["english"] for line in lines[153812]]
+    assert thoth == ["This island gains Income based on its Knowledge", "This island gains Prestige based on its Knowledge"]
+    assert [(line["text"]["english"], line["value"]) for line in lines[43620]][-1] == ("Base Productivity", "+50%")
+    isis = data.patrons[153578]["unlockDetails"]["153592"]
+    assert {line["kind"] for effect in isis["effects"] for line in lines[effect]} >= {"Attribute.Population", "Attribute.Prestige"}
+    silo = data.patrons[80861]["unlockDetails"]["77954"]
+    assert silo["inputs"] and silo["cycleTime"] > 0
+
+
+def test_religion_and_fertility_pages() -> None:
+    from PySide6.QtWidgets import QApplication
+
+    QApplication.instance() or QApplication([])
+    from paxplanner.context import AppContext
+    from paxplanner.ui.widgets import Icons
+    from paxplanner.ui.wiki_fertility import FertilityView
+    from paxplanner.ui.wiki_religion import ReligionView
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    religion = ReligionView(ctx, Icons(ctx.data))
+    sobek = ctx.data.effects[ctx.data.patrons[153802]["localEffects"][0]["effect"]]
+    chains, rest = religion.chains({g for g in sobek["targets"] if g in ctx.data.factories})
+    beer = next(c for c in chains if any(ctx.name(p) == "Beer" for p in c[0]))
+    assert [ctx.name(g) for g in beer[1]] == ["Barley Farm", "Malthouse", "Brewery"], "raw material first"
+    # only complete chains: every building buffed (apart from the coal)
+    assert all(g in sobek["targets"] for _, chain, _ in chains for g in chain)
+    assert "Barley Farm (Floodplain)" not in [ctx.name(g) for g in rest], "alternative producers belong to their chain"
+    vulcan = ctx.data.effects[ctx.data.patrons[144800]["localEffects"][0]["effect"]]
+    vulcan_chains, vulcan_rest = religion.chains({g for g in vulcan["targets"] if g in ctx.data.factories})
+    assert vulcan_chains == [] and "Iron Mine" in [ctx.name(g) for g in vulcan_rest]
+    fertility = FertilityView(ctx, Icons(ctx.data), WikiData(ctx.data.directory))
+    assert [fertility.fertility_name(g) for g in fertility.normal_only("Egyptian")] == ["Gold Ore Deposit"]
+    assert fertility.normal_only("Roman") == []
+
+
+def test_round5_lines(wiki: WikiData) -> None:
+    """Lines that name a product / need / fertility carry it (icon in front of its name); new buff types arrive."""
+    from paxplanner.context import AppContext
+    from paxplanner.ui.wiki_common import line_html
+
+    items = {i["guid"]: i for i in wiki.items["items"]}
+
+    def lines(guid: int) -> list[dict]:
+        found: list[dict] = []
+
+        def walk(effect: dict | None) -> None:
+            for buff in (effect or {}).get("buffs") or []:
+                found.extend(buff.get("lines") or [])
+                walk(buff.get("functional"))
+
+        walk(items[guid]["effect"])
+        walk(items[guid].get("heroic"))
+        return found
+
+    kinds = {line.get("kind") for line in lines(160063)}
+    assert {"BuffFestivalDuration", "Attribute.Prestige"} <= kinds
+    request = next(line for line in lines(160534) if line.get("kind") == "BuffResidenceAdditionalNeedDemand")
+    assert request["productLoca"]["english"] == "Roast Beef"
+    consumption = next(line for line in lines(160084) if line.get("kind") == "BuffConsumptionModifier")
+    ctx = AppContext()
+    ctx.set_language("english")
+    assert "Bread" in line_html(ctx, consumption) and "-20%" in line_html(ctx, consumption)
+    assert any(line.get("kind") == "BuffFactoryInput" for line in lines(160057))
+
+
+def test_epona_single_buildings() -> None:
+    from PySide6.QtWidgets import QApplication
+
+    QApplication.instance() or QApplication([])
+    from paxplanner.context import AppContext
+    from paxplanner.ui.widgets import Icons
+    from paxplanner.ui.wiki_religion import ReligionView
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    religion = ReligionView(ctx, Icons(ctx.data))
+    epona = ctx.data.effects[ctx.data.patrons[80861]["localEffects"][0]["effect"]]
+    chains, rest = religion.chains({g for g in epona["targets"] if g in ctx.data.factories})
+    assert chains == [] and rest, "single buildings are no production chains"
+
+
+def test_hall_of_fame_page() -> None:
+    """Fame from solved achievements, spent on owned rewards; a tier opens after its tier cost was spent."""
+    from PySide6.QtWidgets import QApplication
+
+    QApplication.instance() or QApplication([])
+    from paxplanner.context import AppContext
+    from paxplanner.ui.widgets import Icons
+    from paxplanner.ui.wiki_hall_of_fame import HallOfFameView
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    data = WikiData(ctx.data.directory)
+    gold = next(a["guid"] for a in data.achievements["achievements"] if a.get("difficulty") == "Gold")
+    ctx.settings["wiki_achievements_solved"] = [gold]
+    ctx.settings["hall_of_fame_owned"] = []
+    view = HallOfFameView(ctx, Icons(ctx.data), data)
+    assert view.earned() == 50 and view.spent() == 0
+    assert view.regions[0] == "Roman" and not view.unlocked(1)
+    view._toggle(90950)  # Shipboard Scorpiones, 20
+    view._toggle(69427)  # Statue Fountain, 15
+    view._toggle(69429)  # Cobbled Mosaic, 15
+    assert view.spent() == 50 and view.unlocked(1)
+
+
+def test_island_atlas(wiki: WikiData) -> None:
+    """Island atlas and map templates: every island has its values, the template averages match the atlas sheets."""
+    from PySide6.QtWidgets import QApplication
+
+    QApplication.instance() or QApplication([])
+    from paxplanner.context import AppContext
+    from paxplanner.ui.widgets import Icons
+    from paxplanner.ui.wiki_atlas import AtlasView, MapTemplatesPage, size_averages, terciles, total_tiles
+
+    data = wiki.island_atlas
+    islands = data["islands"]
+    regions = {i["region"] for i in islands}
+    assert regions == {"Roman", "Celtic", "Egyptian"}
+    assert all(i["manual"] for i in islands if i["region"] != "Egyptian"), "every Latium / Albion island has atlas values"
+    small = next(i for i in islands if i["file"] == "roman_island_small_01")
+    assert small["auto"]["coasts"] == 1 and small["manual"]["coasts"] == 1
+    assert sum(small["auto"]["slots"]["mountain"].values()) == 3
+    colours = terciles(islands, total_tiles)
+    assert len({colours[i["file"]] for i in islands if i["region"] == "Roman" and i["size"] == "Large"}) == 3
+    # the atlas sheets: Corners Large (Latium, base game) and Archipelago Large (Albion)
+    averages = size_averages(islands, with_dlc01=False)
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    page = MapTemplatesPage(ctx, Icons(ctx.data), data)
+    corners = next(t for t in data["templates"] if t["region"] == "Roman" and "Corners" in t["name"] and t["islandSize"] == "Large")
+    assert round(page.average_tiles("Roman", page.counts(corners), False)) == 417508
+    archipelago = next(t for t in data["templates"] if t["region"] == "Celtic" and "Default" in t["name"] and t["islandSize"] == "Large")
+    assert round(page.average_tiles("Celtic", page.counts(archipelago), False)) == 244463
+    assert averages[("Roman", "XL")] > averages[("Roman", "Large")]
+    egypt = next(t for t in data["templates"] if t["region"] == "Egyptian")
+    assert sum(page.counts(egypt).values()) == 18, "the 18 fertile Aegyptus islands"
+    assert page.egypt_tiles("Small") < page.egypt_tiles("Large"), "smaller island sizes use the smaller versions"
+    AtlasView(ctx, Icons(ctx.data), data)
+
+
+def test_coverage_radius_and_break_even() -> None:
+    """Production buildings reach a circle around their centre; the table says how many residences pay for the footprint."""
+    from PySide6.QtWidgets import QApplication
+
+    QApplication.instance() or QApplication([])
+    from paxplanner.context import AppContext
+    from paxplanner.model.coverage import coverage
+    from paxplanner.ui.hub_tab import region_combo
+    from paxplanner.ui.public_view import PublicBuildingsView
+    from paxplanner.ui.widgets import Icons
+
+    small, large = coverage(0, 3, 3, 7, 4, 4, 10.0), coverage(0, 3, 3, 7, 4, 4, 28.0)
+    assert 0 < small.houses < large.houses and large.radius == 28.0
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    icons = Icons(ctx.data)
+    view = PublicBuildingsView(ctx, icons, lambda: region_combo(ctx, icons))
+    rows = {row.name: row for row in view._rows}
+    assert view.tier.currentData() is not None
+    circles = [row for row in rows.values() if row.circle]
+    assert circles and all(row.bonus == 0 for row in circles), "nothing enlarges a production building's circle"
+    assert any(not row.circle and row.residents > 0 and "Shrine" in row.name for row in rows.values()), "shrines are listed"
+    column = 8
+    for index, row in enumerate(view._rows):
+        item = view.table.item(index, column)
+        assert item is not None
+        if row.residents > 0:
+            instead = row.width * row.height / 9 * view._residents_per_house(view.tier.currentData())
+            needed = int(item.text())
+            assert (needed - 1) * row.residents <= instead < needed * row.residents
+        else:
+            assert item.text() == "–"
+
+
+def test_coverage_centre_rule_and_rotation() -> None:
+    """A radius counts residences whose centre lies in the circle; the better rotation of a building is reported."""
+    from paxplanner.model.coverage import best_coverage, coverage
+
+    result = coverage(0, 3, 3, 7, 4, 4, 6.0)
+    cx, cy = 1 + 4 / 2, 1 + 4 / 2
+    for x, y, w, h, supplied in result.house_rects:
+        assert supplied == ((x + w / 2 - cx) ** 2 + (y + h / 2 - cy) ** 2 <= 36.0)
+    # the grid is not square: 4 x 20 and 20 x 4 can differ, the best one is taken
+    one, other = coverage(12, 3, 3, 7, 4, 20), coverage(12, 3, 3, 7, 20, 4)
+    assert one.houses != other.houses
+    best = best_coverage(12, 3, 3, 7, 4, 20)
+    assert best.houses == max(one.houses, other.houses) == best_coverage(12, 3, 3, 7, 20, 4).houses
+    assert best.building[2:] == ((4, 20) if one.houses > other.houses else (20, 4))
+
+
+def test_coast_rating_is_the_plain_number_of_tiles() -> None:
+    from paxplanner.ui.wiki_atlas import coast_score
+
+    auto = {"coastLine": 50}
+    assert coast_score({"auto": auto, "manual": {"coastTiles": 100, "deadTiles": True, "diagonal": True}}) == 100
+    assert coast_score({"auto": auto}) == 50
+
+
+def test_festivals_and_rivals_data() -> None:
+    from paxplanner.context import AppContext
+    from paxplanner.model.wiki import WikiData
+
+    ctx = AppContext()
+    wiki = WikiData(ctx.data.directory)
+    festivals = wiki.festivals["festivals"]
+    assert festivals and all(f["loca"] and f["seconds"] > 0 for f in festivals)
+    kinds = {f["trigger"]["kind"] for f in festivals}
+    assert {"attribute", "deity", "war", "monument"} <= kinds and "other" not in kinds
+    assert all(f["options"] and f["rewards"] for f in festivals)
+    data = wiki.rivals
+    assert len(data["emperors"]) >= 3 and len(data["rivals"]) >= 7
+    for rival in data["rivals"]:
+        assert rival["portrait"] and rival["defeatItem"] and rival["trades"]
+        assert any(r["value"] > 0 for r in rival["reasons"]) and any(r["value"] < 0 for r in rival["reasons"])
+        for direction in rival["romanization"].values():
+            assert ctx.t(f"rival.romanization.{direction}") != f"rival.romanization.{direction}"
+    assert sum(1 for rival in data["rivals"] if rival["alliance"]) >= 7
+    for emperor in data["emperors"]:
+        assert {z["zone"] for z in emperor["zones"]} <= set(data["zones"])
+        # a reputation consequence names what it changes, with its value
+        assert any(line["value"] for zone in emperor["zones"] for line in zone["effects"])
+
+
+def test_public_buildings_slot_and_research_rows() -> None:
+    """A building on a fixed slot only shows its break-even; an effect that comes from research leads there."""
+    from PySide6.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])
+    assert app is not None
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui.hub_tab import region_combo
+    from paxplanner.ui.public_view import PublicBuildingsView
+    from paxplanner.ui.widgets import Icons
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    icons = Icons(ctx.data)
+    view = PublicBuildingsView(ctx, icons, lambda: region_combo(ctx, icons))
+    view.tier.setCurrentIndex(view.tier.count() - 1)
+    rows = {row.name: (i, row) for i, row in enumerate(view._rows)}
+    index, glass = rows["Glass Smelter"]
+    assert glass.slot and view.table.item(index, 2).text() == "–" and view.table.item(index, 8).text() != "–"
+    assert view.tier.minimumWidth() > view.tier.fontMetrics().horizontalAdvance(view.tier.currentText())
+    _, porridge = rows["Porridge Stand"]
+    assert porridge.tech in ctx.data.techs and not porridge.slot
+    emitted: list[int] = []
+    ctx.openResearchTech.connect(emitted.append)
+    index, _ = rows["Porridge Stand"]
+    from PySide6.QtWidgets import QPushButton
+
+    holder = view.table.cellWidget(index, view.STATS_COLUMN)
+    holder.findChild(QPushButton).click()
+    assert emitted == [porridge.tech]
+
+
+def test_production_chains_boost_choice() -> None:
+    """The chains' boost choice: what is changed there stays on a copy, the plan's island keeps its values."""
+    from PySide6.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])
+    assert app is not None
+
+    from paxplanner.context import AppContext
+    from paxplanner.model.project import IslandPlan
+    from paxplanner.ui.hub_tab import ChainView, session_for_region
+    from paxplanner.ui.widgets import Icons
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    island = IslandPlan(name="mine", session=session_for_region(ctx, "Roman"))
+    ctx.plan.islands.append(island)
+    view = ChainView(ctx, Icons(ctx.data))
+    assert view.boosts.findData(f"island:{island.id}") >= 0
+    view.boosts.setCurrentIndex(view.boosts.findData(f"island:{island.id}"))
+    assert view.island() is not island and view.island().name == "mine"
+    factory = next(iter(ctx.data.factories))
+    view.island().factory(factory).manual_productivity = 50.0
+    assert factory not in island.factories
+    view._reset_boosts()
+    assert factory not in view.island().factories
+    view.boosts.setCurrentIndex(view.boosts.findData("none"))
+    assert view.island().name == "hub" and view.engine().plan.techs == []
+
+
+def test_game_text_keeps_tags_and_escapes_ampersands() -> None:
+    from paxplanner.ui.wiki_common import game_text
+
+    assert game_text("<i>Rome</i> & more") == "<i>Rome</i> &amp; more"
+    assert game_text("one   two\n   \nthree &amp; four") == "one two<br>three &amp; four"
+
+
+def test_festival_costs_and_rival_details() -> None:
+    from paxplanner.context import AppContext
+    from paxplanner.model.wiki import WikiData
+
+    ctx = AppContext()
+    wiki = WikiData(ctx.data.directory)
+    festival = next(f for f in wiki.festivals["festivals"] if f["guid"] == 99767)
+    pay, goods, postpone = festival["options"]
+    assert pay["amount"] == 2500 and not pay["perPrice"]
+    assert goods["amount"] == 75 and goods["scaling"] == 5 and goods["perPrice"]
+    factors = wiki.festivals["costFactors"]
+    assert factors["EndGame"] == {"goods": 7, "money": 9} and factors["EarlyGame"]["goods"] == 0
+    assert postpone["amount"] == 0
+    assert festival["effects"][0]["targets"] and festival["effects"][0]["buffs"][0]["lines"]
+    data = wiki.rivals
+    rivals = {r["name"]: r for r in data["rivals"]}
+    tarragon = next(r for r in data["rivals"] if r["guid"] == 31100)
+    assert tarragon["patron"]["loca"]["english"] == "Ceres"
+    assert any(i["loca"]["english"].startswith("Zeno Salvia") for i in tarragon["allianceItems"])
+    assert rivals and sum(1 for reason in tarragon["reasons"] if reason["conditions"]) > len(tarragon["reasons"]) / 2
+    calidus = next(e for e in data["emperors"] if e["guid"] == 31637)
+    julia = next(e for e in data["emperors"] if e["guid"] == 31722)
+    assert calidus["traits"]["Ruthless"] == 5 and julia["traits"]["Ruthless"] == -5
+    assert calidus["exclusiveRequests"] and not set(calidus["exclusiveRequests"]) & set(julia["requests"])
+    for trait in {*calidus["traits"], *julia["traits"]}:
+        assert ctx.t(f"rival.trait.{trait}") != f"rival.trait.{trait}"
+
+
+def test_festival_interval_and_cost_match_the_game() -> None:
+    """The game's tooltips: ~4 h 14 min at Belief 981, ~19 h at Happiness 86; a Cerealia asked for 3 Beer."""
+    from paxplanner.model.wiki import decision_cost, festival_interval, interval_text
+    from paxplanner.ui.wiki_festivals import goods_amount
+
+    belief = festival_interval(250_000, 981)
+    happiness = festival_interval(100_000, 86)
+    assert belief is not None and interval_text(belief) == "4 h 14 min"
+    assert happiness is not None and interval_text(happiness).startswith("19 h")
+    assert interval_text(3000) == "2 d 2 h"
+    assert festival_interval(100_000, -5) is None and festival_interval(100_000, 0) is None
+    assert goods_amount(decision_cost(75, 5, 0), 20) == 3  # Cerealia, early: 3 Beer
+    assert goods_amount(decision_cost(75, 5, 7), 28) == 96  # Stata Mater, end of the game: 96 Amphorae
+    assert decision_cost(2500, 1, 9) == 25_000  # ... or 25k coins
+    assert goods_amount(75, 88) == 1  # at least one
+
+
+def test_festival_targets_link_their_pools() -> None:
+    from PySide6.QtWidgets import QApplication, QLabel
+
+    app = QApplication.instance() or QApplication([])
+    assert app is not None
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui.widgets import Icons
+    from paxplanner.ui.wiki_tab import WikiTab
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    wiki = WikiTab(ctx, Icons(ctx.data))
+    page = wiki.page("festivals")
+    for row in range(page.list.count()):
+        if page.list.item(row).data(256) == 99960:  # Cerealia
+            page.list.setCurrentRow(row)
+    bread = 50235
+    links = [lb for lb in page.findChildren(QLabel) if f"pool:{bread}" in lb.text()]
+    assert links
+    entries = page.pools.entries(bread)
+    assert len(entries) >= 3 and "Asset Pool" not in links[0].text()
+
+
+def test_emperor_titles_and_decisions() -> None:
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QApplication, QLabel, QPushButton, QToolButton
+
+    app = QApplication.instance() or QApplication([])
+    assert app is not None
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui.widgets import Icons
+    from paxplanner.ui.wiki_tab import WikiTab
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    wiki = WikiTab(ctx, Icons(ctx.data))
+    page = wiki.page("rivals")
+    calidus = next(e for e in page.emperors if e["guid"] == 31637)
+    shown = {t["state"] for t in calidus["titles"] if (page.zones.get(t["state"]) or {}).get("loca")}
+    assert shown == {"Rebellion", "ProConsul", "Consul"}
+    for row in range(page.list.count()):
+        if page.list.item(row).data(256) == 31637:
+            page.list.setCurrentRow(row)
+    texts = [lb.text() for lb in page.findChildren(QLabel)]
+    assert any("Exemption from Island Settlement fees" in text for text in texts)
+    assert any("cannot be granted" in text for text in texts)
+    assert any("Island Settlement Costs" in text for text in texts) and not any("Decrease Settling Cost" in text for text in texts)
+    # an arrow opens a trait's decisions, those of a quest with a button to it
+    arrow = next(b for b in page.findChildren(QToolButton) if b.isEnabled())
+    before = len(page.findChildren(QPushButton))
+    arrow.click()
+    assert arrow.arrowType() == Qt.ArrowType.DownArrow and len(page.findChildren(QPushButton)) > before
+    # the region limits
+    rivals = {r["guid"]: r for r in page.rivals}
+    assert rivals[31099]["forbiddenRegions"] == ["Celtic"] and set(rivals[31102]["forbiddenRegions"]) == {"Roman", "Egyptian"}
+    for row in range(page.list.count()):
+        if page.list.item(row).data(256) == 31102:
+            page.list.setCurrentRow(row)
+    assert any("Settles only in" in lb.text() and "Albion" in lb.text() for lb in page.findChildren(QLabel))
+
+
+def test_rival_page_lists_main_quests() -> None:
+    from PySide6.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])
+    assert app is not None
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui.widgets import Icons
+    from paxplanner.ui.wiki_tab import WikiTab
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    wiki = WikiTab(ctx, Icons(ctx.data))
+    page = wiki.page("rivals")
+    for rival in page.rivals:
+        assert page.main_quests(rival["guid"]), rival["name"]
+    # every person can be shown (reasons with their conditions, traits, zones)
+    for row in range(page.list.count()):
+        page.list.setCurrentRow(row)
+    # a click on a festival's reward opens the item
+    festivals = wiki.page("festivals")
+    item = next(i for r in festivals.festivals[0]["rewards"] for i in r["items"])
+    festivals.open_item(item["guid"])
+    assert wiki.page("items").current == item["guid"]
+
+
+def test_aegyptus_tiles_rated_by_hand() -> None:
+    from PySide6.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])
+    assert app is not None
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui.widgets import Icons
+    from paxplanner.ui.wiki_atlas import GOOD, MIDDLE
+    from paxplanner.ui.wiki_tab import WikiTab
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    wiki = WikiTab(ctx, Icons(ctx.data))
+    colours = wiki.page("atlas").stack.widget(0).tile_colours
+    prefix = "egypt_dlc_03_valley_large_"
+    assert colours[prefix + "03"] == MIDDLE and colours[prefix + "09"] == MIDDLE
+    assert colours[prefix + "06"] == GOOD and colours[prefix + "07"] == GOOD
+
+
+def test_atlas_uses_the_reference_colours() -> None:
+    from paxplanner.context import AppContext
+    from paxplanner.model.wiki import WikiData
+    from paxplanner.ui.wiki_atlas import BAD, GOOD, MIDDLE, rated
+
+    ctx = AppContext()
+    islands = WikiData(ctx.data.directory).island_atlas["islands"]
+    by = {(i["region"], i["short"]): i for i in islands}
+    large = by[("Roman", "large_05")]
+    assert rated(large, "total", GOOD) == BAD and rated(large, "coast", GOOD) == MIDDLE and rated(large, "build", GOOD) == BAD
+    swampless = by[("Celtic", "small_02")]
+    assert rated(swampless, "land", BAD) == GOOD and rated(swampless, "swamp", BAD) is None
+    # islands the reference does not rate keep the computed colour
+    assert rated(by[("Egyptian", "large_01")], "total", MIDDLE) == MIDDLE
+
+
+def test_festival_targets_keep_each_building_once() -> None:
+    from paxplanner.context import AppContext
+    from paxplanner.model.wiki import WikiData
+
+    ctx = AppContext()
+    source = WikiData(ctx.data.directory).festivals
+    festivals = {f["guid"]: f for f in source["festivals"]}
+    assert len(festivals[99964]["effects"][0]["targets"]) == 4  # Cernunnalia: three chains and the charcoal burners
+    assert len(festivals[99965]["effects"][0]["targets"]) == 3  # Quinquatria: two chains and the limestone quarry
+    mars = festivals[99916]
+    assert mars["effects"][0]["buffs"][0]["lines"][0]["text"]["english"].startswith("Increases Melee Attack")
+
+
+def test_emperor_rebellion_waves() -> None:
+    from paxplanner.context import AppContext
+    from paxplanner.model.wiki import WikiData
+
+    ctx = AppContext()
+    emperor = next(e for e in WikiData(ctx.data.directory).rivals["emperors"] if e["guid"] == 31637)
+    waves = emperor["rebellion"]["waves"]
+    assert len(waves) == 9 and waves[0]["seconds"] == 1500
+    assert sum(u["amount"] for u in waves[0]["troops"]) == 21 and sum(u["amount"] for u in waves[8]["troops"]) == 45
+    assert all(u["loca"] for wave in waves for u in wave["warships"] + wave["landing"])
+
+
+def test_hall_of_fame_has_aegyptus() -> None:
+    from paxplanner.context import AppContext
+    from paxplanner.model.wiki import WikiData
+
+    ctx = AppContext()
+    data = WikiData(ctx.data.directory).hall_of_fame
+    region = next(r for r in data["layout"]["regions"] if r["id"] == "Egyptian")
+    assert [sum(t["cost"] for t in tier["tiles"]) for tier in region["tiers"]] == [180, 270, 360]
+    assert region["unlocks"][0] == 75
+    for tier in region["tiers"]:
+        cells = [(t["col"] + x, t["row"] + y) for t in tier["tiles"] for x in range(t["w"]) for y in range(t["h"])]
+        assert len(cells) == len(set(cells)) and all(0 <= c < 5 and 0 <= r < 3 for c, r in cells)
+        assert all(str(t["card"]) in data["cards"] for t in tier["tiles"])
+
+
+def test_building_materials_reach_the_in_game_comparison() -> None:
+    from PySide6.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])
+    assert app is not None
+
+    from paxplanner.context import AppContext
+    from paxplanner.model.project import IslandPlan
+    from paxplanner.ui.progress_view import COL_GOOD, COL_PLANNED, ProgressView
+    from paxplanner.ui.widgets import Icons
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    session = next(s["guid"] for s in ctx.data.playable_sessions() if s.get("regionId") == "Roman")
+    concrete = next(p for p in ctx.data.construction_materials if ctx.name(p) == "Concrete")
+    island = IslandPlan("Quarry", session, materials={concrete: 3}, materials_on=True)
+    ctx.plan.islands.append(island)
+    view = ProgressView(ctx, Icons(ctx.data))
+    view.fill(island, ctx.engine().solve()[island.id])
+    rows = {
+        view.tree.topLevelItem(i).text(COL_GOOD): view.tree.topLevelItem(i).text(COL_PLANNED) for i in range(view.tree.topLevelItemCount())
+    }
+    assert rows["Concrete"] == "3" and len(rows) > 1
+
+
+def test_atlas_ratings_of_the_rest_of_latium_and_aegyptus() -> None:
+    from paxplanner.context import AppContext
+    from paxplanner.model.wiki import WikiData
+    from paxplanner.ui.wiki_atlas import BAD, EGYPT_RATED, GOOD, MIDDLE, rated
+
+    ctx = AppContext()
+    by = {(i["region"], i["short"]): i for i in WikiData(ctx.data.directory).island_atlas["islands"]}
+    assert rated(by[("Roman", "extralarge_01")], "total", GOOD) == BAD
+    assert rated(by[("Roman", "extralarge_04")], "build", GOOD) == MIDDLE
+    assert rated(by[("Roman", "dlc01_continental_01")], "coast", BAD) == GOOD
+    assert EGYPT_RATED["riverbank"]["egypt_dlc_03_valley_large_04"] == MIDDLE
+    assert EGYPT_RATED["coast"]["egypt_dlc_03_valley_medium_04"] == BAD
+
+
+def test_public_view_splendour_and_paved_roads() -> None:
+    from PySide6.QtWidgets import QApplication, QComboBox
+
+    app = QApplication.instance() or QApplication([])
+    assert app is not None
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui.hub_tab import region_combo
+    from paxplanner.ui.public_view import PAVED_RANGE, PublicBuildingsView
+    from paxplanner.ui.widgets import Icons
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    icons = Icons(ctx.data)
+    view = PublicBuildingsView(ctx, icons, lambda: region_combo(ctx, icons))
+    assert isinstance(view.roads, QComboBox)
+    region = "Roman"
+    view.region.setCurrentIndex(view.region.findData(region))
+    level = view.tier.itemData(view.tier.count() - 1)
+    residence = ctx.data.residence_by_level[level]
+    amphitheatre = 3621
+    rows = {r.guid: r for r in view._rows_for(region, level, residence, 3, 3)}
+    base = rows[amphitheatre]
+    view.splendour[amphitheatre].setValue(10)
+    rows = {r.guid: r for r in view._rows_for(region, level, residence, 3, 3)}
+    assert rows[amphitheatre].residents > base.residents  # rank X: +4 for everything in range, +1 for the supplied
+    view.splendour[amphitheatre].setValue(0)
+    view.roads.setCurrentIndex(1)
+    rows = {r.guid: r for r in view._rows_for(region, level, residence, 3, 3)}
+    assert rows[amphitheatre].distance == pytest.approx(base.distance * PAVED_RANGE)
+    view.roads.setCurrentIndex(0)
+
+
+def test_public_view_controls_layout() -> None:
+    from PySide6.QtCore import QPoint, Qt
+    from PySide6.QtWidgets import QApplication, QWidget
+
+    app = QApplication.instance() or QApplication([])
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui import theme
+    from paxplanner.ui.hub_tab import region_combo
+    from paxplanner.ui.public_view import PublicBuildingsView
+    from paxplanner.ui.widgets import Icons
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    icons = Icons(ctx.data)
+    view = PublicBuildingsView(ctx, icons, lambda: region_combo(ctx, icons))
+    view.setStyleSheet(theme.stylesheet())
+    view.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
+    view.resize(1900, 900)
+    view.show()
+    view.region.setCurrentIndex(view.region.findData("Roman"))
+    app.processEvents()
+
+    def middle(widget: QWidget) -> int:
+        return widget.mapTo(view, QPoint(0, 0)).y() + widget.height() // 2
+
+    # the discoveries' checkbox sits at the height of the dropdowns
+    assert abs(middle(view.use_techs) - middle(view.roads)) <= 1
+    # all splendour boxes share a line of their own, below the other controls
+    shown = [spin for guid, spin in view.splendour.items() if view.splendour_groups[guid].isVisible()]
+    assert len(shown) == 2
+    assert len({middle(spin) for spin in shown}) == 1
+    assert middle(shown[0]) > middle(view.roads) + view.roads.height()
+    view.close()
+
+
+def test_quest_decisions_scale_unless_fixed() -> None:
+    from PySide6.QtWidgets import QApplication
+
+    app = QApplication.instance() or QApplication([])
+    assert app is not None
+
+    from paxplanner.context import AppContext
+    from paxplanner.model.gamedata import MONEY
+    from paxplanner.ui.quest_view import QuestExplorer
+    from paxplanner.ui.widgets import Icons
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    view = QuestExplorer(ctx, Icons(ctx.data))
+    view._load()
+    assert view.data is not None and view.data.cost_factors["EndGame"]["money"] == 9
+    scaled = {"costScaling": 1.0, "costs": [{"asset": MONEY, "amount": 2500}]}
+    assert view._cost_text(scaled, scaled["costs"][0]).endswith("25,000")
+    fixed = {"costs": [{"asset": MONEY, "amount": 2500}]}
+    assert view._cost_phases(fixed, fixed["costs"][0]) == {}
+    variable = {"costScaling": 1.0, "costs": [{"asset": MONEY, "amount": "$Amount"}]}
+    assert view._cost_phases(variable, variable["costs"][0]) == {}
+
+
+def test_wiki_tab_order() -> None:
+    from paxplanner.ui.wiki_tab import WikiTab
+
+    assert WikiTab.PAGES == (
+        "items",
+        "atlas",
+        "fertility",
+        "religion",
+        "cityStatus",
+        "festivals",
+        "rivals",
+        "seasons",
+        "quests",
+        "achievements",
+        "hallOfFame",
+    )
+
+
+def test_seasons_tables_fit_their_columns_with_the_theme_and_show_the_wanted_texts() -> None:
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QApplication, QLabel
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui import theme
+    from paxplanner.ui.widgets import AutoRowsTable, Icons
+    from paxplanner.ui.wiki_tab import WikiTab
+
+    app = QApplication.instance() or QApplication([])
+    ctx = AppContext()
+    wiki = WikiTab(ctx, Icons(ctx.data))
+    page = wiki.page("seasons")
+    theme.load_fonts()
+    # the theme's fonts widen the columns only after the tables were built
+    page.setStyleSheet(theme.stylesheet())
+    page.setFont(theme.body_font(11))
+    page.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
+    page.resize(1400, 900)
+    page.show()
+    app.processEvents()
+    tables = page.findChildren(AutoRowsTable)
+    for index in (0, 1):
+        page.strip.set_current(index)
+        app.processEvents()
+        for table in tables:
+            assert table.width() == table.horizontalHeader().length() + 2 * table.frameWidth(), table.horizontalHeaderItem(0).text()
+
+    cells = {table.horizontalHeaderItem(0).text(): table for table in tables}
+    soil = cells["Level"]
+    assert [soil.item(row, 1).text().split(",")[0] for row in range(soil.rowCount())] == [
+        "After the first eruption",
+        "After the second eruption",
+        "After the third eruption",
+        "After the fourth eruption",
+        "After the fifth eruption",
+    ]
+    assert "," not in soil.item(2, 1).text() and "," in soil.item(3, 1).text()  # the research opens levels 4 and 5
+    setup = cells["Setting"]
+    values = {setup.item(row, 1).text(): setup.item(row, 2).text() for row in range(setup.rowCount())}
+    assert values["Regular"] == "Obsidian drops -50%"
+    assert values["Easy"] == "Incident amount -50%"
+    assert values["Hard"] == "Interval between tremors -75%, Intensity +125%"
+
+    texts = [label.text() for label in page.findChildren(QLabel)]
+    # a phase's or season's name isn't repeated above its effects
+    assert not any(">Shemu (Harvest Season)</b>" in text or ">Akhet (Flood Season)</b>" in text for text in texts)
+    for name in ("Obsidian Gathering", "Obsidian Mining", "Fertile Soil"):
+        assert any(name in text and "Multiplied by the Volcanic Soil level, up to ×5" in text for text in texts), name
+    assert not any("Ashfall" in text and "Multiplied" in text for text in texts)
+    page.close()
+    wiki.deleteLater()
+
+
+def test_seasons_page_shows_timers_and_first_time_differences() -> None:
+    from PySide6.QtWidgets import QApplication, QLabel, QPushButton
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui.widgets import AutoRowsTable, Icons
+    from paxplanner.ui.wiki_tab import WikiTab
+
+    _app = QApplication.instance() or QApplication([])
+    ctx = AppContext()
+    wiki = WikiTab(ctx, Icons(ctx.data))
+    page = wiki.page("seasons")
+    volcano, nile = ctx.data.volcanoes[0], ctx.data.seasons[0]
+    dormant = volcano["phases"][0]
+    assert dormant["duration"] == 455 and dormant["firstDuration"] == [90, 135] and dormant["maxAdded"] == 100
+    assert volcano["firstRun"]["declinedMinutes"] == 30 and volcano["firstRun"]["eruptionTimerMinutes"] == 10
+    assert volcano["phases"][1]["abort"]["phase"] == dormant["guid"]
+    assert len(volcano["phases"][2]["unsellable"]) == 25
+    assert nile["startDuration"] == 120 and [s["duration"] for s in nile["seasons"]] == [180, 120]
+    texts = "\n".join(label.text() for label in page.findChildren(QLabel))
+    assert "1:30 h" in texts and "2:15 h" in texts  # the first dormant phase
+    assert "2:00 h" in texts and "×1.3" in texts  # the short first harvest, a farm's year
+    assert "Missing" not in texts
+    # effects name their target pools; hovering one lists its members
+    assert "pool:" in texts
+    pool = next(int(g) for g, entry in page.pools.assets.items() if entry.get("members"))
+    assert page.pools.entries(pool)
+    # the tables are as wide as their contents
+    for table in page.findChildren(AutoRowsTable):
+        assert table.width() == table.horizontalHeader().length() + 2 * table.frameWidth()
+    # a storyline's button opens it
+    opened: list[int] = []
+    page.open_quest = opened.append
+    page.rebuild()
+    buttons = [b for b in page.findChildren(QPushButton) if b.text() and b not in page.strip.buttons]
+    assert len(buttons) >= 16  # decision pools, first eruption, the Nile's story
+    buttons[0].click()
+    assert opened
+    page.strip.set_current(1)
+    assert page.stack.currentIndex() == 1
+    wiki.deleteLater()
+
+
+def test_bloom_counts_the_carried_over_time_in_the_calculator() -> None:
+    from paxplanner.model.engine import Engine
+    from paxplanner.model.gamedata import GameData
+    from paxplanner.model.project import Plan
+
+    data = GameData()
+    config = data.volcanoes[0]
+    phases = config["phases"]
+    bloom = next(p for p in phases if p.get("addsOvertime"))
+    # 60 + 22.5 of its own + (5 + 1 + 5) from Awakening, Eruption and Volcanic Winter
+    assert Engine.default_phase_minutes(bloom, phases) == 93.5
+    engine = Engine(data, Plan())
+    assert engine.volcano_cycle_minutes(config) == 687.5
+    assert engine.volcano_phase_weights(config)[bloom["guid"]] == 93.5 / 687.5

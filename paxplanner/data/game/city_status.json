@@ -1,0 +1,4834 @@
+{
+ "Roman": [
+  {
+   "guid": 1929,
+   "loca": {
+    "english": "Outpost",
+    "german": "Außenposten",
+    "spanish": "Base",
+    "french": "Avant-poste",
+    "italian": "Avamposto",
+    "japanese": "​拠点",
+    "korean": "​전초 ​기지",
+    "polish": "Faktoria",
+    "brazilian": "Posto Avançado",
+    "russian": "Форпост",
+    "simplified_chinese": "​哨​站",
+    "traditional_chinese": "​據點"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_01.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 0.0
+    }
+   ],
+   "attributes": {
+    "Roman": {},
+    "Mixed": {},
+    "Regional": {}
+   }
+  },
+  {
+   "guid": 3559,
+   "loca": {
+    "english": "Small Vicus",
+    "german": "Kleiner Vicus",
+    "spanish": "Vico pequeño",
+    "french": "Petit vicus",
+    "italian": "Vicus piccolo",
+    "japanese": "​小さな​村",
+    "korean": "​소형 ​비쿠스",
+    "polish": "Niewielka wieś",
+    "brazilian": "Vicus pequeno",
+    "russian": "Маленький викус",
+    "simplified_chinese": "​小型​村落",
+    "traditional_chinese": "​小型​村落"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_02.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 200.0
+    }
+   ],
+   "attributes": {
+    "Roman": {},
+    "Mixed": {},
+    "Regional": {}
+   }
+  },
+  {
+   "guid": 3563,
+   "loca": {
+    "english": "Large Vicus",
+    "german": "Großer Vicus",
+    "spanish": "Vico grande",
+    "french": "Grand vicus",
+    "italian": "Vicus grande",
+    "japanese": "​大きな​村",
+    "korean": "​대형 ​비쿠스",
+    "polish": "Duża wieś",
+    "brazilian": "Vicus grande",
+    "russian": "Большой викус",
+    "simplified_chinese": "​大型​村落",
+    "traditional_chinese": "​大型​村落"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_03.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "FireSafety": -0.5,
+     "Belief": 1.0
+    },
+    "Mixed": {
+     "FireSafety": -0.5,
+     "Belief": 1.0
+    },
+    "Regional": {
+     "FireSafety": -0.5,
+     "Belief": 1.0
+    }
+   }
+  },
+  {
+   "guid": 3564,
+   "loca": {
+    "english": "Minor Town",
+    "german": "Kleine Gemeinde",
+    "spanish": "Pueblo pequeño",
+    "french": "Ville mineure",
+    "italian": "Cittadina minore",
+    "japanese": "​小さな​町",
+    "korean": "​소형 ​마을",
+    "polish": "Małe miasteczko",
+    "brazilian": "Povoado secundário",
+    "russian": "Маленький городок",
+    "simplified_chinese": "​小型​城镇",
+    "traditional_chinese": "​小型​城鎮"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_04.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 1000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -1.0,
+     "FireSafety": -1.0,
+     "Belief": 2.0,
+     "Knowledge": 1.0
+    },
+    "Mixed": {
+     "Happiness": -1.0,
+     "FireSafety": -1.0,
+     "Belief": 2.0,
+     "Knowledge": 1.0
+    },
+    "Regional": {
+     "Happiness": -1.0,
+     "FireSafety": -1.0,
+     "Belief": 2.0,
+     "Knowledge": 1.0
+    }
+   }
+  },
+  {
+   "guid": 3573,
+   "loca": {
+    "english": "Growing Town",
+    "german": "Wachsende Gemeinde",
+    "spanish": "Pueblo mediano",
+    "french": "Ville en expansion",
+    "italian": "Cittadina in crescita",
+    "japanese": "​発展​途上​の​町",
+    "korean": "​중형 ​마을",
+    "polish": "Rosnące miasteczko",
+    "brazilian": "Povoado próspero",
+    "russian": "Растущий городок",
+    "simplified_chinese": "​发展​中​城镇",
+    "traditional_chinese": "​發展​中​城鎮"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_05.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 1500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -3.0,
+     "Health": -1.0,
+     "FireSafety": -2.0,
+     "Belief": 3.0,
+     "Knowledge": 2.0,
+     "Prestige": 1.0
+    },
+    "Mixed": {
+     "Happiness": -3.0,
+     "Health": -1.0,
+     "FireSafety": -2.0,
+     "Belief": 3.0,
+     "Knowledge": 2.0,
+     "Prestige": 1.0
+    },
+    "Regional": {
+     "Happiness": -3.0,
+     "Health": -1.0,
+     "FireSafety": -2.0,
+     "Belief": 3.0,
+     "Knowledge": 2.0,
+     "Prestige": 1.0
+    }
+   }
+  },
+  {
+   "guid": 3579,
+   "loca": {
+    "english": "Large Town",
+    "german": "Große Gemeinde",
+    "spanish": "Pueblo grande",
+    "french": "Grande ville",
+    "italian": "Cittadina grande",
+    "japanese": "​大きな​町",
+    "korean": "​대형 ​마을",
+    "polish": "Duże miasteczko",
+    "brazilian": "Povoado grande",
+    "russian": "Большой городок",
+    "simplified_chinese": "​大型​城镇",
+    "traditional_chinese": "​大型​城鎮"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_06.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 3000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -5.0,
+     "Health": -3.0,
+     "FireSafety": -3.0,
+     "Belief": 4.0,
+     "Knowledge": 3.0,
+     "Prestige": 2.0
+    },
+    "Mixed": {
+     "Happiness": -5.0,
+     "Health": -3.0,
+     "FireSafety": -3.0,
+     "Belief": 4.0,
+     "Knowledge": 3.0,
+     "Prestige": 2.0
+    },
+    "Regional": {
+     "Happiness": -5.0,
+     "Health": -3.0,
+     "FireSafety": -3.0,
+     "Belief": 4.0,
+     "Knowledge": 3.0,
+     "Prestige": 2.0
+    }
+   }
+  },
+  {
+   "guid": 3581,
+   "loca": {
+    "english": "Minor City",
+    "german": "Kleine Stadt",
+    "spanish": "Ciudad pequeña",
+    "french": "Cité mineure",
+    "italian": "Città minore",
+    "japanese": "​小さな​都市",
+    "korean": "​소형 ​도시",
+    "polish": "Małe miasto",
+    "brazilian": "Cidade secundária",
+    "russian": "Маленький город",
+    "simplified_chinese": "​小型​城市",
+    "traditional_chinese": "​小型​城市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_07.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 5000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -7.0,
+     "Health": -5.0,
+     "FireSafety": -4.0,
+     "Belief": 5.0,
+     "Knowledge": 4.0,
+     "Prestige": 3.0
+    },
+    "Mixed": {
+     "Happiness": -7.0,
+     "Health": -5.0,
+     "FireSafety": -4.0,
+     "Belief": 5.0,
+     "Knowledge": 4.0,
+     "Prestige": 3.0
+    },
+    "Regional": {
+     "Happiness": -7.0,
+     "Health": -5.0,
+     "FireSafety": -4.0,
+     "Belief": 5.0,
+     "Knowledge": 4.0,
+     "Prestige": 3.0
+    }
+   }
+  },
+  {
+   "guid": 3591,
+   "loca": {
+    "english": "Growing City",
+    "german": "Wachsende Stadt",
+    "spanish": "Ciudad mediana",
+    "french": "Cité en expansion",
+    "italian": "Città in crescita",
+    "japanese": "​発展​途上​の​都市",
+    "korean": "​중형 ​도시",
+    "polish": "Rosnące miasto",
+    "brazilian": "Cidade próspera",
+    "russian": "Растущий город",
+    "simplified_chinese": "​发展​中​城市",
+    "traditional_chinese": "​發展​中​城市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_08.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 7500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -9.0,
+     "Health": -7.0,
+     "FireSafety": -5.0,
+     "Belief": 6.0,
+     "Knowledge": 5.0,
+     "Prestige": 4.0
+    },
+    "Mixed": {
+     "Happiness": -9.0,
+     "Health": -7.0,
+     "FireSafety": -5.0,
+     "Belief": 6.0,
+     "Knowledge": 5.0,
+     "Prestige": 4.0
+    },
+    "Regional": {
+     "Happiness": -9.0,
+     "Health": -7.0,
+     "FireSafety": -5.0,
+     "Belief": 6.0,
+     "Knowledge": 5.0,
+     "Prestige": 4.0
+    }
+   }
+  },
+  {
+   "guid": 3595,
+   "loca": {
+    "english": "Major City",
+    "german": "Riesige Stadt",
+    "spanish": "Ciudad enorme",
+    "french": "Cité majeure",
+    "italian": "Città principale",
+    "japanese": "​主要​な​都市",
+    "korean": "​거대 ​도시",
+    "polish": "Główne miasto",
+    "brazilian": "Cidade importante",
+    "russian": "Крупный город",
+    "simplified_chinese": "​主要​城市",
+    "traditional_chinese": "​主要​城市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_09.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 10000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -10.5,
+     "Health": -9.0,
+     "FireSafety": -6.0,
+     "Belief": 7.0,
+     "Knowledge": 6.0,
+     "Prestige": 5.0
+    },
+    "Mixed": {
+     "Happiness": -10.5,
+     "Health": -9.0,
+     "FireSafety": -6.0,
+     "Belief": 7.0,
+     "Knowledge": 6.0,
+     "Prestige": 5.0
+    },
+    "Regional": {
+     "Happiness": -10.5,
+     "Health": -9.0,
+     "FireSafety": -6.0,
+     "Belief": 7.0,
+     "Knowledge": 6.0,
+     "Prestige": 5.0
+    }
+   }
+  },
+  {
+   "guid": 3599,
+   "loca": {
+    "english": "Minor Colonia",
+    "german": "Kleine Colonia",
+    "spanish": "Colonia pequeña",
+    "french": "Colonia mineure",
+    "italian": "Colonia minore",
+    "japanese": "​小さな​コロニア",
+    "korean": "​소형 ​콜로니아",
+    "polish": "Mała kolonia",
+    "brazilian": "Colônia secundária",
+    "russian": "Маленькая колония",
+    "simplified_chinese": "​小型​殖民地",
+    "traditional_chinese": "​小型​殖民地"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_10.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 15000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -12.0,
+     "Health": -10.0,
+     "FireSafety": -6.4,
+     "Belief": 8.0,
+     "Knowledge": 7.0,
+     "Prestige": 6.0
+    },
+    "Mixed": {
+     "Happiness": -12.0,
+     "Health": -10.0,
+     "FireSafety": -6.4,
+     "Belief": 8.0,
+     "Knowledge": 7.0,
+     "Prestige": 6.0
+    },
+    "Regional": {
+     "Happiness": -12.0,
+     "Health": -10.0,
+     "FireSafety": -6.4,
+     "Belief": 8.0,
+     "Knowledge": 7.0,
+     "Prestige": 6.0
+    }
+   }
+  },
+  {
+   "guid": 3606,
+   "loca": {
+    "english": "Growing Colonia",
+    "german": "Wachsende Colonia",
+    "spanish": "Colonia mediana",
+    "french": "Colonia en expansion",
+    "italian": "Colonia in crescita",
+    "japanese": "​発展​途上​の​コロニア",
+    "korean": "​중형 ​콜로니아",
+    "polish": "Rosnąca kolonia",
+    "brazilian": "Colônia próspera",
+    "russian": "Растущая колония",
+    "simplified_chinese": "​发展​中​殖民地",
+    "traditional_chinese": "​發展​中​殖民地"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_11.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 20000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -13.0,
+     "Health": -10.4,
+     "FireSafety": -6.6,
+     "Belief": 9.0,
+     "Knowledge": 8.0,
+     "Prestige": 7.0
+    },
+    "Mixed": {
+     "Happiness": -13.0,
+     "Health": -10.4,
+     "FireSafety": -6.6,
+     "Belief": 9.0,
+     "Knowledge": 8.0,
+     "Prestige": 7.0
+    },
+    "Regional": {
+     "Happiness": -13.0,
+     "Health": -10.4,
+     "FireSafety": -6.6,
+     "Belief": 9.0,
+     "Knowledge": 8.0,
+     "Prestige": 7.0
+    }
+   }
+  },
+  {
+   "guid": 3610,
+   "loca": {
+    "english": "Major Colonia",
+    "german": "Riesige Colonia",
+    "spanish": "Colonia enorme",
+    "french": "Colonia majeure",
+    "italian": "Colonia principale",
+    "japanese": "​主要​な​コロニア",
+    "korean": "​거대 ​콜로니아",
+    "polish": "Główna kolonia",
+    "brazilian": "Colônia importante",
+    "russian": "Крупная колония",
+    "simplified_chinese": "​主要​殖民地",
+    "traditional_chinese": "​主要​殖民地"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_12.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 25000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -14.0,
+     "Health": -10.6,
+     "FireSafety": -6.8,
+     "Belief": 10.0,
+     "Knowledge": 9.0,
+     "Prestige": 8.0
+    },
+    "Mixed": {
+     "Happiness": -14.0,
+     "Health": -10.6,
+     "FireSafety": -6.8,
+     "Belief": 10.0,
+     "Knowledge": 9.0,
+     "Prestige": 8.0
+    },
+    "Regional": {
+     "Happiness": -14.0,
+     "Health": -10.6,
+     "FireSafety": -6.8,
+     "Belief": 10.0,
+     "Knowledge": 9.0,
+     "Prestige": 8.0
+    }
+   }
+  },
+  {
+   "guid": 3611,
+   "loca": {
+    "english": "Vast Colonia",
+    "german": "Gewaltige Colonia",
+    "spanish": "Colonia inmensa",
+    "french": "Vaste colonia",
+    "italian": "Colonia enorme",
+    "japanese": "​巨大​な​コロニア",
+    "korean": "​방대한 ​콜로니아",
+    "polish": "Rozległa kolonia",
+    "brazilian": "Colônia vasta",
+    "russian": "Огромная колония",
+    "simplified_chinese": "​巨型​殖民地",
+    "traditional_chinese": "​巨型​殖民地"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_13.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 30000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -14.2,
+     "Health": -10.8,
+     "FireSafety": -7.0,
+     "Belief": 11.0,
+     "Knowledge": 10.0,
+     "Prestige": 9.0
+    },
+    "Mixed": {
+     "Happiness": -14.2,
+     "Health": -10.8,
+     "FireSafety": -7.0,
+     "Belief": 11.0,
+     "Knowledge": 10.0,
+     "Prestige": 9.0
+    },
+    "Regional": {
+     "Happiness": -14.2,
+     "Health": -10.8,
+     "FireSafety": -7.0,
+     "Belief": 11.0,
+     "Knowledge": 10.0,
+     "Prestige": 9.0
+    }
+   }
+  },
+  {
+   "guid": 3612,
+   "loca": {
+    "english": "Minor Imperial City",
+    "german": "Kleine Reichsstadt",
+    "spanish": "Ciudad imperial pequeña",
+    "french": "Cité impériale mineure",
+    "italian": "Città imperiale minore",
+    "japanese": "​小さな​帝国​都市",
+    "korean": "​소형 ​제국 ​도시",
+    "polish": "Małe miasto cesarskie",
+    "brazilian": "Cidade Imperial secundária",
+    "russian": "Маленький имперский город",
+    "simplified_chinese": "​小型​帝国​城市",
+    "traditional_chinese": "​小型​皇​城"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_14.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 35000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -14.4,
+     "Health": -11.0,
+     "FireSafety": -7.2,
+     "Belief": 12.0,
+     "Knowledge": 11.0,
+     "Prestige": 10.0
+    },
+    "Mixed": {
+     "Happiness": -14.4,
+     "Health": -11.0,
+     "FireSafety": -7.2,
+     "Belief": 12.0,
+     "Knowledge": 11.0,
+     "Prestige": 10.0
+    },
+    "Regional": {
+     "Happiness": -14.4,
+     "Health": -11.0,
+     "FireSafety": -7.2,
+     "Belief": 12.0,
+     "Knowledge": 11.0,
+     "Prestige": 10.0
+    }
+   }
+  },
+  {
+   "guid": 3613,
+   "loca": {
+    "english": "Growing Imperial City",
+    "german": "Wachsende Reichsstadt",
+    "spanish": "Ciudad imperial mediana",
+    "french": "Cité impériale en expansion",
+    "italian": "Città imperiale in crescita",
+    "japanese": "​発展​途上​の​帝国​都市",
+    "korean": "​중형 ​제국 ​도시",
+    "polish": "Rosnące miasto cesarskie",
+    "brazilian": "Cidade Imperial próspera",
+    "russian": "Растущий имперский город",
+    "simplified_chinese": "​发展​中​帝国​城市",
+    "traditional_chinese": "​發展​中​皇​城"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_15.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 40000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -14.6,
+     "Health": -11.2,
+     "FireSafety": -7.3,
+     "Belief": 13.0,
+     "Knowledge": 12.0,
+     "Prestige": 11.0
+    },
+    "Mixed": {
+     "Happiness": -14.6,
+     "Health": -11.2,
+     "FireSafety": -7.3,
+     "Belief": 13.0,
+     "Knowledge": 12.0,
+     "Prestige": 11.0
+    },
+    "Regional": {
+     "Happiness": -14.6,
+     "Health": -11.2,
+     "FireSafety": -7.3,
+     "Belief": 13.0,
+     "Knowledge": 12.0,
+     "Prestige": 11.0
+    }
+   }
+  },
+  {
+   "guid": 5700,
+   "loca": {
+    "english": "Major Imperial City",
+    "german": "Riesige Reichsstadt",
+    "spanish": "Ciudad imperial enorme",
+    "french": "Cité impériale majeure",
+    "italian": "Città imperiale principale",
+    "japanese": "​主要​な​帝国​都市",
+    "korean": "​대형 ​제국 ​도시",
+    "polish": "Główne miasto cesarskie",
+    "brazilian": "Cidade Imperial importante",
+    "russian": "Крупный имперский город",
+    "simplified_chinese": "​主要​帝国​城市",
+    "traditional_chinese": "​主要​皇​城"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_16.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 45000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -14.8,
+     "Health": -11.4,
+     "FireSafety": -7.4,
+     "Belief": 14.0,
+     "Knowledge": 13.0,
+     "Prestige": 12.0
+    },
+    "Mixed": {
+     "Happiness": -14.8,
+     "Health": -11.4,
+     "FireSafety": -7.4,
+     "Belief": 14.0,
+     "Knowledge": 13.0,
+     "Prestige": 12.0
+    },
+    "Regional": {
+     "Happiness": -14.8,
+     "Health": -11.4,
+     "FireSafety": -7.4,
+     "Belief": 14.0,
+     "Knowledge": 13.0,
+     "Prestige": 12.0
+    }
+   }
+  },
+  {
+   "guid": 5701,
+   "loca": {
+    "english": "Vast Imperial City",
+    "german": "Gewaltige Reichsstadt",
+    "spanish": "Ciudad imperial inmensa",
+    "french": "Vaste cité impériale",
+    "italian": "Città imperiale enorme",
+    "japanese": "​巨大​な​帝国​都市",
+    "korean": "​거대 ​제국 ​도시",
+    "polish": "Rozległe miasto cesarskie",
+    "brazilian": "Cidade Imperial vasta",
+    "russian": "Огромный имперский город",
+    "simplified_chinese": "​巨型​帝国​城市",
+    "traditional_chinese": "​巨型​皇​城"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_17.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 50000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -15.0,
+     "Health": -11.6,
+     "FireSafety": -7.5,
+     "Belief": 15.0,
+     "Knowledge": 14.0,
+     "Prestige": 13.0
+    },
+    "Mixed": {
+     "Happiness": -15.0,
+     "Health": -11.6,
+     "FireSafety": -7.5,
+     "Belief": 15.0,
+     "Knowledge": 14.0,
+     "Prestige": 13.0
+    },
+    "Regional": {
+     "Happiness": -15.0,
+     "Health": -11.6,
+     "FireSafety": -7.5,
+     "Belief": 15.0,
+     "Knowledge": 14.0,
+     "Prestige": 13.0
+    }
+   }
+  },
+  {
+   "guid": 5702,
+   "loca": {
+    "english": "Minor Megalopolis",
+    "german": "Kleine Megalopolis",
+    "spanish": "Megalópolis pequeña",
+    "french": "Mégalopole mineure",
+    "italian": "Megalopoli minore",
+    "japanese": "​小さな​メガロポリス",
+    "korean": "​소형 ​메갈로폴리스",
+    "polish": "Niewielkie megalopolis",
+    "brazilian": "Megalópole secundária",
+    "russian": "Небольшой мегалополис",
+    "simplified_chinese": "​小型​都市",
+    "traditional_chinese": "​小型​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_18.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 55000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -15.2,
+     "Health": -11.8,
+     "FireSafety": -7.6,
+     "Belief": 16.0,
+     "Knowledge": 15.0,
+     "Prestige": 14.0
+    },
+    "Mixed": {
+     "Happiness": -15.2,
+     "Health": -11.8,
+     "FireSafety": -7.6,
+     "Belief": 16.0,
+     "Knowledge": 15.0,
+     "Prestige": 14.0
+    },
+    "Regional": {
+     "Happiness": -15.2,
+     "Health": -11.8,
+     "FireSafety": -7.6,
+     "Belief": 16.0,
+     "Knowledge": 15.0,
+     "Prestige": 14.0
+    }
+   }
+  },
+  {
+   "guid": 21122,
+   "loca": {
+    "english": "Growing Megalopolis",
+    "german": "Wachsende Megalopolis",
+    "spanish": "Megalópolis mediana",
+    "french": "Mégalopole en expansion",
+    "italian": "Megalopoli in crescita",
+    "japanese": "​発展​途上​の​メガロポリス",
+    "korean": "​중형 ​메갈로폴리스",
+    "polish": "Rosnące megalopolis",
+    "brazilian": "Megalópole próspera",
+    "russian": "Растущий мегалополис",
+    "simplified_chinese": "​发展​中​都市",
+    "traditional_chinese": "​發展​中​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_19.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 60000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -15.4,
+     "Health": -12.0,
+     "FireSafety": -7.7,
+     "Belief": 17.0,
+     "Knowledge": 16.0,
+     "Prestige": 15.0
+    },
+    "Mixed": {
+     "Happiness": -15.4,
+     "Health": -12.0,
+     "FireSafety": -7.7,
+     "Belief": 17.0,
+     "Knowledge": 16.0,
+     "Prestige": 15.0
+    },
+    "Regional": {
+     "Happiness": -15.4,
+     "Health": -12.0,
+     "FireSafety": -7.7,
+     "Belief": 17.0,
+     "Knowledge": 16.0,
+     "Prestige": 15.0
+    }
+   }
+  },
+  {
+   "guid": 21123,
+   "loca": {
+    "english": "Major Megalopolis",
+    "german": "Riesige Megalopolis",
+    "spanish": "Megalópolis enorme",
+    "french": "Mégalopole majeure",
+    "italian": "Megalopoli principale",
+    "japanese": "​主要​な​メガロポリス",
+    "korean": "​거대 ​메갈로폴리스",
+    "polish": "Główne megalopolis",
+    "brazilian": "Megalópole importante",
+    "russian": "Крупный мегалополис",
+    "simplified_chinese": "​主要​都市",
+    "traditional_chinese": "​主要​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_20.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 65000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -15.6,
+     "Health": -12.2,
+     "FireSafety": -7.8,
+     "Belief": 18.0,
+     "Knowledge": 17.0,
+     "Prestige": 16.0
+    },
+    "Mixed": {
+     "Happiness": -15.6,
+     "Health": -12.2,
+     "FireSafety": -7.8,
+     "Belief": 18.0,
+     "Knowledge": 17.0,
+     "Prestige": 16.0
+    },
+    "Regional": {
+     "Happiness": -15.6,
+     "Health": -12.2,
+     "FireSafety": -7.8,
+     "Belief": 18.0,
+     "Knowledge": 17.0,
+     "Prestige": 16.0
+    }
+   }
+  },
+  {
+   "guid": 21124,
+   "loca": {
+    "english": "Vast Megalopolis",
+    "german": "Gewaltige Megalopolis",
+    "spanish": "Megalópolis inmensa",
+    "french": "Vaste mégalopole",
+    "italian": "Megalopoli enorme",
+    "japanese": "​巨大​な​メガロポリス",
+    "korean": "​방대한 ​메갈로폴리스",
+    "polish": "Rozległe megalopolis",
+    "brazilian": "Megalópole vasta",
+    "russian": "Огромный мегалополис",
+    "simplified_chinese": "​巨型​都市",
+    "traditional_chinese": "​巨型​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_21.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 70000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -15.8,
+     "Health": -12.4,
+     "FireSafety": -7.9,
+     "Belief": 19.0,
+     "Knowledge": 18.0,
+     "Prestige": 17.0
+    },
+    "Mixed": {
+     "Happiness": -15.8,
+     "Health": -12.4,
+     "FireSafety": -7.9,
+     "Belief": 19.0,
+     "Knowledge": 18.0,
+     "Prestige": 17.0
+    },
+    "Regional": {
+     "Happiness": -15.8,
+     "Health": -12.4,
+     "FireSafety": -7.9,
+     "Belief": 19.0,
+     "Knowledge": 18.0,
+     "Prestige": 17.0
+    }
+   }
+  },
+  {
+   "guid": 21125,
+   "loca": {
+    "english": "Minor Cosmopolis",
+    "german": "Kleine Cosmopolis",
+    "spanish": "Cosmópolis pequeña",
+    "french": "Cosmopole mineure",
+    "italian": "Cosmopoli minore",
+    "japanese": "​小さな​コスモ​ポリス",
+    "korean": "​소형 ​코스모폴리스",
+    "polish": "Małe kosmopolis",
+    "brazilian": "Cosmópole secundária",
+    "russian": "Небольшой космополис",
+    "simplified_chinese": "​小型​国际​都市",
+    "traditional_chinese": "​小型​國際​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_22.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 75000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -16.0,
+     "Health": -12.6,
+     "FireSafety": -8.0,
+     "Belief": 20.0,
+     "Knowledge": 19.0,
+     "Prestige": 18.0
+    },
+    "Mixed": {
+     "Happiness": -16.0,
+     "Health": -12.6,
+     "FireSafety": -8.0,
+     "Belief": 20.0,
+     "Knowledge": 19.0,
+     "Prestige": 18.0
+    },
+    "Regional": {
+     "Happiness": -16.0,
+     "Health": -12.6,
+     "FireSafety": -8.0,
+     "Belief": 20.0,
+     "Knowledge": 19.0,
+     "Prestige": 18.0
+    }
+   }
+  },
+  {
+   "guid": 21126,
+   "loca": {
+    "english": "Growing Cosmopolis",
+    "german": "Wachsende Cosmopolis",
+    "spanish": "Cosmópolis mediana",
+    "french": "Cosmopole en expansion",
+    "italian": "Cosmopoli in crescita",
+    "japanese": "​発展​途上​の​コスモ​ポリス",
+    "korean": "​중형 ​코스모폴리스",
+    "polish": "Rosnące kosmopolis",
+    "brazilian": "Cosmópole próspera",
+    "russian": "Растущий космополис",
+    "simplified_chinese": "​发展​中​国际​都市",
+    "traditional_chinese": "​發展​中​國際​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_23.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 80000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -16.2,
+     "Health": -12.8,
+     "FireSafety": -8.1,
+     "Belief": 21.0,
+     "Knowledge": 20.0,
+     "Prestige": 19.0
+    },
+    "Mixed": {
+     "Happiness": -16.2,
+     "Health": -12.8,
+     "FireSafety": -8.1,
+     "Belief": 21.0,
+     "Knowledge": 20.0,
+     "Prestige": 19.0
+    },
+    "Regional": {
+     "Happiness": -16.2,
+     "Health": -12.8,
+     "FireSafety": -8.1,
+     "Belief": 21.0,
+     "Knowledge": 20.0,
+     "Prestige": 19.0
+    }
+   }
+  },
+  {
+   "guid": 21127,
+   "loca": {
+    "english": "Major Cosmopolis",
+    "german": "Riesige Cosmopolis",
+    "spanish": "Cosmópolis enorme",
+    "french": "Cosmopole majeure",
+    "italian": "Cosmopoli principale",
+    "japanese": "​主要​な​コスモ​ポリス",
+    "korean": "​대형 ​코스모폴리스",
+    "polish": "Główne kosmopolis",
+    "brazilian": "Cosmópole importante",
+    "russian": "Крупный космополис",
+    "simplified_chinese": "​主要​国际​都市",
+    "traditional_chinese": "​主要​國際​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_24.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 85000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -16.4,
+     "Health": -13.0,
+     "FireSafety": -8.2,
+     "Belief": 22.0,
+     "Knowledge": 21.0,
+     "Prestige": 20.0
+    },
+    "Mixed": {
+     "Happiness": -16.4,
+     "Health": -13.0,
+     "FireSafety": -8.2,
+     "Belief": 22.0,
+     "Knowledge": 21.0,
+     "Prestige": 20.0
+    },
+    "Regional": {
+     "Happiness": -16.4,
+     "Health": -13.0,
+     "FireSafety": -8.2,
+     "Belief": 22.0,
+     "Knowledge": 21.0,
+     "Prestige": 20.0
+    }
+   }
+  },
+  {
+   "guid": 21128,
+   "loca": {
+    "english": "Vast Cosmopolis",
+    "german": "Gewaltige Cosmopolis",
+    "spanish": "Cosmópolis inmensa",
+    "french": "Vaste cosmopole",
+    "italian": "Cosmopoli enorme",
+    "japanese": "​巨大​な​コスモ​ポリス",
+    "korean": "​거대 ​코스모폴리스",
+    "polish": "Rozległe kosmopolis",
+    "brazilian": "Cosmópole vasta",
+    "russian": "Огромный космополис",
+    "simplified_chinese": "​巨型​国际​都市",
+    "traditional_chinese": "​巨型​國際​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_25.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 90000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -16.6,
+     "Health": -13.2,
+     "FireSafety": -8.3,
+     "Belief": 23.0,
+     "Knowledge": 22.0,
+     "Prestige": 21.0
+    },
+    "Mixed": {
+     "Happiness": -16.6,
+     "Health": -13.2,
+     "FireSafety": -8.3,
+     "Belief": 23.0,
+     "Knowledge": 22.0,
+     "Prestige": 21.0
+    },
+    "Regional": {
+     "Happiness": -16.6,
+     "Health": -13.2,
+     "FireSafety": -8.3,
+     "Belief": 23.0,
+     "Knowledge": 22.0,
+     "Prestige": 21.0
+    }
+   }
+  },
+  {
+   "guid": 21129,
+   "loca": {
+    "english": "Minor Monstropolis",
+    "german": "Kleine Monstropolis",
+    "spanish": "Monstrópolis pequeña",
+    "french": "Monstropole mineure",
+    "italian": "Mostropli minore",
+    "japanese": "​小さな​モン​スト​ロ​ポリス",
+    "korean": "​소형 ​몬스트로폴리스",
+    "polish": "Małe monstropolis",
+    "brazilian": "Monstrópole secundária",
+    "russian": "Небольшой монстрополис",
+    "simplified_chinese": "​小型​超级​都市",
+    "traditional_chinese": "​小型​超級​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_26.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 95000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -16.8,
+     "Health": -13.3,
+     "FireSafety": -8.4,
+     "Belief": 24.0,
+     "Knowledge": 23.0,
+     "Prestige": 22.0
+    },
+    "Mixed": {
+     "Happiness": -16.8,
+     "Health": -13.3,
+     "FireSafety": -8.4,
+     "Belief": 24.0,
+     "Knowledge": 23.0,
+     "Prestige": 22.0
+    },
+    "Regional": {
+     "Happiness": -16.8,
+     "Health": -13.3,
+     "FireSafety": -8.4,
+     "Belief": 24.0,
+     "Knowledge": 23.0,
+     "Prestige": 22.0
+    }
+   }
+  },
+  {
+   "guid": 21130,
+   "loca": {
+    "english": "Growing Monstropolis",
+    "german": "Wachsende Monstropolis",
+    "spanish": "Monstrópolis mediana",
+    "french": "Monstropole en expansion",
+    "italian": "Mostropli in crescita",
+    "japanese": "​発展​途上​の​モン​スト​ロ​ポリス",
+    "korean": "​중형 ​몬스트로폴리스",
+    "polish": "Rosnące monstropolis",
+    "brazilian": "Monstrópole próspera",
+    "russian": "Растущий монстрополис",
+    "simplified_chinese": "​发展​中​超级​都市",
+    "traditional_chinese": "​發展​中​超級​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_27.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 100000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -16.9,
+     "Health": -13.4,
+     "FireSafety": -8.5,
+     "Belief": 25.0,
+     "Knowledge": 24.0,
+     "Prestige": 23.0
+    },
+    "Mixed": {
+     "Happiness": -16.9,
+     "Health": -13.4,
+     "FireSafety": -8.5,
+     "Belief": 25.0,
+     "Knowledge": 24.0,
+     "Prestige": 23.0
+    },
+    "Regional": {
+     "Happiness": -16.9,
+     "Health": -13.4,
+     "FireSafety": -8.5,
+     "Belief": 25.0,
+     "Knowledge": 24.0,
+     "Prestige": 23.0
+    }
+   }
+  },
+  {
+   "guid": 21131,
+   "loca": {
+    "english": "Major Monstropolis",
+    "german": "Riesige Monstropolis",
+    "spanish": "Monstrópolis enorme",
+    "french": "Monstropole majeure",
+    "italian": "Mostropli principale",
+    "japanese": "​主要​な​モン​スト​ロ​ポリス",
+    "korean": "​대형 ​몬스트로폴리스",
+    "polish": "Główne monstropolis",
+    "brazilian": "Monstrópole importante",
+    "russian": "Крупный монстрополис",
+    "simplified_chinese": "​主要​超级​都市",
+    "traditional_chinese": "​主要​超級​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_28.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 105000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -17.0,
+     "Health": -13.5,
+     "FireSafety": -8.6,
+     "Belief": 26.0,
+     "Knowledge": 25.0,
+     "Prestige": 24.0
+    },
+    "Mixed": {
+     "Happiness": -17.0,
+     "Health": -13.5,
+     "FireSafety": -8.6,
+     "Belief": 26.0,
+     "Knowledge": 25.0,
+     "Prestige": 24.0
+    },
+    "Regional": {
+     "Happiness": -17.0,
+     "Health": -13.5,
+     "FireSafety": -8.6,
+     "Belief": 26.0,
+     "Knowledge": 25.0,
+     "Prestige": 24.0
+    }
+   }
+  },
+  {
+   "guid": 21132,
+   "loca": {
+    "english": "Vast Monstropolis",
+    "german": "Gewaltige Monstropolis",
+    "spanish": "Monstrópolis inmensa",
+    "french": "Vaste monstropole",
+    "italian": "Mostropli enorme",
+    "japanese": "​巨大​な​モン​スト​ロ​ポリス",
+    "korean": "​거대 ​몬스트로폴리스",
+    "polish": "Rozległe monstropolis",
+    "brazilian": "Monstrópole vasta",
+    "russian": "Огромный монстрополис",
+    "simplified_chinese": "​巨型​超级​都市",
+    "traditional_chinese": "​巨型​超級​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_29.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 110000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -17.1,
+     "Health": -13.6,
+     "FireSafety": -8.7,
+     "Belief": 27.0,
+     "Knowledge": 26.0,
+     "Prestige": 25.0
+    },
+    "Mixed": {
+     "Happiness": -17.1,
+     "Health": -13.6,
+     "FireSafety": -8.7,
+     "Belief": 27.0,
+     "Knowledge": 26.0,
+     "Prestige": 25.0
+    },
+    "Regional": {
+     "Happiness": -17.1,
+     "Health": -13.6,
+     "FireSafety": -8.7,
+     "Belief": 27.0,
+     "Knowledge": 26.0,
+     "Prestige": 25.0
+    }
+   }
+  },
+  {
+   "guid": 21133,
+   "loca": {
+    "english": "Omnipolis",
+    "german": "Omnipolis",
+    "spanish": "Omnípolis",
+    "french": "Omnipole",
+    "italian": "Omnipoli",
+    "japanese": "​オムニポリス",
+    "korean": "​옴니폴리스",
+    "polish": "Omnipolis",
+    "brazilian": "Oninópole",
+    "russian": "Омниполис",
+    "simplified_chinese": "​至高​都市",
+    "traditional_chinese": "​全域​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_30.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 115000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -17.2,
+     "Health": -13.7,
+     "FireSafety": -8.8,
+     "Belief": 28.0,
+     "Knowledge": 27.0,
+     "Prestige": 26.0
+    },
+    "Mixed": {
+     "Happiness": -17.2,
+     "Health": -13.7,
+     "FireSafety": -8.8,
+     "Belief": 28.0,
+     "Knowledge": 27.0,
+     "Prestige": 26.0
+    },
+    "Regional": {
+     "Happiness": -17.2,
+     "Health": -13.7,
+     "FireSafety": -8.8,
+     "Belief": 28.0,
+     "Knowledge": 27.0,
+     "Prestige": 26.0
+    }
+   }
+  },
+  {
+   "guid": 150661,
+   "loca": {
+    "english": "Growing Omnipolis",
+    "german": "Wachsende Omnipolis",
+    "spanish": "Omnípolis mediana",
+    "french": "Omnipole en expansion",
+    "italian": "Omnipoli in crescita",
+    "japanese": "​発展​途上​の​オムニポリス",
+    "korean": "​중형 ​옴니폴리스",
+    "polish": "Rosnące omnipolis",
+    "brazilian": "Oninópole próspera",
+    "russian": "Растущий омниполис",
+    "simplified_chinese": "​发展​中​至高​都市",
+    "traditional_chinese": "​發展​中​全域​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_31.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 125000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -17.3,
+     "Health": -13.8,
+     "FireSafety": -8.9,
+     "Belief": 28.2,
+     "Knowledge": 27.2,
+     "Prestige": 26.2
+    },
+    "Mixed": {
+     "Happiness": -17.3,
+     "Health": -13.8,
+     "FireSafety": -8.9,
+     "Belief": 28.2,
+     "Knowledge": 27.2,
+     "Prestige": 26.2
+    },
+    "Regional": {
+     "Happiness": -17.3,
+     "Health": -13.8,
+     "FireSafety": -8.9,
+     "Belief": 28.2,
+     "Knowledge": 27.2,
+     "Prestige": 26.2
+    }
+   }
+  },
+  {
+   "guid": 150662,
+   "loca": {
+    "english": "Major Omnipolis",
+    "german": "Riesige Omnipolis",
+    "spanish": "Omnípolis enorme",
+    "french": "Omnipole majeure",
+    "italian": "Omnipoli principale",
+    "japanese": "​主要​な​オムニポリス",
+    "korean": "​대형 ​옴니폴리스",
+    "polish": "Główne omnipolis",
+    "brazilian": "Oninópole importante",
+    "russian": "Крупный омниполис",
+    "simplified_chinese": "​主要​至高​都市",
+    "traditional_chinese": "​主要​全域​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_32.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 135000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -17.4,
+     "Health": -13.9,
+     "FireSafety": -9.0,
+     "Belief": 28.4,
+     "Knowledge": 27.4,
+     "Prestige": 26.4
+    },
+    "Mixed": {
+     "Happiness": -17.4,
+     "Health": -13.9,
+     "FireSafety": -9.0,
+     "Belief": 28.4,
+     "Knowledge": 27.4,
+     "Prestige": 26.4
+    },
+    "Regional": {
+     "Happiness": -17.4,
+     "Health": -13.9,
+     "FireSafety": -9.0,
+     "Belief": 28.4,
+     "Knowledge": 27.4,
+     "Prestige": 26.4
+    }
+   }
+  },
+  {
+   "guid": 150663,
+   "loca": {
+    "english": "Vast Omnipolis",
+    "german": "Gewaltige Omnipolis",
+    "spanish": "Omnípolis inmensa",
+    "french": "Vaste omnipole",
+    "italian": "Omnipoli enorme",
+    "japanese": "​巨大​な​オムニポリス",
+    "korean": "​거대 ​옴니폴리스",
+    "polish": "Rozległe omnipolis",
+    "brazilian": "Oninópole vasta",
+    "russian": "Огромный омниполис",
+    "simplified_chinese": "​巨型​至高​都市",
+    "traditional_chinese": "​巨型​全域​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_33.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 145000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -17.5,
+     "Health": -14.0,
+     "FireSafety": -9.1,
+     "Belief": 28.6,
+     "Knowledge": 27.6,
+     "Prestige": 26.6
+    },
+    "Mixed": {
+     "Happiness": -17.5,
+     "Health": -14.0,
+     "FireSafety": -9.1,
+     "Belief": 28.6,
+     "Knowledge": 27.6,
+     "Prestige": 26.6
+    },
+    "Regional": {
+     "Happiness": -17.5,
+     "Health": -14.0,
+     "FireSafety": -9.1,
+     "Belief": 28.6,
+     "Knowledge": 27.6,
+     "Prestige": 26.6
+    }
+   }
+  },
+  {
+   "guid": 150664,
+   "loca": {
+    "english": "Minor Aureliopolis",
+    "german": "Kleine Aureliopolis",
+    "spanish": "Aureliópolis pequeña",
+    "french": "Auréliopole mineure",
+    "italian": "Aureliopoli minore",
+    "japanese": "​小さな​アウレリオポリス",
+    "korean": "​소형 ​아우렐리오폴리스",
+    "polish": "Niewielkie aureliopolis",
+    "brazilian": "Aureliópole secundária",
+    "russian": "Небольшой аурелиополис",
+    "simplified_chinese": "​小型​皇帝​都市",
+    "traditional_chinese": "​小型​奧​理​略​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_34.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 155000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -17.6,
+     "Health": -14.1,
+     "FireSafety": -9.2,
+     "Belief": 28.8,
+     "Knowledge": 27.8,
+     "Prestige": 26.8
+    },
+    "Mixed": {
+     "Happiness": -17.6,
+     "Health": -14.1,
+     "FireSafety": -9.2,
+     "Belief": 28.8,
+     "Knowledge": 27.8,
+     "Prestige": 26.8
+    },
+    "Regional": {
+     "Happiness": -17.6,
+     "Health": -14.1,
+     "FireSafety": -9.2,
+     "Belief": 28.8,
+     "Knowledge": 27.8,
+     "Prestige": 26.8
+    }
+   }
+  },
+  {
+   "guid": 150666,
+   "loca": {
+    "english": "Growing Aureliopolis",
+    "german": "Wachsende Aureliopolis",
+    "spanish": "Aureliópolis mediana",
+    "french": "Auréliopole en expansion",
+    "italian": "Aureliopoli in crescita",
+    "japanese": "​発展​途上​の​アウレリオポリス",
+    "korean": "​중형 ​아우렐리오폴리스",
+    "polish": "Rosnące aureliopolis",
+    "brazilian": "Aureliópole próspera",
+    "russian": "Растущий аурелиополис",
+    "simplified_chinese": "​发展​中​皇帝​都市",
+    "traditional_chinese": "​發展​中​奧​理​略​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_35.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 170000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -17.7,
+     "Health": -14.2,
+     "FireSafety": -9.3,
+     "Belief": 29.0,
+     "Knowledge": 28.0,
+     "Prestige": 27.0
+    },
+    "Mixed": {
+     "Happiness": -17.7,
+     "Health": -14.2,
+     "FireSafety": -9.3,
+     "Belief": 29.0,
+     "Knowledge": 28.0,
+     "Prestige": 27.0
+    },
+    "Regional": {
+     "Happiness": -17.7,
+     "Health": -14.2,
+     "FireSafety": -9.3,
+     "Belief": 29.0,
+     "Knowledge": 28.0,
+     "Prestige": 27.0
+    }
+   }
+  },
+  {
+   "guid": 150667,
+   "loca": {
+    "english": "Major Aureliopolis",
+    "german": "Riesige Aureliopolis",
+    "spanish": "Aureliópolis enorme",
+    "french": "Auréliopole majeure",
+    "italian": "Aureliopoli principale",
+    "japanese": "​主要​な​アウレリオポリス",
+    "korean": "​대형 ​아우렐리오폴리스",
+    "polish": "Główne aureliopolis",
+    "brazilian": "Aureliópole importante",
+    "russian": "Крупный аурелиополис",
+    "simplified_chinese": "​主要​皇帝​都市",
+    "traditional_chinese": "​主要​奧​理​略​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_36.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 185000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -17.8,
+     "Health": -14.3,
+     "FireSafety": -9.4,
+     "Belief": 29.2,
+     "Knowledge": 28.2,
+     "Prestige": 27.2
+    },
+    "Mixed": {
+     "Happiness": -17.8,
+     "Health": -14.3,
+     "FireSafety": -9.4,
+     "Belief": 29.2,
+     "Knowledge": 28.2,
+     "Prestige": 27.2
+    },
+    "Regional": {
+     "Happiness": -17.8,
+     "Health": -14.3,
+     "FireSafety": -9.4,
+     "Belief": 29.2,
+     "Knowledge": 28.2,
+     "Prestige": 27.2
+    }
+   }
+  },
+  {
+   "guid": 150672,
+   "loca": {
+    "english": "Vast Aureliopolis",
+    "german": "Gewaltige Aureliopolis",
+    "spanish": "Aureliópolis inmensa",
+    "french": "Vaste auréliopole",
+    "italian": "Aureliopoli enorme",
+    "japanese": "​巨大​な​アウレリオポリス",
+    "korean": "​거대 ​아우렐리오폴리스",
+    "polish": "Rozległe aureliopolis",
+    "brazilian": "Aureliópole vasta",
+    "russian": "Огромный аурелиополис",
+    "simplified_chinese": "​巨型​皇帝​都市",
+    "traditional_chinese": "​巨型​奧​理​略​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_37.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 200000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -17.9,
+     "Health": -14.4,
+     "FireSafety": -9.5,
+     "Belief": 29.4,
+     "Knowledge": 28.4,
+     "Prestige": 27.4
+    },
+    "Mixed": {
+     "Happiness": -17.9,
+     "Health": -14.4,
+     "FireSafety": -9.5,
+     "Belief": 29.4,
+     "Knowledge": 28.4,
+     "Prestige": 27.4
+    },
+    "Regional": {
+     "Happiness": -17.9,
+     "Health": -14.4,
+     "FireSafety": -9.5,
+     "Belief": 29.4,
+     "Knowledge": 28.4,
+     "Prestige": 27.4
+    }
+   }
+  },
+  {
+   "guid": 150673,
+   "loca": {
+    "english": "Minor Titanopolis",
+    "german": "Kleine Titanopolis",
+    "spanish": "Titanópolis pequeña",
+    "french": "Titanopole mineure",
+    "italian": "Titanopoli minore",
+    "japanese": "​小さな​ティタノポリス",
+    "korean": "​소형 ​티타노폴리스",
+    "polish": "Niewielkie titanopolis",
+    "brazilian": "Titanópole secundária",
+    "russian": "Небольшой титанополис",
+    "simplified_chinese": "​小型​泰坦​都市",
+    "traditional_chinese": "​小型​泰坦​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_38.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 220000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -18.0,
+     "Health": -14.5,
+     "FireSafety": -9.6,
+     "Belief": 29.6,
+     "Knowledge": 28.6,
+     "Prestige": 27.6
+    },
+    "Mixed": {
+     "Happiness": -18.0,
+     "Health": -14.5,
+     "FireSafety": -9.6,
+     "Belief": 29.6,
+     "Knowledge": 28.6,
+     "Prestige": 27.6
+    },
+    "Regional": {
+     "Happiness": -18.0,
+     "Health": -14.5,
+     "FireSafety": -9.6,
+     "Belief": 29.6,
+     "Knowledge": 28.6,
+     "Prestige": 27.6
+    }
+   }
+  },
+  {
+   "guid": 150674,
+   "loca": {
+    "english": "Growing Titanopolis",
+    "german": "Wachsende Titanopolis",
+    "spanish": "Titanópolis mediana",
+    "french": "Titanopole en expansion",
+    "italian": "Titanopoli in crescita",
+    "japanese": "​発展​途上​の​ティタノポリス",
+    "korean": "​중형 ​티타노폴리스",
+    "polish": "Rosnące titanopolis",
+    "brazilian": "Titanópole próspera",
+    "russian": "Растущий титанополис",
+    "simplified_chinese": "​发展​中​泰坦​都市",
+    "traditional_chinese": "​發展​中​泰坦​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_39.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 240000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -18.1,
+     "Health": -14.6,
+     "FireSafety": -9.7,
+     "Belief": 29.8,
+     "Knowledge": 28.8,
+     "Prestige": 27.8
+    },
+    "Mixed": {
+     "Happiness": -18.1,
+     "Health": -14.6,
+     "FireSafety": -9.7,
+     "Belief": 29.8,
+     "Knowledge": 28.8,
+     "Prestige": 27.8
+    },
+    "Regional": {
+     "Happiness": -18.1,
+     "Health": -14.6,
+     "FireSafety": -9.7,
+     "Belief": 29.8,
+     "Knowledge": 28.8,
+     "Prestige": 27.8
+    }
+   }
+  },
+  {
+   "guid": 150675,
+   "loca": {
+    "english": "Major Titanopolis",
+    "german": "Riesige Titanopolis",
+    "spanish": "Titanópolis enorme",
+    "french": "Titanopole majeure",
+    "italian": "Titanopoli principale",
+    "japanese": "​主要​な​ティタノポリス",
+    "korean": "​대형 ​티타노폴리스",
+    "polish": "Główne titanopolis",
+    "brazilian": "Titanópole importante",
+    "russian": "Крупный титанополис",
+    "simplified_chinese": "​主要​泰坦​都市",
+    "traditional_chinese": "​主要​泰坦​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_40.png",
+   "required": [
+    {
+     "populationGroup": 1494,
+     "population": 260000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -18.2,
+     "Health": -14.7,
+     "FireSafety": -9.8,
+     "Belief": 30.0,
+     "Knowledge": 29.0,
+     "Prestige": 28.0
+    },
+    "Mixed": {
+     "Happiness": -18.2,
+     "Health": -14.7,
+     "FireSafety": -9.8,
+     "Belief": 30.0,
+     "Knowledge": 29.0,
+     "Prestige": 28.0
+    },
+    "Regional": {
+     "Happiness": -18.2,
+     "Health": -14.7,
+     "FireSafety": -9.8,
+     "Belief": 30.0,
+     "Knowledge": 29.0,
+     "Prestige": 28.0
+    }
+   }
+  }
+ ],
+ "Celtic": [
+  {
+   "guid": 8503,
+   "loca": {
+    "english": "Outpost",
+    "german": "Außenposten",
+    "spanish": "Base",
+    "french": "Avant-poste",
+    "italian": "Avamposto",
+    "japanese": "​拠点",
+    "korean": "​전초 ​기지",
+    "polish": "Faktoria",
+    "brazilian": "Posto Avançado",
+    "russian": "Форпост",
+    "simplified_chinese": "​哨​站",
+    "traditional_chinese": "​據點"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_01.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 0.0
+    }
+   ],
+   "attributes": {
+    "Roman": {},
+    "Mixed": {},
+    "Regional": {}
+   }
+  },
+  {
+   "guid": 8504,
+   "loca": {
+    "english": "Small Vicus",
+    "german": "Kleiner Vicus",
+    "spanish": "Vico pequeño",
+    "french": "Petit vicus",
+    "italian": "Vicus piccolo",
+    "japanese": "​小さな​村",
+    "korean": "​소형 ​비쿠스",
+    "polish": "Niewielka wieś",
+    "brazilian": "Vicus pequeno",
+    "russian": "Маленький викус",
+    "simplified_chinese": "​小型​村落",
+    "traditional_chinese": "​小型​村落"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_02.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 150.0
+    }
+   ],
+   "attributes": {
+    "Roman": {},
+    "Mixed": {},
+    "Regional": {}
+   }
+  },
+  {
+   "guid": 8505,
+   "loca": {
+    "english": "Large Vicus",
+    "german": "Großer Vicus",
+    "spanish": "Vico grande",
+    "french": "Grand vicus",
+    "italian": "Vicus grande",
+    "japanese": "​大きな​村",
+    "korean": "​대형 ​비쿠스",
+    "polish": "Duża wieś",
+    "brazilian": "Vicus grande",
+    "russian": "Большой викус",
+    "simplified_chinese": "​大型​村落",
+    "traditional_chinese": "​大型​村落"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_03.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 350.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Health": -1.0,
+     "Belief": 1.0
+    },
+    "Mixed": {
+     "Health": -0.75,
+     "Belief": 1.5
+    },
+    "Regional": {
+     "Health": -0.5,
+     "Belief": 1.5
+    }
+   }
+  },
+  {
+   "guid": 8506,
+   "loca": {
+    "english": "Minor Town",
+    "german": "Kleine Gemeinde",
+    "spanish": "Pueblo pequeño",
+    "french": "Ville mineure",
+    "italian": "Cittadina minore",
+    "japanese": "​小さな​町",
+    "korean": "​소형 ​마을",
+    "polish": "Małe miasteczko",
+    "brazilian": "Povoado secundário",
+    "russian": "Маленький городок",
+    "simplified_chinese": "​小型​城镇",
+    "traditional_chinese": "​小型​城鎮"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_04.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 750.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -1.0,
+     "Health": -2.0,
+     "Belief": 2.0,
+     "Knowledge": 1.5
+    },
+    "Mixed": {
+     "Happiness": -1.5,
+     "Health": -1.5,
+     "Belief": 3.0,
+     "Knowledge": 1.5
+    },
+    "Regional": {
+     "Happiness": -1.0,
+     "Health": -1.0,
+     "Belief": 3.0,
+     "Knowledge": 1.0
+    }
+   }
+  },
+  {
+   "guid": 8507,
+   "loca": {
+    "english": "Growing Town",
+    "german": "Wachsende Gemeinde",
+    "spanish": "Pueblo mediano",
+    "french": "Ville en expansion",
+    "italian": "Cittadina in crescita",
+    "japanese": "​発展​途上​の​町",
+    "korean": "​중형 ​마을",
+    "polish": "Rosnące miasteczko",
+    "brazilian": "Povoado próspero",
+    "russian": "Растущий городок",
+    "simplified_chinese": "​发展​中​城镇",
+    "traditional_chinese": "​發展​中​城鎮"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_05.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 1250.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -2.0,
+     "Health": -3.0,
+     "FireSafety": -0.5,
+     "Belief": 3.0,
+     "Knowledge": 3.0,
+     "Prestige": 1.0
+    },
+    "Mixed": {
+     "Happiness": -3.0,
+     "Health": -2.5,
+     "FireSafety": -0.3,
+     "Belief": 4.5,
+     "Knowledge": 3.0,
+     "Prestige": 1.0
+    },
+    "Regional": {
+     "Happiness": -2.0,
+     "Health": -2.0,
+     "FireSafety": -0.1,
+     "Belief": 4.5,
+     "Knowledge": 2.0,
+     "Prestige": 1.0
+    }
+   }
+  },
+  {
+   "guid": 8508,
+   "loca": {
+    "english": "Large Town",
+    "german": "Große Gemeinde",
+    "spanish": "Pueblo grande",
+    "french": "Grande ville",
+    "italian": "Cittadina grande",
+    "japanese": "​大きな​町",
+    "korean": "​대형 ​마을",
+    "polish": "Duże miasteczko",
+    "brazilian": "Povoado grande",
+    "russian": "Большой городок",
+    "simplified_chinese": "​大型​城镇",
+    "traditional_chinese": "​大型​城鎮"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_06.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 2500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -4.0,
+     "Health": -5.0,
+     "FireSafety": -1.0,
+     "Belief": 4.0,
+     "Knowledge": 4.5,
+     "Prestige": 2.0
+    },
+    "Mixed": {
+     "Happiness": -6.0,
+     "Health": -4.0,
+     "FireSafety": -0.6,
+     "Belief": 6.0,
+     "Knowledge": 4.5,
+     "Prestige": 2.0
+    },
+    "Regional": {
+     "Happiness": -4.0,
+     "Health": -3.0,
+     "FireSafety": -0.2,
+     "Belief": 6.0,
+     "Knowledge": 3.0,
+     "Prestige": 2.0
+    }
+   }
+  },
+  {
+   "guid": 8509,
+   "loca": {
+    "english": "Minor City",
+    "german": "Kleine Stadt",
+    "spanish": "Ciudad pequeña",
+    "french": "Cité mineure",
+    "italian": "Città minore",
+    "japanese": "​小さな​都市",
+    "korean": "​소형 ​도시",
+    "polish": "Małe miasto",
+    "brazilian": "Cidade secundária",
+    "russian": "Маленький город",
+    "simplified_chinese": "​小型​城市",
+    "traditional_chinese": "​小型​城市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_07.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 3500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -6.0,
+     "Health": -6.0,
+     "FireSafety": -2.0,
+     "Belief": 5.0,
+     "Knowledge": 6.0,
+     "Prestige": 3.0
+    },
+    "Mixed": {
+     "Happiness": -9.0,
+     "Health": -5.0,
+     "FireSafety": -1.2,
+     "Belief": 7.5,
+     "Knowledge": 6.0,
+     "Prestige": 3.0
+    },
+    "Regional": {
+     "Happiness": -6.0,
+     "Health": -4.0,
+     "FireSafety": -0.3,
+     "Belief": 7.5,
+     "Knowledge": 4.0,
+     "Prestige": 3.0
+    }
+   }
+  },
+  {
+   "guid": 8510,
+   "loca": {
+    "english": "Growing City",
+    "german": "Wachsende Stadt",
+    "spanish": "Ciudad mediana",
+    "french": "Cité en expansion",
+    "italian": "Città in crescita",
+    "japanese": "​発展​途上​の​都市",
+    "korean": "​중형 ​도시",
+    "polish": "Rosnące miasto",
+    "brazilian": "Cidade próspera",
+    "russian": "Растущий город",
+    "simplified_chinese": "​发展​中​城市",
+    "traditional_chinese": "​發展​中​城市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_08.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 5000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -6.5,
+     "Health": -7.0,
+     "FireSafety": -3.0,
+     "Belief": 6.0,
+     "Knowledge": 7.5,
+     "Prestige": 4.0
+    },
+    "Mixed": {
+     "Happiness": -10.15,
+     "Health": -5.6,
+     "FireSafety": -1.8,
+     "Belief": 9.0,
+     "Knowledge": 7.5,
+     "Prestige": 4.0
+    },
+    "Regional": {
+     "Happiness": -7.0,
+     "Health": -4.2,
+     "FireSafety": -0.4,
+     "Belief": 9.0,
+     "Knowledge": 5.0,
+     "Prestige": 4.0
+    }
+   }
+  },
+  {
+   "guid": 8511,
+   "loca": {
+    "english": "Major City",
+    "german": "Riesige Stadt",
+    "spanish": "Ciudad enorme",
+    "french": "Cité majeure",
+    "italian": "Città principale",
+    "japanese": "​主要​な​都市",
+    "korean": "​거대 ​도시",
+    "polish": "Główne miasto",
+    "brazilian": "Cidade importante",
+    "russian": "Крупный город",
+    "simplified_chinese": "​主要​城市",
+    "traditional_chinese": "​主要​城市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_09.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 7500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -7.0,
+     "Health": -8.0,
+     "FireSafety": -4.0,
+     "Belief": 7.0,
+     "Knowledge": 9.0,
+     "Prestige": 5.0
+    },
+    "Mixed": {
+     "Happiness": -11.25,
+     "Health": -6.2,
+     "FireSafety": -2.2,
+     "Belief": 10.5,
+     "Knowledge": 9.0,
+     "Prestige": 5.0
+    },
+    "Regional": {
+     "Happiness": -8.0,
+     "Health": -4.4,
+     "FireSafety": -0.5,
+     "Belief": 10.5,
+     "Knowledge": 6.0,
+     "Prestige": 5.0
+    }
+   }
+  },
+  {
+   "guid": 8512,
+   "loca": {
+    "english": "Minor Colonia",
+    "german": "Kleine Colonia",
+    "spanish": "Colonia pequeña",
+    "french": "Colonia mineure",
+    "italian": "Colonia minore",
+    "japanese": "​小さな​コロニア",
+    "korean": "​소형 ​콜로니아",
+    "polish": "Mała kolonia",
+    "brazilian": "Colônia secundária",
+    "russian": "Маленькая колония",
+    "simplified_chinese": "​小型​殖民地",
+    "traditional_chinese": "​小型​殖民地"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_10.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 10000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -7.5,
+     "Health": -9.0,
+     "FireSafety": -4.5,
+     "Belief": 8.0,
+     "Knowledge": 10.5,
+     "Prestige": 6.0
+    },
+    "Mixed": {
+     "Happiness": -12.4,
+     "Health": -6.8,
+     "FireSafety": -2.6,
+     "Belief": 12.0,
+     "Knowledge": 10.5,
+     "Prestige": 6.0
+    },
+    "Regional": {
+     "Happiness": -9.0,
+     "Health": -4.6,
+     "FireSafety": -0.6,
+     "Belief": 12.0,
+     "Knowledge": 7.0,
+     "Prestige": 6.0
+    }
+   }
+  },
+  {
+   "guid": 8513,
+   "loca": {
+    "english": "Growing Colonia",
+    "german": "Wachsende Colonia",
+    "spanish": "Colonia mediana",
+    "french": "Colonia en expansion",
+    "italian": "Colonia in crescita",
+    "japanese": "​発展​途上​の​コロニア",
+    "korean": "​중형 ​콜로니아",
+    "polish": "Rosnąca kolonia",
+    "brazilian": "Colônia próspera",
+    "russian": "Растущая колония",
+    "simplified_chinese": "​发展​中​殖民地",
+    "traditional_chinese": "​發展​中​殖民地"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_11.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 12500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -8.0,
+     "Health": -9.2,
+     "FireSafety": -5.0,
+     "Belief": 9.0,
+     "Knowledge": 12.0,
+     "Prestige": 7.0
+    },
+    "Mixed": {
+     "Happiness": -13.5,
+     "Health": -7.0,
+     "FireSafety": -2.9,
+     "Belief": 13.5,
+     "Knowledge": 12.0,
+     "Prestige": 7.0
+    },
+    "Regional": {
+     "Happiness": -10.0,
+     "Health": -4.8,
+     "FireSafety": -0.7,
+     "Belief": 13.5,
+     "Knowledge": 8.0,
+     "Prestige": 7.0
+    }
+   }
+  },
+  {
+   "guid": 8514,
+   "loca": {
+    "english": "Major Colonia",
+    "german": "Riesige Colonia",
+    "spanish": "Colonia enorme",
+    "french": "Colonia majeure",
+    "italian": "Colonia principale",
+    "japanese": "​主要​な​コロニア",
+    "korean": "​거대 ​콜로니아",
+    "polish": "Główna kolonia",
+    "brazilian": "Colônia importante",
+    "russian": "Крупная колония",
+    "simplified_chinese": "​主要​殖民地",
+    "traditional_chinese": "​主要​殖民地"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_12.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 15000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -8.2,
+     "Health": -9.4,
+     "FireSafety": -5.2,
+     "Belief": 10.0,
+     "Knowledge": 13.5,
+     "Prestige": 8.0
+    },
+    "Mixed": {
+     "Happiness": -13.8,
+     "Health": -7.2,
+     "FireSafety": -3.0,
+     "Belief": 15.0,
+     "Knowledge": 13.5,
+     "Prestige": 8.0
+    },
+    "Regional": {
+     "Happiness": -10.2,
+     "Health": -5.0,
+     "FireSafety": -0.8,
+     "Belief": 15.0,
+     "Knowledge": 9.0,
+     "Prestige": 8.0
+    }
+   }
+  },
+  {
+   "guid": 8515,
+   "loca": {
+    "english": "Vast Colonia",
+    "german": "Gewaltige Colonia",
+    "spanish": "Colonia inmensa",
+    "french": "Vaste colonia",
+    "italian": "Colonia enorme",
+    "japanese": "​巨大​な​コロニア",
+    "korean": "​방대한 ​콜로니아",
+    "polish": "Rozległa kolonia",
+    "brazilian": "Colônia vasta",
+    "russian": "Огромная колония",
+    "simplified_chinese": "​巨型​殖民地",
+    "traditional_chinese": "​巨型​殖民地"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_13.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 17500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -8.4,
+     "Health": -9.6,
+     "FireSafety": -5.4,
+     "Belief": 11.0,
+     "Knowledge": 15.0,
+     "Prestige": 9.0
+    },
+    "Mixed": {
+     "Happiness": -14.1,
+     "Health": -7.4,
+     "FireSafety": -3.2,
+     "Belief": 16.5,
+     "Knowledge": 15.0,
+     "Prestige": 9.0
+    },
+    "Regional": {
+     "Happiness": -10.4,
+     "Health": -5.2,
+     "FireSafety": -0.9,
+     "Belief": 16.5,
+     "Knowledge": 10.0,
+     "Prestige": 9.0
+    }
+   }
+  },
+  {
+   "guid": 8516,
+   "loca": {
+    "english": "Minor Imperial City",
+    "german": "Kleine Reichsstadt",
+    "spanish": "Ciudad imperial pequeña",
+    "french": "Cité impériale mineure",
+    "italian": "Città imperiale minore",
+    "japanese": "​小さな​帝国​都市",
+    "korean": "​소형 ​제국 ​도시",
+    "polish": "Małe miasto cesarskie",
+    "brazilian": "Cidade Imperial secundária",
+    "russian": "Маленький имперский город",
+    "simplified_chinese": "​小型​帝国​城市",
+    "traditional_chinese": "​小型​皇​城"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_14.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 20000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -8.6,
+     "Health": -9.8,
+     "FireSafety": -5.6,
+     "Belief": 12.0,
+     "Knowledge": 16.5,
+     "Prestige": 10.0
+    },
+    "Mixed": {
+     "Happiness": -14.4,
+     "Health": -7.6,
+     "FireSafety": -3.4,
+     "Belief": 18.0,
+     "Knowledge": 16.5,
+     "Prestige": 10.0
+    },
+    "Regional": {
+     "Happiness": -10.6,
+     "Health": -5.4,
+     "FireSafety": -1.0,
+     "Belief": 18.0,
+     "Knowledge": 11.0,
+     "Prestige": 10.0
+    }
+   }
+  },
+  {
+   "guid": 8517,
+   "loca": {
+    "english": "Growing Imperial City",
+    "german": "Wachsende Reichsstadt",
+    "spanish": "Ciudad imperial mediana",
+    "french": "Cité impériale en expansion",
+    "italian": "Città imperiale in crescita",
+    "japanese": "​発展​途上​の​帝国​都市",
+    "korean": "​중형 ​제국 ​도시",
+    "polish": "Rosnące miasto cesarskie",
+    "brazilian": "Cidade Imperial próspera",
+    "russian": "Растущий имперский город",
+    "simplified_chinese": "​发展​中​帝国​城市",
+    "traditional_chinese": "​發展​中​皇​城"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_15.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 22500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -8.8,
+     "Health": -10.0,
+     "FireSafety": -5.8,
+     "Belief": 13.0,
+     "Knowledge": 18.0,
+     "Prestige": 11.0
+    },
+    "Mixed": {
+     "Happiness": -14.7,
+     "Health": -7.8,
+     "FireSafety": -3.6,
+     "Belief": 19.5,
+     "Knowledge": 18.0,
+     "Prestige": 11.0
+    },
+    "Regional": {
+     "Happiness": -10.8,
+     "Health": -5.6,
+     "FireSafety": -1.1,
+     "Belief": 19.5,
+     "Knowledge": 12.0,
+     "Prestige": 11.0
+    }
+   }
+  },
+  {
+   "guid": 8518,
+   "loca": {
+    "english": "Major Imperial City",
+    "german": "Riesige Reichsstadt",
+    "spanish": "Ciudad imperial enorme",
+    "french": "Cité impériale majeure",
+    "italian": "Città imperiale principale",
+    "japanese": "​主要​な​帝国​都市",
+    "korean": "​대형 ​제국 ​도시",
+    "polish": "Główne miasto cesarskie",
+    "brazilian": "Cidade Imperial importante",
+    "russian": "Крупный имперский город",
+    "simplified_chinese": "​主要​帝国​城市",
+    "traditional_chinese": "​主要​皇​城"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_16.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 25000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -9.0,
+     "Health": -10.2,
+     "FireSafety": -6.0,
+     "Belief": 14.0,
+     "Knowledge": 19.5,
+     "Prestige": 12.0
+    },
+    "Mixed": {
+     "Happiness": -15.0,
+     "Health": -8.0,
+     "FireSafety": -3.8,
+     "Belief": 21.0,
+     "Knowledge": 19.5,
+     "Prestige": 12.0
+    },
+    "Regional": {
+     "Happiness": -11.0,
+     "Health": -5.8,
+     "FireSafety": -1.2,
+     "Belief": 21.0,
+     "Knowledge": 13.0,
+     "Prestige": 12.0
+    }
+   }
+  },
+  {
+   "guid": 8519,
+   "loca": {
+    "english": "Vast Imperial City",
+    "german": "Gewaltige Reichsstadt",
+    "spanish": "Ciudad imperial inmensa",
+    "french": "Vaste cité impériale",
+    "italian": "Città imperiale enorme",
+    "japanese": "​巨大​な​帝国​都市",
+    "korean": "​거대 ​제국 ​도시",
+    "polish": "Rozległe miasto cesarskie",
+    "brazilian": "Cidade Imperial vasta",
+    "russian": "Огромный имперский город",
+    "simplified_chinese": "​巨型​帝国​城市",
+    "traditional_chinese": "​巨型​皇​城"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_17.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 27500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -9.2,
+     "Health": -10.4,
+     "FireSafety": -6.2,
+     "Belief": 15.0,
+     "Knowledge": 21.0,
+     "Prestige": 13.0
+    },
+    "Mixed": {
+     "Happiness": -15.3,
+     "Health": -8.15,
+     "FireSafety": -4.0,
+     "Belief": 22.5,
+     "Knowledge": 21.0,
+     "Prestige": 13.0
+    },
+    "Regional": {
+     "Happiness": -11.2,
+     "Health": -5.9,
+     "FireSafety": -1.3,
+     "Belief": 22.5,
+     "Knowledge": 14.0,
+     "Prestige": 13.0
+    }
+   }
+  },
+  {
+   "guid": 8520,
+   "loca": {
+    "english": "Minor Megalopolis",
+    "german": "Kleine Megalopolis",
+    "spanish": "Megalópolis pequeña",
+    "french": "Mégalopole mineure",
+    "italian": "Megalopoli minore",
+    "japanese": "​小さな​メガロポリス",
+    "korean": "​소형 ​메갈로폴리스",
+    "polish": "Niewielkie megalopolis",
+    "brazilian": "Megalópole secundária",
+    "russian": "Небольшой мегалополис",
+    "simplified_chinese": "​小型​都市",
+    "traditional_chinese": "​小型​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_18.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 30000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -9.4,
+     "Health": -10.6,
+     "FireSafety": -6.4,
+     "Belief": 16.0,
+     "Knowledge": 22.5,
+     "Prestige": 14.0
+    },
+    "Mixed": {
+     "Happiness": -15.6,
+     "Health": -8.3,
+     "FireSafety": -4.2,
+     "Belief": 24.0,
+     "Knowledge": 22.5,
+     "Prestige": 14.0
+    },
+    "Regional": {
+     "Happiness": -11.4,
+     "Health": -6.0,
+     "FireSafety": -1.4,
+     "Belief": 24.0,
+     "Knowledge": 15.0,
+     "Prestige": 14.0
+    }
+   }
+  },
+  {
+   "guid": 21115,
+   "loca": {
+    "english": "Growing Megalopolis",
+    "german": "Wachsende Megalopolis",
+    "spanish": "Megalópolis mediana",
+    "french": "Mégalopole en expansion",
+    "italian": "Megalopoli in crescita",
+    "japanese": "​発展​途上​の​メガロポリス",
+    "korean": "​중형 ​메갈로폴리스",
+    "polish": "Rosnące megalopolis",
+    "brazilian": "Megalópole próspera",
+    "russian": "Растущий мегалополис",
+    "simplified_chinese": "​发展​中​都市",
+    "traditional_chinese": "​發展​中​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_19.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 32500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -9.6,
+     "Health": -10.8,
+     "FireSafety": -6.6,
+     "Belief": 17.0,
+     "Knowledge": 24.0,
+     "Prestige": 15.0
+    },
+    "Mixed": {
+     "Happiness": -15.9,
+     "Health": -8.45,
+     "FireSafety": -4.3,
+     "Belief": 25.5,
+     "Knowledge": 24.0,
+     "Prestige": 15.0
+    },
+    "Regional": {
+     "Happiness": -11.6,
+     "Health": -6.1,
+     "FireSafety": -1.5,
+     "Belief": 25.5,
+     "Knowledge": 16.0,
+     "Prestige": 15.0
+    }
+   }
+  },
+  {
+   "guid": 21116,
+   "loca": {
+    "english": "Major Megalopolis",
+    "german": "Riesige Megalopolis",
+    "spanish": "Megalópolis enorme",
+    "french": "Mégalopole majeure",
+    "italian": "Megalopoli principale",
+    "japanese": "​主要​な​メガロポリス",
+    "korean": "​거대 ​메갈로폴리스",
+    "polish": "Główne megalopolis",
+    "brazilian": "Megalópole importante",
+    "russian": "Крупный мегалополис",
+    "simplified_chinese": "​主要​都市",
+    "traditional_chinese": "​主要​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_20.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 35000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -9.8,
+     "Health": -11.0,
+     "FireSafety": -6.8,
+     "Belief": 18.0,
+     "Knowledge": 25.5,
+     "Prestige": 16.0
+    },
+    "Mixed": {
+     "Happiness": -16.2,
+     "Health": -8.6,
+     "FireSafety": -4.4,
+     "Belief": 27.0,
+     "Knowledge": 25.5,
+     "Prestige": 16.0
+    },
+    "Regional": {
+     "Happiness": -11.8,
+     "Health": -6.2,
+     "FireSafety": -1.6,
+     "Belief": 27.0,
+     "Knowledge": 17.0,
+     "Prestige": 16.0
+    }
+   }
+  },
+  {
+   "guid": 21117,
+   "loca": {
+    "english": "Vast Megalopolis",
+    "german": "Gewaltige Megalopolis",
+    "spanish": "Megalópolis inmensa",
+    "french": "Vaste mégalopole",
+    "italian": "Megalopoli enorme",
+    "japanese": "​巨大​な​メガロポリス",
+    "korean": "​방대한 ​메갈로폴리스",
+    "polish": "Rozległe megalopolis",
+    "brazilian": "Megalópole vasta",
+    "russian": "Огромный мегалополис",
+    "simplified_chinese": "​巨型​都市",
+    "traditional_chinese": "​巨型​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_21.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 37500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -10.0,
+     "Health": -11.2,
+     "FireSafety": -7.0,
+     "Belief": 19.0,
+     "Knowledge": 27.0,
+     "Prestige": 17.0
+    },
+    "Mixed": {
+     "Happiness": -16.5,
+     "Health": -8.75,
+     "FireSafety": -4.5,
+     "Belief": 28.5,
+     "Knowledge": 27.0,
+     "Prestige": 17.0
+    },
+    "Regional": {
+     "Happiness": -12.0,
+     "Health": -6.3,
+     "FireSafety": -1.7,
+     "Belief": 28.5,
+     "Knowledge": 18.0,
+     "Prestige": 17.0
+    }
+   }
+  },
+  {
+   "guid": 21118,
+   "loca": {
+    "english": "Minor Cosmopolis",
+    "german": "Kleine Cosmopolis",
+    "spanish": "Cosmópolis pequeña",
+    "french": "Cosmopole mineure",
+    "italian": "Cosmopoli minore",
+    "japanese": "​小さな​コスモ​ポリス",
+    "korean": "​소형 ​코스모폴리스",
+    "polish": "Małe kosmopolis",
+    "brazilian": "Cosmópole secundária",
+    "russian": "Небольшой космополис",
+    "simplified_chinese": "​小型​国际​都市",
+    "traditional_chinese": "​小型​國際​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_22.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 40000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -10.2,
+     "Health": -11.4,
+     "FireSafety": -7.2,
+     "Belief": 20.0,
+     "Knowledge": 28.5,
+     "Prestige": 18.0
+    },
+    "Mixed": {
+     "Happiness": -16.8,
+     "Health": -8.9,
+     "FireSafety": -4.6,
+     "Belief": 30.0,
+     "Knowledge": 28.5,
+     "Prestige": 18.0
+    },
+    "Regional": {
+     "Happiness": -12.2,
+     "Health": -6.4,
+     "FireSafety": -1.8,
+     "Belief": 30.0,
+     "Knowledge": 19.0,
+     "Prestige": 18.0
+    }
+   }
+  },
+  {
+   "guid": 21119,
+   "loca": {
+    "english": "Growing Cosmopolis",
+    "german": "Wachsende Cosmopolis",
+    "spanish": "Cosmópolis mediana",
+    "french": "Cosmopole en expansion",
+    "italian": "Cosmopoli in crescita",
+    "japanese": "​発展​途上​の​コスモ​ポリス",
+    "korean": "​중형 ​코스모폴리스",
+    "polish": "Rosnące kosmopolis",
+    "brazilian": "Cosmópole próspera",
+    "russian": "Растущий космополис",
+    "simplified_chinese": "​发展​中​国际​都市",
+    "traditional_chinese": "​發展​中​國際​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_23.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 42500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -10.4,
+     "Health": -11.6,
+     "FireSafety": -7.4,
+     "Belief": 21.0,
+     "Knowledge": 30.0,
+     "Prestige": 19.0
+    },
+    "Mixed": {
+     "Happiness": -17.1,
+     "Health": -9.05,
+     "FireSafety": -4.7,
+     "Belief": 31.5,
+     "Knowledge": 30.0,
+     "Prestige": 19.0
+    },
+    "Regional": {
+     "Happiness": -12.4,
+     "Health": -6.5,
+     "FireSafety": -1.85,
+     "Belief": 31.5,
+     "Knowledge": 20.0,
+     "Prestige": 19.0
+    }
+   }
+  },
+  {
+   "guid": 21120,
+   "loca": {
+    "english": "Major Cosmopolis",
+    "german": "Riesige Cosmopolis",
+    "spanish": "Cosmópolis enorme",
+    "french": "Cosmopole majeure",
+    "italian": "Cosmopoli principale",
+    "japanese": "​主要​な​コスモ​ポリス",
+    "korean": "​대형 ​코스모폴리스",
+    "polish": "Główne kosmopolis",
+    "brazilian": "Cosmópole importante",
+    "russian": "Крупный космополис",
+    "simplified_chinese": "​主要​国际​都市",
+    "traditional_chinese": "​主要​國際​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_24.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 45000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -10.5,
+     "Health": -11.8,
+     "FireSafety": -7.6,
+     "Belief": 22.0,
+     "Knowledge": 31.5,
+     "Prestige": 20.0
+    },
+    "Mixed": {
+     "Happiness": -17.25,
+     "Health": -9.2,
+     "FireSafety": -4.8,
+     "Belief": 33.0,
+     "Knowledge": 31.5,
+     "Prestige": 20.0
+    },
+    "Regional": {
+     "Happiness": -12.5,
+     "Health": -6.6,
+     "FireSafety": -1.9,
+     "Belief": 33.0,
+     "Knowledge": 21.0,
+     "Prestige": 20.0
+    }
+   }
+  },
+  {
+   "guid": 21121,
+   "loca": {
+    "english": "Vast Cosmopolis",
+    "german": "Gewaltige Cosmopolis",
+    "spanish": "Cosmópolis inmensa",
+    "french": "Vaste cosmopole",
+    "italian": "Cosmopoli enorme",
+    "japanese": "​巨大​な​コスモ​ポリス",
+    "korean": "​거대 ​코스모폴리스",
+    "polish": "Rozległe kosmopolis",
+    "brazilian": "Cosmópole vasta",
+    "russian": "Огромный космополис",
+    "simplified_chinese": "​巨型​国际​都市",
+    "traditional_chinese": "​巨型​國際​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_25.png",
+   "required": [
+    {
+     "populationGroup": 1495,
+     "population": 47500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -10.6,
+     "Health": -12.0,
+     "FireSafety": -7.8,
+     "Belief": 23.0,
+     "Knowledge": 33.0,
+     "Prestige": 21.0
+    },
+    "Mixed": {
+     "Happiness": -17.4,
+     "Health": -9.35,
+     "FireSafety": -4.9,
+     "Belief": 34.5,
+     "Knowledge": 33.0,
+     "Prestige": 21.0
+    },
+    "Regional": {
+     "Happiness": -12.6,
+     "Health": -6.7,
+     "FireSafety": -1.95,
+     "Belief": 34.5,
+     "Knowledge": 22.0,
+     "Prestige": 21.0
+    }
+   }
+  }
+ ],
+ "Egyptian": [
+  {
+   "guid": 149795,
+   "loca": {
+    "english": "Outpost",
+    "german": "Außenposten",
+    "spanish": "Base",
+    "french": "Avant-poste",
+    "italian": "Avamposto",
+    "japanese": "​拠点",
+    "korean": "​전초 ​기지",
+    "polish": "Faktoria",
+    "brazilian": "Posto Avançado",
+    "russian": "Форпост",
+    "simplified_chinese": "​哨​站",
+    "traditional_chinese": "​據點"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_01.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 0.0
+    }
+   ],
+   "attributes": {
+    "Roman": {},
+    "Mixed": {},
+    "Regional": {}
+   }
+  },
+  {
+   "guid": 149796,
+   "loca": {
+    "english": "Small Vicus",
+    "german": "Kleiner Vicus",
+    "spanish": "Vico pequeño",
+    "french": "Petit vicus",
+    "italian": "Vicus piccolo",
+    "japanese": "​小さな​村",
+    "korean": "​소형 ​비쿠스",
+    "polish": "Niewielka wieś",
+    "brazilian": "Vicus pequeno",
+    "russian": "Маленький викус",
+    "simplified_chinese": "​小型​村落",
+    "traditional_chinese": "​小型​村落"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_02.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 175.0
+    }
+   ],
+   "attributes": {
+    "Roman": {},
+    "Mixed": {},
+    "Regional": {}
+   }
+  },
+  {
+   "guid": 154821,
+   "loca": {
+    "english": "Large Vicus",
+    "german": "Großer Vicus",
+    "spanish": "Vico grande",
+    "french": "Grand vicus",
+    "italian": "Vicus grande",
+    "japanese": "​大きな​村",
+    "korean": "​대형 ​비쿠스",
+    "polish": "Duża wieś",
+    "brazilian": "Vicus grande",
+    "russian": "Большой викус",
+    "simplified_chinese": "​大型​村落",
+    "traditional_chinese": "​大型​村落"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_03.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 425.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Health": -0.5,
+     "FireSafety": -0.5,
+     "Belief": 1.0
+    },
+    "Mixed": {
+     "Health": -0.5,
+     "FireSafety": -0.3,
+     "Belief": 1.5
+    },
+    "Regional": {
+     "Health": -0.5,
+     "FireSafety": -0.1,
+     "Belief": 1.5
+    }
+   }
+  },
+  {
+   "guid": 154822,
+   "loca": {
+    "english": "Minor Town",
+    "german": "Kleine Gemeinde",
+    "spanish": "Pueblo pequeño",
+    "french": "Ville mineure",
+    "italian": "Cittadina minore",
+    "japanese": "​小さな​町",
+    "korean": "​소형 ​마을",
+    "polish": "Małe miasteczko",
+    "brazilian": "Povoado secundário",
+    "russian": "Маленький городок",
+    "simplified_chinese": "​小型​城镇",
+    "traditional_chinese": "​小型​城鎮"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_04.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 875.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -1.0,
+     "Health": -1.0,
+     "FireSafety": -1.0,
+     "Belief": 2.0,
+     "Knowledge": 1.5
+    },
+    "Mixed": {
+     "Happiness": -1.5,
+     "Health": -1.0,
+     "FireSafety": -0.6,
+     "Belief": 3.0,
+     "Knowledge": 1.5
+    },
+    "Regional": {
+     "Happiness": -1.0,
+     "Health": -1.0,
+     "FireSafety": -0.2,
+     "Belief": 3.0,
+     "Knowledge": 1.0
+    }
+   }
+  },
+  {
+   "guid": 154823,
+   "loca": {
+    "english": "Growing Town",
+    "german": "Wachsende Gemeinde",
+    "spanish": "Pueblo mediano",
+    "french": "Ville en expansion",
+    "italian": "Cittadina in crescita",
+    "japanese": "​発展​途上​の​町",
+    "korean": "​중형 ​마을",
+    "polish": "Rosnące miasteczko",
+    "brazilian": "Povoado próspero",
+    "russian": "Растущий городок",
+    "simplified_chinese": "​发展​中​城镇",
+    "traditional_chinese": "​發展​中​城鎮"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_05.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 1375.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -2.0,
+     "Health": -2.0,
+     "FireSafety": -2.0,
+     "Belief": 3.0,
+     "Knowledge": 3.0,
+     "Prestige": 1.0
+    },
+    "Mixed": {
+     "Happiness": -3.0,
+     "Health": -2.0,
+     "FireSafety": -1.2,
+     "Belief": 4.5,
+     "Knowledge": 3.0,
+     "Prestige": 1.0
+    },
+    "Regional": {
+     "Happiness": -2.0,
+     "Health": -2.0,
+     "FireSafety": -0.3,
+     "Belief": 4.5,
+     "Knowledge": 2.0,
+     "Prestige": 1.0
+    }
+   }
+  },
+  {
+   "guid": 154824,
+   "loca": {
+    "english": "Large Town",
+    "german": "Große Gemeinde",
+    "spanish": "Pueblo grande",
+    "french": "Grande ville",
+    "italian": "Cittadina grande",
+    "japanese": "​大きな​町",
+    "korean": "​대형 ​마을",
+    "polish": "Duże miasteczko",
+    "brazilian": "Povoado grande",
+    "russian": "Большой городок",
+    "simplified_chinese": "​大型​城镇",
+    "traditional_chinese": "​大型​城鎮"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_06.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 2750.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -4.0,
+     "Health": -3.0,
+     "FireSafety": -3.0,
+     "Belief": 4.0,
+     "Knowledge": 4.5,
+     "Prestige": 2.0
+    },
+    "Mixed": {
+     "Happiness": -6.0,
+     "Health": -3.0,
+     "FireSafety": -1.7,
+     "Belief": 6.0,
+     "Knowledge": 4.5,
+     "Prestige": 2.0
+    },
+    "Regional": {
+     "Happiness": -4.0,
+     "Health": -3.0,
+     "FireSafety": -0.4,
+     "Belief": 6.0,
+     "Knowledge": 3.0,
+     "Prestige": 2.0
+    }
+   }
+  },
+  {
+   "guid": 154825,
+   "loca": {
+    "english": "Minor City",
+    "german": "Kleine Stadt",
+    "spanish": "Ciudad pequeña",
+    "french": "Cité mineure",
+    "italian": "Città minore",
+    "japanese": "​小さな​都市",
+    "korean": "​소형 ​도시",
+    "polish": "Małe miasto",
+    "brazilian": "Cidade secundária",
+    "russian": "Маленький город",
+    "simplified_chinese": "​小型​城市",
+    "traditional_chinese": "​小型​城市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_07.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 4250.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -6.0,
+     "Health": -4.0,
+     "FireSafety": -4.0,
+     "Belief": 5.0,
+     "Knowledge": 6.0,
+     "Prestige": 3.0
+    },
+    "Mixed": {
+     "Happiness": -9.0,
+     "Health": -4.0,
+     "FireSafety": -2.3,
+     "Belief": 7.5,
+     "Knowledge": 6.0,
+     "Prestige": 3.0
+    },
+    "Regional": {
+     "Happiness": -6.0,
+     "Health": -4.0,
+     "FireSafety": -0.5,
+     "Belief": 7.5,
+     "Knowledge": 4.0,
+     "Prestige": 3.0
+    }
+   }
+  },
+  {
+   "guid": 154826,
+   "loca": {
+    "english": "Growing City",
+    "german": "Wachsende Stadt",
+    "spanish": "Ciudad mediana",
+    "french": "Cité en expansion",
+    "italian": "Città in crescita",
+    "japanese": "​発展​途上​の​都市",
+    "korean": "​중형 ​도시",
+    "polish": "Rosnące miasto",
+    "brazilian": "Cidade próspera",
+    "russian": "Растущий город",
+    "simplified_chinese": "​发展​中​城市",
+    "traditional_chinese": "​發展​中​城市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_08.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 6250.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -7.0,
+     "Health": -4.2,
+     "FireSafety": -4.5,
+     "Belief": 6.0,
+     "Knowledge": 7.5,
+     "Prestige": 4.0
+    },
+    "Mixed": {
+     "Happiness": -10.5,
+     "Health": -4.2,
+     "FireSafety": -2.6,
+     "Belief": 9.0,
+     "Knowledge": 7.5,
+     "Prestige": 4.0
+    },
+    "Regional": {
+     "Happiness": -7.0,
+     "Health": -4.2,
+     "FireSafety": -0.6,
+     "Belief": 9.0,
+     "Knowledge": 5.0,
+     "Prestige": 4.0
+    }
+   }
+  },
+  {
+   "guid": 154827,
+   "loca": {
+    "english": "Major City",
+    "german": "Riesige Stadt",
+    "spanish": "Ciudad enorme",
+    "french": "Cité majeure",
+    "italian": "Città principale",
+    "japanese": "​主要​な​都市",
+    "korean": "​거대 ​도시",
+    "polish": "Główne miasto",
+    "brazilian": "Cidade importante",
+    "russian": "Крупный город",
+    "simplified_chinese": "​主要​城市",
+    "traditional_chinese": "​主要​城市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_09.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 8750.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -8.0,
+     "Health": -4.4,
+     "FireSafety": -5.0,
+     "Belief": 7.0,
+     "Knowledge": 9.0,
+     "Prestige": 5.0
+    },
+    "Mixed": {
+     "Happiness": -12.0,
+     "Health": -4.4,
+     "FireSafety": -2.9,
+     "Belief": 10.5,
+     "Knowledge": 9.0,
+     "Prestige": 5.0
+    },
+    "Regional": {
+     "Happiness": -8.0,
+     "Health": -4.4,
+     "FireSafety": -0.7,
+     "Belief": 10.5,
+     "Knowledge": 6.0,
+     "Prestige": 5.0
+    }
+   }
+  },
+  {
+   "guid": 154828,
+   "loca": {
+    "english": "Minor Colonia",
+    "german": "Kleine Colonia",
+    "spanish": "Colonia pequeña",
+    "french": "Colonia mineure",
+    "italian": "Colonia minore",
+    "japanese": "​小さな​コロニア",
+    "korean": "​소형 ​콜로니아",
+    "polish": "Mała kolonia",
+    "brazilian": "Colônia secundária",
+    "russian": "Маленькая колония",
+    "simplified_chinese": "​小型​殖民地",
+    "traditional_chinese": "​小型​殖民地"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_10.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 12500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -9.0,
+     "Health": -4.6,
+     "FireSafety": -5.2,
+     "Belief": 8.0,
+     "Knowledge": 10.5,
+     "Prestige": 6.0
+    },
+    "Mixed": {
+     "Happiness": -13.5,
+     "Health": -4.6,
+     "FireSafety": -3.0,
+     "Belief": 12.0,
+     "Knowledge": 10.5,
+     "Prestige": 6.0
+    },
+    "Regional": {
+     "Happiness": -9.0,
+     "Health": -4.6,
+     "FireSafety": -0.8,
+     "Belief": 12.0,
+     "Knowledge": 7.0,
+     "Prestige": 6.0
+    }
+   }
+  },
+  {
+   "guid": 154829,
+   "loca": {
+    "english": "Growing Colonia",
+    "german": "Wachsende Colonia",
+    "spanish": "Colonia mediana",
+    "french": "Colonia en expansion",
+    "italian": "Colonia in crescita",
+    "japanese": "​発展​途上​の​コロニア",
+    "korean": "​중형 ​콜로니아",
+    "polish": "Rosnąca kolonia",
+    "brazilian": "Colônia próspera",
+    "russian": "Растущая колония",
+    "simplified_chinese": "​发展​中​殖民地",
+    "traditional_chinese": "​發展​中​殖民地"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_11.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 16250.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -10.0,
+     "Health": -4.8,
+     "FireSafety": -5.4,
+     "Belief": 9.0,
+     "Knowledge": 12.0,
+     "Prestige": 7.0
+    },
+    "Mixed": {
+     "Happiness": -15.0,
+     "Health": -4.8,
+     "FireSafety": -3.2,
+     "Belief": 13.5,
+     "Knowledge": 12.0,
+     "Prestige": 7.0
+    },
+    "Regional": {
+     "Happiness": -10.0,
+     "Health": -4.8,
+     "FireSafety": -0.9,
+     "Belief": 13.5,
+     "Knowledge": 8.0,
+     "Prestige": 7.0
+    }
+   }
+  },
+  {
+   "guid": 154830,
+   "loca": {
+    "english": "Major Colonia",
+    "german": "Riesige Colonia",
+    "spanish": "Colonia enorme",
+    "french": "Colonia majeure",
+    "italian": "Colonia principale",
+    "japanese": "​主要​な​コロニア",
+    "korean": "​거대 ​콜로니아",
+    "polish": "Główna kolonia",
+    "brazilian": "Colônia importante",
+    "russian": "Крупная колония",
+    "simplified_chinese": "​主要​殖民地",
+    "traditional_chinese": "​主要​殖民地"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_12.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 20000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -10.2,
+     "Health": -5.0,
+     "FireSafety": -5.6,
+     "Belief": 10.0,
+     "Knowledge": 13.5,
+     "Prestige": 8.0
+    },
+    "Mixed": {
+     "Happiness": -15.3,
+     "Health": -5.0,
+     "FireSafety": -3.3,
+     "Belief": 15.0,
+     "Knowledge": 13.5,
+     "Prestige": 8.0
+    },
+    "Regional": {
+     "Happiness": -10.2,
+     "Health": -5.0,
+     "FireSafety": -1.0,
+     "Belief": 15.0,
+     "Knowledge": 9.0,
+     "Prestige": 8.0
+    }
+   }
+  },
+  {
+   "guid": 154831,
+   "loca": {
+    "english": "Vast Colonia",
+    "german": "Gewaltige Colonia",
+    "spanish": "Colonia inmensa",
+    "french": "Vaste colonia",
+    "italian": "Colonia enorme",
+    "japanese": "​巨大​な​コロニア",
+    "korean": "​방대한 ​콜로니아",
+    "polish": "Rozległa kolonia",
+    "brazilian": "Colônia vasta",
+    "russian": "Огромная колония",
+    "simplified_chinese": "​巨型​殖民地",
+    "traditional_chinese": "​巨型​殖民地"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_13.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 23750.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -10.4,
+     "Health": -5.2,
+     "FireSafety": -5.8,
+     "Belief": 11.0,
+     "Knowledge": 15.0,
+     "Prestige": 9.0
+    },
+    "Mixed": {
+     "Happiness": -15.6,
+     "Health": -5.2,
+     "FireSafety": -3.5,
+     "Belief": 16.5,
+     "Knowledge": 15.0,
+     "Prestige": 9.0
+    },
+    "Regional": {
+     "Happiness": -10.4,
+     "Health": -5.2,
+     "FireSafety": -1.1,
+     "Belief": 16.5,
+     "Knowledge": 10.0,
+     "Prestige": 9.0
+    }
+   }
+  },
+  {
+   "guid": 154832,
+   "loca": {
+    "english": "Minor Imperial City",
+    "german": "Kleine Reichsstadt",
+    "spanish": "Ciudad imperial pequeña",
+    "french": "Cité impériale mineure",
+    "italian": "Città imperiale minore",
+    "japanese": "​小さな​帝国​都市",
+    "korean": "​소형 ​제국 ​도시",
+    "polish": "Małe miasto cesarskie",
+    "brazilian": "Cidade Imperial secundária",
+    "russian": "Маленький имперский город",
+    "simplified_chinese": "​小型​帝国​城市",
+    "traditional_chinese": "​小型​皇​城"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_14.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 27500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -10.6,
+     "Health": -5.4,
+     "FireSafety": -6.0,
+     "Belief": 12.0,
+     "Knowledge": 16.5,
+     "Prestige": 10.0
+    },
+    "Mixed": {
+     "Happiness": -15.9,
+     "Health": -5.4,
+     "FireSafety": -3.6,
+     "Belief": 18.0,
+     "Knowledge": 16.5,
+     "Prestige": 10.0
+    },
+    "Regional": {
+     "Happiness": -10.6,
+     "Health": -5.4,
+     "FireSafety": -1.2,
+     "Belief": 18.0,
+     "Knowledge": 11.0,
+     "Prestige": 10.0
+    }
+   }
+  },
+  {
+   "guid": 154833,
+   "loca": {
+    "english": "Growing Imperial City",
+    "german": "Wachsende Reichsstadt",
+    "spanish": "Ciudad imperial mediana",
+    "french": "Cité impériale en expansion",
+    "italian": "Città imperiale in crescita",
+    "japanese": "​発展​途上​の​帝国​都市",
+    "korean": "​중형 ​제국 ​도시",
+    "polish": "Rosnące miasto cesarskie",
+    "brazilian": "Cidade Imperial próspera",
+    "russian": "Растущий имперский город",
+    "simplified_chinese": "​发展​中​帝国​城市",
+    "traditional_chinese": "​發展​中​皇​城"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_15.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 31250.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -10.8,
+     "Health": -5.6,
+     "FireSafety": -6.2,
+     "Belief": 13.0,
+     "Knowledge": 18.0,
+     "Prestige": 11.0
+    },
+    "Mixed": {
+     "Happiness": -16.2,
+     "Health": -5.6,
+     "FireSafety": -3.8,
+     "Belief": 19.5,
+     "Knowledge": 18.0,
+     "Prestige": 11.0
+    },
+    "Regional": {
+     "Happiness": -10.8,
+     "Health": -5.6,
+     "FireSafety": -1.3,
+     "Belief": 19.5,
+     "Knowledge": 12.0,
+     "Prestige": 11.0
+    }
+   }
+  },
+  {
+   "guid": 154834,
+   "loca": {
+    "english": "Major Imperial City",
+    "german": "Riesige Reichsstadt",
+    "spanish": "Ciudad imperial enorme",
+    "french": "Cité impériale majeure",
+    "italian": "Città imperiale principale",
+    "japanese": "​主要​な​帝国​都市",
+    "korean": "​대형 ​제국 ​도시",
+    "polish": "Główne miasto cesarskie",
+    "brazilian": "Cidade Imperial importante",
+    "russian": "Крупный имперский город",
+    "simplified_chinese": "​主要​帝国​城市",
+    "traditional_chinese": "​主要​皇​城"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_16.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 35000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -11.0,
+     "Health": -5.8,
+     "FireSafety": -6.4,
+     "Belief": 14.0,
+     "Knowledge": 19.5,
+     "Prestige": 12.0
+    },
+    "Mixed": {
+     "Happiness": -16.5,
+     "Health": -5.8,
+     "FireSafety": -3.9,
+     "Belief": 21.0,
+     "Knowledge": 19.5,
+     "Prestige": 12.0
+    },
+    "Regional": {
+     "Happiness": -11.0,
+     "Health": -5.8,
+     "FireSafety": -1.4,
+     "Belief": 21.0,
+     "Knowledge": 13.0,
+     "Prestige": 12.0
+    }
+   }
+  },
+  {
+   "guid": 154835,
+   "loca": {
+    "english": "Vast Imperial City",
+    "german": "Gewaltige Reichsstadt",
+    "spanish": "Ciudad imperial inmensa",
+    "french": "Vaste cité impériale",
+    "italian": "Città imperiale enorme",
+    "japanese": "​巨大​な​帝国​都市",
+    "korean": "​거대 ​제국 ​도시",
+    "polish": "Rozległe miasto cesarskie",
+    "brazilian": "Cidade Imperial vasta",
+    "russian": "Огромный имперский город",
+    "simplified_chinese": "​巨型​帝国​城市",
+    "traditional_chinese": "​巨型​皇​城"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_17.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 38750.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -11.2,
+     "Health": -5.9,
+     "FireSafety": -6.6,
+     "Belief": 15.0,
+     "Knowledge": 21.0,
+     "Prestige": 13.0
+    },
+    "Mixed": {
+     "Happiness": -16.8,
+     "Health": -5.9,
+     "FireSafety": -4.1,
+     "Belief": 22.5,
+     "Knowledge": 21.0,
+     "Prestige": 13.0
+    },
+    "Regional": {
+     "Happiness": -11.2,
+     "Health": -5.9,
+     "FireSafety": -1.5,
+     "Belief": 22.5,
+     "Knowledge": 14.0,
+     "Prestige": 13.0
+    }
+   }
+  },
+  {
+   "guid": 154836,
+   "loca": {
+    "english": "Minor Megalopolis",
+    "german": "Kleine Megalopolis",
+    "spanish": "Megalópolis pequeña",
+    "french": "Mégalopole mineure",
+    "italian": "Megalopoli minore",
+    "japanese": "​小さな​メガロポリス",
+    "korean": "​소형 ​메갈로폴리스",
+    "polish": "Niewielkie megalopolis",
+    "brazilian": "Megalópole secundária",
+    "russian": "Небольшой мегалополис",
+    "simplified_chinese": "​小型​都市",
+    "traditional_chinese": "​小型​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_18.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 42500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -11.4,
+     "Health": -6.0,
+     "FireSafety": -6.8,
+     "Belief": 16.0,
+     "Knowledge": 22.5,
+     "Prestige": 14.0
+    },
+    "Mixed": {
+     "Happiness": -17.0,
+     "Health": -6.0,
+     "FireSafety": -4.2,
+     "Belief": 24.0,
+     "Knowledge": 22.5,
+     "Prestige": 14.0
+    },
+    "Regional": {
+     "Happiness": -11.4,
+     "Health": -6.0,
+     "FireSafety": -1.6,
+     "Belief": 24.0,
+     "Knowledge": 15.0,
+     "Prestige": 14.0
+    }
+   }
+  },
+  {
+   "guid": 154837,
+   "loca": {
+    "english": "Growing Megalopolis",
+    "german": "Wachsende Megalopolis",
+    "spanish": "Megalópolis mediana",
+    "french": "Mégalopole en expansion",
+    "italian": "Megalopoli in crescita",
+    "japanese": "​発展​途上​の​メガロポリス",
+    "korean": "​중형 ​메갈로폴리스",
+    "polish": "Rosnące megalopolis",
+    "brazilian": "Megalópole próspera",
+    "russian": "Растущий мегалополис",
+    "simplified_chinese": "​发展​中​都市",
+    "traditional_chinese": "​發展​中​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_19.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 46250.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -11.6,
+     "Health": -6.1,
+     "FireSafety": -7.0,
+     "Belief": 17.0,
+     "Knowledge": 24.0,
+     "Prestige": 15.0
+    },
+    "Mixed": {
+     "Happiness": -17.2,
+     "Health": -6.1,
+     "FireSafety": -4.4,
+     "Belief": 25.5,
+     "Knowledge": 24.0,
+     "Prestige": 15.0
+    },
+    "Regional": {
+     "Happiness": -11.6,
+     "Health": -6.1,
+     "FireSafety": -1.7,
+     "Belief": 25.5,
+     "Knowledge": 16.0,
+     "Prestige": 15.0
+    }
+   }
+  },
+  {
+   "guid": 154838,
+   "loca": {
+    "english": "Major Megalopolis",
+    "german": "Riesige Megalopolis",
+    "spanish": "Megalópolis enorme",
+    "french": "Mégalopole majeure",
+    "italian": "Megalopoli principale",
+    "japanese": "​主要​な​メガロポリス",
+    "korean": "​거대 ​메갈로폴리스",
+    "polish": "Główne megalopolis",
+    "brazilian": "Megalópole importante",
+    "russian": "Крупный мегалополис",
+    "simplified_chinese": "​主要​都市",
+    "traditional_chinese": "​主要​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_20.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 50000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -11.8,
+     "Health": -6.2,
+     "FireSafety": -7.2,
+     "Belief": 18.0,
+     "Knowledge": 25.5,
+     "Prestige": 16.0
+    },
+    "Mixed": {
+     "Happiness": -17.4,
+     "Health": -6.2,
+     "FireSafety": -4.5,
+     "Belief": 27.0,
+     "Knowledge": 25.5,
+     "Prestige": 16.0
+    },
+    "Regional": {
+     "Happiness": -11.8,
+     "Health": -6.2,
+     "FireSafety": -1.8,
+     "Belief": 27.0,
+     "Knowledge": 17.0,
+     "Prestige": 16.0
+    }
+   }
+  },
+  {
+   "guid": 154839,
+   "loca": {
+    "english": "Vast Megalopolis",
+    "german": "Gewaltige Megalopolis",
+    "spanish": "Megalópolis inmensa",
+    "french": "Vaste mégalopole",
+    "italian": "Megalopoli enorme",
+    "japanese": "​巨大​な​メガロポリス",
+    "korean": "​방대한 ​메갈로폴리스",
+    "polish": "Rozległe megalopolis",
+    "brazilian": "Megalópole vasta",
+    "russian": "Огромный мегалополис",
+    "simplified_chinese": "​巨型​都市",
+    "traditional_chinese": "​巨型​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_21.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 53750.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -12.0,
+     "Health": -6.3,
+     "FireSafety": -7.4,
+     "Belief": 19.0,
+     "Knowledge": 27.0,
+     "Prestige": 17.0
+    },
+    "Mixed": {
+     "Happiness": -17.6,
+     "Health": -6.3,
+     "FireSafety": -4.6,
+     "Belief": 28.5,
+     "Knowledge": 27.0,
+     "Prestige": 17.0
+    },
+    "Regional": {
+     "Happiness": -12.0,
+     "Health": -6.3,
+     "FireSafety": -1.85,
+     "Belief": 28.5,
+     "Knowledge": 18.0,
+     "Prestige": 17.0
+    }
+   }
+  },
+  {
+   "guid": 154840,
+   "loca": {
+    "english": "Minor Cosmopolis",
+    "german": "Kleine Cosmopolis",
+    "spanish": "Cosmópolis pequeña",
+    "french": "Cosmopole mineure",
+    "italian": "Cosmopoli minore",
+    "japanese": "​小さな​コスモ​ポリス",
+    "korean": "​소형 ​코스모폴리스",
+    "polish": "Małe kosmopolis",
+    "brazilian": "Cosmópole secundária",
+    "russian": "Небольшой космополис",
+    "simplified_chinese": "​小型​国际​都市",
+    "traditional_chinese": "​小型​國際​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_22.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 57500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -12.2,
+     "Health": -6.4,
+     "FireSafety": -7.6,
+     "Belief": 20.0,
+     "Knowledge": 28.5,
+     "Prestige": 18.0
+    },
+    "Mixed": {
+     "Happiness": -17.8,
+     "Health": -6.4,
+     "FireSafety": -4.7,
+     "Belief": 30.0,
+     "Knowledge": 28.5,
+     "Prestige": 18.0
+    },
+    "Regional": {
+     "Happiness": -12.2,
+     "Health": -6.4,
+     "FireSafety": -1.9,
+     "Belief": 30.0,
+     "Knowledge": 19.0,
+     "Prestige": 18.0
+    }
+   }
+  },
+  {
+   "guid": 154841,
+   "loca": {
+    "english": "Growing Cosmopolis",
+    "german": "Wachsende Cosmopolis",
+    "spanish": "Cosmópolis mediana",
+    "french": "Cosmopole en expansion",
+    "italian": "Cosmopoli in crescita",
+    "japanese": "​発展​途上​の​コスモ​ポリス",
+    "korean": "​중형 ​코스모폴리스",
+    "polish": "Rosnące kosmopolis",
+    "brazilian": "Cosmópole próspera",
+    "russian": "Растущий космополис",
+    "simplified_chinese": "​发展​中​国际​都市",
+    "traditional_chinese": "​發展​中​國際​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_23.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 61250.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -12.4,
+     "Health": -6.5,
+     "FireSafety": -7.8,
+     "Belief": 21.0,
+     "Knowledge": 30.0,
+     "Prestige": 19.0
+    },
+    "Mixed": {
+     "Happiness": -18.0,
+     "Health": -6.5,
+     "FireSafety": -4.9,
+     "Belief": 31.5,
+     "Knowledge": 30.0,
+     "Prestige": 19.0
+    },
+    "Regional": {
+     "Happiness": -12.4,
+     "Health": -6.5,
+     "FireSafety": -1.95,
+     "Belief": 31.5,
+     "Knowledge": 20.0,
+     "Prestige": 19.0
+    }
+   }
+  },
+  {
+   "guid": 154842,
+   "loca": {
+    "english": "Major Cosmopolis",
+    "german": "Riesige Cosmopolis",
+    "spanish": "Cosmópolis enorme",
+    "french": "Cosmopole majeure",
+    "italian": "Cosmopoli principale",
+    "japanese": "​主要​な​コスモ​ポリス",
+    "korean": "​대형 ​코스모폴리스",
+    "polish": "Główne kosmopolis",
+    "brazilian": "Cosmópole importante",
+    "russian": "Крупный космополис",
+    "simplified_chinese": "​主要​国际​都市",
+    "traditional_chinese": "​主要​國際​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_24.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 65000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -12.5,
+     "Health": -6.6,
+     "FireSafety": -8.0,
+     "Belief": 22.0,
+     "Knowledge": 31.5,
+     "Prestige": 20.0
+    },
+    "Mixed": {
+     "Happiness": -18.2,
+     "Health": -6.6,
+     "FireSafety": -5.0,
+     "Belief": 33.0,
+     "Knowledge": 31.5,
+     "Prestige": 20.0
+    },
+    "Regional": {
+     "Happiness": -12.5,
+     "Health": -6.6,
+     "FireSafety": -2.0,
+     "Belief": 33.0,
+     "Knowledge": 21.0,
+     "Prestige": 20.0
+    }
+   }
+  },
+  {
+   "guid": 154843,
+   "loca": {
+    "english": "Vast Cosmopolis",
+    "german": "Gewaltige Cosmopolis",
+    "spanish": "Cosmópolis inmensa",
+    "french": "Vaste cosmopole",
+    "italian": "Cosmopoli enorme",
+    "japanese": "​巨大​な​コスモ​ポリス",
+    "korean": "​거대 ​코스모폴리스",
+    "polish": "Rozległe kosmopolis",
+    "brazilian": "Cosmópole vasta",
+    "russian": "Огромный космополис",
+    "simplified_chinese": "​巨型​国际​都市",
+    "traditional_chinese": "​巨型​國際​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_25.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 68750.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -12.6,
+     "Health": -6.7,
+     "FireSafety": -8.2,
+     "Belief": 23.0,
+     "Knowledge": 33.0,
+     "Prestige": 21.0
+    },
+    "Mixed": {
+     "Happiness": -18.4,
+     "Health": -6.7,
+     "FireSafety": -5.1,
+     "Belief": 34.5,
+     "Knowledge": 33.0,
+     "Prestige": 21.0
+    },
+    "Regional": {
+     "Happiness": -12.6,
+     "Health": -6.7,
+     "FireSafety": -2.05,
+     "Belief": 34.5,
+     "Knowledge": 22.0,
+     "Prestige": 21.0
+    }
+   }
+  },
+  {
+   "guid": 154844,
+   "loca": {
+    "english": "Minor Monstropolis",
+    "german": "Kleine Monstropolis",
+    "spanish": "Monstrópolis pequeña",
+    "french": "Monstropole mineure",
+    "italian": "Mostropli minore",
+    "japanese": "​小さな​モン​スト​ロ​ポリス",
+    "korean": "​소형 ​몬스트로폴리스",
+    "polish": "Małe monstropolis",
+    "brazilian": "Monstrópole secundária",
+    "russian": "Небольшой монстрополис",
+    "simplified_chinese": "​小型​超级​都市",
+    "traditional_chinese": "​小型​超級​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_26.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 72500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -12.7,
+     "Health": -6.8,
+     "FireSafety": -8.4,
+     "Belief": 24.0,
+     "Knowledge": 23.0,
+     "Prestige": 22.0
+    },
+    "Mixed": {
+     "Happiness": -18.6,
+     "Health": -6.8,
+     "FireSafety": -5.3,
+     "Belief": 24.0,
+     "Knowledge": 23.0,
+     "Prestige": 22.0
+    },
+    "Regional": {
+     "Happiness": -12.7,
+     "Health": -6.8,
+     "FireSafety": -2.1,
+     "Belief": 24.0,
+     "Knowledge": 23.0,
+     "Prestige": 22.0
+    }
+   }
+  },
+  {
+   "guid": 154845,
+   "loca": {
+    "english": "Growing Monstropolis",
+    "german": "Wachsende Monstropolis",
+    "spanish": "Monstrópolis mediana",
+    "french": "Monstropole en expansion",
+    "italian": "Mostropli in crescita",
+    "japanese": "​発展​途上​の​モン​スト​ロ​ポリス",
+    "korean": "​중형 ​몬스트로폴리스",
+    "polish": "Rosnące monstropolis",
+    "brazilian": "Monstrópole próspera",
+    "russian": "Растущий монстрополис",
+    "simplified_chinese": "​发展​中​超级​都市",
+    "traditional_chinese": "​發展​中​超級​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_27.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 76250.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -12.8,
+     "Health": -6.9,
+     "FireSafety": -8.5,
+     "Belief": 25.0,
+     "Knowledge": 24.0,
+     "Prestige": 23.0
+    },
+    "Mixed": {
+     "Happiness": -18.8,
+     "Health": -6.9,
+     "FireSafety": -5.3,
+     "Belief": 25.0,
+     "Knowledge": 24.0,
+     "Prestige": 23.0
+    },
+    "Regional": {
+     "Happiness": -12.8,
+     "Health": -6.9,
+     "FireSafety": -2.15,
+     "Belief": 25.0,
+     "Knowledge": 24.0,
+     "Prestige": 23.0
+    }
+   }
+  },
+  {
+   "guid": 154846,
+   "loca": {
+    "english": "Major Monstropolis",
+    "german": "Riesige Monstropolis",
+    "spanish": "Monstrópolis enorme",
+    "french": "Monstropole majeure",
+    "italian": "Mostropli principale",
+    "japanese": "​主要​な​モン​スト​ロ​ポリス",
+    "korean": "​대형 ​몬스트로폴리스",
+    "polish": "Główne monstropolis",
+    "brazilian": "Monstrópole importante",
+    "russian": "Крупный монстрополис",
+    "simplified_chinese": "​主要​超级​都市",
+    "traditional_chinese": "​主要​超級​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_28.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 80000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -12.9,
+     "Health": -7.0,
+     "FireSafety": -8.6,
+     "Belief": 26.0,
+     "Knowledge": 25.0,
+     "Prestige": 24.0
+    },
+    "Mixed": {
+     "Happiness": -19.0,
+     "Health": -7.0,
+     "FireSafety": -5.4,
+     "Belief": 26.0,
+     "Knowledge": 25.0,
+     "Prestige": 24.0
+    },
+    "Regional": {
+     "Happiness": -12.9,
+     "Health": -7.0,
+     "FireSafety": -2.2,
+     "Belief": 26.0,
+     "Knowledge": 25.0,
+     "Prestige": 24.0
+    }
+   }
+  },
+  {
+   "guid": 154847,
+   "loca": {
+    "english": "Vast Monstropolis",
+    "german": "Gewaltige Monstropolis",
+    "spanish": "Monstrópolis inmensa",
+    "french": "Vaste monstropole",
+    "italian": "Mostropli enorme",
+    "japanese": "​巨大​な​モン​スト​ロ​ポリス",
+    "korean": "​거대 ​몬스트로폴리스",
+    "polish": "Rozległe monstropolis",
+    "brazilian": "Monstrópole vasta",
+    "russian": "Огромный монстрополис",
+    "simplified_chinese": "​巨型​超级​都市",
+    "traditional_chinese": "​巨型​超級​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_29.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 83750.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -13.0,
+     "Health": -7.1,
+     "FireSafety": -8.7,
+     "Belief": 27.0,
+     "Knowledge": 26.0,
+     "Prestige": 25.0
+    },
+    "Mixed": {
+     "Happiness": -19.2,
+     "Health": -7.1,
+     "FireSafety": -5.5,
+     "Belief": 27.0,
+     "Knowledge": 26.0,
+     "Prestige": 25.0
+    },
+    "Regional": {
+     "Happiness": -13.0,
+     "Health": -7.1,
+     "FireSafety": -2.25,
+     "Belief": 27.0,
+     "Knowledge": 26.0,
+     "Prestige": 25.0
+    }
+   }
+  },
+  {
+   "guid": 154848,
+   "loca": {
+    "english": "Omnipolis",
+    "german": "Omnipolis",
+    "spanish": "Omnípolis",
+    "french": "Omnipole",
+    "italian": "Omnipoli",
+    "japanese": "​オムニポリス",
+    "korean": "​옴니폴리스",
+    "polish": "Omnipolis",
+    "brazilian": "Oninópole",
+    "russian": "Омниполис",
+    "simplified_chinese": "​至高​都市",
+    "traditional_chinese": "​全域​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_30.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 87500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -13.1,
+     "Health": -7.2,
+     "FireSafety": -8.8,
+     "Belief": 28.0,
+     "Knowledge": 27.0,
+     "Prestige": 26.0
+    },
+    "Mixed": {
+     "Happiness": -19.4,
+     "Health": -7.2,
+     "FireSafety": -5.6,
+     "Belief": 28.0,
+     "Knowledge": 27.0,
+     "Prestige": 26.0
+    },
+    "Regional": {
+     "Happiness": -13.1,
+     "Health": -7.2,
+     "FireSafety": -2.3,
+     "Belief": 28.0,
+     "Knowledge": 27.0,
+     "Prestige": 26.0
+    }
+   }
+  },
+  {
+   "guid": 154849,
+   "loca": {
+    "english": "Growing Omnipolis",
+    "german": "Wachsende Omnipolis",
+    "spanish": "Omnípolis mediana",
+    "french": "Omnipole en expansion",
+    "italian": "Omnipoli in crescita",
+    "japanese": "​発展​途上​の​オムニポリス",
+    "korean": "​중형 ​옴니폴리스",
+    "polish": "Rosnące omnipolis",
+    "brazilian": "Oninópole próspera",
+    "russian": "Растущий омниполис",
+    "simplified_chinese": "​发展​中​至高​都市",
+    "traditional_chinese": "​發展​中​全域​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_31.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 95000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -13.2,
+     "Health": -7.3,
+     "FireSafety": -8.9,
+     "Belief": 28.2,
+     "Knowledge": 27.2,
+     "Prestige": 26.2
+    },
+    "Mixed": {
+     "Happiness": -19.6,
+     "Health": -7.3,
+     "FireSafety": -5.6,
+     "Belief": 28.2,
+     "Knowledge": 27.2,
+     "Prestige": 26.2
+    },
+    "Regional": {
+     "Happiness": -13.2,
+     "Health": -7.3,
+     "FireSafety": -2.35,
+     "Belief": 28.2,
+     "Knowledge": 27.2,
+     "Prestige": 26.2
+    }
+   }
+  },
+  {
+   "guid": 154850,
+   "loca": {
+    "english": "Major Omnipolis",
+    "german": "Riesige Omnipolis",
+    "spanish": "Omnípolis enorme",
+    "french": "Omnipole majeure",
+    "italian": "Omnipoli principale",
+    "japanese": "​主要​な​オムニポリス",
+    "korean": "​대형 ​옴니폴리스",
+    "polish": "Główne omnipolis",
+    "brazilian": "Oninópole importante",
+    "russian": "Крупный омниполис",
+    "simplified_chinese": "​主要​至高​都市",
+    "traditional_chinese": "​主要​全域​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_32.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 102500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -13.3,
+     "Health": -7.4,
+     "FireSafety": -9.0,
+     "Belief": 28.4,
+     "Knowledge": 27.4,
+     "Prestige": 26.4
+    },
+    "Mixed": {
+     "Happiness": -19.8,
+     "Health": -7.4,
+     "FireSafety": -5.7,
+     "Belief": 28.4,
+     "Knowledge": 27.4,
+     "Prestige": 26.4
+    },
+    "Regional": {
+     "Happiness": -13.3,
+     "Health": -7.4,
+     "FireSafety": -2.4,
+     "Belief": 28.4,
+     "Knowledge": 27.4,
+     "Prestige": 26.4
+    }
+   }
+  },
+  {
+   "guid": 154851,
+   "loca": {
+    "english": "Vast Omnipolis",
+    "german": "Gewaltige Omnipolis",
+    "spanish": "Omnípolis inmensa",
+    "french": "Vaste omnipole",
+    "italian": "Omnipoli enorme",
+    "japanese": "​巨大​な​オムニポリス",
+    "korean": "​거대 ​옴니폴리스",
+    "polish": "Rozległe omnipolis",
+    "brazilian": "Oninópole vasta",
+    "russian": "Огромный омниполис",
+    "simplified_chinese": "​巨型​至高​都市",
+    "traditional_chinese": "​巨型​全域​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_33.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 110000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -13.4,
+     "Health": -7.5,
+     "FireSafety": -9.1,
+     "Belief": 28.6,
+     "Knowledge": 27.6,
+     "Prestige": 26.6
+    },
+    "Mixed": {
+     "Happiness": -20.0,
+     "Health": -7.5,
+     "FireSafety": -5.8,
+     "Belief": 28.6,
+     "Knowledge": 27.6,
+     "Prestige": 26.6
+    },
+    "Regional": {
+     "Happiness": -13.4,
+     "Health": -7.5,
+     "FireSafety": -2.45,
+     "Belief": 28.6,
+     "Knowledge": 27.6,
+     "Prestige": 26.6
+    }
+   }
+  },
+  {
+   "guid": 154852,
+   "loca": {
+    "english": "Minor Aureliopolis",
+    "german": "Kleine Aureliopolis",
+    "spanish": "Aureliópolis pequeña",
+    "french": "Auréliopole mineure",
+    "italian": "Aureliopoli minore",
+    "japanese": "​小さな​アウレリオポリス",
+    "korean": "​소형 ​아우렐리오폴리스",
+    "polish": "Niewielkie aureliopolis",
+    "brazilian": "Aureliópole secundária",
+    "russian": "Небольшой аурелиополис",
+    "simplified_chinese": "​小型​皇帝​都市",
+    "traditional_chinese": "​小型​奧​理​略​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_34.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 117500.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -13.5,
+     "Health": -7.6,
+     "FireSafety": -9.2,
+     "Belief": 28.8,
+     "Knowledge": 27.8,
+     "Prestige": 26.8
+    },
+    "Mixed": {
+     "Happiness": -20.2,
+     "Health": -7.6,
+     "FireSafety": -5.9,
+     "Belief": 28.8,
+     "Knowledge": 27.8,
+     "Prestige": 26.8
+    },
+    "Regional": {
+     "Happiness": -13.5,
+     "Health": -7.6,
+     "FireSafety": -2.5,
+     "Belief": 28.8,
+     "Knowledge": 27.8,
+     "Prestige": 26.8
+    }
+   }
+  },
+  {
+   "guid": 154853,
+   "loca": {
+    "english": "Growing Aureliopolis",
+    "german": "Wachsende Aureliopolis",
+    "spanish": "Aureliópolis mediana",
+    "french": "Auréliopole en expansion",
+    "italian": "Aureliopoli in crescita",
+    "japanese": "​発展​途上​の​アウレリオポリス",
+    "korean": "​중형 ​아우렐리오폴리스",
+    "polish": "Rosnące aureliopolis",
+    "brazilian": "Aureliópole próspera",
+    "russian": "Растущий аурелиополис",
+    "simplified_chinese": "​发展​中​皇帝​都市",
+    "traditional_chinese": "​發展​中​奧​理​略​都市"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_35.png",
+   "required": [
+    {
+     "populationGroup": 149680,
+     "population": 125000.0
+    }
+   ],
+   "attributes": {
+    "Roman": {
+     "Happiness": -13.6,
+     "Health": -7.7,
+     "FireSafety": -9.3,
+     "Belief": 29.0,
+     "Knowledge": 28.0,
+     "Prestige": 27.0
+    },
+    "Mixed": {
+     "Happiness": -20.4,
+     "Health": -7.7,
+     "FireSafety": -5.9,
+     "Belief": 29.0,
+     "Knowledge": 28.0,
+     "Prestige": 27.0
+    },
+    "Regional": {
+     "Happiness": -13.6,
+     "Health": -7.7,
+     "FireSafety": -2.55,
+     "Belief": 29.0,
+     "Knowledge": 28.0,
+     "Prestige": 27.0
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,682 @@
+[
+ {
+  "region": "Roman",
+  "volcano": 144835,
+  "trader": 145051,
+  "phases": [
+   {
+    "guid": 145352,
+    "name": "Phase 0 - Inactive",
+    "loca": {
+     "english": "Dormant Volcano",
+     "german": "Inaktiver Vulkan",
+     "spanish": "Volcán inactivo",
+     "french": "Volcan en sommeil",
+     "italian": "Vulcano dormiente",
+     "japanese": "​休火山",
+     "korean": "​휴화산",
+     "polish": "Uśpiony wulkan",
+     "brazilian": "Vulcão adormecido",
+     "russian": "Спящий вулкан",
+     "simplified_chinese": "​休眠​火山",
+     "traditional_chinese": "​休眠​火山"
+    },
+    "icon": "data/ui/fhd/dlc01/icon_content/generic/icon_2d_volcano_phase_0.png",
+    "description": {
+     "english": "Occasus is at rest.",
+     "german": "Der Occasus ruht.",
+     "spanish": "El Ocaso descansa.",
+     "french": "L'Occasus est apaisé.",
+     "italian": "L'Occasus è placido.",
+     "japanese": "​オッカスス​は​眠​って​いる。",
+     "korean": "​오카수스산이 ​휴지기 ​상태입니다.",
+     "polish": "Occasus drzemie.",
+     "brazilian": "Occasus está repousando.",
+     "russian": "Оккас спокоен",
+     "simplified_chinese": "​奥​卡​苏​斯​沉睡​下来。",
+     "traditional_chinese": "​奧​卡​蘇​斯​暫時​平息。"
+    },
+    "duration": 455.0,
+    "minAdded": 0.0,
+    "maxAdded": 100.0,
+    "firstDuration": [
+     90.0,
+     135.0
+    ],
+    "effects": [
+     145095,
+     148043,
+     145099
+    ],
+    "keepsOvertime": false,
+    "addsOvertime": false,
+    "tremors": [
+     0.0,
+     0.0
+    ],
+    "tremorOffset": 0.15,
+    "tremorsAt": [],
+    "preventsFestivals": false,
+    "endsFestivals": false,
+    "pausesIncidents": false,
+    "pausesRuinRepair": false,
+    "raisesLevel": false,
+    "abort": null,
+    "unsellable": [],
+    "rockfall": null
+   },
+   {
+    "guid": 144831,
+    "name": "Phase 1 - Prelude",
+    "loca": {
+     "english": "Awakening",
+     "german": "Erwachen",
+     "spanish": "Despertar",
+     "french": "Éveil",
+     "italian": "Risveglio",
+     "japanese": "​目覚め",
+     "korean": "​분화의 ​기미",
+     "polish": "Przebudzenie",
+     "brazilian": "Despertar",
+     "russian": "Пробуждение",
+     "simplified_chinese": "​苏醒",
+     "traditional_chinese": "​甦醒"
+    },
+    "icon": "data/ui/fhd/dlc01/icon_content/generic/icon_2d_volcano_phase_1.png",
+    "description": {
+     "english": "Gases rise from the bowels of the earth. The occasional tremor startles the people of Latium from their sleep.",
+     "german": "Aus dem Inneren der Erde treten Gase aus. Die Bewohner Latiums werden immer wieder durch Beben aus dem Schlaf gerissen.",
+     "spanish": "Los gases suben desde las profundidades de la tierra. Los temblores despiertan a los ciudadanos del Latium.",
+     "french": "Des gaz s'élèvent des entrailles de la terre. De légères secousses arrachent parfois les habitants du Latium à leur sommeil.",
+     "italian": "I gas risalgono dal ventre della terra. Le scosse svegliano la gente del Latium.",
+     "japanese": "​地底​から​ガス​が​立ち上る。​時​おり​起こる​地震​が、​ラティウム​の​人々​を​眠り​から​覚ます。",
+     "korean": "​대지의 ​심연에서 ​가스가 ​솟아오릅니다. ​간헐적으로 ​발생하는 ​약진 ​때문에 ​라티움 ​사람들이 ​잠에서 ​깨곤 ​합니다.",
+     "polish": "Z ziemskich trzewi wydobywają się gazy. Przypadkowy wstrząs wyrywa mieszkańców Latium ze snu, przejmując ich grozą.",
+     "brazilian": "Gases emergem das entranhas da terra. Tremores ocasionais despertam o povo de Latium de seu sono.",
+     "russian": "Из недр земли поднимаются газы. Редкие подземные толчки застают жителей Лация врасплох.",
+     "simplified_chinese": "​烟​气​从​地底​深处​升起，​偶尔​发生​的​震​颤​惊醒​了​拉丁​姆​睡梦中​的​民众。",
+     "traditional_chinese": "​氣體​自​大地​深處​湧出，​偶發​的​震動​將​拉丁​姆​的​居民​從​睡夢中​驚醒。"
+    },
+    "duration": 20.0,
+    "minAdded": 0.0,
+    "maxAdded": 10.0,
+    "firstDuration": [
+     0.0,
+     0.0
+    ],
+    "effects": [
+     145095,
+     148043,
+     145099,
+     151268
+    ],
+    "keepsOvertime": true,
+    "addsOvertime": false,
+    "tremors": [
+     2.0,
+     5.0
+    ],
+    "tremorOffset": 0.15,
+    "tremorsAt": [],
+    "preventsFestivals": true,
+    "endsFestivals": false,
+    "pausesIncidents": false,
+    "pausesRuinRepair": false,
+    "raisesLevel": false,
+    "abort": {
+     "value": 0.7,
+     "modifier": 0.2,
+     "phase": 145352,
+     "nextDuration": 0.55
+    },
+    "unsellable": [],
+    "rockfall": null
+   },
+   {
+    "guid": 144837,
+    "name": "Phase 2 - Eruption",
+    "loca": {
+     "english": "Eruption",
+     "german": "Ausbruch",
+     "spanish": "Erupción",
+     "french": "Éruption",
+     "italian": "Eruzione",
+     "japanese": "​噴火",
+     "korean": "​분화",
+     "polish": "Erupcja",
+     "brazilian": "Erupção",
+     "russian": "Извержение",
+     "simplified_chinese": "​喷发",
+     "traditional_chinese": "​火山爆發"
+    },
+    "icon": "data/ui/fhd/dlc01/icon_content/generic/icon_2d_volcano_phase_2.png",
+    "description": {
+     "english": "Burning debris falls from the sky, the earth shakes. Work in the mines slows as the breath of the underworld issues from below. Nowhere is safe...",
+     "german": "Brennendes Geröll fällt vom Himmel, und die Erde bebt. In den Minen lässt es sich nur noch schwer aushalten, denn der Atem der Unterwelt steigt nach oben. Sicher ist es nirgends ...",
+     "spanish": "Escombros en llamas caen desde el cielo y la tierra tiembla. El hedor del Inframundo ralentiza el trabajo en las minas. No hay donde esconderse...",
+     "french": "Des débris enflammés tombent du ciel, la terre tremble. Le travail dans les mines ralentit tandis que le souffle de l'outre-monde jaillit des profondeurs. Aucun endroit n'est sûr...",
+     "italian": "Detriti ardenti cadono dal cielo, la terra trema. Nelle miniere il lavoro rallenta, mentre il fiato dell'oltretomba sale dalla terra. Nessuno è al sicuro...",
+     "japanese": "​燃えさかる​破片​が​空​から​降り​注​ぎ、​大地​が​揺れる。​冥府​の​息吹​が​下​から​立ち上る​につれ、​坑内​の​作業​は​鈍る。​安全​な​場所​など​どこ​に​も​ない…",
+     "korean": "​불타는 ​잔해가 ​하늘에서 ​떨어지고, ​대지가 ​흔들립니다. ​지하 ​세계의 ​숨결이 ​아래서부터 ​뿜어져 ​나오면서 ​광산 ​작업이 ​더디게 ​진행됩니다. ​그 ​어느 ​곳도 ​안전하지 ​않습니다...",
+     "polish": "Z nieba lecą płonące szczątki, ziemia się trzęsie. Praca w kopalniach ustaje, bo z czeluści zaczyna wydobywać się eter podziemnego świata. Nigdzie nie jest bezpiecznie...",
+     "brazilian": "Detritos em chamas caem do céu, a terra treme. O trabalho nas minas diminui à medida que o respiro do submundo emana de baixo. Nenhum lugar é seguro...",
+     "russian": "С неба падают горящие обломки, земля содрогается. Из-за дыхания подземного мира замедлились работы в рудниках. Опасность повсюду…",
+     "simplified_chinese": "​燃烧​的​碎屑​从​天​而​降，​大​地震​颤​不已。​冥界​之​气​从​地下​涌出，​矿场​的​开采​陷入​停滞。​无处​能够​安身……",
+     "traditional_chinese": "​燃燒​的​碎屑​自​天​而​降，​大地​顫抖。​冥界​的​氣息​自​地下​湧出，​礦場​中的​工作​因此​放​緩。​沒有​任何​地方​是​安全​的……"
+    },
+    "duration": 8.0,
+    "minAdded": 0.0,
+    "maxAdded": 2.0,
+    "firstDuration": [
+     0.0,
+     0.0
+    ],
+    "effects": [
+     144988
+    ],
+    "keepsOvertime": true,
+    "addsOvertime": false,
+    "tremors": [
+     1.0,
+     2.0
+    ],
+    "tremorOffset": 0.15,
+    "tremorsAt": [
+     45.0
+    ],
+    "preventsFestivals": true,
+    "endsFestivals": true,
+    "pausesIncidents": true,
+    "pausesRuinRepair": true,
+    "raisesLevel": false,
+    "abort": null,
+    "unsellable": [
+     2068,
+     2063,
+     2069,
+     2071,
+     2072,
+     2070,
+     2073,
+     2074,
+     2076,
+     2075,
+     2089,
+     3158,
+     2112,
+     2087,
+     31694,
+     31695,
+     2106,
+     7985,
+     31701,
+     2093,
+     2094,
+     2103,
+     2105,
+     31702,
+     8404
+    ],
+    "rockfall": {
+     "delay": 15.0,
+     "impactDuration": 6.0,
+     "impactRandomness": 1.5,
+     "pieces": [
+      120.0,
+      320.0
+     ]
+    }
+   },
+   {
+    "guid": 145212,
+    "name": "Phase 3 - Winter",
+    "loca": {
+     "english": "Volcanic Winter",
+     "german": "Vulkanischer Winter",
+     "spanish": "Invierno volcánico",
+     "french": "Hiver volcanique",
+     "italian": "Inverno vulcanico",
+     "japanese": "​火山​の​冬",
+     "korean": "​화산 ​겨울",
+     "polish": "Wulkaniczna zima",
+     "brazilian": "Inverno Vulcânico",
+     "russian": "Вулканическая зима",
+     "simplified_chinese": "​火山​冬天",
+     "traditional_chinese": "​火山​寒冬"
+    },
+    "icon": "data/ui/fhd/dlc01/icon_content/generic/icon_2d_volcano_phase_3.png",
+    "description": {
+     "english": "The cold descends and nothing will grow. ",
+     "german": "Die Kälte bricht herein. Nichts wird wachsen. ",
+     "spanish": "El frío desciende y nada crecerá. ",
+     "french": "Le froid s'abat, et plus rien ne pousse. ",
+     "italian": "Il freddo scende e nulla crescerà. ",
+     "japanese": "​寒波​が​訪れ、​作物​は​育​た​ない。 ",
+     "korean": "​추위가 ​내려앉아 ​아무것도 ​자라지 ​않습니다. ",
+     "polish": "Nastaje chłód i rośliny przestają rosnąć. ",
+     "brazilian": "O frio chega e nada cresce. ",
+     "russian": "Опускается холод, который не даст ничему расти. ",
+     "simplified_chinese": "​严寒​降临，​草木​不​生。 ",
+     "traditional_chinese": "​寒冷​降臨，​萬物​不再​生長。 "
+    },
+    "duration": 50.0,
+    "minAdded": 0.0,
+    "maxAdded": 10.0,
+    "firstDuration": [
+     0.0,
+     0.0
+    ],
+    "effects": [
+     145095,
+     148043,
+     150421,
+     145097
+    ],
+    "keepsOvertime": true,
+    "addsOvertime": false,
+    "tremors": [
+     0.0,
+     0.0
+    ],
+    "tremorOffset": 0.15,
+    "tremorsAt": [],
+    "preventsFestivals": true,
+    "endsFestivals": true,
+    "pausesIncidents": false,
+    "pausesRuinRepair": false,
+    "raisesLevel": true,
+    "abort": null,
+    "unsellable": [
+     2068,
+     2063,
+     2069,
+     2071,
+     2072,
+     2070,
+     2073,
+     2074,
+     2076,
+     2075,
+     2089,
+     3158,
+     2112,
+     2087,
+     31694,
+     31695,
+     2106,
+     7985,
+     31701,
+     2093,
+     2094,
+     2103,
+     2105,
+     31702,
+     8404
+    ],
+    "rockfall": null
+   },
+   {
+    "guid": 145213,
+    "name": "Phase 4 - Bloom",
+    "loca": {
+     "english": "Bloom",
+     "german": "Blüte",
+     "spanish": "Florecimiento",
+     "french": "Floraison",
+     "italian": "Fioritura",
+     "japanese": "​春の​訪れ",
+     "korean": "​개화",
+     "polish": "Rozkwit",
+     "brazilian": "Floração",
+     "russian": "Цветение",
+     "simplified_chinese": "​新生",
+     "traditional_chinese": "​繁盛"
+    },
+    "icon": "data/ui/fhd/dlc01/icon_content/generic/icon_2d_volcano_phase_4.png",
+    "description": {
+     "english": "The fertile ash makes for a spring unlike any other. ",
+     "german": "Die fruchtbare Asche sorgt für einen Frühling sondergleichen. ",
+     "spanish": "Las cenizas fértiles dan comienzo a una primavera como ninguna otra. ",
+     "french": "Les cendres fertiles annoncent un printemps à nul autre pareil. ",
+     "italian": "La fertile cenere crea una primavera come non se ne sono mai viste. ",
+     "japanese": "​栄養分​を​含​ん​だ​灰​が、​他​に​ない​春​を​もたらす。 ",
+     "korean": "​비옥한 ​화산재 ​덕분에 ​여느 ​때와 ​다른 ​봄이 ​찾아옵니다. ",
+     "polish": "Żyzny popiół sprawia, że nadchodzi wiosna, do żadnej niepodobna. ",
+     "brazilian": "As cinzas férteis proporcionam uma primavera sem igual. ",
+     "russian": "Из плодородного пепла родится весна, какой еще не бывало. ",
+     "simplified_chinese": "​肥沃​的​火山灰​孕育出​了​一个​前所未有​的​春天。 ",
+     "traditional_chinese": "​肥沃​的​火山灰​帶來​了​前所未有​的​春季。 "
+    },
+    "duration": 60.0,
+    "minAdded": 15.0,
+    "maxAdded": 30.0,
+    "firstDuration": [
+     0.0,
+     0.0
+    ],
+    "effects": [
+     145095,
+     148043,
+     145099,
+     151406
+    ],
+    "keepsOvertime": false,
+    "addsOvertime": true,
+    "tremors": [
+     0.0,
+     0.0
+    ],
+    "tremorOffset": 0.15,
+    "tremorsAt": [],
+    "preventsFestivals": false,
+    "endsFestivals": false,
+    "pausesIncidents": false,
+    "pausesRuinRepair": false,
+    "raisesLevel": false,
+    "abort": null,
+    "unsellable": [],
+    "rockfall": null
+   }
+  ],
+  "defaultMaximumFactor": 2.0,
+  "maximumIncreaseTech": 145106,
+  "increasePerTech": 2.0,
+  "effects": [
+   {
+    "effect": 145095,
+    "overdriveScale": 1.0,
+    "unlock": 145339,
+    "unlockTech": 145068,
+    "phases": [
+     145352,
+     144831,
+     145212,
+     145213
+    ]
+   },
+   {
+    "effect": 148043,
+    "overdriveScale": 1.0,
+    "unlock": 148042,
+    "unlockTech": 148041,
+    "phases": [
+     145352,
+     144831,
+     145212,
+     145213
+    ]
+   },
+   {
+    "effect": 145099,
+    "overdriveScale": 1.0,
+    "unlock": 149297,
+    "unlockTech": null,
+    "phases": [
+     145352,
+     144831,
+     145213
+    ]
+   }
+  ],
+  "lode": {
+   "product": 145102,
+   "fertility": 145337,
+   "maximum": {
+    "Small": 350.0,
+    "Medium": 500.0,
+    "Large": 650.0,
+    "XL": 800.0,
+    "Continental": 950.0
+   },
+   "increaseTech": 145107,
+   "increasePerTech": 250.0,
+   "eruptionBase": 700.0,
+   "levelAmount": [
+    250.0,
+    350.0
+   ],
+   "techAmount": [
+    350.0,
+    450.0
+   ],
+   "amountTech": 145107,
+   "distance": 3500.0
+  },
+  "lodeStart": 100.0,
+  "lodeSizeFactor": {
+   "Small": 0.8,
+   "Medium": 0.9,
+   "Large": 1.0,
+   "XL": 1.1,
+   "Continental": 1.2
+  },
+  "lodeFallback": {
+   "below": 40.0,
+   "storageBelow": 40.0,
+   "amount": 80.0,
+   "batch": 5.0,
+   "cooldown": 8.0
+  },
+  "firstRun": {
+   "storyline": 145280,
+   "preludeStoryline": 145419,
+   "declinedMinutes": 30.0,
+   "eruptionTimerMinutes": 10.0,
+   "requestMinutes": 5.0
+  },
+  "decisions": [
+   {
+    "phase": 144831,
+    "cooldown": 240.0,
+    "limit": 1.0,
+    "storylines": [
+     147050,
+     147051,
+     147053,
+     147054,
+     147063,
+     147064
+    ]
+   },
+   {
+    "phase": 145212,
+    "cooldown": 240.0,
+    "limit": 1.0,
+    "storylines": [
+     147055,
+     147056,
+     147057,
+     147052,
+     147058,
+     147059,
+     147060,
+     147061,
+     147062,
+     152763
+    ]
+   }
+  ],
+  "explainers": [
+   {
+    "topic": {
+     "english": "Occasus has erupted",
+     "german": "Der Occasus ist ausgebrochen",
+     "spanish": "El Ocaso ha entrado en erupción",
+     "french": "L'Occasus est entré en éruption",
+     "italian": "L'Occasus ha eruttato",
+     "japanese": "​オッカスス​が​噴火​した",
+     "korean": "​오카수스산이 ​분화했습니다.",
+     "polish": "Occasus eksploduje",
+     "brazilian": "Occasus entrou em erupção",
+     "russian": "Оккас извергается",
+     "simplified_chinese": "​奥​卡​苏​斯​已经​喷发",
+     "traditional_chinese": "​奧​卡​蘇​斯​已​爆發"
+    },
+    "paragraphs": [
+     {
+      "english": "Volcanic rockfall occurs across the province and can damage buildings. You can <b>pick up rockfall to gain obsidian</b>.",
+      "german": "In der Provinz kommt es zu Vulkan-Steinschlag, der Gebäude beschädigen kann. Du kannst <b>Steinschlag aufsammeln, um Obsidian zu erhalten</b>.",
+      "spanish": "Los desprendimientos volcánicos ocurren en toda la provincia y pueden dañar edificios. Puedes <b>recoger los desprendimientos para obtener obsidiana</b>.",
+      "french": "Des chutes de roches volcaniques surviennent dans toute la province et risquent d'endommager les bâtiments. Vous pouvez <b>ramasser les roches éboulées pour obtenir de l'obsidienne</b>.",
+      "italian": "Le frane vulcaniche si verificano in tutta la provincia e possono danneggiare gli edifici. Puoi <b>recuperare delle rocce per ottenere ossidiana</b>.",
+      "japanese": "​噴火​の​落石​により、​属​州​全土​の​建物​が​ダメージ​を​受ける​恐れ​が​ある。<b>​落石​から​は​黒曜石​を​入手​できる</b>。",
+      "korean": "​화산 ​낙석이 ​속주 ​전역에 ​발생하여 ​건물을 ​손상시킬 ​수 ​있습니다. <b>​낙석을 ​주워 ​흑요석을 ​얻을 ​수 ​있습니다</b>.",
+      "polish": "W całej prowincji z nieba spadają wulkaniczne kamienie, które mogą uszkadzać budynki. Możesz <b>zbierać te głazy i pozyskiwać z nich obsydian</b>.",
+      "brazilian": "Deslizamentos de rochas vulcânicas ocorrem por toda a província e podem danificar construções. Você pode <b>coletar rochas para obter obsidiana</b>.",
+      "russian": "По всей провинции происходят вулканические обвалы – они могут повредить постройки. Вы можете <b>собрать обвалившиеся камни и получить обсидиан</b>.",
+      "simplified_chinese": "​行​省​全​境​出现​火山​落石​灾害，​可能​会对​建筑​造成​损毁。​你​可以<b>​回收​落石​以​获取​黑​曜​石</b>。",
+      "traditional_chinese": "​火山​落石​在​整個​省​分​各地​發生，​可能​對​建築​造成​損害。​你​可以<b>​拾取​落石​以​取得​黑​曜​石</b>。"
+     },
+     {
+      "english": "<b>Mines</b> cannot operate during earthquakes. Active effects of any volcano phase can be found <b>at the top of your screen</b>.",
+      "german": "Während Erdbeben kann in <b>Minen</b> nicht gearbeitet werden. Die aktiven Effekte einer jeden Vulkanphase werden dir <b>oben auf deinem Bildschirm</b> angezeigt.",
+      "spanish": "Las <b>minas</b> no funcionan durante los terremotos. Podrás ver los efectos activos de cualquier fase volcánica <b>en la parte superior de la pantalla</b>.",
+      "french": "Les <b>mines</b> ne peuvent pas fonctionner durant les séismes. Les effets actifs de chaque phase volcanique s'affichent <b>en haut de votre écran</b>.",
+      "italian": "Le <b>miniere</b> non funzionano durante i terremoti. Gli effetti attivi di qualsiasi fase del vulcano vengono mostrati <b>nella parte superiore dello schermo</b>.",
+      "japanese": "​地震​が​起​き​て​いる​間​は<b>​鉱山</b>​の​稼働​が​停止​する。​火山​の​段階​で​どの​よう​な​影響​が​出​て​いるか​は、<b>​画面​上部</b>​で​確認​できる。",
+      "korean": "​지진 ​발생 ​시 <b>​광산</b>​은 ​가동되지 ​않습니다. ​화산 ​단계의 ​활성 ​효과는 <b>​화면 ​상단</b>​에서 ​확인할 ​수 ​있습니다.",
+      "polish": "<b>Kopalnie</b> nie mogą pracować w trakcie trzęsień ziemi. Bieżące efekty właściwe każdej fazie aktywności wulkanu można znaleźć <b>w górnej części ekranu</b>.",
+      "brazilian": "<b>Minas</b> não podem operar durante terremotos. Os efeitos ativos de qualquer fase vulcânica podem ser encontrados <b>na parte superior da sua tela</b>.",
+      "russian": "В <b>рудниках</b> нельзя работать во время землетрясений. Активные эффекты любой фазы вулкана отображаются <b>вверху экрана</b>.",
+      "simplified_chinese": "<b>​矿场</b>​在​地震​期间​无法​运作。<b>​可在​屏幕​上方​查看</b>​火山​各​阶段​的​实​时​效果。",
+      "traditional_chinese": "<b>​礦場</b>​在​地震​期間​無法​運作。​任何​火山​階段​的​作用​效果，​都可​在<b>​畫面​上方</b>​查看。"
+     },
+     {
+      "english": "Each eruption you survive increases the <b>output of obsidian</b> in pits and quarries in Latium.",
+      "german": "Mit jedem Ausbruch, den du überlebst, steigt die <b>Produktion von Obsidian</b> in Gruben und Steinbrüchen.",
+      "spanish": "Cada vez que sobrevives a una erupción, aumenta <b>la producción de obsidiana</b> en los terreros y las canteras del Latium.",
+      "french": "Chaque éruption que vous endurez augmente la <b>production d'obsidienne</b> des carrières et des mines du Latium.",
+      "italian": "Ogni eruzione a cui sopravvivi aumenta la <b>produzione di ossidiana</b> nelle fosse e nelle cave del Latium.",
+      "japanese": "​噴火​を​やり過ごす​たび​に​ラティウム​の​穴​や​採石場​で​の<b>​黒曜石​の​産出​量</b>​が​増加​する。",
+      "korean": "​분화에서 ​살아남을 ​때마다 ​라티움의 ​채취장과 ​채석장의 <b>​흑요석 ​생산량</b>​이 ​증가합니다.",
+      "polish": "Każda erupcja, jaką zdołasz przetrwać, zwiększa <b>wydobycie obsydianu</b> w wyrobiskach i kamieniołomach w Latium.",
+      "brazilian": "Cada erupção à qual você sobrevive aumenta a <b>produção de obsidiana</b> em poços e pedreiras de Latium.",
+      "russian": "Каждое пережитое извержение увеличивает <b>выход обсидиана</b> в ямах и каменоломнях Лация.",
+      "simplified_chinese": "​每​经历​一次​喷发，​都会​提升​拉丁​姆​境内​取​土坑​与​采石场​的<b>​黑​曜​石​产量</b>。",
+      "traditional_chinese": "​每次​成功​挺​過​火山爆發​後，​拉丁​姆​境內​礦坑​與​採石場​的<b>​黑​曜​石​產量</b>​都會​提升。"
+     }
+    ]
+   },
+   {
+    "topic": {
+     "english": "Volcanic Soil Level",
+     "german": "Vulkanische Schichten",
+     "spanish": "Nivel de suelo volcánico",
+     "french": "Niveau de terre volcanique",
+     "italian": "Livello del suolo vulcanico",
+     "japanese": "​火山​性​土​レベル",
+     "korean": "​화산 ​토양 ​레벨",
+     "polish": "Poziom gleby wulkanicznej",
+     "brazilian": "Nível de Solo Vulcânico",
+     "russian": "Уровень вулканической почвы",
+     "simplified_chinese": "​火山​土壤​等级",
+     "traditional_chinese": "​火山​土壤​等級"
+    },
+    "paragraphs": [
+     {
+      "english": "<b>After three eruptions</b>, Volcanic Soil reaches Level 3. Using research, you can unlock higher levels, up to a <b>total of 5</b>.",
+      "german": "<b>Nach drei Ausbrüchen</b> erreichen die vulkanischen Schichten Stufe 3. Mit Forschung kannst du insgesamt bis zu <b>5 Stufen</b> freischalten.",
+      "spanish": "<b>Tras tres erupciones</b>, el suelo volcánico llega al nivel 3. Investiga para desbloquear <b>hasta 5</b> nuevos niveles.",
+      "french": "<b>Après trois éruptions</b>, la terre volcanique atteint le niveau 3. Grâce à la recherche, vous pouvez débloquer des niveaux supérieurs, jusqu'à un <b>maximum de 5</b>.",
+      "italian": "<b>Dopo tre eruzioni</b>, il suolo vulcanico raggiunge il livello 3. Con la ricerca puoi sbloccare livelli più alti, fino a raggiungere il livello <b>5</b>.",
+      "japanese": "<b>3​度​の​噴火​を​終える​と</b>、​火山​性​土​は​レベル​3​に​なる。​研究​によって​さらなる​レベル​を​解除​でき、<b>​最大​5​まで</b>​増加​する。",
+      "korean": "<b>​세 ​번의 ​분화 ​후</b> ​화산 ​토양은 ​레벨 ​3​에 ​도달합니다. ​연구를 ​통해 ​최대 <b>​레벨 ​5</b>​까지 ​더 ​높은 ​레벨을 ​잠금 ​해제할 ​수 ​있습니다.",
+      "polish": "<b>Po trzech erupcjach</b> gleba wulkaniczna osiąga poziom 3. Dzięki badaniom można też odblokować wyższe poziomy, maksymalnie do <b>5</b>.",
+      "brazilian": "<b>Após três erupções</b>, o Solo Vulcânico atinge o nível 3. Usando pesquisa, você pode desbloquear níveis mais altos, até um <b>total de 5</b>.",
+      "russian": "<b>После трех извержений</b> уровень вулканической почвы достигнет 3. Путем исследований можно открыть больше уровней – <b>всего до 5</b>.",
+      "simplified_chinese": "<b>​经历​3​次​喷发​后</b>，​火山​土壤​将​达到​3​级。​通过​研究，​你​可以​解​锁​更高​的​等级，<b>​最高​可达​5​级</b>。",
+      "traditional_chinese": "<b>​經歷​三次​火山爆發​後</b>，​火山​土壤​將​達到​等級 ​3。​透過​研究，​你​可以​解​鎖​更高​的​等級，​最高​可達<b>​等級 ​5</b>。"
+     },
+     {
+      "english": "For each level of volcanic soil, <b>your Latium farms</b> receive +10% productivity. All obsidian deposits provide increased yields.",
+      "german": "Mit jeder vulkanischen Schicht erhalten deine <b>Farmen und Höfe in Latium</b> +10 % Produktivität. Alle Obsidian-Vorkommen liefern mehr.",
+      "spanish": "Por cada nivel de suelo volcánico, <b>tus granjas en el Latium</b> reciben un +10 % de productividad. Los yacimientos de obsidiana aumentan su producción.",
+      "french": "À chaque niveau de terre volcanique, <b>les fermes du Latium</b> gagnent +10 % de productivité. Tous les gisements d'obsidienne offrent des rendements accrus.",
+      "italian": "Per ogni livello del suolo vulcanico, le <b>fattorie del Latium</b> ricevono un aumento della produttività del +10%. Tutti i giacimenti di ossidiana rendono di più.",
+      "japanese": "​火山​性​土​が​1​レベル​上昇​する​ごと​に、<b>​ラティウム​の​農場</b>​の​生産​力​が​10%​増加​する。​また、​黒曜石​鉱床​から​の​入手​量​も​増加​する。",
+      "korean": "​화산 ​토양 ​레벨마다 <b>​라티움의 ​농장</b>​은 ​생산성이 ​+10% ​증가합니다. ​모든 ​흑요석 ​매장지에서 ​수확량이 ​증가합니다.",
+      "polish": "Za każdy poziom gleby wulkanicznej <b>twoje gospodarstwa rolne w Latium</b> zyskują +10% do wydajności. Wszystkie złoża obsydianu zapewniają większy urobek.",
+      "brazilian": "Para cada nível de Solo Vulcânico, <b>suas plantações em Latium</b> recebem +10% de produtividade. Todos os depósitos de obsidiana têm um aumento de rendimento.",
+      "russian": "<b>Ваши хозяйства в Лации</b> получают +10% продуктивности за каждый уровень вулканической почвы. Все месторождения обсидиана становятся богаче.",
+      "simplified_chinese": "​火山​土壤​每​提升​一​级，<b>​你在​拉丁​姆​的​农场</b>​便​会​提升​10%​的​生产​力。​所有​黑​曜​石​矿藏​的​产量​也​将​随​之​提升。",
+      "traditional_chinese": "​火山​土壤​等級​每​提升​一級，<b>​你在​拉丁​姆​的​農場</b>​就會​提升 ​10% ​生產​效率。​所有​黑​曜​石​礦床​的​產量​也會​提升。"
+     },
+     {
+      "english": "Effects related to Volcanic Soil Levels <b>are permanent</b>, unless you turn off the Volcano <b>Game Setup</b>. This will cause the levels to decrease over time.",
+      "german": "Effekte aus Vulkanischen Schichten <b>sind dauerhaft</b>, es sei denn, du schaltest den Vulkan in den <b>Spieleinstellungen</b> aus. Dadurch bauen sich die Schichten mit der Zeit ab.",
+      "spanish": "Los efectos relacionados con los niveles de suelo volcánico <b>son permanentes</b>, a menos que desactives el volcán en la <b>configuración de la partida</b>. Si lo haces, los niveles disminuirán poco a poco.",
+      "french": "Les effets liés aux niveaux de terre volcanique sont <b>permanents</b>, sauf si vous désactivez cette option dans la <b>Configuration de la partie</b>. Les niveaux diminueront alors progressivement.",
+      "italian": "Gli effetti relativi ai livelli del suolo vulcanico <b>sono permanenti</b>, a meno che tu non disattivi il vulcano nelle <b>impostazioni partita</b>. Questo diminuirà i livelli nel tempo.",
+      "japanese": "​火山​性​土​レベル​に​関連​する​効果​は、<b>​ゲーム​設定</b>​で​火山​活動​を​オフ​に​しない​かぎり<b>​永続​する</b>。​オフ​に​すると、​レベル​は​時間​の​経過​と共に​減少​する。",
+      "korean": "​화산 ​토양 ​레벨과 ​관련된 ​효과는 <b>​게임 ​설정<b>​에서 ​화산 ​활동을 ​끄지 ​않는 ​한 </b>​영구적</b>​입니다. ​화산 ​활동을 ​끄면 ​시간이 ​지남에 ​따라 ​레벨도 ​감소합니다.",
+      "polish": "Efekty związane z poziomami gleby wulkanicznej <b>są trwałe</b>, chyba że opcja związana z wulkanem zostanie wyłączona w <b>ustawieniach gry</b>. Wyłączenie jej sprawi, że poziomy gleby wulkanicznej z czasem zaczną spadać.",
+      "brazilian": "Os efeitos relacionados aos níveis de Solo Vulcânico <b>são permanentes</b>, a menos que você desative o Vulcão nas <b>Configurações do Jogo</b>. Isso fará com que os níveis diminuam com o tempo.",
+      "russian": "Эффекты, зависящие от уровня вулканической почвы, <b>действуют постоянно</b>, если не отключить вулкан в <b>настройках</b>. После отключения уровень со временем снизится.",
+      "simplified_chinese": "​火山​土壤​等级​带来​的​效果​是<b>​永久性​的</b>，​除非​你在<b>​游戏​设置</b>​中​关闭​火山。​若​关闭，​则​火山​土壤​等级​会​随​时间​逐渐​降低。",
+      "traditional_chinese": "​與​火山​土壤​等級​相關​的​效果<b>​為​永久性</b>，​除非​你在<b>​遊戲​設定</b>​中​關閉​火山​活動。​這會​讓​等級​隨​時間​逐漸​下降。"
+     }
+    ]
+   },
+   {
+    "topic": {
+     "english": "Obsidian Gathering",
+     "german": "Obsidian-Abbau",
+     "spanish": "Recolección de obsidiana",
+     "french": "Collecte d'obsidienne",
+     "italian": "Raccolta di ossidiana",
+     "japanese": "​黒曜石​採集",
+     "korean": "​흑요석 ​채집",
+     "polish": "Gromadzenie obsydianu",
+     "brazilian": "Coleta de obsidiana",
+     "russian": "Сбор обсидиана",
+     "simplified_chinese": "​黑​曜​石​采集",
+     "traditional_chinese": "​黑​曜​石​採集"
+    },
+    "paragraphs": [
+     {
+      "english": "Obsidian is a <b>byproduct of pits and quarries</b>. Research <b>\"Obsidian Gathering\"</b> to obtain it.",
+      "german": "Obsidian ist ein <b>Nebenprodukt von Gruben und Steinbrüchen</b>. Erforsche <b>„Obsidian-Abbau“</b>, um es zu erhalten.",
+      "spanish": "La obsidiana es un <b>subproducto de terreros y canteras</b>. Investiga <b>«Recolección de obsidiana»</b> para obtenerla.",
+      "french": "L'obsidienne est un <b>sous-produit des carrières et des mines</b>. Développez la <b>« Collecte d'obsidienne »</b> pour en obtenir.",
+      "italian": "L'ossidiana è un <b>sottoprodotto di fosse e cave</b>. Ricerca <b>\"Raccolta di ossidiana\"</b> per ottenerla.",
+      "japanese": "​黒曜石​は<b>​穴​や​採石場​の​副産物</b>​として​入手​できる。​入手​する​に​は、<b>​「黒曜石​採集」</b>​を​研究​する​必要​が​ある。",
+      "korean": "​흑요석은 <b>​채취장과 ​채석장의 ​부산물</b>​입니다. <b>\"흑요석 ​채집\"</b>​을 ​연구하여 ​획득하세요.",
+      "polish": "Obsydian to <b>produkt uboczny wydobywany w wyrobiskach i kamieniołomach</b>. Aby go pozyskiwać, opracuj <b>\"Gromadzenie obsydianu\"</b>.",
+      "brazilian": "A obsidiana é um <b>subproduto de poços e pedreiras</b>. Pesquise <b>\"Coleta de Obsidiana\"</b> para obtê-la.",
+      "russian": "Обсидиан – <b>побочный продукт ям и каменоломен</b>. Чтобы получить его, исследуйте <b>«Сбор обсидиана»</b>.",
+      "simplified_chinese": "​黑​曜​石​是<b>​取​土坑​与​采石场​的​副​产品</b>。​研究<b>“黑​曜​石​采集”</b>​来​获取​它。",
+      "traditional_chinese": "​黑​曜​石​是<b>​礦坑​與​採石場​的​副​產品</b>。​研究<b>​「黑​曜​石​採集」</b>​即可​取得。"
+     },
+     {
+      "english": "Latium's <b>obsidian deposits are finite</b> and replenish after each volcanic eruption.",
+      "german": "Die <b>Obsidian-Vorkommen in Latium sind endlich</b>, füllen sich jedoch mit jedem Vulkanausbruch wieder auf.",
+      "spanish": "Los <b>yacimientos de obsidiana del Latium son finitos</b> y se renuevan con cada erupción volcánica.",
+      "french": "Les <b>gisements d'obsidienne du Latium sont limités</b> et se renouvellent après chaque éruption volcanique.",
+      "italian": "I <b>giacimenti di ossidiana del Latium sono finiti</b> e vengono ripristinati dopo ogni eruzione.",
+      "japanese": "​ラティウム​に​ある<b>​黒曜石​鉱床​は​有限</b>​だが、​火山​が​噴火​する​ごと​に​補充​さ​れる。",
+      "korean": "​라티움의 <b>​흑요석 ​매장지는 ​유한</b>​하며 ​화산 ​분화 ​후 ​보충됩니다.",
+      "polish": "Znajdujące się w Latium <b>złoża obsydianu są ograniczone</b> i uzupełniają się po każdej erupcji wulkanicznej.",
+      "brazilian": "Os <b>depósitos de obsidiana de Latium são finitos</b> e se reabastecem após cada erupção vulcânica.",
+      "russian": "В Лации <b>залежи обсидиана исчерпаемы</b> и пополняются с каждым извержением.",
+      "simplified_chinese": "​拉丁​姆​的<b>​黑​曜​石​矿藏​是​有限​的</b>，​但在​每次​火山​喷发​后​都会​得到​补充。",
+      "traditional_chinese": "​拉丁​姆​的<b>​黑​曜​石​礦床​是​有限​的</b>，​並會​在​每次​火山爆發​後​重新​補充。"
+     },
+     {
+      "english": "Use obsidian to hire Caecilia's <b>unique resource specialists</b>, or to produce <b>new researchable needs</b>. ",
+      "german": "Mit Obsidian kannst du Caecilias <b>einzigartige Rohstoffspezialisten</b> anheuern oder <b>neue erforschbare Bedürfnisse</b> herstellen. ",
+      "spanish": "Usa obsidiana para contratar a los <b>especialistas de recursos exclusivos</b> de Caecilia, o para poder <b>investigar nuevas necesidades</b>. ",
+      "french": "Utilisez l'obsidienne pour recruter les <b>spécialistes uniques en ressources</b> de Caecilia, ou pour produire de <b>nouveaux besoins de recherche</b>. ",
+      "italian": "Usa l'ossidiana per assumere gli <b>specialisti di risorse unici</b> di Caecilia o per produrre <b>nuovi bisogni ricercabili</b>. ",
+      "japanese": "​黒曜石​は、​カエシリア​の<b>​特別​な​資源​の​専門​家</b>​を​交換​した​り、<b>​新しい​研究​可能​な​需要​品</b>​の​生産​に​使用​できる。 ",
+      "korean": "​흑요석을 ​사용하여 ​카에킬리아의 <b>​고유 ​자원 ​전문가</b>​를 ​고용하거나 <b> ​연구 ​가능한 ​새로운 ​요구</b>​를 ​생산하세요. ",
+      "polish": "Wykorzystuj obsydian, aby wynajmować od Caecilii <b>wybitnych specjalistów do spraw surowców</b> lub wytwarzać towary do zaspokajania <b>nowo odblokowanych potrzeb</b>. ",
+      "brazilian": "Use obsidiana para contratar os <b>especialistas em recursos exclusivos</b> de Caecilia, ou para produzir <b>novas necessidades pesquisáveis</b>. ",
+      "russian": "Нанимайте за обсидиан <b>уникальных специалистов по ресурсам</b> у Цецилии или удовлетворяйте <b>новые исследуемые потребности</b>. ",
+      "simplified_chinese": "​黑​曜​石​可​用于​招募​凯​西​莉​亚​旗下​的<b>​独特​资源​专家</b>，​或​用于​生产<b>​新的​可​研究​需求​物品</b>。 ",
+      "traditional_chinese": "​使用​黑​曜​石​可​雇用​賽​西​莉​亞​的<b>​獨特​資源​專家</b>，​或​用來​開發<b>​可​研究​的​新​需求</b>。 "
+     }
+    ]
+   }
+  ]
+ }
+]

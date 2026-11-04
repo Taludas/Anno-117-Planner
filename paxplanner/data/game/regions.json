@@ -1,0 +1,148 @@
+{
+ "regions": [
+  {
+   "guid": 3225,
+   "name": "Region Roman",
+   "loca": {
+    "english": "Latium",
+    "german": "Latium",
+    "spanish": "Latium",
+    "french": "Latium",
+    "italian": "Latium",
+    "japanese": "​ラティウム",
+    "korean": "​라티움",
+    "polish": "Latium",
+    "brazilian": "Latium",
+    "russian": "Лаций",
+    "simplified_chinese": "​拉丁​姆",
+    "traditional_chinese": "​拉丁​姆"
+   },
+   "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_region_heartlands.png",
+   "id": "Roman"
+  },
+  {
+   "guid": 6626,
+   "name": "Region Celtic",
+   "loca": {
+    "english": "Albion",
+    "german": "Albion",
+    "spanish": "Albion",
+    "french": "Albion",
+    "italian": "Albion",
+    "japanese": "​アルビオン",
+    "korean": "​알비온",
+    "polish": "Albion",
+    "brazilian": "Albion",
+    "russian": "Альбион",
+    "simplified_chinese": "​阿​尔​比​恩",
+    "traditional_chinese": "​阿​爾​比​恩"
+   },
+   "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_region_wetlands.png",
+   "id": "Celtic"
+  },
+  {
+   "guid": 37136,
+   "name": "Region Worldmap",
+   "loca": null,
+   "icon": "data/ui/fhd/base/icon_content/hud_minimap/icon_2d_minimap_world_map.png",
+   "id": "Meta"
+  },
+  {
+   "guid": 149678,
+   "name": "Region Egyptian",
+   "loca": {
+    "english": "Aegyptus",
+    "german": "Aegyptus",
+    "spanish": "Egipto",
+    "french": "Égypte",
+    "italian": "Aegyptus",
+    "japanese": "​アイギュプト",
+    "korean": "​아이깁투스",
+    "polish": "Egipt",
+    "brazilian": "Aegyptus",
+    "russian": "Эгипт",
+    "simplified_chinese": "​埃​古​普​托​斯",
+    "traditional_chinese": "​埃及"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/generic/icon_2d_region_egypt.png",
+   "id": "Egyptian"
+  }
+ ],
+ "sessions": [
+  {
+   "guid": 3245,
+   "name": "Province Roman Italia",
+   "loca": {
+    "english": "Latium",
+    "german": "Latium",
+    "spanish": "Latium",
+    "french": "Latium",
+    "italian": "Latium",
+    "japanese": "​ラティウム",
+    "korean": "​라티움",
+    "polish": "Latium",
+    "brazilian": "Latium",
+    "russian": "Лаций",
+    "simplified_chinese": "​拉丁​姆",
+    "traditional_chinese": "​拉丁​姆"
+   },
+   "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_region_heartlands.png",
+   "region": 3225,
+   "regionId": "Roman",
+   "isMeta": false
+  },
+  {
+   "guid": 6627,
+   "name": "Province Celtic Britannia",
+   "loca": {
+    "english": "Albion",
+    "german": "Albion",
+    "spanish": "Albion",
+    "french": "Albion",
+    "italian": "Albion",
+    "japanese": "​アルビオン",
+    "korean": "​알비온",
+    "polish": "Albion",
+    "brazilian": "Albion",
+    "russian": "Альбион",
+    "simplified_chinese": "​阿​尔​比​恩",
+    "traditional_chinese": "​阿​爾​比​恩"
+   },
+   "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_region_wetlands.png",
+   "region": 6626,
+   "regionId": "Celtic",
+   "isMeta": false
+  },
+  {
+   "guid": 149679,
+   "name": "Province Egyptian Aegyptus",
+   "loca": {
+    "english": "Aegyptus",
+    "german": "Aegyptus",
+    "spanish": "Egipto",
+    "french": "Égypte",
+    "italian": "Aegyptus",
+    "japanese": "​アイギュプト",
+    "korean": "​아이깁투스",
+    "polish": "Egipt",
+    "brazilian": "Aegyptus",
+    "russian": "Эгипт",
+    "simplified_chinese": "​埃​古​普​托​斯",
+    "traditional_chinese": "​埃及"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/generic/icon_2d_region_egypt.png",
+   "region": 149678,
+   "regionId": "Egyptian",
+   "isMeta": false
+  },
+  {
+   "guid": 37135,
+   "name": "Province Worldmap",
+   "loca": null,
+   "icon": "data/ui/fhd/base/icon_content/hud_minimap/icon_2d_minimap_world_map.png",
+   "region": 37136,
+   "regionId": "Meta",
+   "isMeta": true
+  }
+ ]
+}

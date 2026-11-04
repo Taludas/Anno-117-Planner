@@ -1,0 +1,189 @@
+[
+ {
+  "region": "Egyptian",
+  "config": 150493,
+  "startSeason": 150490,
+  "startDuration": 120.0,
+  "loops": true,
+  "seasons": [
+   {
+    "guid": 150490,
+    "name": "DrySeason",
+    "loca": {
+     "english": "Shemu (Harvest Season)",
+     "german": "Shemu (Erntezeit)",
+     "spanish": "Shemu (temporada de cosechas)",
+     "french": "Shemou (saison des récoltes)",
+     "italian": "Shemu (Stagione del raccolto)",
+     "japanese": "​シェム​（収穫​期）",
+     "korean": "​셰무 ​(수확기)",
+     "polish": "Szemu (Pora żniw)",
+     "brazilian": "Shemu (estação da colheita)",
+     "russian": "Шему (сезон жатвы)",
+     "simplified_chinese": "​舍​姆​（收获​季）",
+     "traditional_chinese": "​舍​穆​（收穫​季）"
+    },
+    "icon": "data/ui/fhd/dlc03/icon_content/generic/icon_2d_harvest.png",
+    "duration": 180.0,
+    "scaleUnlock": null,
+    "effects": [
+     {
+      "effect": 155616,
+      "scale": 1.0
+     }
+    ],
+    "riverHeight": 0.01,
+    "riverChange": 8.0,
+    "profiles": [
+     "Human0",
+     "Human1",
+     "Human2",
+     "Human3"
+    ]
+   },
+   {
+    "guid": 150491,
+    "name": "FloodSeason",
+    "loca": {
+     "english": "Akhet (Flood Season)",
+     "german": "Achet (Nilschwemme)",
+     "spanish": "Ajet (temporada de crecidas)",
+     "french": "Akhet (saison des crues)",
+     "italian": "Akhet (stagione delle inondazioni)",
+     "japanese": "​アケト​（氾濫​期）",
+     "korean": "​아케트 ​(범람기)",
+     "polish": "Achet (Pora wylewów)",
+     "brazilian": "Akhet (estação das enchentes)",
+     "russian": "Ахет (сезон разлива)",
+     "simplified_chinese": "​阿​赫​特​（泛滥​季）",
+     "traditional_chinese": "​阿​赫​特​（氾濫​季）"
+    },
+    "icon": "data/ui/fhd/dlc03/icon_content/generic/icon_2d_flooded.png",
+    "duration": 120.0,
+    "scaleUnlock": 157020,
+    "effects": [
+     {
+      "effect": 155627,
+      "scale": 0.333333333
+     },
+     {
+      "effect": 182638,
+      "scale": 1.0
+     }
+    ],
+    "riverHeight": 0.5,
+    "riverChange": 8.0,
+    "profiles": [
+     "Human0",
+     "Human1",
+     "Human2",
+     "Human3"
+    ]
+   }
+  ],
+  "enabledBy": [
+   152815,
+   154535,
+   173095,
+   173096
+  ],
+  "explainers": [
+   {
+    "topic": {
+     "english": "Harvest & Flood",
+     "german": "Ernte & Flut",
+     "spanish": "Cosechas y crecidas",
+     "french": "Récoltes et crues",
+     "italian": "Raccolto e inondazione",
+     "japanese": "​収穫​と​洪水",
+     "korean": "​수확기와 ​범람기",
+     "polish": "Plony i wylewy",
+     "brazilian": "Colheita e Cheias",
+     "russian": "Сбор урожая и разливы",
+     "simplified_chinese": "​收获​季​与​泛滥​季",
+     "traditional_chinese": "​收穫​與​洪水"
+    },
+    "paragraphs": [
+     {
+      "english": "Life in the delta is defined by the <b>river</b> and its inundations: there is a bountiful <b>harvest</b> season and a less fruitful <b>flood</b> season.",
+      "german": "Das Leben im Delta wird vom <b>Fluss</b> und seinen Überschwemmungen bestimmt: Es gibt eine ertragreiche <b>Erntezeit</b> und weniger Ertrag während der <b>Nilschwemme</b>.",
+      "spanish": "La vida en el Delta gira en torno al <b>río</b> y sus inundaciones: hay una copiosa temporada de <b>cosechas</b> y otra menos fructuosa temporada de <b>crecidas</b>.",
+      "french": "La vie dans le Delta est rythmée par le <b>fleuve</b> et ses crues : une abondante saison des <b>récoltes</b> alterne avec une saison des <b>crues</b> moins productive.",
+      "italian": "La vita nel delta è definita dal <b>fiume</b> e dalle inondazioni: la stagione <b>del raccolto</b> è florida e le <b>inondazioni</b> sono poco frequenti.",
+      "japanese": "​デルタ​で​の​生活​は<b>​川</b>​と​その​氾濫​によって​形​作​ら​れ、​豊か​な<b>​収穫</b>​期​と​あまり​実り​の​ない<b>​氾濫</b>​期​が​ある。",
+      "korean": "​삼각주에서의 ​삶은 <b>​강</b>​과 ​강의 ​범람으로 ​정의됩니다. ​삼각주에는 ​풍요로운 <b>​수확기</b> ​및 ​수확량이 ​적은 <b>​범람기</b>​가 ​있습니다.",
+      "polish": "Życie w delcie definiuje <b>rzeka</b> i jej wylewy: występuje tu żyzna pora <b>zbiorów</b> i nieco mniej żyzna pora <b>wezbrań</b>.",
+      "brazilian": "A vida no delta é definida pelo <b>rio</b> e suas inundações: há uma estação de <b>colheita</b> abundante e uma estação de <b>cheias</b> menos frutífera.",
+      "russian": "Жизнь в дельте зависит от <b>реки</b> и колебаний уровня воды: изобильного сезона <b>жатвы</b> и более скудного сезона <b>разлива</b>.",
+      "simplified_chinese": "​三角洲​的​生活​由<b>​河流</b>​和​其​泛滥​规律​决定，​一年​分为​物产​丰​盈​的<b>​收获​季</b>​和​产​出​较​少​的<b>​泛滥​季</b>。",
+      "traditional_chinese": "​三角洲​的​生活​取決於<b>​河流</b>​與其​氾濫：​有​豐饒​的<b>​收穫​季</b>，​也有​歉收​的<b>​氾濫​季</b>。"
+     },
+     {
+      "english": "Complete research to place farms in the <b>floodplains</b>. You can always place them on irrigated <b>farmland</b>.",
+      "german": "Schließe die jeweilige Forschung ab, um Farmen im <b>Schwemmland</b> zu errichten. Du kannst sie immer auf bewässertem <b>Ackerland</b> platzieren.",
+      "spanish": "Completa investigaciones para colocar granjas en las <b>llanuras aluviales</b>. Si no, puedes colocarlas en <b>terrenos de cultivo</b> irrigados.",
+      "french": "Menez à bien des recherches pour pouvoir construire des fermes dans les <b>plaines inondables</b>. Vous pouvez toujours en construire sur les <b>terres agricoles</b> irriguées.",
+      "italian": "Completa la ricerca per costruire fattorie nelle <b>pianure alluvionali</b>. Puoi sempre costruirle su <b>terreni agricoli</b>  irrigati.",
+      "japanese": "​研究​を​完了​し​て、<b>​氾濫​原</b>​に​農場​を​建設​しよう。​灌​漑​さ​れ​た<b>​農地</b>​に​建設​する​こと​も​できる。",
+      "korean": "​연구를 ​완료하여 <b>​범람원</b>​에 ​농장을 ​배치하세요. ​관개된 <b>​농지</b>​에는 ​언제든지 ​배치할 ​수 ​있습니다.",
+      "polish": "Ukończ badania, aby móc stawiać gospodarstwa na <b>terenach zalewowych</b>. Na nawodnionych <b>polach uprawnych</b> możesz wznosić je zawsze.",
+      "brazilian": "Conclua pesquisas para construir fazendas nas <b>planícies aluviais</b>. Você sempre pode construí-las em <b>terras agrícolas</b>  irrigadas.",
+      "russian": "Завершите исследование, чтобы размещать хозяйства в <b>пойме</b>. Вы всегда можете размещать их на <b>орошаемых угодьях</b>.",
+      "simplified_chinese": "​完成​研究​即可​把​农场​建​在<b>​泛滥​平原</b>​上。​你​随时​可以​将​它们​建​在​灌溉<b>​农田</b>​上。",
+      "traditional_chinese": "​完成​研究​即可​在<b>​氾濫​平原</b>​建造​農場。​又​或者是​在<b>​灌溉​農田</b>​上​建造。"
+     },
+     {
+      "english": "The productivity of floodplain farms increases during <b>harvest</b> season and decreases during <b>flood season</b>. Stockpile these goods during harvest season!",
+      "german": "Die Produktivität der Farmen im Schwemmland steigt während der <b>Erntezeit</b> und sinkt während der <b>Nilschwemme</b>. Leg dir während der Erntezeit einen Vorrat dieser Waren an!",
+      "spanish": "La productividad de las granjas en las llanuras aluviales aumenta en la temporada de <b>cosecha</b> y se reduce en la de <b>crecidas</b>. ¡Haz acopio de recursos durante la temporada de cosechas!",
+      "french": "La productivité des exploitations des plaines inondables augmente pendant la <b>saison des récoltes</b> et diminue pendant la <b>saison des crues</b>. Faites des réserves pendant la saison des récoltes !",
+      "italian": "La produttività delle fattorie alluvionali aumenta durante il <b>raccolto</b> e diminuisce durante la <b>stagione delle inondazioni</b>. Immagazzina le merci durante la stagione del raccolto!",
+      "japanese": "​氾濫​原​の​農場​は<b>​収穫​期</b>​に​生産​性​が​向上​し、<b>​氾濫​期</b>​に​は​生産​性​が​低下​する。​収穫​期​に​農場​の​品物​を​買いだめ​て​お​こう！",
+      "korean": "​범람원 ​농장의 ​생산성은 <b>​수확기</b>​에 ​증가하고, <b>​범람기</b>​에 ​감소합니다. ​수확기 ​때 ​농작물을 ​비축해 ​두세요!",
+      "polish": "Wydajność upraw na terenach zalewowych wzrasta w porze <b>zbiorów</b> i spada w <b>porze wezbrań</b>. Magazynuj towary podczas pory zbiorów!",
+      "brazilian": "A produtividade das fazendas de planície aluvial aumenta durante a estação de <b>colheita</b> e diminui durante a <b>estação das cheias</b>. Estoque as mercadorias durante a estação de colheita!",
+      "russian": "Продуктивность хозяйств в пойме повышается в <b>сезон жатвы</b> и снижается во время <b>разлива</b>. Запасайте соответствующие товары в сезон жатвы!",
+      "simplified_chinese": "​泛滥​平原​农场​在<b>​收获​季</b>​生产​力​提升，​在<b>​泛滥​季</b>​生产​力​下降。​请​务必​在​收获​季​囤积​这些​物资！",
+      "traditional_chinese": "​氾濫​平原​農場​的​生產​效率​會在<b>​收穫​季</b>​提升，​並在<b>​洪水​季</b>​下降。​請在​收穫​季​囤積​這些​貨物！"
+     }
+    ]
+   }
+  ],
+  "unlocks": [
+   {
+    "guid": 157020,
+    "name": "FloodSeasonEffectScaleUnlock",
+    "loca": {
+     "english": "Hapyography",
+     "german": "Hapyographie",
+     "spanish": "Hapiografía",
+     "french": "Hapyographie",
+     "italian": "Apiografia",
+     "japanese": "​ハピ​神​伝",
+     "korean": "​하피 ​연구학",
+     "polish": "Hapiografia",
+     "brazilian": "Hapiografia",
+     "russian": "Хапиография",
+     "simplified_chinese": "​河​神​传记",
+     "traditional_chinese": "​洪水​崇拜"
+    },
+    "icon": "data/ui/fhd/dlc03/icon_content/generic/icon_2d_flooded.png",
+    "description": {
+     "english": "Halves the penalty on productivity related to the flood season for all buildings located in the floodplains.",
+     "german": "Halbiert die Produktivitätseinbußen durch die Nilschwemme für alle Gebäude im Schwemmland.",
+     "spanish": "Reduce a la mitad la penalización de productividad de la temporada de crecidas de todos los edificios en las llanuras aluviales.",
+     "french": "Réduit de moitié le malus de productivité lié à la saison des crues pour tous les bâtiments situés dans les plaines inondables.",
+     "italian": "Riduce del 50% la penalità sulla produttività legata alla stagione delle inondazioni per tutti gli edifici situati nelle pianure alluvionali.",
+     "japanese": "​氾濫​原​に​ある​すべて​の​建物​について、​洪水​期​に関する​生産​性​ペナルティ​を​半分​に​する。",
+     "korean": "​범람원에 ​위치한 ​모든 ​건물의 ​홍수 ​시즌 ​관련 ​생산성 ​페널티를 ​절반으로 ​줄입니다.",
+     "polish": "Zmniejsza o połowę karę do wydajności związaną z porą wylewów dla wszystkich budynków położonych na terenach zalewowych.",
+     "brazilian": "Reduz pela metade a penalidade de produtividade relacionada à estação das enchentes para todas as construções localizadas em planícies aluviais.",
+     "russian": "Вдвое снижает штраф к продуктивности во время разлива для всех построек в пойме.",
+     "simplified_chinese": "​位于​泛滥​平原​内的​所有​建筑​由于​泛滥​季​受到​的​生产​效率​惩罚​减半。",
+     "traditional_chinese": "​所有​位於​氾濫​平原​上​的​建築，​與​氾濫​季​相關​的​生產​效率​懲罰​減半。"
+    },
+    "obtainable": false
+   }
+  ]
+ }
+]

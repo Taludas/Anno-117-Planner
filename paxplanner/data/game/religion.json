@@ -1,0 +1,4875 @@
+{
+ "balancing": {
+  "dominantPatronThreshold": 7000.0,
+  "wonderThreshold": 4000.0,
+  "shrineThreshold": 1000.0,
+  "devotionRates": [
+   {
+    "devotion": 0.0,
+    "ratePerSecond": 1.65
+   },
+   {
+    "devotion": 50.0,
+    "ratePerSecond": 1.65
+   },
+   {
+    "devotion": 100.0,
+    "ratePerSecond": 2.5
+   },
+   {
+    "devotion": 250.0,
+    "ratePerSecond": 2.75
+   },
+   {
+    "devotion": 500.0,
+    "ratePerSecond": 2.5
+   },
+   {
+    "devotion": 800.0,
+    "ratePerSecond": 4.65
+   },
+   {
+    "devotion": 1500.0,
+    "ratePerSecond": 5.55
+   },
+   {
+    "devotion": 2500.0,
+    "ratePerSecond": 4.75
+   },
+   {
+    "devotion": 3500.0,
+    "ratePerSecond": 4.15
+   },
+   {
+    "devotion": 4500.0,
+    "ratePerSecond": 5.55
+   },
+   {
+    "devotion": 6000.0,
+    "ratePerSecond": 6.66
+   },
+   {
+    "devotion": 8000.0,
+    "ratePerSecond": 9.0
+   },
+   {
+    "devotion": 11000.0,
+    "ratePerSecond": 11.1
+   },
+   {
+    "devotion": 15000.0,
+    "ratePerSecond": 12.8
+   },
+   {
+    "devotion": 20000.0,
+    "ratePerSecond": 11.9
+   },
+   {
+    "devotion": 25000.0,
+    "ratePerSecond": 29.76
+   },
+   {
+    "devotion": 50000.0,
+    "ratePerSecond": 119.0
+   }
+  ]
+ },
+ "patrons": [
+  {
+   "guid": 43594,
+   "name": "PatronCeres",
+   "loca": {
+    "english": "Ceres",
+    "german": "Ceres",
+    "spanish": "Ceres",
+    "french": "Cérès",
+    "italian": "Cerere",
+    "japanese": "​ケレース",
+    "korean": "​세레스",
+    "polish": "Ceres",
+    "brazilian": "Ceres",
+    "russian": "Церера",
+    "simplified_chinese": "​刻​瑞​斯",
+    "traditional_chinese": "​豐收​女神​刻​瑞​斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_deity_ceres.png",
+   "order": 0,
+   "localEffects": [
+    {
+     "effect": 43598,
+     "title": {
+      "english": "Ceres Augusta",
+      "german": "Ceres Augusta",
+      "spanish": "Ceres Augusta",
+      "french": "Ceres Augusta",
+      "italian": "Cerere Augusta",
+      "japanese": "​ケレース・​アウグスタ",
+      "korean": "​세레스 ​아우구스타",
+      "polish": "Ceres Augusta",
+      "brazilian": "Ceres Augusta",
+      "russian": "Церера Августа",
+      "simplified_chinese": "​刻​瑞​斯​·​奥​古​斯​塔",
+      "traditional_chinese": "​豐收​女神​奧​古​斯​塔"
+     },
+     "description": {
+      "english": "Increased production of",
+      "german": "Erhöhte Produktion von",
+      "spanish": "Mayor producción de",
+      "french": "Gain de production de",
+      "italian": "Aumento produzione di",
+      "japanese": "​生産​が​増加: ",
+      "korean": "​생산량 ​증가:",
+      "polish": "Zwiększona produkcja",
+      "brazilian": "Aumento da produção de",
+      "russian": "Увелич. получение:",
+      "simplified_chinese": "​产量​增加：",
+      "traditional_chinese": "​提升​產量："
+     },
+     "milestones": [
+      {
+       "devotion": 50.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 100.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 500.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 800.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 2500.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 3500.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 6000.0,
+       "buffScaling": 70.0
+      },
+      {
+       "devotion": 8000.0,
+       "buffScaling": 80.0
+      },
+      {
+       "devotion": 15000.0,
+       "buffScaling": 90.0
+      },
+      {
+       "devotion": 20000.0,
+       "buffScaling": 100.0
+      },
+      {
+       "devotion": 37500.0,
+       "buffScaling": 110.0
+      },
+      {
+       "devotion": 50000.0,
+       "buffScaling": 120.0
+      },
+      {
+       "devotion": 150000.0,
+       "buffScaling": 130.0
+      },
+      {
+       "devotion": 200000.0,
+       "buffScaling": 140.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 150.0
+      }
+     ]
+    },
+    {
+     "effect": 43600,
+     "title": {
+      "english": "Confarreatio",
+      "german": "Confarreatio",
+      "spanish": "Confarreatio",
+      "french": "Confarreatio",
+      "italian": "Confarreatio",
+      "japanese": "​コンファレツィオ",
+      "korean": "​콘파레아티오",
+      "polish": "Confarreatio",
+      "brazilian": "Confarreatio",
+      "russian": "Конфарреация",
+      "simplified_chinese": "​共​食​婚",
+      "traditional_chinese": "​貴族​婚禮"
+     },
+     "description": {
+      "english": "All residences provide additional Population.",
+      "german": "Alle Wohnhäuser liefern zusätzliche Bevölkerung.",
+      "spanish": "Todas las residencias proporcionan más población.",
+      "french": "Toutes les résidences procurent de la population supplémentaire.",
+      "italian": "Tutte le residenze forniscono Popolazione aggiuntiva.",
+      "japanese": "​すべて​の​住居​が​追加​の​人口​を​もたらす。",
+      "korean": "​모든 ​주거지에서 ​추가 ​인구를 ​제공합니다.",
+      "polish": "Wszystkie domy zapewniają dodatkowych mieszkańców.",
+      "brazilian": "Todas as residências fornecem População adicional.",
+      "russian": "Все жилые здания дают дополнительное население.",
+      "simplified_chinese": "​所有​住所​提供​额外​人口。",
+      "traditional_chinese": "​所有​住所​會​提供​額外​的​人口。"
+     },
+     "milestones": [
+      {
+       "devotion": 250.0,
+       "buffScaling": 1.0
+      },
+      {
+       "devotion": 1500.0,
+       "buffScaling": 2.0
+      },
+      {
+       "devotion": 4500.0,
+       "buffScaling": 3.0
+      },
+      {
+       "devotion": 11000.0,
+       "buffScaling": 4.0
+      },
+      {
+       "devotion": 25000.0,
+       "buffScaling": 5.0
+      },
+      {
+       "devotion": 100000.0,
+       "buffScaling": 6.0
+      },
+      {
+       "devotion": 250000.0,
+       "buffScaling": 7.0
+      }
+     ]
+    }
+   ],
+   "dominantEffects": [
+    {
+     "effect": 43603,
+     "title": {
+      "english": "Conditor's Grace",
+      "german": "Conditors Gnade",
+      "spanish": "Gracia de Conditor",
+      "french": "Faveur du Conditor",
+      "italian": "Grazia del fondatore",
+      "japanese": "​保管​の​美技",
+      "korean": "​콘디토르의 ​은총",
+      "polish": "Przychylność założyciela",
+      "brazilian": "Graça do Conditor",
+      "russian": "Милость Кондитора",
+      "simplified_chinese": "​初创​者​的​恩​泽",
+      "traditional_chinese": "​造物主​之恩"
+     },
+     "description": {
+      "english": "Increases the storage limit on all islands by 300t.",
+      "german": "Erhöht die Lagerkapazität auf allen Inseln um 300 t.",
+      "spanish": "Aumenta el límite de almacenaje de todas las islas en 300 t.",
+      "french": "Augmente de 300 t la capacité de stockage max. sur toutes les îles.",
+      "italian": "Aumenta di 300 t il limite di deposito su tutte le isole.",
+      "japanese": "​すべて​の​島​の​最大​貯蔵​量​が​300t​増加​する。",
+      "korean": "​모든 ​섬의 ​최대 ​저장 ​공간이 ​300 ​탈렌툼 ​증가합니다.",
+      "polish": "Zwiększa limit magazynowy na wszystkich wyspach o 300t.",
+      "brazilian": "Aumenta o limite de armazenamento em todas as ilhas em 300 t.",
+      "russian": "Повышает вместительность хранилищ всех островов на 300 т.",
+      "simplified_chinese": "​所有​岛屿​的​存储​上限​提高 ​300 ​塔。",
+      "traditional_chinese": "​所有​島嶼​的​儲藏量​上限​提高 ​300 ​噸。"
+     }
+    }
+   ],
+   "wonder": 43620,
+   "wonderName": {
+    "english": "Vervactor's Plough",
+    "german": "Vervactors Pflug",
+    "spanish": "Arado de Vervactor",
+    "french": "Charrue de Vervactor",
+    "italian": "Aratro di Vervactor",
+    "japanese": "​ヴェルヴァクター​の​すき",
+    "korean": "​베르박토르의 ​쟁기",
+    "polish": "Pług Vervactora",
+    "brazilian": "Arado de Vervactor",
+    "russian": "Плуг Вервактора",
+    "simplified_chinese": "​维​尔​瓦​克​托​之​犁",
+    "traditional_chinese": "​犁田​神​的​犁"
+   },
+   "wonderUnlocks": [],
+   "unlockDetails": {},
+   "wonderDescription": {
+    "english": "All farms and plantations can support up to 50% more field modules, allowing an increase of up to 50% productivity.",
+    "german": "Alle Höfe, Farmen und Plantagen unterstützen bis zu 50 % mehr Feldmodule, was die Produktivität um bis zu 50 % steigert.",
+    "spanish": "Todas las granjas y plantaciones pueden tener un 50 % más de módulos de campo, lo que puede aumentar la productividad hasta en un 50 %.",
+    "french": "Toutes les fermes et plantations peuvent accueillir jusqu'à 50 % de modules de champs supplémentaires, soit jusqu'à +50 % de productivité.",
+    "italian": "Tutte le fattorie e le piantagioni possono supportare fino al 50% di moduli campo in più, permettendo un aumento della produttività fino al 50%.",
+    "japanese": "​すべて​の​農場​および​農園​に​取り付け​られる​農地​モジュール​が​最大​50%​増加​し、​生産​性​が​最大​50%​増加​する。",
+    "korean": "​모든 ​농장과 ​농원에서 ​최대 ​50% ​더 ​많은 ​경작지 ​모듈을 ​지원할 ​수 ​있으며, ​생산성을 ​최대 ​50%​까지 ​높일 ​수 ​있습니다.",
+    "polish": "Wszystkie gospodarstwa i plantacje mogą obsługiwać do 50% więcej modułów pól, umożliwiając maksymalne zwiększenie wydajności o 50%.",
+    "brazilian": "Todas as fazendas e plantações podem suportar até 50% mais módulos de campo, permitindo um aumento de até 50% na produtividade.",
+    "russian": "Все хозяйства и плантации могут поддерживать больше модулей полей (до +50%), что позволит увеличить продуктивность до +50%.",
+    "simplified_chinese": "​所有​农场​和​种植​园​可​额外​加​装​最多 ​50% ​的​农田​模​块，​从而​使​生产​效率​最高​提升 ​50%。",
+    "traditional_chinese": "​所有​農場​與​農園​可​多​支援 ​50% ​的​田地​模組，​最多​可​提升 ​50% ​的​生產​效率。"
+   },
+   "description": {
+    "english": "Ceres, august mother of fields, extends her divine grace to farmers, mothers and marriages. Devotees of Ceres fervently till soil, bolstered by blessings from her divine helpers.",
+    "german": "Ceres, die erhabene Mutter der Felder, schließt auch Bauern, Mütter und Ehen in ihre göttliche Gnade mit ein. Ceres‘ Anhänger bestellen voller Eifer die Felder, gestärkt durch den Segen ihrer göttlichen Helfer.",
+    "spanish": "Ceres, la madre augusta de los campos, extiende su gracia divina a los granjeros, las madres y los matrimonios. Los devotos de Ceres aran con fervor, reforzados por las bendiciones de sus ayudantes divinos.",
+    "french": "Cérès, auguste mère des moissons, étend sa grâce divine aux paysans, aux mères et aux épousailles. Ses fidèles travaillent la terre avec ferveur, portés par les bénédictions de ses auxiliaires divins.",
+    "italian": "Cerere, augusta madre dei campi, estende la sua grazia divina ai contadini, alle madri e ai matrimoni. I devoti di Cerere lavorano con fervore la terra, sostenuti dalle benedizioni dei suoi divini aiutanti.",
+    "japanese": "​尊い​大地​の​母​ケレース​は、​農民、​母親、​そして​結婚​に​聖なる​恵み​を​授ける。​ケレース​の​信奉​者​は、​彼女​の​神聖​な​支え​手​から​の​祝福​に​支え​ら​れ、​熱心​に​土​を​耕す。",
+    "korean": "​세레스는 ​대지의 ​위대한 ​어머니로서, ​농부와 ​어머니, ​그리고 ​혼인에 ​신성한 ​은총을 ​내립니다. ​세레스를 ​섬기는 ​자들은 ​신성한 ​조력자들의 ​축복을 ​받아 ​열정적으로 ​땅을 ​경작합니다.",
+    "polish": "Ceres, święta matka pól, rozszerza swoją boską opiekę na rolników, matki oraz małżeństwa. Wyznawcy Ceres z oddaniem uprawiają ziemię, hojnie korzystając z błogosławieństw jej boskich pomocników.",
+    "brazilian": "Ceres, augusta mãe dos campos, estende sua graça divina aos agricultores, às mães e aos casamentos. Os devotos de Ceres cultivam o solo com fervor, amparados pelas bênçãos de seus ajudantes divinos.",
+    "russian": "Церера, августейшая мать полей, дарует божественную милость крестьянам, матерям и бракам. Последователи Цереры воодушевленно возделывают землю – и поддерживают их в этом благословения ее божеств-помощников.",
+    "simplified_chinese": "​丰收​女神​刻​瑞​斯​是​尊贵​的​田野​之​母，​她​将​她的​神圣​恩​泽​赐予​农民、​母亲​与​婚姻。​在​神圣​使徒​的​祝福​下，​她的​信徒​们​满怀​热忱​地​耕耘​着​土地。",
+    "traditional_chinese": "​豐收​女神​刻​瑞​斯，​神聖​的​田地​之​母，​將​她的​神聖​恩澤​賜予​農夫、​母親​與​婚姻。​豐收​女神​的​信仰​者​在​她的​庇佑​下，​虔誠​地​耕耘​土地。"
+   },
+   "shrine": 82494,
+   "shrineBuildings": [
+    81021,
+    82487
+   ],
+   "shrineEffects": [
+    99058
+   ],
+   "artwork": "data/ui/fhd/base/features/religion/artwork_deity_ceres_1248.png",
+   "romanization": "Roman",
+   "romanizationPerDevotion": 0.1
+  },
+  {
+   "guid": 27899,
+   "name": "PatronNeptun",
+   "loca": {
+    "english": "Neptune",
+    "german": "Neptun",
+    "spanish": "Neptuno",
+    "french": "Neptune",
+    "italian": "Nettuno",
+    "japanese": "​ネプトゥーヌス",
+    "korean": "​넵튠",
+    "polish": "Neptun",
+    "brazilian": "Netuno",
+    "russian": "Нептун",
+    "simplified_chinese": "​涅​普​顿",
+    "traditional_chinese": "​海神​涅​普​頓"
+   },
+   "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_deity_neptune.png",
+   "order": 1,
+   "localEffects": [
+    {
+     "effect": 27981,
+     "title": {
+      "english": "Salacia's Fruit",
+      "german": "Salacias Früchte",
+      "spanish": "Fruta de Salacia",
+      "french": "Fruit de Salacie",
+      "italian": "Frutto di Salacia",
+      "japanese": "​サラーキア​の​果実",
+      "korean": "​살라키아의 ​열매",
+      "polish": "Owoc Salacii",
+      "brazilian": "Fruto de Salácia",
+      "russian": "Милость Салации",
+      "simplified_chinese": "​萨​拉​西亚​的​果实",
+      "traditional_chinese": "​深海​女神​的​果實"
+     },
+     "description": {
+      "english": "Increased production of",
+      "german": "Erhöhte Produktion von",
+      "spanish": "Mayor producción de",
+      "french": "Gain de production de",
+      "italian": "Aumento produzione di",
+      "japanese": "​生産​が​増加: ",
+      "korean": "​생산량 ​증가:",
+      "polish": "Zwiększona produkcja",
+      "brazilian": "Aumento da produção de",
+      "russian": "Увелич. получение:",
+      "simplified_chinese": "​产量​增加：",
+      "traditional_chinese": "​提升​產量："
+     },
+     "milestones": [
+      {
+       "devotion": 50.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 100.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 500.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 800.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 2500.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 3500.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 6000.0,
+       "buffScaling": 70.0
+      },
+      {
+       "devotion": 8000.0,
+       "buffScaling": 80.0
+      },
+      {
+       "devotion": 15000.0,
+       "buffScaling": 90.0
+      },
+      {
+       "devotion": 20000.0,
+       "buffScaling": 100.0
+      },
+      {
+       "devotion": 37500.0,
+       "buffScaling": 110.0
+      },
+      {
+       "devotion": 50000.0,
+       "buffScaling": 120.0
+      },
+      {
+       "devotion": 150000.0,
+       "buffScaling": 130.0
+      },
+      {
+       "devotion": 200000.0,
+       "buffScaling": 140.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 150.0
+      }
+     ]
+    },
+    {
+     "effect": 30871,
+     "title": {
+      "english": "Essence of Hippocampus",
+      "german": "Essenz des Hippokampos",
+      "spanish": "Esencia de hipocampo",
+      "french": "Essence d'Hippocampe",
+      "italian": "Essenza di ippocampo",
+      "japanese": "​タツノオトシゴ​の​雫",
+      "korean": "​히포캄푸스의 ​정수",
+      "polish": "Esencja Hippokampa",
+      "brazilian": "Essência do Hipocampo",
+      "russian": "Дух гиппокампа",
+      "simplified_chinese": "​海​骏​的​精华",
+      "traditional_chinese": "​馬頭​魚尾​獸​精華"
+     },
+     "description": {
+      "english": "Newly-constructed ships are more durable and have reduced Money Upkeep.",
+      "german": "Neu gebaute Schiffe sind widerstandsfähiger und haben geringere Unterhaltskosten.",
+      "spanish": "Los barcos construidos hace poco son más resistentes y cuestan menos sostenimiento.",
+      "french": "Les navires qui viennent d'être construits sont plus robustes et coûtent moins cher en entretien.",
+      "italian": "Le navi appena costruite sono più durevoli e hanno un costo di manutenzione ridotto.",
+      "japanese": "​新た​に​建造​さ​れ​た​船​の​耐久​力​が​増加​し、​維持​費​が​減少​する。",
+      "korean": "​새로 ​건조된 ​함선은 ​더 ​견고하며 ​자금 ​유지비가 ​감소합니다.",
+      "polish": "Nowo wybudowane statki są bardziej wytrzymałe i mają mniejsze koszty utrzymania.",
+      "brazilian": "Navios recém-construídos são mais duráveis e têm custo de manutenção em dinheiro reduzido.",
+      "russian": "Все новые корабли будут прочнее и дешевле в содержании.",
+      "simplified_chinese": "​新造​的​船只​更加​坚固，​且​维护​费用​也​更低。",
+      "traditional_chinese": "​新​建造​的​船隻​有​更多​耐久​度，​同時​降低​維護​費。"
+     },
+     "milestones": [
+      {
+       "devotion": 250.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 1500.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 4500.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 11000.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 25000.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 100000.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 70.0
+      }
+     ]
+    }
+   ],
+   "dominantEffects": [
+    {
+     "effect": 27985,
+     "title": {
+      "english": "Triton's Conch",
+      "german": "Tritons Meeresschnecke",
+      "spanish": "Trompeta de Tritón",
+      "french": "Conque de Triton",
+      "italian": "Conchiglia di Tritone",
+      "japanese": "​トリ​トン​の​法螺貝",
+      "korean": "​트리톤의 ​소라",
+      "polish": "Koncha Trytona",
+      "brazilian": "Concha de Tritão",
+      "russian": "Раковина Тритона",
+      "simplified_chinese": "​特里​同​的​海螺",
+      "traditional_chinese": "​特里​頓​的​號角"
+     },
+     "description": {
+      "english": "All Ships are 10% faster.",
+      "german": "Alle Schiffe sind 10 % schneller.",
+      "spanish": "Todos los barcos son un 10 % más rápidos.",
+      "french": "Tous les navires sont 10 % plus rapides.",
+      "italian": "Tutte le navi sono più veloci del 10%",
+      "japanese": "​すべて​の​船​の​速度​が​10%​上昇​する。",
+      "korean": "​모든 ​함선의 ​속도가 ​10% ​증가합니다.",
+      "polish": "Wszystkie statki są o 10% szybsze.",
+      "brazilian": "Todos os Navios são 10% mais rápidos.",
+      "russian": "Увеличивает скорость всех кораблей на 10%.",
+      "simplified_chinese": "​所有​船只​速度​提高 ​10%。",
+      "traditional_chinese": "​所有​船隻​速度​提升 ​10%。"
+     }
+    }
+   ],
+   "wonder": 137876,
+   "wonderName": {
+    "english": "Venilia's Serenity",
+    "german": "Venilias Besonnenheit",
+    "spanish": "Serenidad de Venilia",
+    "french": "Sérénité de Venilia",
+    "italian": "Serenità di Venilia",
+    "japanese": "​ウェニーリア​の​安らぎ",
+    "korean": "​베닐리아의 ​평온",
+    "polish": "Waniliowe ukojenie",
+    "brazilian": "Serenidade de Venília",
+    "russian": "Безмятежность Венилии",
+    "simplified_chinese": "​维​尼​利​娅​的​静​谧",
+    "traditional_chinese": "​風浪​女神​的​寧靜"
+   },
+   "wonderUnlocks": [],
+   "unlockDetails": {},
+   "wonderDescription": {
+    "english": "Buildings near Cisterns will grant additional Belief.",
+    "german": "Gebäude in der Nähe von Zisternen gewähren zusätzlichen Glauben.",
+    "spanish": "Los edificios cerca de cisternas otorgarán fe.",
+    "french": "Les bâtiments à proximité des citernes accordent de la Foi supplémentaire.",
+    "italian": "Gli edifici nelle vicinanze delle cisterne forniscono Credenza aggiuntiva.",
+    "japanese": "​貯水池​付近​の​建物​が​追加​の​信仰​を​生成​する。",
+    "korean": "​수조 ​근처의 ​건물에서 ​추가 ​신념을 ​획득합니다.",
+    "polish": "Budynki stojące w pobliżu cystern generują dodatkową Wiarę.",
+    "brazilian": "Construções próximas a Cisternas concedem Crença adicional.",
+    "russian": "Постройки вблизи цистерн дают дополнительные очки верований.",
+    "simplified_chinese": "​蓄水池​附近​的​建筑​将​提供​额外​信仰。",
+    "traditional_chinese": "​蓄水池​附近​的​建築​會​獲得​額外​信仰。"
+   },
+   "description": {
+    "english": "Lord of the waves, Neptune's wrath and favour ebb and flow like the tides. Devotees of Neptune fearlessly cruise the waves, exemplars of the sea god's courage.",
+    "german": "Der Herrscher über die Wellen, Neptun, lässt seinen Zorn an- und abschwellen wie die Gezeiten. Neptuns Anhänger kreuzen furchtlos durch die Wellen, wahre Paradebeispiele für den Mut des Meeresgottes.",
+    "spanish": "Neptuno, señor de las olas, hace que su ira crezca y decrezca como las mareas. Los devotos de Neptuno surcan las olas sin miedo, siguiendo la estela del dios del mar.",
+    "french": "Neptune, seigneur des flots, fait fluer et refluer sa colère et sa bénédiction au rythme des marées. Ses fidèles sillonnent les vagues sans crainte, forts du courage du dieu des mers.",
+    "italian": "L'ira di Nettuno, signore delle onde, è imprevedibile come le maree. I devoti di Nettuno solcano le acque senza paura, ammantati del coraggio del dio del mare.",
+    "japanese": "​波​の​主​ネプトゥーヌス​の​怒り​と​喜び​は、​潮​の​満​ち​引き​の​よう​に​浮き沈み​する。​ネプトゥーヌス​の​信奉​者​は、​海神​の​勇気​を​手本​として​恐れ​ず​に​波間​を​進​んで​いく。",
+    "korean": "​파도의 ​지배자 ​넵튠의 ​분노와 ​은총은 ​밀물과 ​썰물처럼 ​출렁입니다. ​넵튠을 ​섬기는 ​자들은 ​거침없이 ​파도를 ​가르며 ​나아가, ​바다의 ​신이 ​지닌 ​용기를 ​몸소 ​보여줍니다.",
+    "polish": "Władco fal, niechaj gniew i laska Neptuna odchodzą i przychodzą niczym przypływ. Wyznawcy Neptuna bez lęku ruszają w nieznane, stając się symbolem odwagi boga mórz.",
+    "brazilian": "Netuno, senhor das ondas, deixa sua ira fluir como a maré. Devotos de Netuno navegam sem medo pelas ondas, exemplares da coragem do deus do mar.",
+    "russian": "У Нептуна, повелителя волн, гнев сменяется милостью, словно прилив отливом. Его приверженцы смело исследуют океан, демонстрируя то же бесстрашие, что и сам морской бог.",
+    "simplified_chinese": "​涅​普​顿​涅​普​顿​的​愤怒​与​恩​泽​如​潮汐​般​起伏不定。​涅​普​顿​的​信徒​无​惧​在​大海​中​航行，​涅​普​顿​的​勇气​在​他们​身上​体现​得​淋漓​尽致。",
+    "traditional_chinese": "​掌管​海浪​之​神，​涅​普​頓​的​怒火​如​潮水​般​高潮​迭起。​涅​普​頓​的​信仰​者​乘風破浪​無所畏懼，​展現出​海神​的​勇氣。"
+   },
+   "shrine": 82493,
+   "shrineBuildings": [
+    81068,
+    82488
+   ],
+   "shrineEffects": [
+    99059
+   ],
+   "artwork": "data/ui/fhd/base/features/religion/artwork_deity_neptune_1248.png",
+   "romanization": "Roman",
+   "romanizationPerDevotion": 0.1
+  },
+  {
+   "guid": 80562,
+   "name": "PatronMars",
+   "loca": {
+    "english": "Mars",
+    "german": "Mars",
+    "spanish": "Marte",
+    "french": "Mars",
+    "italian": "Marte",
+    "japanese": "​マルス",
+    "korean": "​마르스",
+    "polish": "Mars",
+    "brazilian": "Marte",
+    "russian": "Марс",
+    "simplified_chinese": "​玛​尔​斯",
+    "traditional_chinese": "​戰神​瑪​爾​斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_deity_mars.png",
+   "order": 2,
+   "localEffects": [
+    {
+     "effect": 80565,
+     "title": {
+      "english": "Armamentum",
+      "german": "Armamentum",
+      "spanish": "Armamento",
+      "french": "Armamentum",
+      "italian": "Armamentum",
+      "japanese": "​軍備",
+      "korean": "​아르마멘툼",
+      "polish": "Armamentum",
+      "brazilian": "Armamentum",
+      "russian": "Армаментарий",
+      "simplified_chinese": "​军械库",
+      "traditional_chinese": "​軍備"
+     },
+     "description": {
+      "english": "Increased production of",
+      "german": "Erhöhte Produktion von",
+      "spanish": "Mayor producción de",
+      "french": "Gain de production de",
+      "italian": "Aumento produzione di",
+      "japanese": "​生産​が​増加: ",
+      "korean": "​생산량 ​증가:",
+      "polish": "Zwiększona produkcja",
+      "brazilian": "Aumento da produção de",
+      "russian": "Увелич. получение:",
+      "simplified_chinese": "​产量​增加：",
+      "traditional_chinese": "​提升​產量："
+     },
+     "milestones": [
+      {
+       "devotion": 50.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 100.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 500.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 800.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 2500.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 3500.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 6000.0,
+       "buffScaling": 70.0
+      },
+      {
+       "devotion": 8000.0,
+       "buffScaling": 80.0
+      },
+      {
+       "devotion": 15000.0,
+       "buffScaling": 90.0
+      },
+      {
+       "devotion": 20000.0,
+       "buffScaling": 100.0
+      },
+      {
+       "devotion": 37500.0,
+       "buffScaling": 110.0
+      },
+      {
+       "devotion": 50000.0,
+       "buffScaling": 120.0
+      },
+      {
+       "devotion": 150000.0,
+       "buffScaling": 130.0
+      },
+      {
+       "devotion": 200000.0,
+       "buffScaling": 140.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 150.0
+      }
+     ]
+    },
+    {
+     "effect": 80567,
+     "title": {
+      "english": "Quirinus",
+      "german": "Quirinus",
+      "spanish": "Quirino",
+      "french": "Quirinus",
+      "italian": "Quirinus",
+      "japanese": "​クイリヌス",
+      "korean": "​퀴리누스",
+      "polish": "Kwiryn",
+      "brazilian": "Quirinus",
+      "russian": "Квирин",
+      "simplified_chinese": "​奎​里​努​斯",
+      "traditional_chinese": "​公民​之​神"
+     },
+     "description": {
+      "english": "Troops recruited on this island have higher Morale and reduced Workforce and Money Upkeep.",
+      "german": "Auf dieser Insel rekrutierte Truppen haben eine höhere Moral und benötigen weniger Arbeitskräfte und Unterhalt.",
+      "spanish": "Las tropas reclutadas en esta isla cuestan menos sostenimiento y mano de obra, y tienen más moral.",
+      "french": "Les troupes recrutées sur cette île coûtent moins d'entretien en main-d'œuvre et en deniers et leur moral est renforcé.",
+      "italian": "Le unità reclutate su quest'isola hanno un Morale più alto oltre a manodopera e costi di manutenzione ridotti.",
+      "japanese": "​この​島​で​募集​した​部隊​の​士気​が​上昇​し、​労働​力​と​維持​費​が​減少​する。",
+      "korean": "​이 ​섬에서 ​모집된 ​부대는 ​사기가 ​높고 ​노동력과 ​자금 ​유지비가 ​감소합니다.",
+      "polish": "Oddziały zwerbowane na tej wyspie mają większe morale, ale mniejsze koszty utrzymania i zapotrzebowanie na siłę roboczą.",
+      "brazilian": "Tropas recrutadas nesta ilha têm moral mais alto e custo de manutenção em dinheiro e mão de obra reduzido.",
+      "russian": "У войск, нанятых на этом острове, выше боевой дух и ниже требования по рабочей силе и содержанию.",
+      "simplified_chinese": "​在​该​岛屿​上​招募​的​部队​拥有​更高​的​士气，​且​维护​所需​的​劳动​力​和​资金​降低。",
+      "traditional_chinese": "​這​座​島嶼​上​招募​部隊​有​較高​的​士氣，​同時​降低​勞動力​和​維護​費。"
+     },
+     "milestones": [
+      {
+       "devotion": 250.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 1500.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 4500.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 11000.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 25000.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 100000.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 70.0
+      }
+     ]
+    }
+   ],
+   "dominantEffects": [
+    {
+     "effect": 80571,
+     "title": {
+      "english": "Invictus",
+      "german": "Invictus",
+      "spanish": "Invicto",
+      "french": "Invictus",
+      "italian": "Invictus",
+      "japanese": "​不屈",
+      "korean": "​인빅투스",
+      "polish": "Invictus",
+      "brazilian": "Invictus",
+      "russian": "Непобедимый",
+      "simplified_chinese": "​无​敌​之​师",
+      "traditional_chinese": "​無敵"
+     },
+     "description": {
+      "english": "+1 Offence and +1 Defence for all Troops.",
+      "german": "+1 Angriff und +1 Verteidigung für alle Truppen.",
+      "spanish": "+1 de ofensiva y +1 de defensa para todas las tropas.",
+      "french": "+1 en Attaque et +1 en Défense pour toutes les troupes.",
+      "italian": "+1 all'Attacco e +1 alla Difesa di tutte le truppe.",
+      "japanese": "​全部​隊​の​攻撃​力​+1、​防御力​+1。",
+      "korean": "​모든 ​부대의 ​공격력과 ​방어력이 ​1 ​증가합니다.",
+      "polish": "+1 do Ofensywy oraz Defensywy wszystkich oddziałów.",
+      "brazilian": "+1 de Ofensa e +1 de Defesa para todas as tropas.",
+      "russian": "+1 к атаке и +1 к защите для всех войск.",
+      "simplified_chinese": "​所有​部队​攻击力 ​+1、​防御力 ​+1。",
+      "traditional_chinese": "​所有​部隊 ​+1 ​攻擊力​與 ​+1 ​防禦力。"
+     }
+    }
+   ],
+   "wonder": 43664,
+   "wonderName": {
+    "english": "Gladiators",
+    "german": "Gladiatoren",
+    "spanish": "Gladiadores",
+    "french": "Gladiateurs",
+    "italian": "Gladiatori",
+    "japanese": "​剣​闘士",
+    "korean": "​검투사",
+    "polish": "Gladiatorzy",
+    "brazilian": "Gladiadores",
+    "russian": "Гладиаторы",
+    "simplified_chinese": "​角​斗士",
+    "traditional_chinese": "​角​鬥士"
+   },
+   "wonderUnlocks": [
+    43664
+   ],
+   "unlockDetails": {
+    "43664": {
+     "effects": [],
+     "inputs": [],
+     "cycleTime": 0.0
+    }
+   },
+   "wonderDescription": {
+    "english": "Allows the recruitment of the Murmillo Gladiator troop type in Latium.",
+    "german": "Ermöglicht die Rekrutierung des Murmillo-Gladiators in Latium.",
+    "spanish": "Permite reclutar al gladiador mirmilón en el Latium.",
+    "french": "Permet de recruter des mirmillons dans le Latium.",
+    "italian": "Consente il reclutamento di un'unità di mirmilloni nel Latium.",
+    "japanese": "​ラティウム​で​ムルミロ​剣​闘士​の​部隊​を​募集​できる​よう​に​なる。",
+    "korean": "​라티움에서 ​무르밀로 ​검투사 ​부대를 ​모집할 ​수 ​있습니다.",
+    "polish": "Umożliwia werbowanie w Latium oddziałów złożonych z gladiatorów murmillo.",
+    "brazilian": "Permite o recrutamento da tropa Gladiador Murmillo em Latium.",
+    "russian": "Позволяет нанимать новый тип войск в Лации (гладиатор-мурмиллон).",
+    "simplified_chinese": "​允许​在​拉丁​姆​招募​鱼​盔​角​斗士​部队。",
+    "traditional_chinese": "​允許​在​拉丁​姆​招募​魚​盔​角​鬥士​兵種。"
+   },
+   "description": {
+    "english": "Bloody-handed god of war, Mars presides over the violent art of warfare. Mars expects victory, and his devotees will do their utmost to make that happen.",
+    "german": "Der blutverschmierte Kriegsgott, Mars, waltet über die brutale Kunst des Krieges. Er erwartet nichts Geringeres als den Sieg, und seine Anhänger geben alles, um das zu erreichen.",
+    "spanish": "Marte, el dios de la guerra de manos ensangrentadas, gobierna el violento arte del conflicto. Marte espera la victoria, y sus devotos harán todo lo posible por conseguirla.",
+    "french": "Mars, dieu de la guerre aux mains rougies de sang, règne sur l'art brutal du conflit. Il exige la victoire, et ses fidèles se battront jusqu'au dernier souffle pour la lui offrir.",
+    "italian": "Marte, dio della guerra dalle mani insanguinate, domina la violenta arte bellica. Marte si aspetta la vittoria, e i suoi devoti faranno del loro meglio per accontentarlo.",
+    "japanese": "​血​に​染​まっ​た​戦い​の​神、​マルス​は​苛烈​な​戦い​の​技​を​司る。​マルス​は​勝利​を​求め、​その​信奉​者​は​その​実現​の​ため​に​全力​を​尽くす。",
+    "korean": "​피투성이 ​전쟁의 ​신 ​마르스는 ​폭력을 ​관장합니다. ​마르스는 ​승리를 ​기대하며, ​그의 ​추종자들은 ​기대에 ​부응하기 ​위해 ​최선을 ​다할 ​것입니다.",
+    "polish": "Krwawy bóg wojny, Mars, trzyma pieczę nad brutalnym wojennym rzemiosłem. Mars oczekuje zwycięstw i jego wyznawcy zrobią wszystko, co w ich mocy, aby mu je zapewnić.",
+    "brazilian": "Marte, deus da guerra das mãos sanguinárias, preside a arte violenta da guerra. Marte anseia pela vitória, e seus devotos farão o máximo para que isso aconteça.",
+    "russian": "Марс, окровавленный бог войны, – покровитель боевых действий. Он ждет побед, и его последователи готовы на все, чтобы достичь желаемого.",
+    "simplified_chinese": "​双手​沾​满​鲜血​的​战神​玛​尔​斯​掌管​着​暴力​的​战争​艺术。​他​渴求​胜利，​而​他的​信徒​们​也​会​不遗余力​地​达成​这​一​目标。",
+    "traditional_chinese": "​雙手​沾​滿​鮮血​的​戰神​瑪​爾​斯，​掌管​著​暴力​的​戰爭​藝術。​戰神​渴望​勝利，​而​他的​信仰​者​將會​竭盡所能​去​完成。"
+   },
+   "shrine": 82495,
+   "shrineBuildings": [
+    80710,
+    82486
+   ],
+   "shrineEffects": [
+    99057
+   ],
+   "artwork": "data/ui/fhd/base/features/religion/artwork_deity_mars_1248.png",
+   "romanization": "Roman",
+   "romanizationPerDevotion": 0.1
+  },
+  {
+   "guid": 27900,
+   "name": "PatronMinerva",
+   "loca": {
+    "english": "Minerva",
+    "german": "Minerva",
+    "spanish": "Minerva",
+    "french": "Minerve",
+    "italian": "Minerva",
+    "japanese": "​ミネルヴァ",
+    "korean": "​미네르바",
+    "polish": "Minerwa",
+    "brazilian": "Minerva",
+    "russian": "Минерва",
+    "simplified_chinese": "​密​涅​瓦",
+    "traditional_chinese": "​智慧​女神​密​涅​瓦"
+   },
+   "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_deity_minerva.png",
+   "order": 3,
+   "localEffects": [
+    {
+     "effect": 27983,
+     "title": {
+      "english": "Arachne's Spindle",
+      "german": "Arachnes Spindel",
+      "spanish": "Huso de Aracne",
+      "french": "Fuseau d'Arachné",
+      "italian": "Fuso di Aracne",
+      "japanese": "​アラクネ​の​紡錘",
+      "korean": "​아라크네의 ​물레",
+      "polish": "Wrzeciono Arachne",
+      "brazilian": "Fuso de Aracne",
+      "russian": "Веретено Арахны",
+      "simplified_chinese": "​阿拉​克​涅​的​纺锤",
+      "traditional_chinese": "​阿拉​克​妮​的​紡錘"
+     },
+     "description": {
+      "english": "Increased production of",
+      "german": "Erhöhte Produktion von",
+      "spanish": "Mayor producción de",
+      "french": "Gain de production de",
+      "italian": "Aumento produzione di",
+      "japanese": "​生産​が​増加: ",
+      "korean": "​생산량 ​증가:",
+      "polish": "Zwiększona produkcja",
+      "brazilian": "Aumento da produção de",
+      "russian": "Увелич. получение:",
+      "simplified_chinese": "​产量​增加：",
+      "traditional_chinese": "​提升​產量："
+     },
+     "milestones": [
+      {
+       "devotion": 50.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 100.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 500.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 800.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 2500.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 3500.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 6000.0,
+       "buffScaling": 70.0
+      },
+      {
+       "devotion": 8000.0,
+       "buffScaling": 80.0
+      },
+      {
+       "devotion": 15000.0,
+       "buffScaling": 90.0
+      },
+      {
+       "devotion": 20000.0,
+       "buffScaling": 100.0
+      },
+      {
+       "devotion": 37500.0,
+       "buffScaling": 110.0
+      },
+      {
+       "devotion": 50000.0,
+       "buffScaling": 120.0
+      },
+      {
+       "devotion": 150000.0,
+       "buffScaling": 130.0
+      },
+      {
+       "devotion": 200000.0,
+       "buffScaling": 140.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 150.0
+      }
+     ]
+    },
+    {
+     "effect": 30868,
+     "title": {
+      "english": "Divine Wisdom",
+      "german": "Göttliche Weisheit",
+      "spanish": "Sabiduría divina",
+      "french": "Sagesse divine",
+      "italian": "Saggezza divina",
+      "japanese": "​神​の​英知",
+      "korean": "​신성한 ​지혜",
+      "polish": "Boska mądrość",
+      "brazilian": "Sabedoria Divina",
+      "russian": "Божественная мудрость",
+      "simplified_chinese": "​神圣​智慧",
+      "traditional_chinese": "​神聖​智慧"
+     },
+     "description": {
+      "english": "Additional Knowledge from all residences",
+      "german": "Zusätzliches Wissen von allen Wohnhäusern",
+      "spanish": "Conocimiento adicional de todas las residencias.",
+      "french": "Connaissance supplémentaire procurée par toutes les résidences.",
+      "italian": "Conoscenza aggiuntive da tutte le residenze",
+      "japanese": "​すべて​の​住居​から​追加​の​知識​が​得​られる",
+      "korean": "​모든 ​주거지에서 ​추가 ​지식을 ​획득합니다.",
+      "polish": "Dodatkowy poziom Wiedzy od wszystkich domostw",
+      "brazilian": "Conhecimento adicional de todas as residências",
+      "russian": "Дополнительные знания от всех жилищ.",
+      "simplified_chinese": "​所有​住所​提供​额外​的​知识。",
+      "traditional_chinese": "​從​所有​住所​獲得​額外​知識"
+     },
+     "milestones": [
+      {
+       "devotion": 250.0,
+       "buffScaling": 1.0
+      },
+      {
+       "devotion": 1500.0,
+       "buffScaling": 3.0
+      },
+      {
+       "devotion": 4500.0,
+       "buffScaling": 5.0
+      },
+      {
+       "devotion": 11000.0,
+       "buffScaling": 7.0
+      },
+      {
+       "devotion": 25000.0,
+       "buffScaling": 9.0
+      },
+      {
+       "devotion": 100000.0,
+       "buffScaling": 11.0
+      },
+      {
+       "devotion": 250000.0,
+       "buffScaling": 13.0
+      }
+     ]
+    }
+   ],
+   "dominantEffects": [
+    {
+     "effect": 43617,
+     "title": {
+      "english": "Olive Branch",
+      "german": "Olivenzweig",
+      "spanish": "Rama de olivo",
+      "french": "Branche d'olivier",
+      "italian": "Ramo d'ulivo",
+      "japanese": "​オリーブ​の​枝",
+      "korean": "​올리브 ​가지",
+      "polish": "Gałązka oliwna",
+      "brazilian": "Ramo de Oliveira",
+      "russian": "Оливковая ветвь",
+      "simplified_chinese": "​橄榄​枝",
+      "traditional_chinese": "​橄欖​枝"
+     },
+     "description": {
+      "english": "Improves diplomatic relationships with other Governors.",
+      "german": "Verbessert die diplomatischen Beziehungen zu anderen Praetoren.",
+      "spanish": "Mejora las relaciones diplomáticas con los demás gobernadores.",
+      "french": "Améliore les relations diplomatiques avec les autres gouverneurs.",
+      "italian": "Migliora le relazioni diplomatiche con gli altri governatori.",
+      "japanese": "​他の​総督​と​の​外交​関係​が​改善​する。",
+      "korean": "​다른 ​총독들과의 ​외교 ​관계를 ​개선합니다.",
+      "polish": "Poprawia stosunki dyplomatyczne z innymi namiestnikami.",
+      "brazilian": "Melhora as relações diplomáticas com outros governadores.",
+      "russian": "Улучшает дипломатические отношения с другими наместниками.",
+      "simplified_chinese": "​改善​与​其他​总督​的​外交​关系。",
+      "traditional_chinese": "​改善​與​其他​總督​的​外交​關係。"
+     }
+    }
+   ],
+   "wonder": 95709,
+   "wonderName": {
+    "english": "Aegis-Gorgoneion",
+    "german": "Aegis-Gorgoneion",
+    "spanish": "Égida-Gorgoneion",
+    "french": "Égide de la Gorgone",
+    "italian": "Aegis-Gorgoneion",
+    "japanese": "​アエギス・​ゴルゴネイオン",
+    "korean": "​아이기스-​고르고네이온",
+    "polish": "Egida gorgonejska",
+    "brazilian": "Aegis-Gorgoneion",
+    "russian": "Эгида-горгонейон",
+    "simplified_chinese": "​戈​耳​工​神​盾",
+    "traditional_chinese": "​蛇​首​神​盾"
+   },
+   "wonderUnlocks": [],
+   "unlockDetails": {},
+   "wonderDescription": {
+    "english": "Buildings near Stone Towers or Gates will grant additional Prestige.",
+    "german": "Gebäude in der Nähe von Steintürmen oder Toren gewähren zusätzliches Ansehen.",
+    "spanish": "Los edificios cerca de torres de piedra o puertas otorgarán prestigio.",
+    "french": "Les bâtiments à proximité des portes ou des tours en pierre rapportent du Prestige supplémentaire.",
+    "italian": "Gli edifici nelle vicinanze di torri o porte di pietra forniscono Prestigio aggiuntivo.",
+    "japanese": "​石​の​塔​または​門​の​付近​の​建物​が​追加​の​名声​を​生成​する。",
+    "korean": "​석조 ​탑이나 ​문 ​근처의 ​건물에서 ​추가 ​명성을 ​획득합니다.",
+    "polish": "Budynki stojące w pobliżu kamiennych wież lub bram generują dodatkowy Prestiż.",
+    "brazilian": "Construções próximas a Portões ou Torres de Pedra concedem Prestígio adicional.",
+    "russian": "Постройки вблизи каменных башен или ворот дают дополнительный престиж.",
+    "simplified_chinese": "​石塔​楼​或​城门​附近​的​建筑​将​提供​额外​声望。",
+    "traditional_chinese": "​石造​防禦​塔​或​城門​附近​的​建築​會​獲得​額外​的​名望​加成。"
+   },
+   "description": {
+    "english": "Minerva, divine avatar of wisdom, is master and patron of a thousand arts. Devotees of Minerva aim to live up to her lofty ideals of weaving, writing and winning.",
+    "german": "Minerva, göttlicher Avatar der Weisheit, ist Meisterin und Schutzgottheit der tausend Künste. Anhänger der Minerva streben danach, ihren hohen Idealen im Weben, Schreiben und Gewinnen gerecht zu werden.",
+    "spanish": "Minerva, avatar divino de la sabiduría, es la maestra y patrona de un millar de artes. Los devotos de Minerva tratan de estar a la altura de sus nobles ideales: tejer, transcribir y triunfar.",
+    "french": "Minerve, avatar divin de la sagesse, règne en maîtresse sur mille arts. Ses adeptes s'efforcent de vivre selon ses nobles idéaux : tisser, écrire... et triompher.",
+    "italian": "Minerva, divina personificazione della saggezza, è maestra e protettrice di mille arti. I suoi devoti puntano a essere all'altezza dei suoi alti ideali di tessitura, scrittura e trionfo.",
+    "japanese": "​知恵​の​神​の​化身​ミネルヴァ​は、​千​の​芸術​の​主​で​あり、​それ​を​守護​する​神​で​ある。​ミネルヴァ​の​信奉​者​は、​紡錘、​執筆、​勝利​という​彼女​の​高潔​な​理想​に​恥​じ​ない​人生​を​送る​こと​を​目指す。",
+    "korean": "​지혜의 ​신성한 ​화신 ​미네르바는 ​수천 ​가지 ​기예의 ​주인이자 ​수호신입니다. ​미네르바를 ​숭배하는 ​자들은 ​직조, ​문자, ​승리라는 ​그녀의 ​고귀한 ​이상을 ​실현하고자 ​합니다.",
+    "polish": "Minerwa, boskie uosobienie mądrości jest mistrzynią i patronką niezliczonych sztuk. Wyznawcy Minerwy żyją w zgodzie jej wzniosłymi ideałami w dziedzinie tkactwa, pisania i wygrywania.",
+    "brazilian": "Minerva, avatar divino da sabedoria, é mestra e patrona de mil artes. Os devotos de Minerva buscam viver à altura de seus elevados ideais de tecer, escrever e vencer.",
+    "russian": "Минерва, божественное воплощение мудрости, – покровительница тысячи искусств. Последователи Минервы стремятся соответствовать ее возвышенным идеалам в плетении, письме и победах.",
+    "simplified_chinese": "​象征​神圣​智慧​的​女神​密​涅​瓦​是​一位​精通​万​千​艺术​的​守​护​神。​她的​信徒​们​致力​于​实现​她在​编织、​书写​和​求​胜​方面​的​崇高理想。",
+    "traditional_chinese": "​智慧​女神​密​涅​瓦​是​智慧​的​神聖​化身，​是​眾多​技藝​的​大師​與​守護神。​智慧​女神​的​信仰​者​致力​實現​她​關於​編織、​寫作​以及​獲勝​的​崇高理想。"
+   },
+   "shrine": 82499,
+   "shrineBuildings": [
+    81069,
+    82489
+   ],
+   "shrineEffects": [
+    99060
+   ],
+   "artwork": "data/ui/fhd/base/features/religion/artwork_deity_minerva_1248.png",
+   "romanization": "None",
+   "romanizationPerDevotion": 0.0
+  },
+  {
+   "guid": 50311,
+   "name": "PatronMercury",
+   "loca": {
+    "english": "Mercury-Lugus",
+    "german": "Merkur-Lugus",
+    "spanish": "Mercurio-Lugo",
+    "french": "Mercure-Lug",
+    "italian": "Mercurio-Lugus",
+    "japanese": "​メルクリウス・​ルグス",
+    "korean": "​메르쿠리우스-​루구스",
+    "polish": "Merkury-Lugus",
+    "brazilian": "Mercúrio-Lugus",
+    "russian": "Меркурий-Луг",
+    "simplified_chinese": "​墨​丘​利/​卢​格​斯",
+    "traditional_chinese": "​商​智之​神​墨​丘​利​盧​格​斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_deity_mercury.png",
+   "order": 4,
+   "localEffects": [
+    {
+     "effect": 50315,
+     "title": {
+      "english": "Tradecraft",
+      "german": "Handelsgeschick",
+      "spanish": "Arte del comercio",
+      "french": "Art du commerce",
+      "italian": "Arte del commercio",
+      "japanese": "​交易​術",
+      "korean": "​교역술",
+      "polish": "Handel",
+      "brazilian": "Ofício da Comercialização",
+      "russian": "Торговое дело",
+      "simplified_chinese": "​贸易​术",
+      "traditional_chinese": "​商法"
+     },
+     "description": {
+      "english": "Passive trade is more profitable.",
+      "german": "Passiver Handel ist profitabler.",
+      "spanish": "El comercio pasivo es más lucrativo.",
+      "french": "Le commerce passif est plus rentable.",
+      "italian": "Il commercio passivo è più redditizio.",
+      "japanese": "​受動​貿易​の​利益​が​高まる。",
+      "korean": "​수동 ​거래가 ​더 ​수익성이 ​높아집니다.",
+      "polish": "Pasywny handel jest bardziej zyskowny.",
+      "brazilian": "O comércio passivo é mais lucrativo.",
+      "russian": "Повышает прибыльность пассивной торговли.",
+      "simplified_chinese": "​被动​贸易​的​利润​增加。",
+      "traditional_chinese": "​提升​被動​貿易​的​獲利。"
+     },
+     "milestones": [
+      {
+       "devotion": 50.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 100.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 500.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 800.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 2500.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 3500.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 6000.0,
+       "buffScaling": 70.0
+      },
+      {
+       "devotion": 8000.0,
+       "buffScaling": 80.0
+      },
+      {
+       "devotion": 15000.0,
+       "buffScaling": 90.0
+      },
+      {
+       "devotion": 20000.0,
+       "buffScaling": 100.0
+      },
+      {
+       "devotion": 37500.0,
+       "buffScaling": 110.0
+      },
+      {
+       "devotion": 50000.0,
+       "buffScaling": 120.0
+      },
+      {
+       "devotion": 150000.0,
+       "buffScaling": 130.0
+      },
+      {
+       "devotion": 200000.0,
+       "buffScaling": 140.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 150.0
+      }
+     ]
+    },
+    {
+     "effect": 50313,
+     "title": {
+      "english": "Statecraft",
+      "german": "Staatsgeschick",
+      "spanish": "Arte del gobierno",
+      "french": "Art de la gouvernance",
+      "italian": "Arte del governo",
+      "japanese": "​陳列​術",
+      "korean": "​정치술",
+      "polish": "Zarządzanie",
+      "brazilian": "Ofício da Governança",
+      "russian": "Государственное дело",
+      "simplified_chinese": "​治国​术",
+      "traditional_chinese": "​治國"
+     },
+     "description": {
+      "english": "Trading Posts, Depots and Trading Piers produce additional Prestige.",
+      "german": "Kontore, Depots und Handelskais produzieren zusätzliches Ansehen.",
+      "spanish": "Los puestos comerciales, los depósitos y los muelles comerciales producen prestigio adicional.",
+      "french": "Les comptoirs, dépôts et jetées marchandes produisent du Prestige supplémentaire.",
+      "italian": "Avamposti commerciali, Depositi e Moli commerciali producono Prestigio aggiuntivo.",
+      "japanese": "​交易所、​貯蔵​所、​交易​用​埠頭​が​追加​の​名声​を​生成​する。",
+      "korean": "​교역소, ​저장소, ​무역 ​부두는 ​추가 ​명성을 ​생산합니다.",
+      "polish": "Faktorie handlowe, składy oraz nabrzeża handlowe generują dodatkowy Prestiż.",
+      "brazilian": "Postos Comerciais, Depósitos e Cais Comerciais produzem Prestígio adicional.",
+      "russian": "Торговые посты, портовые базы и торговые пирсы дают дополнительный престиж.",
+      "simplified_chinese": "​贸易​站、​小​仓库​及​贸易​栈桥​会​产生​额外​的​声望。",
+      "traditional_chinese": "​貿易​站、​小​倉庫、​貿易​棧橋​都能​產生​額外​名望。"
+     },
+     "milestones": [
+      {
+       "devotion": 250.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 1500.0,
+       "buffScaling": 100.0
+      },
+      {
+       "devotion": 4500.0,
+       "buffScaling": 150.0
+      },
+      {
+       "devotion": 11000.0,
+       "buffScaling": 200.0
+      },
+      {
+       "devotion": 25000.0,
+       "buffScaling": 250.0
+      },
+      {
+       "devotion": 100000.0,
+       "buffScaling": 300.0
+      },
+      {
+       "devotion": 250000.0,
+       "buffScaling": 350.0
+      }
+     ]
+    }
+   ],
+   "dominantEffects": [
+    {
+     "effect": 50317,
+     "title": {
+      "english": "Storecraft",
+      "german": "Lagergeschick",
+      "spanish": "Arte de la logística",
+      "french": "Art de la logistique",
+      "italian": "Arte della rivendita",
+      "japanese": "​貯蔵​術",
+      "korean": "​상업술",
+      "polish": "Zarządzanie",
+      "brazilian": "Ofício da Armazenagem",
+      "russian": "Дело хранения",
+      "simplified_chinese": "​石材​加工​术",
+      "traditional_chinese": "​行​商"
+     },
+     "description": {
+      "english": "Loading/unloading of Ships and Wagons is 50% faster.",
+      "german": "Das Be- und Entladen von Schiffen und Wagen erfolgt 50 % schneller.",
+      "spanish": "La carga y descarga de barcos y carros es un 50 % más rápida.",
+      "french": "Le chargement/déchargement des navires et chariots est 50 % plus rapide.",
+      "italian": "Navi e carri vengono caricati/scaricati il 50% più velocemente",
+      "japanese": "​船​と​荷車​へ​の​積み込み/​積み下ろし​が​50%​早く​なる。",
+      "korean": "​함선과 ​수레의 ​하역 ​속도가 ​50% ​증가합니다.",
+      "polish": "Załadunek/Wyładunek statków i wozów przebiega o 50% szybciej.",
+      "brazilian": "O carregamento/descarregamento de Navios e Vagões é 50% mais rápido.",
+      "russian": "Ускоряет погрузку и разгрузку кораблей и телег на 50%.",
+      "simplified_chinese": "​船只​和​马车​的​装卸​速度​提高 ​50%。",
+      "traditional_chinese": "​船隻​與​貨車​裝載​與​卸載​速度​提升 ​50%。"
+     }
+    }
+   ],
+   "wonder": 185595,
+   "wonderName": {
+    "english": "Gold Mine",
+    "german": "Goldmine",
+    "spanish": "Mina de oro",
+    "french": "Mine d'or",
+    "italian": "Miniera d'oro",
+    "japanese": "​金鉱",
+    "korean": "​금 ​광산",
+    "polish": "Kopalnia złota",
+    "brazilian": "Mina de Ouro",
+    "russian": "Золотой рудник",
+    "simplified_chinese": "​金​矿场",
+    "traditional_chinese": "​金礦"
+   },
+   "wonderUnlocks": [
+    50280,
+    152249
+   ],
+   "unlockDetails": {
+    "50280": {
+     "effects": [
+      99110
+     ],
+     "inputs": [],
+     "cycleTime": 150.0
+    },
+    "152249": {
+     "effects": [
+      154217
+     ],
+     "inputs": [],
+     "cycleTime": 150.0
+    }
+   },
+   "wonderDescription": {
+    "english": "Unlocks the ability to construct Gold Mines.",
+    "german": "Schaltet die Fähigkeit frei, Goldminen zu bauen.",
+    "spanish": "Desbloquea la capacidad de construir minas de oro.",
+    "french": "Débloque la capacité de construire des mines d'or.",
+    "italian": "Sblocca la capacità di costruire miniere d'oro.",
+    "japanese": "​金鉱​を​開発​する​能力​を​解除​する。",
+    "korean": "​금광 ​건설 ​능력을 ​잠금 ​해제합니다.",
+    "polish": "Odblokowuje możliwość wznoszenia kopalni złota.",
+    "brazilian": "Desbloqueia a capacidade de construir Minas de Ouro.",
+    "russian": "Позволяет строить золотые рудники.",
+    "simplified_chinese": "​解​锁​建造​金​矿场​的​能力。",
+    "traditional_chinese": "​解​鎖​建造​金礦​的​能力。"
+   },
+   "description": {
+    "english": "Celtic adherents of Lugh found common ground with Roman Mercury, patron gods of crafts and trades alike. Devotees of Lugus and Mercury are dedicated to their work; to turning a profit, even more so.",
+    "german": "Keltische Anhänger des Lugh haben Gemeinsamkeiten mit dem römischen Merkur entdeckt, da beide Schutzgottheiten der Handwerker und Händler sind. Anhänger des Lugus und des Merkurs haben sich ihrer Arbeit und vor allem dem Profit verschrieben.",
+    "spanish": "Los creyentes celtas de Lug encontraron similitudes con el Mercurio romano, el dios patrón de la artesanía y los oficios. Los devotos de Lugo y Mercurio se esmeran mucho en su trabajo y más en lucrarse.",
+    "french": "Les Celtes qui vouaient un culte à Lug, protecteur des arts et du négoce, reconnurent sans peine en Mercure son pendant romain. Les adeptes de Lug et de Mercure s'adonnent à leur labeur avec ferveur, mais c'est dans la quête du gain qu'ils révèlent toute leur ardeur.",
+    "italian": "I seguaci celtici di Lugh trovarono un terreno in comune con Mercurio romano, divinità protettrice dell'artigianato e dei mestieri. I devoti di Lugus e Mercurio sono devoti anche al proprio lavoro, e ancora di più al proprio profitto.",
+    "japanese": "​ケルト​の​神​ルグス​の​信奉​者​は、​職人​や​商人​の​祭神​として​崇​め​られる​ローマ​の​メルクリウス​と​ルグス​の​通ずる​ところ​は​同じ​だ​と​気付​い​た。​ルグス​と​メルクリウス​の​信奉​者​は​仕事​に​精​を​出し、​利益​を​追求​する​ことに​特に​熱心​に​なる。",
+    "korean": "​켈트족의 ​루구스 ​신도들은 ​루구스와 ​로마의 ​공예 ​및 ​무역의 ​수호신인 ​메르쿠리우스의 ​공통점을 ​발견했습니다. ​그건 ​곧 ​루구스와 ​메르쿠리우스를 ​숭배하는 ​신도들은 ​모두 ​자기 ​일에 ​헌신적이며, ​이익을 ​추구하는 ​데는 ​더 ​열성적이라는 ​점이죠.",
+    "polish": "Celtyccy wyznawcy Lugha dostrzegają wiele podobieństw między nim, a rzymskim Merkurym, patronem rzemieślników i kupców. Wyznawcy Lugusa i Merkurego są oddani swej pracy - z braku lepszych powodów, chodzi o żądzę zysku.",
+    "brazilian": "Os adeptos celtas de Lugh encontraram afinidade com o romano Mercúrio, deus patrono dos ofícios e comércios. Os devotos de Lugus e Mercúrio dedicam-se ao seu trabalho... ainda mais se for para ter lucro.",
+    "russian": "Кельтские почитатели Луга нашли общий язык с последователями римского Меркурия: оба божества покровительствуют ремеслу и торговле. Люди, которые поклоняются Лугу и Меркурию, преданны своему делу, но еще больше их интересует прибыль.",
+    "simplified_chinese": "​凯​尔​特​的​鲁​格​信徒​在​罗马​人​信仰​的​墨​丘​利​身上​找到​了​共鸣，​这​两​位​都是​掌管​工艺​与​贸易​的​守​护​神。​墨​丘​利和​卢​格​斯​的​信徒​工作​兢兢业业，​且​更​执着​于​利润。",
+    "traditional_chinese": "​信奉​盧​格​斯​的​凱​爾​特​人，​與​信奉​墨​丘​利​的​羅馬​人​找到​了​共同​信仰​的​基礎​——​兩位​神明​皆是​工藝​與​商業​的​守護神。​墨​丘​利​與​盧​格​斯​的​信仰​者​都​以​勤勉​為本，​且​特別​著重於​獲利。"
+   },
+   "shrine": 82496,
+   "shrineBuildings": [
+    81070,
+    82490
+   ],
+   "shrineEffects": [
+    99061
+   ],
+   "artwork": "data/ui/fhd/base/features/religion/artwork_deity_lugos_1248.png",
+   "romanization": "None",
+   "romanizationPerDevotion": 0.0
+  },
+  {
+   "guid": 80861,
+   "name": "PatronEpona",
+   "loca": {
+    "english": "Epona",
+    "german": "Epona",
+    "spanish": "Epona",
+    "french": "Epona",
+    "italian": "Epona",
+    "japanese": "​エポナ",
+    "korean": "​에포나",
+    "polish": "Epona",
+    "brazilian": "Epona",
+    "russian": "Эпона",
+    "simplified_chinese": "​艾​波​娜",
+    "traditional_chinese": "​馬​之​女神​艾​波​娜"
+   },
+   "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_deity_epona.png",
+   "order": 5,
+   "localEffects": [
+    {
+     "effect": 80863,
+     "title": {
+      "english": "Potnia Theron",
+      "german": "Potnia Theron",
+      "spanish": "Potnia Theron",
+      "french": "Potnia Theron",
+      "italian": "Potnia Theron",
+      "japanese": "​獣​の​女主人",
+      "korean": "​포트니아 ​테론",
+      "polish": "Potnia Theron",
+      "brazilian": "Potnia Theron",
+      "russian": "Госпожа зверей",
+      "simplified_chinese": "​万​兽​女神",
+      "traditional_chinese": "​百獸​女王"
+     },
+     "description": {
+      "english": "Increased production of",
+      "german": "Erhöhte Produktion von",
+      "spanish": "Mayor producción de",
+      "french": "Gain de production de",
+      "italian": "Aumento produzione di",
+      "japanese": "​生産​が​増加: ",
+      "korean": "​생산량 ​증가:",
+      "polish": "Zwiększona produkcja",
+      "brazilian": "Aumento da produção de",
+      "russian": "Увелич. получение:",
+      "simplified_chinese": "​产量​增加：",
+      "traditional_chinese": "​提升​產量："
+     },
+     "milestones": [
+      {
+       "devotion": 50.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 100.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 500.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 800.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 2500.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 3500.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 6000.0,
+       "buffScaling": 70.0
+      },
+      {
+       "devotion": 8000.0,
+       "buffScaling": 80.0
+      },
+      {
+       "devotion": 15000.0,
+       "buffScaling": 90.0
+      },
+      {
+       "devotion": 20000.0,
+       "buffScaling": 100.0
+      },
+      {
+       "devotion": 37500.0,
+       "buffScaling": 110.0
+      },
+      {
+       "devotion": 50000.0,
+       "buffScaling": 120.0
+      },
+      {
+       "devotion": 150000.0,
+       "buffScaling": 130.0
+      },
+      {
+       "devotion": 200000.0,
+       "buffScaling": 140.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 150.0
+      }
+     ]
+    },
+    {
+     "effect": 80865,
+     "title": {
+      "english": "Reins of Prosperity",
+      "german": "Zügel des Wohlstands",
+      "spanish": "Las riendas de la fortuna",
+      "french": "Rênes de la Prospérité",
+      "italian": "Redini della prosperità",
+      "japanese": "​繁栄​の​手綱",
+      "korean": "​번영의 ​번영",
+      "polish": "Wodze dobrobytu",
+      "brazilian": "Rédeas da Prosperidade",
+      "russian": "Бразды процветания",
+      "simplified_chinese": "​繁荣​之​缰",
+      "traditional_chinese": "​繁榮​島​的​韁繩"
+     },
+     "description": {
+      "english": "Production buildings provide additional Population and Prestige.",
+      "german": "Produktionsgebäude bieten zusätzliche Bevölkerung und Ansehen.",
+      "spanish": "Todos los edificios de producción proporcionan más población y prestigio.",
+      "french": "Les bâtiments de production procurent de la population supplémentaire ainsi que du Prestige.",
+      "italian": "Gli edifici produttivi forniscono Popolazione aggiuntiva e Prestigio.",
+      "japanese": "​生産​施設​が​追加​の​人口​と​名声​を​もたらす。",
+      "korean": "​생산 ​건물에서 ​추가 ​인구와 ​명성이 ​제공됩니다.",
+      "polish": "Budynki produkcyjne zapewniają dodatkowych mieszkańców oraz prestiż.",
+      "brazilian": "Construções de produção fornecem População e Prestígio adicionais.",
+      "russian": "Производственные постройки дают дополнительное население и престиж.",
+      "simplified_chinese": "​生产​建筑​提供​额外​人口​与​声望。",
+      "traditional_chinese": "​生產​建築​提供​額外​的​人口​與​名望。"
+     },
+     "milestones": [
+      {
+       "devotion": 250.0,
+       "buffScaling": 1.0
+      },
+      {
+       "devotion": 1500.0,
+       "buffScaling": 2.0
+      },
+      {
+       "devotion": 4500.0,
+       "buffScaling": 3.0
+      },
+      {
+       "devotion": 11000.0,
+       "buffScaling": 4.0
+      },
+      {
+       "devotion": 25000.0,
+       "buffScaling": 5.0
+      },
+      {
+       "devotion": 100000.0,
+       "buffScaling": 6.0
+      },
+      {
+       "devotion": 250000.0,
+       "buffScaling": 7.0
+      }
+     ]
+    }
+   ],
+   "dominantEffects": [
+    {
+     "effect": 80867,
+     "title": {
+      "english": "Great Mare's Stride",
+      "german": "Ritt der göttlichen Stute",
+      "spanish": "Paso de la Gran Yegua",
+      "french": "Foulée de la Grant Jument",
+      "italian": "Il passo della grande giumenta",
+      "japanese": "​大いなる​母馬​の​歩み",
+      "korean": "​위대한 ​암말의 ​걸음",
+      "polish": "Kłus Wielkiej Klaczy",
+      "brazilian": "Passo da Grande Égua",
+      "russian": "Поступь Великой Кобылы",
+      "simplified_chinese": "​马​神​阔​步",
+      "traditional_chinese": "​健壯​母馬​之​力"
+     },
+     "description": {
+      "english": "Logistic carts from Warehouses can travel 30% farther to collect or deliver goods.",
+      "german": "Logistikkarren aus Lagerhäusern können 30 % weiter fahren, um Waren abzuholen oder zu liefern.",
+      "spanish": "Los carros de logística de los almacenes viajan un 30 % más rápido para recoger o entregar productos.",
+      "french": "Les chariots logistiques des entrepôts peuvent parcourir 30 % de distance en plus pour livrer ou enlever des marchandises.",
+      "italian": "I carri logistici dei magazzini possono viaggiare fino al 30% in più per ritirare o consegnare merci.",
+      "japanese": "​倉庫​の​物流​用​荷車​が​品物​の​受け渡し​の​ため​に​移動​できる​距離​が​30%​増加​する。",
+      "korean": "​창고의 ​물류 ​수레가 ​물품 ​수거와 ​배달 ​시 ​30% ​더 ​멀리 ​이동할 ​수 ​있습니다.",
+      "polish": "Magazynowe wózki transportowe mogą docierać o 30% dalej, odbierając lub dostarczając towary.",
+      "brazilian": "Carroças logísticos de Armazéns podem viajar 30% mais longe para coletar ou entregar mercadorias.",
+      "russian": "Расстояние от складов, на котором телеги снабжения могут доставлять и забирать материалы, увеличивается на 30%.",
+      "simplified_chinese": "​仓库​的​物流​马车​收集​和​运送​货物​的​距离​增加 ​30%。",
+      "traditional_chinese": "​倉庫​物流​馬車​的​移動​距離​提升 ​30%，​以​收集​或​運送​貨物。"
+     }
+    }
+   ],
+   "wonder": 83609,
+   "wonderName": {
+    "english": "Silo",
+    "german": "Silo",
+    "spanish": "Silo",
+    "french": "Silo",
+    "italian": "Silo",
+    "japanese": "​サイロ",
+    "korean": "​곡물 ​저장고",
+    "polish": "Spichlerz",
+    "brazilian": "Silo",
+    "russian": "Силосный амбар",
+    "simplified_chinese": "​筒​仓",
+    "traditional_chinese": "​筒​倉"
+   },
+   "wonderUnlocks": [
+    77954,
+    77955,
+    152268
+   ],
+   "unlockDetails": {
+    "77954": {
+     "effects": [
+      77958
+     ],
+     "inputs": [
+      {
+       "product": 2069,
+       "amount": 1.0
+      }
+     ],
+     "cycleTime": 300.0
+    },
+    "77955": {
+     "effects": [
+      77962
+     ],
+     "inputs": [
+      {
+       "product": 2069,
+       "amount": 1.0
+      }
+     ],
+     "cycleTime": 300.0
+    },
+    "152268": {
+     "effects": [
+      153817
+     ],
+     "inputs": [
+      {
+       "product": 2069,
+       "amount": 1.0
+      }
+     ],
+     "cycleTime": 300.0
+    }
+   },
+   "wonderDescription": {
+    "english": "Enables you to build Silos. <b>N.B. Silos, like e.g. fields, can only be built from the menu of a given Animal Farm, boosting its productivity.</b>",
+    "german": "Ermöglicht dir, Silos zu bauen. <b>Hinweis: Silos, so wie auch Felder, können nur über das Menü des jeweiligen Tierhofs gebaut werden, um dessen Produktivität zu stärken.</b>",
+    "spanish": "Te permite construir silos. <b>Nota: Los silos, al igual que los campos, solo pueden construirse desde el menú de una granja de animales determinada e incrementan su productividad.</b>",
+    "french": "Permet de construire des silos. <b>Remarque : à l'instar des champs, les silos ne peuvent être construits que depuis le menu d'un élevage donné, dont ils augmentent la productivité.</b>",
+    "italian": "Ti permette di costruire silos. <b>N.B. I silos, come i campi, possono essere costruiti solo dal menu di un dato allevamento, aumentandone la produttività.</b>",
+    "japanese": "​サイロ​を​建設​できる​よう​に​なる。<b>​注：​サイロ​は​生産​性​を​向上​させる​効果​が​ある​が、​畑​と​同様​に、​それぞれ​の​牧場​の​メニュー​から​しか​建設​でき​ない。</b>",
+    "korean": "​저장고를 ​건설할 ​수 ​있습니다. <b>​참고: ​저장고는 ​밭 ​등과 ​마찬가지로 ​특정 ​가축 ​농장의 ​메뉴에서만 ​건설할 ​수 ​있으며, ​해당 ​농장의 ​생산성을 ​향상시킵니다.</b>",
+    "polish": "Umożliwia budowę spichlerzy. <b>Uwaga: tego typu magazyny, podobnie jak np. pola, można budować wyłącznie z poziomu menu danego gospodarstwa hodowlanego, zwiększając jego produktywność.</b>",
+    "brazilian": "Permite construir Silos. <b>Silos, como por exemplo, campos, só podem ser construídos a partir do menu de uma determinada Fazenda de Animais, aumentando sua produtividade.</b>",
+    "russian": "Позволяет строить силосные амбары.<b>Примечание: силосные амбары, как и, скажем, поля, можно выбирать только из меню скотного двора, чтобы повысить продуктивность.</b>",
+    "simplified_chinese": "​允许​建造​筒​仓。<b>​注：​与​农田​类似，​筒​仓​只能​通过​特定​动物​农场​的​菜单​进行​建造，​用​来​提升​其​生产​效率。</b>",
+    "traditional_chinese": "​讓​你​能夠​建造​「筒​倉」。<b>​請​注意：​筒​倉​和​「田地」​等​設施​一樣，​只能​透過​特定​「動物​農場」​的​選單​建造，​並可​提升​其​生產​效率。</b>"
+   },
+   "description": {
+    "english": "Epona captured the hearts of Rome's cavalry, galloping her way across the Empire from her home in Albion. Now Romans, Celts and many others turn to her for equine guidance. Her devotees embody the free, wild spirit of the Great Mare.",
+    "german": "Epona eroberte die Herzen der römischen Kavallerie, indem sie von ihrer Heimat Albion aus durch das ganze Reich galoppierte. Jetzt holen Römer, Kelten und viele andere in Pferdefragen ihren Rat ein. Ihre Anhänger verkörpern den freien, ungezähmten Geist der göttlichen Stute.",
+    "spanish": "Epona robó el corazón de la caballería romana y galopó por todo el Imperio desde su Albion natal. Ahora, romanos, celtas y muchos otros pueblos la honran para obtener su ayuda equina. Sus devotos personifican el espíritu libre y salvaje de la Gran Yegua.",
+    "french": "Epona conquit le cœur de la cavalerie romaine et galopa à travers l'empire depuis sa terre natale d'Albion. Aujourd'hui, Romains, Celtes et bien d'autres encore se tournent vers elle pour recevoir sa sagesse équine. Ses fidèles incarnent l'esprit libre et indompté de la Grant Jument.",
+    "italian": "Epona conquistò il cuore della cavalleria di Roma, facendosi strada al galoppo attraverso l'impero fin dalla sua patria, Albion. Ora Romani, Celti e molti altri si rivolgono a lei per consigli equestri. I suoi devoti incarnano lo spirito libero e selvaggio della Grande giumenta.",
+    "japanese": "​エポナ​は​ローマ​の​騎兵隊​の​心​を​捉​え、​故郷​の​アルビオン​から​帝国​全土​を​駆​け​巡​っ​た。​今や​ローマ​人​や​ケルト​人​は​もちろん、​多く​の​人々​が​彼女​に​馬​の​導​き​を​求め​て​いる。​彼女​の​信奉​者​は、​大いなる​母馬​の​奔放​で​野性​的​な​精神​の​体現​者​と​なる。",
+    "korean": "​알비온에서 ​시작된 ​에포나의 ​이야기는 ​로마 ​제국 ​전역을 ​질주하며 ​기병대의 ​마음을 ​사로잡았습니다. ​이제 ​로마인과 ​켈트인뿐만 ​아니라 ​여러 ​사람이 ​에포나에게 ​마필을 ​위한 ​은총을 ​구합니다. ​그녀를 ​따르는 ​신도들은 ​위대한 ​암말의 ​자유롭고 ​야성적인 ​정신을 ​구현합니다.",
+    "polish": "Epona podbiła serca rzymskich jeźdźców i teraz galopuje przez całe cesarstwo, opuściwszy swój ojczysty Albion. Teraz Rzymianie, Celtowie i wiele innych ludów szuka jej konnej opieki. Jej wyznawcy ucieleśniają swobodę i dzikiego ducha Wielkiej Klaczy.",
+    "brazilian": "Epona conquistou os corações da cavalaria romana, galopando por todo o império a partir de seu lar em Albion. Agora, romanos, celtas e muitos outros recorrem a ela em busca de orientação equina. Seus devotos personificam o espírito livre e selvagem da Grande Égua.",
+    "russian": "Эпона покорила сердца римских наездников и из родного Альбиона промчалась галопом по всей империи. Теперь ее совета о лошадях ищут и римляне, и кельты, и многие другие. Ее последователи – воплощение свободного и дикого духа Великой Кобылы.",
+    "simplified_chinese": "​艾​波​娜​自​她的​阿​尔​比​恩​故土​飞驰而来，​足迹​遍及​整个​帝国，​牢牢​俘获​了​罗马​骑兵​的​心。​如今，​无论​是​罗马​人、​凯​尔​特​人​还是​众多​其他​地方​的​人​都会​向​她​寻求​马​匹​方面​的​指引。​她的​信徒​们​践​行​着​马​神​自由​不羁​的​伟大​精神。",
+    "traditional_chinese": "​馬​之​女神​艾​波​娜​擄獲​了​羅馬​騎兵​的​心，​從​她的​家鄉​阿​爾​比​恩​一路​馳騁​橫越​整個​地​過。​現在​羅馬​人、​凱​爾​特​人​以及​其他​民族​都​投向​她的​懷抱​來​尋求​馬匹​相關​的​指引。​她的​信仰​者​體現​了​健壯​母馬​自由​且​狂野​的​精神。"
+   },
+   "shrine": 82497,
+   "shrineBuildings": [
+    81071,
+    82491
+   ],
+   "shrineEffects": [
+    99062
+   ],
+   "artwork": "data/ui/fhd/base/features/religion/artwork_deity_epona_1248.png",
+   "romanization": "Regional",
+   "romanizationPerDevotion": 0.1
+  },
+  {
+   "guid": 50242,
+   "name": "PatronCernunnos",
+   "loca": {
+    "english": "Cernunnos",
+    "german": "Cernunnos",
+    "spanish": "Cernunnos",
+    "french": "Cernunnos",
+    "italian": "Cernunnos",
+    "japanese": "​ケルヌンノス",
+    "korean": "​케르눈노스",
+    "polish": "Cernunnos",
+    "brazilian": "Cernunnos",
+    "russian": "Цернунн",
+    "simplified_chinese": "​科尔​努​诺​斯",
+    "traditional_chinese": "​自然​之​神​科爾​努​諾​斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_deity_cernunnos.png",
+   "order": 6,
+   "localEffects": [
+    {
+     "effect": 50244,
+     "title": {
+      "english": "Wild Nature",
+      "german": "Wilde Natur",
+      "spanish": "Naturaleza salvaje",
+      "french": "Nature sauvage",
+      "italian": "Natura selvaggia",
+      "japanese": "​手つかず​の​自然",
+      "korean": "​원시의 ​자연",
+      "polish": "Dzika natura",
+      "brazilian": "Natureza Selvagem",
+      "russian": "Дикая природа",
+      "simplified_chinese": "​狂野​自然",
+      "traditional_chinese": "​野性​本質"
+     },
+     "description": {
+      "english": "Increased production of",
+      "german": "Erhöhte Produktion von",
+      "spanish": "Mayor producción de",
+      "french": "Gain de production de",
+      "italian": "Aumento produzione di",
+      "japanese": "​生産​が​増加: ",
+      "korean": "​생산량 ​증가:",
+      "polish": "Zwiększona produkcja",
+      "brazilian": "Aumento da produção de",
+      "russian": "Увелич. получение:",
+      "simplified_chinese": "​产量​增加：",
+      "traditional_chinese": "​提升​產量："
+     },
+     "milestones": [
+      {
+       "devotion": 50.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 100.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 500.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 800.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 2500.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 3500.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 6000.0,
+       "buffScaling": 70.0
+      },
+      {
+       "devotion": 8000.0,
+       "buffScaling": 80.0
+      },
+      {
+       "devotion": 15000.0,
+       "buffScaling": 90.0
+      },
+      {
+       "devotion": 20000.0,
+       "buffScaling": 100.0
+      },
+      {
+       "devotion": 37500.0,
+       "buffScaling": 110.0
+      },
+      {
+       "devotion": 50000.0,
+       "buffScaling": 120.0
+      },
+      {
+       "devotion": 150000.0,
+       "buffScaling": 130.0
+      },
+      {
+       "devotion": 200000.0,
+       "buffScaling": 140.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 150.0
+      }
+     ]
+    },
+    {
+     "effect": 50246,
+     "title": {
+      "english": "Natural Vigor",
+      "german": "Natürliche Vitalität",
+      "spanish": "Vigor natural",
+      "french": "Vigueur naturelle",
+      "italian": "Vigore naturale",
+      "japanese": "​自然​の​生命力",
+      "korean": "​자연의 ​활력",
+      "polish": "Naturalny wigor",
+      "brazilian": "Vigor Natural",
+      "russian": "Природная живость",
+      "simplified_chinese": "​自然​活力",
+      "traditional_chinese": "​自然​活力"
+     },
+     "description": {
+      "english": "Residences produce additional Health and Knowledge.",
+      "german": "Wohnhäuser produzieren zusätzlich Gesundheit und Wissen.",
+      "spanish": "Las residencias proporcionan salud y conocimiento adicionales.",
+      "french": "Les résidences génèrent également de la Santé et de la Connaissance.",
+      "italian": "Le residenze producono Salute e Conoscenza aggiuntive.",
+      "japanese": "​住居​が​追加​の​健康​度​と​知識​を​生成​する。",
+      "korean": "​주거지에서 ​보건과 ​지식이 ​추가로 ​생산됩니다.",
+      "polish": "Domostwa zapewniają dodatkowe punkty Zdrowia i Wiedzy.",
+      "brazilian": "Residências produzem mais Saúde e Conhecimento.",
+      "russian": "Жилища дают дополнительные знания и здоровье.",
+      "simplified_chinese": "​住所​产​出​额外​的​健康​度​和​知识。",
+      "traditional_chinese": "​住所​會​生成​額外​健康​度​和​知識。"
+     },
+     "milestones": [
+      {
+       "devotion": 250.0,
+       "buffScaling": 1.0
+      },
+      {
+       "devotion": 1500.0,
+       "buffScaling": 2.0
+      },
+      {
+       "devotion": 4500.0,
+       "buffScaling": 3.0
+      },
+      {
+       "devotion": 11000.0,
+       "buffScaling": 4.0
+      },
+      {
+       "devotion": 25000.0,
+       "buffScaling": 5.0
+      },
+      {
+       "devotion": 100000.0,
+       "buffScaling": 6.0
+      },
+      {
+       "devotion": 250000.0,
+       "buffScaling": 7.0
+      }
+     ]
+    }
+   ],
+   "dominantEffects": [
+    {
+     "effect": 67841,
+     "title": {
+      "english": "Harmonious Interpretation",
+      "german": "Harmonische Interpretation",
+      "spanish": "Interpretación armónica",
+      "french": "Interprétation harmonieuse",
+      "italian": "Interpretazione armoniosa",
+      "japanese": "​調和​の​解釈",
+      "korean": "​조화로운 ​해석",
+      "polish": "Harmonijna interpretacja",
+      "brazilian": "Interpretação Harmoniosa",
+      "russian": "Гармоничное толкование",
+      "simplified_chinese": "​和谐​诠释",
+      "traditional_chinese": "​和諧​智慧"
+     },
+     "description": {
+      "english": "Local Devotion effects on all islands are advanced by one stage.",
+      "german": "Lokale Verehrungseffekte auf allen Inseln steigen um eine Stufe an.",
+      "spanish": "Los efectos de devoción local de todas las islas aumentan en un nivel.",
+      "french": "Les effets locaux de la Dévotion progressent d'un niveau sur toutes les îles.",
+      "italian": "Gli effetti locali della Devozione su tutte le isole avanzano di uno stadio.",
+      "japanese": "​すべて​の​島​で、​それぞれ​の​信仰​の​効果​が​1​段階​上昇​する。",
+      "korean": "​모든 ​섬의 ​지역 ​신앙심 ​효과가 ​한 ​단계 ​상승합니다.",
+      "polish": "Lokalne efekty Pobożności na wszystkich wyspach są zwiększane o jeden poziom.",
+      "brazilian": "Os efeitos de Devoção locais em todas as ilhas avançam um estágio.",
+      "russian": "Локальные эффекты почитания на всех островах продвигаются на один этап.",
+      "simplified_chinese": "​所有​岛屿​的​本地​敬神​效果​提高​一​阶段。",
+      "traditional_chinese": "​所有​島嶼​的​當地​虔誠​度​提升​一階。"
+     }
+    }
+   ],
+   "wonder": 50262,
+   "wonderName": {
+    "english": "Arboreal Rhizome",
+    "german": "Baumrhizom",
+    "spanish": "Rizoma arbóreo",
+    "french": "Racine arborescente",
+    "italian": "Rizoma arboreo",
+    "japanese": "​根​を​張る​木々",
+    "korean": "​수목 ​뿌리줄기",
+    "polish": "Gospodarka drzewna",
+    "brazilian": "Rizoma Arborícola",
+    "russian": "Древесные побеги",
+    "simplified_chinese": "​木​源​根茎",
+    "traditional_chinese": "​樹​棲​根莖"
+   },
+   "wonderUnlocks": [],
+   "unlockDetails": {},
+   "wonderDescription": {
+    "english": "Forest production buildings generate all other Forest products, in addition to their usual output, every third cycle.",
+    "german": "Forstwirtschaftliche Produktionsgebäude erzeugen in jedem dritten Zyklus zusätzlich zu ihrer üblichen Produktion alle anderen Forstprodukte.",
+    "spanish": "Los edificios de producción del bosque generan los demás productos del bosque, además de su producción regular, cada tres ciclos.",
+    "french": "Les bâtiments de production forestière génèrent tous les autres produits forestiers, en plus de leur production habituelle, tous les trois cycles.",
+    "italian": "Gli edifici produttivi forestali generano tutti gli altri prodotti forestali, oltre alla loro normale produzione, ogni terzo ciclo.",
+    "japanese": "​森林​生産​施設​は、​通常​の​生産物​に​加​えて、​3​サイクル​ごと​に​その他​の​すべて​の​森林​製品​を​生産​する。",
+    "korean": "​숲 ​생산 ​건물이 ​3​번째 ​생산 ​주기마다 ​기존 ​생산품 ​외에도 ​다른 ​모든 ​숲 ​생산품을 ​추가로 ​생산합니다.",
+    "polish": "Budynki skoncentrowane na produkcji leśnej, oprócz właściwych sobie produktów, w co trzecim cyklu produkcyjnym generują też wszystkie inne towary pochodzenia leśnego.",
+    "brazilian": "Construções de produção de floresta geram todos os outros produtos florestais, além da sua produção habitual, a cada três ciclos.",
+    "russian": "Каждый третий цикл производственные постройки в лесу выдают все виды лесной продукции вдобавок к номинальной.",
+    "simplified_chinese": "​每​三​个​生产​周期，​森林​生产​建筑​除了​常规​生产​外​还​会​产​出​所有​其他​森林​产品",
+    "traditional_chinese": "​每​三個​週期，​森林​生產​建築​除了​會​生成​一般​的​產品，​也會​製作​所有​其他​森林​製品。"
+   },
+   "description": {
+    "english": "Cernunnos, horned lord of the forest, sits on the boundary between the civil and the wild. Devotees of Cernunnos can work alongside anything - man, beast or deity - to spin harmony out of contradiction.",
+    "german": "Cernunnos, der gehörnte Fürst des Waldes, steht an der Grenze zwischen Wildnis und Zivilisation. Seine Anhänger können mit allem und jedem zusammenarbeiten – Mensch, Tier oder Gottheit –, um Widerspruch in Harmonie zu verwandeln.",
+    "spanish": "Cernunnos, el señor astado del bosque, se encuentra en la frontera entre lo civilizado y lo salvaje. Los devotos de Cernunnos pueden trabajar junto con cualquier cosa, ya sea hombre, bestia o deidad, para crear armonía en la contradicción.",
+    "french": "Cernunnos, seigneur cornu des forêts, réside à la lisière du monde civilisé et du sauvage. Ses fidèles peuvent œuvrer de concert avec quiconque – homme, bête ou divinité – pour tisser l'harmonie à partir des contraires.",
+    "italian": "Cernunnos, il signore cornuto della foresta, siede al confine tra la civiltà e la natura selvaggia. I devoti di Cernunnos collaborano con chiunque, sia esso uomo, bestia o divinità, per creare armonia dalle contraddizioni.",
+    "japanese": "​有​角​の森​の​主​ケルヌンノス​は、​文明​と​自然​の​境界​線​に​座​す​神​で​ある。​ケルヌンノス​の​信奉​者​は、​人間、​獣、​神々​を​はじめ​と​する​全​存在​と​手​を​取り合い、​矛盾​から​調和​を​紡​ぎ​出す​こと​が​できる。",
+    "korean": "​뿔 ​달린 ​숲의 ​군주 ​케르눈노스는 ​문명과 ​야생의 ​경계에 ​자리 ​잡고 ​있습니다. ​케르눈노스를 ​숭배하는 ​자들은 ​인간이든, ​짐승이든, ​신이든 ​모든 ​존재와 ​협력하여 ​대립에서 ​조화를 ​이끌어낼 ​수 ​있습니다.",
+    "polish": "Cernunnos, rogaty władca lasów, strzeże granicy pomiędzy cywilizacją i dziczą. Wyznawcy Cernunnosa mogą porozumieć się z każdym - z człowiekiem, zwierzęciem lub bóstwem - aby nawet w różnicach odnajdywać harmonię.",
+    "brazilian": "Cernunnos, o senhor chifrudo da floresta, situa-se na fronteira entre o civil e o selvagem. Os devotos de Cernunnos podem trabalhar em conjunto com qualquer ser, homem, animal ou divindade, para gerar harmonia a partir da contradição.",
+    "russian": "Увенчанный рогами владыка леса Цернунн правит на границе дикой природы и цивилизации. Последователи Цернунна могут трудиться бок о бок с кем угодно – будь то человек, зверь или божество, – дабы создать гармонию из противоположностей.",
+    "simplified_chinese": "​科尔​努​诺​斯，​头​上​长​着​鹿角​的​森林​之​主，​端坐​于​文明​与​荒野​的​交界​之​处。​他的​信徒​能够​与​万物​协作​——​无论​是​凡人、​野兽​还是​神明​——​在​矛盾​中​编织​出​和谐。",
+    "traditional_chinese": "​自然​之​神​科爾​努​諾​斯，​長​角​的​森林​王者，​居住​在​文明​與​蠻荒​的​交界​地。​自然​之​神​的​信仰​者​能​與​任何​事物​共事，​不論是​人類、​野獸​或​神祇​都能​從​矛盾​中​創造​出​和諧。"
+   },
+   "shrine": 82498,
+   "shrineBuildings": [
+    81072,
+    82492
+   ],
+   "shrineEffects": [
+    99063
+   ],
+   "artwork": "data/ui/fhd/base/features/religion/artwork_deity_cernunnos_1248.png",
+   "romanization": "Regional",
+   "romanizationPerDevotion": 0.1
+  },
+  {
+   "guid": 144800,
+   "name": "PatronVulcanus",
+   "loca": {
+    "english": "Vulcan",
+    "german": "Vulcanus",
+    "spanish": "Vulcano",
+    "french": "Vulcain",
+    "italian": "Vulcano",
+    "japanese": "​ウルカヌス",
+    "korean": "​불카누스",
+    "polish": "Wulkan",
+    "brazilian": "Vulcano",
+    "russian": "Вулкан",
+    "simplified_chinese": "​火神",
+    "traditional_chinese": "​火神"
+   },
+   "icon": "data/ui/fhd/dlc01/icon_content/religion/icon_2d_deity_vulcanus.png",
+   "order": 7,
+   "localEffects": [
+    {
+     "effect": 144802,
+     "title": {
+      "english": "Lava Forge",
+      "german": "Lavaschmiede",
+      "spanish": "Forja volcánica",
+      "french": "Forge ignée",
+      "italian": "Forgia di lava",
+      "japanese": "​溶岩​の​鍛冶​場",
+      "korean": "​용암 ​대장간",
+      "polish": "Kuźnia lawy",
+      "brazilian": "Forja de Lava",
+      "russian": "Лавовый горн",
+      "simplified_chinese": "​熔岩​锻​炉",
+      "traditional_chinese": "​熔岩​鍛爐"
+     },
+     "description": {
+      "english": "Increased production of",
+      "german": "Erhöhte Produktion von",
+      "spanish": "Mayor producción de",
+      "french": "Gain de production de",
+      "italian": "Aumento produzione di",
+      "japanese": "​生産​が​増加: ",
+      "korean": "​생산량 ​증가:",
+      "polish": "Zwiększona produkcja",
+      "brazilian": "Aumento da produção de",
+      "russian": "Увелич. получение:",
+      "simplified_chinese": "​产量​增加：",
+      "traditional_chinese": "​提升​產量："
+     },
+     "milestones": [
+      {
+       "devotion": 50.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 100.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 500.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 800.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 2500.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 3500.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 6000.0,
+       "buffScaling": 70.0
+      },
+      {
+       "devotion": 8000.0,
+       "buffScaling": 80.0
+      },
+      {
+       "devotion": 15000.0,
+       "buffScaling": 90.0
+      },
+      {
+       "devotion": 20000.0,
+       "buffScaling": 100.0
+      },
+      {
+       "devotion": 37500.0,
+       "buffScaling": 110.0
+      },
+      {
+       "devotion": 50000.0,
+       "buffScaling": 120.0
+      },
+      {
+       "devotion": 150000.0,
+       "buffScaling": 130.0
+      },
+      {
+       "devotion": 200000.0,
+       "buffScaling": 140.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 150.0
+      }
+     ]
+    },
+    {
+     "effect": 144804,
+     "title": {
+      "english": "Firebrand",
+      "german": "Heißsporn",
+      "spanish": "Brasa",
+      "french": "Feu sacré",
+      "italian": "Tizzone ardente",
+      "japanese": "​火​の​扇動",
+      "korean": "​화염의 ​낙인",
+      "polish": "Zahartowani w ogniu",
+      "brazilian": "Marca de Fogo",
+      "russian": "Головня",
+      "simplified_chinese": "​薪柴",
+      "traditional_chinese": "​火炬​使者"
+     },
+     "description": {
+      "english": "Residences grant more Workforce.",
+      "german": "Wohnhäuser gewähren mehr Arbeitskräfte.",
+      "spanish": "Las residencias otorgan más mano de obra.",
+      "french": "Les résidences confèrent plus de main-d'œuvre.",
+      "italian": "Le residenze forniscono più manodopera.",
+      "japanese": "​住居​から​得​られる​労働​力​が​増加​する。",
+      "korean": "​주거지가 ​더 ​많은 ​노동력을 ​제공합니다.",
+      "polish": "Domostwa zapewniają większą siłę roboczą.",
+      "brazilian": "Residências fornecem mais mão de obra.",
+      "russian": "Жилые дома дают больше рабочей силы.",
+      "simplified_chinese": "​住所​提供​更多​劳动​力。",
+      "traditional_chinese": "​住所​帶來​更多​勞動力。"
+     },
+     "milestones": [
+      {
+       "devotion": 250.0,
+       "buffScaling": 1.0
+      },
+      {
+       "devotion": 1500.0,
+       "buffScaling": 2.0
+      },
+      {
+       "devotion": 4500.0,
+       "buffScaling": 3.0
+      },
+      {
+       "devotion": 11000.0,
+       "buffScaling": 4.0
+      },
+      {
+       "devotion": 25000.0,
+       "buffScaling": 5.0
+      },
+      {
+       "devotion": 100000.0,
+       "buffScaling": 6.0
+      },
+      {
+       "devotion": 250000.0,
+       "buffScaling": 7.0
+      }
+     ]
+    }
+   ],
+   "dominantEffects": [
+    {
+     "effect": 144806,
+     "title": {
+      "english": "Ignis Primigenii",
+      "german": "Ignis Primigenii",
+      "spanish": "Ignición Primigenia",
+      "french": "Ignis Primigenii",
+      "italian": "Ignis Primigenii",
+      "japanese": "​原初​の​火",
+      "korean": "​이그니스 ​프리미게니",
+      "polish": "Ignis Primigenii",
+      "brazilian": "Ignis Primigenii",
+      "russian": "Первородный огонь",
+      "simplified_chinese": "​原初​燃​火",
+      "traditional_chinese": "​原初​之​火"
+     },
+     "description": {
+      "english": "All Smelters gain the Area Effect: Fire Safety +2, Population +1, Knowledge +1, Prestige+1.",
+      "german": "Alle Schmelzöfen erhalten den Bereichseffekt: Brandsicherheit +2, Bevölkerung +1, Wissen +1, Ansehen +1.",
+      "spanish": "Todas las fundiciones obtienen el siguiente efecto de área: Seguridad contra incendios +2, población +1, conocimiento +1, prestigio +1.",
+      "french": "Toutes les fonderies bénéficient de l'effet de zone suivant : Sécurité anti-incendie +2, Population +1, Connaissance +1, Prestige +1.",
+      "italian": "Tutte le fonderie ottengono gli effetti ad area: Sicurezza antincendio +2, Popolazione +1, Conoscenza +1, Prestigio +1.",
+      "japanese": "​すべて​の​製​錬​所​が​以下​の​範囲​効果​を​獲得：​火災​安全​度​+2、​人口​+1、​知識​+1、​名声​+1。",
+      "korean": "​모든 ​제련소가 ​지역 ​효과를 ​얻습니다. ​소방 ​안전 ​+2, ​인구 ​+1, ​지식 ​+1, ​명성 ​+1",
+      "polish": "Wszyscy wytapiacze zyskują efekt obszarowy: Ochrona przeciwpożarowa +2, Populacja +1, Wiedza +1, Prestiż +1.",
+      "brazilian": "Todas as Fundições ganham o efeito de área: Segurança contra Incêndios +2, População +1, Conhecimento +1, Prestígio +1.",
+      "russian": "Все плавильни получают эффект по области: пожарная безопасность +2, население +1, знания +1, престиж +1.",
+      "simplified_chinese": "​所有​冶炼​厂​获得​范围​效果：​消防​安全 ​+2，​人口 ​+1，​知识 ​+1，​声望 ​+1。",
+      "traditional_chinese": "​所有​冶煉​坊​都​獲得​區域​效果：​消防​安全 ​+2、​人口 ​+1、​知識 ​+1、​名望 ​+1。"
+     }
+    }
+   ],
+   "wonder": 144815,
+   "wonderName": {
+    "english": "Coal Mine",
+    "german": "Kohlemine",
+    "spanish": "Mina de carbón",
+    "french": "Mine de charbon",
+    "italian": "Miniera di carbone",
+    "japanese": "​炭鉱",
+    "korean": "​석탄 ​광산",
+    "polish": "Kopalnia węgla",
+    "brazilian": "Mina de Carvão",
+    "russian": "Угольный рудник",
+    "simplified_chinese": "​煤矿​场",
+    "traditional_chinese": "​煤礦"
+   },
+   "wonderUnlocks": [
+    144810,
+    144811,
+    152245
+   ],
+   "unlockDetails": {
+    "144810": {
+     "effects": [
+      146979
+     ],
+     "inputs": [],
+     "cycleTime": 30.0
+    },
+    "144811": {
+     "effects": [
+      146979
+     ],
+     "inputs": [],
+     "cycleTime": 30.0
+    },
+    "152245": {
+     "effects": [
+      154218
+     ],
+     "inputs": [],
+     "cycleTime": 30.0
+    }
+   },
+   "wonderDescription": {
+    "english": "Allows the construction of Coal Mines on all Mountain Slots.",
+    "german": "Ermöglicht den Bau von Kohleminen an allen Bergzugängen.",
+    "spanish": "Permite la construcción de minas de carbón en las ranuras de montaña.",
+    "french": "Permet la construction de mines de charbon sur tous les emplacements de montagne.",
+    "italian": "Consente la costruzione di miniere di carbone su tutti gli slot montani.",
+    "japanese": "​すべて​の​山​の​スロット​に​炭鉱​を​建設​可能​に​なる。",
+    "korean": "​모든 ​산악 ​부지에 ​석탄 ​광산 ​건설을 ​허용합니다.",
+    "polish": "Umożliwia zakładanie kopalni węgla we wszystkich slotach góry.",
+    "brazilian": "Permite a construção de minas de carvão em todos os espaços de montanha.",
+    "russian": "Позволяет строить угольные рудники на всех плитках гор.",
+    "simplified_chinese": "​允许​在​所有​山脉​槽​位​上​建造​煤矿​场。",
+    "traditional_chinese": "​可在​所有​山脈​欄位​建造​煤礦。"
+   },
+   "description": {
+    "english": "Down in the deep fires that built the world, Vulcan tends to his forge. His iconoclasts delve deep, and ever deeper, in hopes to hear the echoes of his divine hammer.",
+    "german": "Tief unten, dort, wo sich die Flammen befinden, die die Welt erschaffen haben, arbeitet Vulcanus in seiner Schmiede. Seine Ikonoklasten steigen immer tiefer hinab, denn sie hoffen, das Hallen seines göttlichen Hammers zu hören.",
+    "spanish": "Vulcano atiende su forja, creadora del mundo, en los fuegos más profundos de la tierra. Sus iconoclastas excavan cada vez más profundo con la esperanza de escuchar el eco de su martillo divino.",
+    "french": "Au cœur des brasiers originels qui donnèrent forme au monde, Vulcain officie à sa forge. Ses iconoclastes creusent sans relâche les entrailles de la terre, guettant la résonance sacrée de son marteau éternel.",
+    "italian": "Tra le fiamme del sottosuolo su cui è stato costruito il mondo, Vulcano lavora alla sua forgia. I suoi adoratori scavano sempre più a fondo nella speranza di udire l'eco del suo martello divino.",
+    "japanese": "​世界​を​創造​した​深淵​の​炎​の​中​で、​ウルカヌス​は​鍛冶​仕事​に​精​を​出す。​ウルカヌス​を​崇める​異端​者​たち​は、​その​聖なる​槌​の​音​を​耳​に​する​こと​を​望​んで、​深​く、​さらに​深​く​へ​と​潜る。",
+    "korean": "​세계를 ​만든 ​깊은 ​불길 ​속에서, ​불카누스는 ​그의 ​대장간을 ​돌봅니다. ​그의 ​우상파괴자들은 ​깊이, ​더욱 ​깊이 ​파고들어, ​그의 ​신성한 ​망치 ​소리의 ​메아리를 ​듣기를 ​희망합니다.",
+    "polish": "Głęboko wśród płomieni, które uformowały ten świat, Wulkan pracuje w swej kuźni. Ci, którym niestraszny jego gniew, kopią coraz głębiej w nadziei, że usłyszą huk jego boskiego młota.",
+    "brazilian": "Nas profundezas das chamas que construíram o mundo, Vulcano cuida de sua forja. Seus iconoclastas escavam fundo, cada vez mais fundo, na esperança de ouvir os ecos de seu martelo divino.",
+    "russian": "Глубоко в пламени, из которого вышел мир, трудится в своей кузне Вулкан. Почитающие его копают все ниже и ниже, надеясь услышать отзвуки божественного молота.",
+    "simplified_chinese": "​在​铸造​了​世界​的​深渊​烈焰​里，​火神​照料​着​他的​锻​炉。​他​那些​反​传统​的​信徒​深入​地下，​只​希望​听到​他​神​锤​的​回响。",
+    "traditional_chinese": "​在​形​塑​了​世界​的​深層​烈焰​之中，​火神​守著​他的​鍛爐。​他的​反​傳統​信徒​不斷​向​更深​更​深處​鑽探，​只為​聆聽​他​那​神聖​之​鎚​的​回音。"
+   },
+   "shrine": 144814,
+   "shrineBuildings": [
+    144812,
+    144813
+   ],
+   "shrineEffects": [
+    144816
+   ],
+   "artwork": "data/ui/fhd/dlc01/features/religion/artwork_deity_vulkan_1248.png",
+   "romanization": "Roman",
+   "romanizationPerDevotion": 0.1
+  },
+  {
+   "guid": 153578,
+   "name": "Patron Isis Bubastis",
+   "loca": {
+    "english": "Isis-Bastet",
+    "german": "Isis-Bastet",
+    "spanish": "Isis-Bastet",
+    "french": "Isis-Bastet",
+    "italian": "Iside-Bastet",
+    "japanese": "​イシス・​バステト",
+    "korean": "​이시스-​바스테트",
+    "polish": "Izyda-Bastet",
+    "brazilian": "Ísis-Bastet",
+    "russian": "Исида-Баст",
+    "simplified_chinese": "​伊​西斯​·​芭​丝​特",
+    "traditional_chinese": "​伊​西斯​芭​絲​特"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/religion/icon_2d_deity_isis.png",
+   "order": 8,
+   "localEffects": [
+    {
+     "effect": 153580,
+     "title": {
+      "english": "Petting and Preening",
+      "german": "Streicheln und Kraulen",
+      "spanish": "Mimos y acicalamientos",
+      "french": "Flatteries et toilettage",
+      "italian": "Carezze e toeletta",
+      "japanese": "​な​で​な​で​と​毛​づく​ろ​い",
+      "korean": "​쓰다듬기와 ​몸단장",
+      "polish": "Głaskanie i strojenie",
+      "brazilian": "Carinho e Cuidado",
+      "russian": "Погладь кошечку",
+      "simplified_chinese": "​爱抚​梳毛",
+      "traditional_chinese": "​撫摸​順​毛"
+     },
+     "description": {
+      "english": "Increased production of",
+      "german": "Erhöhte Produktion von",
+      "spanish": "Mayor producción de",
+      "french": "Gain de production de",
+      "italian": "Aumento produzione di",
+      "japanese": "​生産​が​増加: ",
+      "korean": "​생산량 ​증가:",
+      "polish": "Zwiększona produkcja",
+      "brazilian": "Aumento da produção de",
+      "russian": "Увелич. получение:",
+      "simplified_chinese": "​产量​增加：",
+      "traditional_chinese": "​提升​產量："
+     },
+     "milestones": [
+      {
+       "devotion": 50.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 100.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 250.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 800.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 1500.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 2500.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 4500.0,
+       "buffScaling": 70.0
+      },
+      {
+       "devotion": 6000.0,
+       "buffScaling": 80.0
+      },
+      {
+       "devotion": 8000.0,
+       "buffScaling": 90.0
+      },
+      {
+       "devotion": 15000.0,
+       "buffScaling": 100.0
+      },
+      {
+       "devotion": 20000.0,
+       "buffScaling": 110.0
+      },
+      {
+       "devotion": 25000.0,
+       "buffScaling": 120.0
+      },
+      {
+       "devotion": 50000.0,
+       "buffScaling": 130.0
+      },
+      {
+       "devotion": 100000.0,
+       "buffScaling": 140.0
+      },
+      {
+       "devotion": 150000.0,
+       "buffScaling": 150.0
+      },
+      {
+       "devotion": 250000.0,
+       "buffScaling": 160.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 170.0
+      }
+     ]
+    },
+    {
+     "effect": 153582,
+     "title": {
+      "english": "Feline Grace",
+      "german": "Katzenhafte Anmut",
+      "spanish": "Gracia felina",
+      "french": "Grâce féline",
+      "italian": "Grazia felina",
+      "japanese": "​猫​の​よう​な​優雅​さ",
+      "korean": "​고양이의 ​우아함",
+      "polish": "Kocia gracja",
+      "brazilian": "Graça Felina",
+      "russian": "Кошачья грация",
+      "simplified_chinese": "​猫​之​优雅",
+      "traditional_chinese": "​貓​科​優雅"
+     },
+     "description": {
+      "english": "Residences consume fewer consumption goods.",
+      "german": "Wohnhäuser verbrauchen weniger Waren.",
+      "spanish": "Las residencias consumen menos productos de consumo.",
+      "french": "Les résidences consomment moins de biens de consommation.",
+      "italian": "Le residenze consumano meno beni di consumo.",
+      "japanese": "​住居​による​品物​の​消費​が​少​なくなる。",
+      "korean": "​주거지의 ​소비재 ​소모량이 ​감소합니다.",
+      "polish": "Domostwa zużywają mniej dóbr konsumpcyjnych.",
+      "brazilian": "Residências consomem menos mercadorias de consumo.",
+      "russian": "Жилые здания потребляют меньше предметов потребления.",
+      "simplified_chinese": "​住所​的​物资​消耗​降低。",
+      "traditional_chinese": "​住所​使用​的​消耗品​減少。"
+     },
+     "milestones": [
+      {
+       "devotion": 500.0,
+       "buffScaling": 5.0
+      },
+      {
+       "devotion": 3500.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 11000.0,
+       "buffScaling": 14.0
+      },
+      {
+       "devotion": 37500.0,
+       "buffScaling": 17.0
+      },
+      {
+       "devotion": 200000.0,
+       "buffScaling": 20.0
+      }
+     ]
+    }
+   ],
+   "dominantEffects": [
+    {
+     "effect": 153584,
+     "title": {
+      "english": "Society Animals",
+      "german": "Gesellschaftstiere",
+      "spanish": "Animales sociales",
+      "french": "Animaux de compagnie",
+      "italian": "Animali sociali",
+      "japanese": "​社会​性​動物",
+      "korean": "​사회적 ​동물",
+      "polish": "Zwierzęta społeczne",
+      "brazilian": "Animais da Sociedade",
+      "russian": "Социальные животные",
+      "simplified_chinese": "​群居​生​灵",
+      "traditional_chinese": "​社會​動物"
+     },
+     "description": {
+      "english": "All festivals last 50% longer.",
+      "german": "Alle Feste dauern 50 % länger.",
+      "spanish": "Todos los festivales duran un 50 % más.",
+      "french": "Tous les festivals durent 50 % plus longtemps.",
+      "italian": "Tutte le feste durano il 50% in più.",
+      "japanese": "​すべて​の​祭り​の​期間​が​50%​長​く​なる。",
+      "korean": "​모든 ​축제가 ​50% ​더 ​오래 ​지속됩니다.",
+      "polish": "Wszystkie festiwale trwają o 50% dłużej.",
+      "brazilian": "Todos os festivais duram 50% mais.",
+      "russian": "Все празднества длятся на 50% дольше.",
+      "simplified_chinese": "​所有​庆典​的​时间​延长​50%。",
+      "traditional_chinese": "​所有​慶典​持續​時間​延長 ​50%。"
+     }
+    }
+   ],
+   "wonder": 153592,
+   "wonderName": {
+    "english": "Replica Sphinx Shrine",
+    "german": "Replika-Sphinxschrein",
+    "spanish": "Altar de la esfinge de mentira",
+    "french": "Autel avec réplique de Sphinx",
+    "italian": "Replica del sacrario della sfinge",
+    "japanese": "​レプリカ​の​スフィンクス​の​祭壇",
+    "korean": "​스핑크스 ​복제품 ​제단",
+    "polish": "Replika świątyni sfinksa",
+    "brazilian": "Réplica do Sacrário da Esfinge",
+    "russian": "Копия святыни Сфинкса",
+    "simplified_chinese": "​狮身​人​面​像​圣坛​复制​品",
+    "traditional_chinese": "​獅身​人​面​聖壇​複製​品"
+   },
+   "wonderUnlocks": [
+    153592
+   ],
+   "unlockDetails": {
+    "153592": {
+     "effects": [
+      159732
+     ],
+     "inputs": [],
+     "cycleTime": 0.0
+    }
+   },
+   "wonderDescription": {
+    "english": "Extra Large Shrine. Can't wait to get its claws into you.",
+    "german": "Extra großer Schrein. Kann es kaum erwarten, dich in die Krallen zu kriegen.",
+    "spanish": "Altar enorme. La deidad es dos animales en uno: esfinge y araña.",
+    "french": "Un autel extra-large. Elle ne guette que l'occasion de vous planter ses griffes dans la peau.",
+    "italian": "Un sacrario enorme. Non vede l'ora di metterti le zampe addosso.",
+    "japanese": "​特大​の​祭壇。​お前​に​爪​を​立て​て​やる​の​が​待ち​き​れ​ない。",
+    "korean": "​대형 ​제단입니다. ​당신을 ​발톱으로 ​낚아채고 ​싶어 ​안달이 ​났군요.",
+    "polish": "Nadzwyczaj duża kapliczka. Nie mogę się doczekać, aż zatopi w tobie swoje szpony.",
+    "brazilian": "Sacrário extra grande. Mal posso esperar para cravar as garras em você.",
+    "russian": "Огромная святыня. Ждет не дождется возможности запустить в тебя когти.",
+    "simplified_chinese": "​特大​号​圣坛。​恨不得​立刻​伸出​利​爪​扑​向​你。",
+    "traditional_chinese": "​超大型​聖壇。​它​等不及​要用​利​爪​抓住​你​了。"
+   },
+   "description": {
+    "english": "Isis-Bastet embodies the velutinous consolations we find in our cat companions. Pawing at things feline and feminine, she catalyses the good times, induces fecundity, and is the mother of all rat terminators.",
+    "german": "Isis-Bastet verkörpert jenen samtigen Trost, den wir bei unseren Katzengefährten finden. Indem sie sich mit katzenhaften und weiblichen Dingen befasst, beflügelt sie die schönen Momente, fördert die Fruchtbarkeit und ist die Mutter aller Rattenvernichter.",
+    "spanish": "Isis-Bastet representa el aterciopelado consuelo de nuestros compañeros los gatos. Su pata toca lo felino y lo femenino; trae con ella los buenos tiempos y la fertilidad. También es la madre de los exterminadores de ratas.",
+    "french": "Isis-Bastet incarne le réconfort velouté que nous offrent nos compagnons félins. Entre grâce féline et douceur maternelle, elle favorise les jours heureux, encourage la fécondité et règne en mère de tous les exterminateurs de rats.",
+    "italian": "Iside-Bastet incarna il soffice sollievo offerto dai nostri amici gatti. Con le sue zampe feline e femminili, catalizza i bei momenti, induce la fertilità ed è la madre di tutti gli sterminatori di topi.",
+    "japanese": "​イシス・​バステト​は、​猫​という​友​から​得​られる、​ビロード​の​よう​に​滑らか​な​安らぎ​を​体現​する。​猫​ら​しく、​そして​女性​ら​しく​振る舞い​ながら、​楽しい​時​を​生み​出し、​豊穣​を​も​たら​し、​あらゆる​ネズミ​駆除​者​の​母​と​なる。",
+    "korean": "​이시스-​바스테트는 ​반려동물 ​고양이에게서 ​느끼는 ​포근한 ​위로의 ​상징입니다. ​고양이답고 ​여성스러운 ​발길질로 ​즐거운 ​시간을 ​끌어내고, ​다산을 ​축복하며, ​모든 ​쥐잡이들의 ​어머니가 ​되어줍니다.",
+    "polish": "Izyda-Bastet uosabia mechate pocieszenie, jakie odnajdujemy w kocich towarzyszach. Patronuje wszystkiemu, co kocie i kobiece, sprzyja radości życia, obdarza płodnością i jest matką wszystkich pogromców szczurów.",
+    "brazilian": "Ísis-Bastet incorpora os consolos aveludados que encontramos em nossos companheiros felinos. Com suas patas felinas e femininas, ela catalisa os bons momentos, induz a fecundidade e é a mãe de todos os exterminadores de ratos.",
+    "russian": "Исида-Баст олицетворяет нежность и утешение, которое мы обретаем, общаясь с кошками. Соединяя в себе женское и кошачье, она дарует радость, ниспосылает плодовитость и является матерью всех истребителей крыс.",
+    "simplified_chinese": "​伊​西斯​·​芭​丝​特​象征​着​猫咪​的​陪伴​带给​人们​的​柔软​慰藉。​她​以​猫​一般​的​灵动​和​女性​的​优雅​拨弄​万物，​催生​欢​愉，​降下​丰饶，​是​所有​灭​鼠​生​灵​之​母。",
+    "traditional_chinese": "​伊​西斯​芭​絲​特​體現​了​我們​從​貓咪​夥伴​身上​獲得​的​柔軟​慰藉。​她​會​用​兼具​貓​科​和​女性​的​姿態​撥弄​萬物，​能​促進​美好​的​時光，​保佑​多產，​更是​所有​老鼠​剋星​的​始祖。"
+   },
+   "shrine": 153591,
+   "shrineBuildings": [
+    153591
+   ],
+   "shrineEffects": [
+    153774
+   ],
+   "artwork": "data/ui/fhd/dlc03/features/religion/artwork_deity_isis_1248.png",
+   "romanization": "Regional",
+   "romanizationPerDevotion": 0.1
+  },
+  {
+   "guid": 153802,
+   "name": "Patron Sobek",
+   "loca": {
+    "english": "Sobek",
+    "german": "Sobek",
+    "spanish": "Sobek",
+    "french": "Sobek",
+    "italian": "Sobek",
+    "japanese": "​セベク",
+    "korean": "​세베크",
+    "polish": "Sobek",
+    "brazilian": "Sobek",
+    "russian": "Себек",
+    "simplified_chinese": "​索​贝克",
+    "traditional_chinese": "​索​貝克"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/religion/icon_2d_deity_sobek.png",
+   "order": 9,
+   "localEffects": [
+    {
+     "effect": 153805,
+     "title": {
+      "english": "Belly Of The Beast",
+      "german": "Schlund der Bestie",
+      "spanish": "Barriga de la bestia",
+      "french": "Le ventre de la bête",
+      "italian": "Il ventre della bestia",
+      "japanese": "​獣​の​腹",
+      "korean": "​야수의 ​뱃속",
+      "polish": "Brzuch bestii",
+      "brazilian": "Barriga da Fera",
+      "russian": "Утроба зверя",
+      "simplified_chinese": "​野兽​之​腹",
+      "traditional_chinese": "​巨獸​腹中"
+     },
+     "description": {
+      "english": "Increased production of",
+      "german": "Erhöhte Produktion von",
+      "spanish": "Mayor producción de",
+      "french": "Gain de production de",
+      "italian": "Aumento produzione di",
+      "japanese": "​生産​が​増加: ",
+      "korean": "​생산량 ​증가:",
+      "polish": "Zwiększona produkcja",
+      "brazilian": "Aumento da produção de",
+      "russian": "Увелич. получение:",
+      "simplified_chinese": "​产量​增加：",
+      "traditional_chinese": "​提升​產量："
+     },
+     "milestones": [
+      {
+       "devotion": 50.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 100.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 250.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 800.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 1500.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 2500.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 4500.0,
+       "buffScaling": 70.0
+      },
+      {
+       "devotion": 6000.0,
+       "buffScaling": 80.0
+      },
+      {
+       "devotion": 8000.0,
+       "buffScaling": 90.0
+      },
+      {
+       "devotion": 15000.0,
+       "buffScaling": 100.0
+      },
+      {
+       "devotion": 20000.0,
+       "buffScaling": 110.0
+      },
+      {
+       "devotion": 25000.0,
+       "buffScaling": 120.0
+      },
+      {
+       "devotion": 50000.0,
+       "buffScaling": 130.0
+      },
+      {
+       "devotion": 100000.0,
+       "buffScaling": 140.0
+      },
+      {
+       "devotion": 150000.0,
+       "buffScaling": 150.0
+      },
+      {
+       "devotion": 250000.0,
+       "buffScaling": 160.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 170.0
+      }
+     ]
+    },
+    {
+     "effect": 153807,
+     "title": {
+      "english": "Life-Giving Waters",
+      "german": "Lebensspendendes Wasser",
+      "spanish": "Aguas vivificantes",
+      "french": "Eaux revitalisantes",
+      "italian": "Acque rinvigorenti",
+      "japanese": "​生命​の​泉",
+      "korean": "​생명을 ​주는 ​물",
+      "polish": "Życiodajna woda",
+      "brazilian": "Águas Vitais",
+      "russian": "Животворные воды",
+      "simplified_chinese": "​生命​之​水",
+      "traditional_chinese": "​生命​之​水"
+     },
+     "description": {
+      "english": "Sump and Cistern sources have additional capacity and confer bonus population.",
+      "german": "Tränken und Zisternen haben zusätzliche Kapazität und gewähren einen Bevölkerungsbonus.",
+      "spanish": "Las fuentes de los sumideros y las cisternas cuentan con capacidad adicional y conceden población adicional.",
+      "french": "Les sources (puisards et citernes) disposent d'une capacité accrue et confèrent un bonus de population.",
+      "italian": "Le cisterne e i pozzi hanno una capacità aggiuntiva e conferiscono bonus alla popolazione.",
+      "japanese": "​水溜​め​と​貯水池​の​容量​が​増加​し、​人口​ボーナス​を​付与​する。",
+      "korean": "​집수정과 ​저수조는 ​추가 ​용량을 ​보유하며 ​인구 ​보너스를 ​제공합니다.",
+      "polish": "Zbiorniki wodne zapewniają dodatkową pojemność i premię do populacji.",
+      "brazilian": "Fontes de Cisternas e Poços têm capacidade adicional e fornecem um bônus de população.",
+      "russian": "Источники водосборников и цистерн обладают повышенной вместимостью и увеличивают прирост населения.",
+      "simplified_chinese": "​集​水坑​和​蓄水池​的​来源​拥有​更多​容量，​并且​提供​额外​人口。",
+      "traditional_chinese": "​集​水坑​與​蓄水池​來源​擁有​額外​容量，​並​提供​額外​人口。"
+     },
+     "milestones": [
+      {
+       "devotion": 500.0,
+       "buffScaling": 1.0
+      },
+      {
+       "devotion": 3500.0,
+       "buffScaling": 2.0
+      },
+      {
+       "devotion": 11000.0,
+       "buffScaling": 3.0
+      },
+      {
+       "devotion": 37500.0,
+       "buffScaling": 4.0
+      },
+      {
+       "devotion": 200000.0,
+       "buffScaling": 5.0
+      }
+     ]
+    }
+   ],
+   "dominantEffects": [
+    {
+     "effect": 153823,
+     "title": {
+      "english": "Sharp of Tooth",
+      "german": "Scharf gezähnt",
+      "spanish": "De dientes afilados",
+      "french": "Crocs acérés",
+      "italian": "Denti affilati",
+      "japanese": "​鋭い​歯",
+      "korean": "​날카로운 ​이빨",
+      "polish": "Ostrość zęba",
+      "brazilian": "Dentes Afiados",
+      "russian": "Острота клыка",
+      "simplified_chinese": "​锋​牙​利​齿",
+      "traditional_chinese": "​尖牙​利​齒"
+     },
+     "description": {
+      "english": "Each Island has 5 more Shrine Permits.",
+      "german": "Jede Insel hat 5 zusätzliche Schrein-Genehmigungen.",
+      "spanish": "Todas las islas consiguen 5 permisos de altar adicionales.",
+      "french": "Chaque île dispose de 5 permis d'autel supplémentaires.",
+      "italian": "Ogni isola ha 5 permessi per sacrari in più.",
+      "japanese": "​各​島​の​祭壇​使用​許可証​が​5​増える。",
+      "korean": "​각 ​섬에 ​제단 ​허가서가 ​5​개 ​더 ​추가됩니다.",
+      "polish": "Każda wyspa ma 5 zgód więcej na korzystanie z kapliczki",
+      "brazilian": "Cada Ilha tem 5 certificados de sacrário a mais.",
+      "russian": "Каждый остров получает на 5 разрешений на святыни больше.",
+      "simplified_chinese": "​每​座​岛屿​新增​五处​圣坛​许可。",
+      "traditional_chinese": "​每​座​島嶼​增加 ​5 ​個​聖壇​許可。"
+     }
+    }
+   ],
+   "wonder": 153816,
+   "wonderName": {
+    "english": "Dovecote",
+    "german": "Taubenschlag",
+    "spanish": "Palomar",
+    "french": "Colombier",
+    "italian": "Colombaia",
+    "japanese": "​鳩​小屋",
+    "korean": "​비둘기장",
+    "polish": "Gołębnik",
+    "brazilian": "Pombal",
+    "russian": "Голубятня",
+    "simplified_chinese": "​鸽​舍",
+    "traditional_chinese": "​鴿​舍"
+   },
+   "wonderUnlocks": [
+    153816
+   ],
+   "unlockDetails": {
+    "153816": {
+     "effects": [
+      153821
+     ],
+     "inputs": [
+      {
+       "product": 2069,
+       "amount": 1.0
+      }
+     ],
+     "cycleTime": 300.0
+    }
+   },
+   "wonderDescription": {
+    "english": "Enables you to build Dovecotes. <b>N.B. Dovecotes, like e.g. fields, can only be built from the menu of a given Plantation in Aegyptus, boosting its productivity.</b>",
+    "german": "Ermöglicht dir, Taubenschläge zu bauen. <b>Hinweis: Taubenschläge, so wie auch Felder, können nur über das Menü der jeweiligen Plantage gebaut werden, um deren Produktivität zu stärken.</b>",
+    "spanish": "Te permite construir palomares. <b>Nota: Los palomares, al igual que los campos, solo pueden construirse desde el menú de una plantación determinada e incrementan su productividad.</b>",
+    "french": "Permet de construire des colombiers. <b>Remarque : à l'instar des champs, les colombiers ne peuvent être construits que depuis le menu d'une plantation donnée, dont ils augmentent la productivité.</b>",
+    "italian": "Ti permette di costruire colombai. <b>N.B. I colombai, come i campi, possono essere costruiti solo dal menu di una data piantagione, aumentandone la produttività.</b>",
+    "japanese": "​鳩​小屋​を​建設​できる​よう​に​なる。<b>​なお​鳩​小屋​は、​例えば​畑​の​よう​に​特定​の​農園​メニュー​から​のみ​建設​する​こと​が​でき、​その​生産​性​を​向上​させる。</b>",
+    "korean": "​비둘기장을 ​건설할 ​수 ​있습니다. <b>​참고: ​비둘기장은 ​밭 ​등과 ​마찬가지로 ​특정 ​농장의 ​메뉴에서만 ​건설할 ​수 ​있으며, ​해당 ​농장의 ​생산성을 ​향상시킵니다.</b>",
+    "polish": "Umożliwia budowę gołębników. <b>Uwaga: gołębniki, podobnie jak np. pola, można budować wyłącznie z poziomu menu danej plantacji, zwiększając jej produktywność.</b>",
+    "brazilian": "Permite construir Pombais. <b>Pombais, assim como campos, só podem ser construídos no menu de uma determinada Plantação, aumentando sua produtividade.</b>",
+    "russian": "Позволяет строить голубятни.<b>Примечание: голубятни, как и, скажем, поля, можно выбирать только из меню плантации, чтобы повысить продуктивность.</b>",
+    "simplified_chinese": "​允许​建造​鸽​舍。<b>​注：​与​农田​类似，​鸽​舍​只能​通过​特定​种植​园​的​菜单​进行​建造，​用​来​提升​其​生产​效率。</b>",
+    "traditional_chinese": "​讓​你​能夠​建造​「鴿​舍」。<b>​請​注意：​鴿​舍​和​「田地」​等​設施​一樣，​只能​透過​特定​「農園」​的​選單​建造，​並可​提升​其​生產​效率。</b>"
+   },
+   "description": {
+    "english": "Grinning Sobek, king of the river bank, lurks unseen. All that comes he consumes, and yet has a stomach that can never be filled. As demand scales, so does his unremitting appetite for more.",
+    "german": "Der grinsende Sobek, König des Flussufers, lauert unbemerkt. Er verschlingt alles, was ihm begegnet, und besitzt doch einen Magen, der niemals satt wird. Mit wachsendem Bedarf wächst auch sein unstillbarer Hunger nach mehr.",
+    "spanish": "Sobek, el sonriente rey de la ribera, acecha en su escondite. Ingiere todo cuanto le llega, mas su hambre no parece tener fin. Cuanta más demanda haya, más comida necesitará para saciarse.",
+    "french": "Sobek au sourire carnassier, roi des rives du fleuve, rôde hors de vue. Il dévore tout ce qui s'offre à lui, sans jamais parvenir à rassasier son appétit. Plus les besoins grandissent, plus sa faim devient insatiable.",
+    "italian": "Sobek, il corpulento re della riva, sorride e rimane nascosto in agguato. Divora tutto ciò che incontra, ma il suo stomaco non si riempie mai. Man mano che il desiderio aumenta, cresce anche il suo insaziabile appetito.",
+    "japanese": "​川岸​の​王​で​ある​セベク​は​笑み​を​浮​か​べ​ながら​姿​を​隠し​て​いる。​彼​は​あらゆる​もの​を​食い​尽くす​が、​決して​満腹​に​なる​こと​は​ない。​需要​が​拡大​する​につれて、​彼​の​飽く​な​き​食欲​も​増し​てい​く。",
+    "korean": "​강둑의 ​왕, ​미소 ​짓는 ​세베크가 ​보이지 ​않는 ​곳에 ​도사리고 ​있습니다. ​다가오는 ​모든 ​것을 ​삼켜버리지만, ​그의 ​배는 ​결코 ​채워질 ​줄을 ​모릅니다. ​수요가 ​늘어날수록, ​더 ​많은 ​것을 ​갈구하는 ​그의 ​끊임없는 ​식욕도 ​함께 ​커져만 ​갑니다.",
+    "polish": "Wyszczerzony Sobek, władca nadrzecznych brzegów, czai się w ukryciu. Pożera wszystko, co stanie na jego drodze, a jednak jego żołądek nigdy nie zostaje zapełniony. Im większe potrzeby, tym bardziej rośnie jego nieugaszony apetyt na więcej.",
+    "brazilian": "O sorridente Sobek, rei da margem do rio, espreita sem ser visto. Tudo o que chega, ele consome, e mesmo assim tem um estômago que nunca se satisfaz. Conforme a demanda aumenta, também aumenta seu apetite insaciável por mais.",
+    "russian": "Незримо притаился на речном берегу ухмыляющийся Себек, его хозяин. Всех, кто посмеет приблизиться, он поглощает, однако не знает насыщения его утроба. Чем больше он получает, тем больше снедает его алчность.",
+    "simplified_chinese": "​河岸​之​王​索​贝克​狞​笑​着​潜伏​在​暗处。​他​会​吞噬​一切​经过​的​东西，​但是​永远​无法​填饱​肚子。​随着​需求​增长，​永无休止​的​胃口​也​愈​发​膨胀。",
+    "traditional_chinese": "​咧嘴​笑​的​河岸​之​王​索​貝克​總是​潛伏​在​水裡。​只要​落​進​水裡​的​都會​被​他​吞噬，​但​他的​胃​卻​永遠​也​填​不滿。​隨著​需求​規模​增加，​他​那​永​無止境​的​食欲​也​追求​著​更多。"
+   },
+   "shrine": 153776,
+   "shrineBuildings": [
+    153776
+   ],
+   "shrineEffects": [
+    153780
+   ],
+   "artwork": "data/ui/fhd/dlc03/features/religion/artwork_deity_sobek_1248.png",
+   "romanization": "Regional",
+   "romanizationPerDevotion": 0.1
+  },
+  {
+   "guid": 153803,
+   "name": "Patron Thoth",
+   "loca": {
+    "english": "Thoth Trismegistus",
+    "german": "Thoth Trismegistos",
+    "spanish": "Thot Trismegisto",
+    "french": "Thot Trismégiste",
+    "italian": "Thoth Trismegisto",
+    "japanese": "​トト・​トリスメギストス",
+    "korean": "​토트 ​트리스메기스투스",
+    "polish": "Thot Po Trzykroć Wielki",
+    "brazilian": "Thoth Trismegisto",
+    "russian": "Тот-Трисмегист",
+    "simplified_chinese": "​三重​伟大​者​托​特",
+    "traditional_chinese": "​托​特．​崔​斯​墨​圖"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/religion/icon_2d_deity_thoth.png",
+   "order": 10,
+   "localEffects": [
+    {
+     "effect": 153810,
+     "title": {
+      "english": "Gnostic Revelation",
+      "german": "Gnostische Offenbarung",
+      "spanish": "Revelación gnóstica",
+      "french": "Révélation gnostique",
+      "italian": "Rivelazione gnostica",
+      "japanese": "​グノーシス​の​啓示",
+      "korean": "​영지주의적 ​계시",
+      "polish": "Gnostyczne objawienie",
+      "brazilian": "Revelação Gnóstica",
+      "russian": "Гностическое откровение",
+      "simplified_chinese": "​灵​智​启示",
+      "traditional_chinese": "​諾​斯​底​啟示"
+     },
+     "description": {
+      "english": "Increased production of",
+      "german": "Erhöhte Produktion von",
+      "spanish": "Mayor producción de",
+      "french": "Gain de production de",
+      "italian": "Aumento produzione di",
+      "japanese": "​生産​が​増加: ",
+      "korean": "​생산량 ​증가:",
+      "polish": "Zwiększona produkcja",
+      "brazilian": "Aumento da produção de",
+      "russian": "Увелич. получение:",
+      "simplified_chinese": "​产量​增加：",
+      "traditional_chinese": "​提升​產量："
+     },
+     "milestones": [
+      {
+       "devotion": 50.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 100.0,
+       "buffScaling": 20.0
+      },
+      {
+       "devotion": 250.0,
+       "buffScaling": 30.0
+      },
+      {
+       "devotion": 800.0,
+       "buffScaling": 40.0
+      },
+      {
+       "devotion": 1500.0,
+       "buffScaling": 50.0
+      },
+      {
+       "devotion": 2500.0,
+       "buffScaling": 60.0
+      },
+      {
+       "devotion": 4500.0,
+       "buffScaling": 70.0
+      },
+      {
+       "devotion": 6000.0,
+       "buffScaling": 80.0
+      },
+      {
+       "devotion": 8000.0,
+       "buffScaling": 90.0
+      },
+      {
+       "devotion": 15000.0,
+       "buffScaling": 100.0
+      },
+      {
+       "devotion": 20000.0,
+       "buffScaling": 110.0
+      },
+      {
+       "devotion": 25000.0,
+       "buffScaling": 120.0
+      },
+      {
+       "devotion": 50000.0,
+       "buffScaling": 130.0
+      },
+      {
+       "devotion": 100000.0,
+       "buffScaling": 140.0
+      },
+      {
+       "devotion": 150000.0,
+       "buffScaling": 150.0
+      },
+      {
+       "devotion": 250000.0,
+       "buffScaling": 160.0
+      },
+      {
+       "devotion": 300000.0,
+       "buffScaling": 170.0
+      }
+     ]
+    },
+    {
+     "effect": 153812,
+     "title": {
+      "english": "Hermetic Arts",
+      "german": "Hermetische Künste",
+      "spanish": "Artes herméticas",
+      "french": "Arts hermétiques",
+      "italian": "Arti ermetiche",
+      "japanese": "​錬金術",
+      "korean": "​헤르메스 ​비술",
+      "polish": "Sztuka hermetyczna",
+      "brazilian": "Artes Herméticas",
+      "russian": "Герметические искусства",
+      "simplified_chinese": "​赫​密​斯​艺术",
+      "traditional_chinese": "​赫​密​士​祕​術"
+     },
+     "description": {
+      "english": "Island Knowledge is gained as Income and Prestige.",
+      "german": "Inselwissen erhöht Einkommen und Ansehen.",
+      "spanish": "El conocimiento de las islas se obtiene en forma de ingresos y prestigio.",
+      "french": "La Connaissance de l'île est obtenue sous forme de Revenus et de Prestige.",
+      "italian": "La Conoscenza delle isole viene ottenuta come Entrate e Prestigio.",
+      "japanese": "​島​の​知識​は​収入​と​名声​として​獲得​する。",
+      "korean": "​섬의 ​지식을 ​수입과 ​명성으로 ​획득합니다.",
+      "polish": "Wiedza wyspy jest zdobywana jako Dochód i Prestiż.",
+      "brazilian": "Conhecimento da Ilha é obtido como Rendimento e Prestígio.",
+      "russian": "Знания острова считаются доходом и престижем.",
+      "simplified_chinese": "​岛屿​知识​将​转化​为​收入​和​声望。",
+      "traditional_chinese": "​島嶼​知識​會​以​收入​與​名望​的​形式​獲得。"
+     },
+     "milestones": [
+      {
+       "devotion": 500.0,
+       "buffScaling": 5.0
+      },
+      {
+       "devotion": 3500.0,
+       "buffScaling": 10.0
+      },
+      {
+       "devotion": 11000.0,
+       "buffScaling": 14.0
+      },
+      {
+       "devotion": 37500.0,
+       "buffScaling": 17.0
+      },
+      {
+       "devotion": 200000.0,
+       "buffScaling": 20.0
+      }
+     ]
+    }
+   ],
+   "dominantEffects": [
+    {
+     "effect": 153860,
+     "title": {
+      "english": "Accounting Efficiencies",
+      "german": "Effiziente Buchführung",
+      "spanish": "Eficiencias contables",
+      "french": "Efficacité comptable",
+      "italian": "Efficienza contabile",
+      "japanese": "​経理​の​効率​化",
+      "korean": "​회계 ​효율화",
+      "polish": "Wydajne księgowanie",
+      "brazilian": "Eficiência Contábil",
+      "russian": "Эффективный учет",
+      "simplified_chinese": "​会计​效率",
+      "traditional_chinese": "​會計​效率"
+     },
+     "description": {
+      "english": "Buying and Rerolling Specialists is 30% cheaper.",
+      "german": "Der Kauf und das Neu-Auswürfeln von Spezialisten ist 30 % günstiger.",
+      "spanish": "La adquisición y renovación de especialistas cuesta un 30 % menos.",
+      "french": "L'achat et le renouvellement des Spécialistes coûtent 30 % moins cher.",
+      "italian": "Assoldare e cambiare specialisti costa il 30% in meno.",
+      "japanese": "​専門​家​の​購入​や​更新​が​30%​安​く​なる。",
+      "korean": "​전문가 ​구매 ​및 ​재추첨 ​비용이 ​30% ​감소합니다.",
+      "polish": "Kupowanie specjalistów i zmienianie ich specjalizacji jest o 30% tańsze.",
+      "brazilian": "Comprar e rerrolar especialistas custa 30% menos.",
+      "russian": "Стоимость покупки и замены специалистов меньше на 30%.",
+      "simplified_chinese": "​购买​与​刷新​专家​的​费用​降低 ​30%。",
+      "traditional_chinese": "​購買​及​重新​抽選​專家​的​費用​降低 ​30%。"
+     }
+    }
+   ],
+   "wonder": 153864,
+   "wonderName": {
+    "english": "Books of Thoth",
+    "german": "Bildungsinitiative",
+    "spanish": "Libros de Thot",
+    "french": "Livres de Thot",
+    "italian": "Tomi di Thoth",
+    "japanese": "​トト​の​書",
+    "korean": "​토트의 ​서",
+    "polish": "Księgi Totha",
+    "brazilian": "Livros de Thoth",
+    "russian": "Книги Тота",
+    "simplified_chinese": "​托​特​之​书",
+    "traditional_chinese": "​托​特​之​書"
+   },
+   "wonderUnlocks": [],
+   "unlockDetails": {},
+   "wonderDescription": {
+    "english": "Libraries boost production within range by 20%",
+    "german": "Bibliotheken fördern die Produktion in Reichweite um 20 %.",
+    "spanish": "Las bibliotecas incrementan la producción dentro de su alcance en un 20 %.",
+    "french": "Les bibliothèques augmentent de 20 % la production dans leur rayon d'action.",
+    "italian": "Le biblioteche aumentano la produzione nell'area del 20%",
+    "japanese": "​図書館​は​範囲​内​の​生産​を​20%​向上​させる",
+    "korean": "​도서관은 ​범위 ​내 ​생산량을 ​20% ​향상시킵니다.",
+    "polish": "Biblioteki zwiększają produkcję w swoim zasięgu o 20%",
+    "brazilian": "Bibliotecas aumentam a produção em 20% dentro do alcance",
+    "russian": "Библиотеки повышают производительность в области действия на 20%.",
+    "simplified_chinese": "​图书​馆​可​使​其​影响​范围​内的​生产​力​提升​20%",
+    "traditional_chinese": "​圖書館​會​使​範圍​內​的​生產​效率​提升 ​20%"
+   },
+   "description": {
+    "english": "Also a form of Hellenic Hermes, Thrice-great Thoth is infinitely wise. Seldom does he expose mortals to cosmic revelation, except those expressing a moony commitment to the Khaemically arcane.",
+    "german": "Als eine Form des hellenischen Hermes ist Thoth, der dreimal Größte, unendlich weise. Nur selten gewährt er Sterblichen Einblick in kosmische Offenbarungen, es sei denn, sie widmen sich mit Leib und Seele der Alchemie.",
+    "spanish": "Similar al Hermes helénico, Thot, el Tres Veces Grande, es infinitamente más sabio. Rara vez expone a los mortales a revelaciones cósmicas, excepto a aquellos que muestran profunda devoción por los misterios de Khaemi.",
+    "french": "Également une forme de l'Hermès hellène, Thot le Trois-fois-grand possède une sagesse infinie. Il révèle rarement les secrets du cosmos aux mortels, sauf à ceux qui manifestent un attachement quelque peu lunaire aux arcanes khémiques.",
+    "italian": "Thoth, il tre volte grande, è una forma di Ermes ellenico e possiede una saggezza infinita. Raramente rivela ai mortali i segreti cosmici, tranne a coloro che dimostrano un'ossessiva dedizione all'arcano della chimica.",
+    "japanese": "​三度​偉大​なる​トト​は​ギリシャ​の​ヘル​メス​神​の​一面​でも​あり、​無限​の​知恵​を​持つ。​月​の​よう​な​神秘​主義​に​傾倒​する​者​を​除​き、​人間​に​宇宙​の​啓示​を​示す​こと​は​ほぼ​ない。",
+    "korean": "​그리스의 ​헤르메스와 ​동일시되는, ​세 ​배나 ​위대한 ​토트는 ​무한한 ​지혜를 ​지녔습니다. ​연금술적 ​비술에 ​매료되어 ​헌신하는 ​이들이 ​아니라면, ​그는 ​우주의 ​계시를 ​평범한 ​자에게 ​좀처럼 ​드러내지 ​않습니다.",
+    "polish": "Thot Po Trzykroć Wielki, utożsamiany również z helleńskim Hermesem, jest nieskończenie mądry. Rzadko obdarza śmiertelników kosmicznym objawieniem, chyba że wykazują księżycowe wręcz oddanie khemicznej wiedzy tajemnej.",
+    "brazilian": "Uma forma do Hermes helênico, o Três Vezes Grande Thoth é infinitamente sábio. Raramente expõe mortais à revelação cósmica, exceto aqueles que expressam um compromisso lunático com o arcano da alquimia.",
+    "russian": "Трижды великий Тот – одна из форм эллинского Гермеса, и он бесконечно мудр. Он редко обнажает перед смертными космические откровения, но благосклонен к тем, кто отдает всего себя кхемической магии.",
+    "simplified_chinese": "​三重​伟大​者​托​特​也是​希腊​赫尔​墨​斯​的​一种​化身，​拥有​无限​的​智慧。​他​很少​向​凡人​透露​宇宙​的​启示，​除非是​对​炼金​秘​术​怀​有​炽热​追求​的​人。",
+    "traditional_chinese": "​「托​特．​崔​斯​墨​圖」​也是​希臘​「荷​米​斯」​的​一種​形態，​擁有​無窮​智慧。​祂​鮮少​向​凡人​揭露​宇宙​真理，​除非​對方​對​凱​米​祕​術​展現​如​月光​般​堅定​的​投入。"
+   },
+   "shrine": 153777,
+   "shrineBuildings": [
+    153777
+   ],
+   "shrineEffects": [
+    153781
+   ],
+   "artwork": "data/ui/fhd/dlc03/features/religion/artwork_deity_thoth_1248.png",
+   "romanization": "Roman",
+   "romanizationPerDevotion": 0.0
+  }
+ ],
+ "effectLines": {
+  "43598": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+1%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   }
+  ],
+  "43600": [
+   {
+    "text": {
+     "english": "Population",
+     "german": "Bevölkerung",
+     "spanish": "Población",
+     "french": "Population",
+     "italian": "Popolazione",
+     "japanese": "​人々",
+     "korean": "​인구",
+     "polish": "Populacja",
+     "brazilian": "População",
+     "russian": "Население",
+     "simplified_chinese": "​人口",
+     "traditional_chinese": "​人口"
+    },
+    "value": "+1",
+    "kind": "Attribute.Population",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
+   }
+  ],
+  "43603": [
+   {
+    "text": {
+     "english": "Island Storage",
+     "german": "Insellager",
+     "spanish": "Almacenaje de la isla",
+     "french": "Réserves de l'île",
+     "italian": "Capacità di deposito dell'isola",
+     "japanese": "​島​の​貯蔵​所",
+     "korean": "​섬 ​저장 ​공간",
+     "polish": "Przestrzeń magazynowa wyspy",
+     "brazilian": "Armazenamento da Ilha",
+     "russian": "Хранилище острова",
+     "simplified_chinese": "​岛屿​仓库",
+     "traditional_chinese": "​島嶼​倉庫"
+    },
+    "value": "+300",
+    "kind": "BuffIslandStorage",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_storage_capacity.png"
+   }
+  ],
+  "43620": [
+   {
+    "text": {
+     "english": "Cultivation Area",
+     "german": "Anbaufläche",
+     "spanish": "Área de cultivo",
+     "french": "Zone de culture",
+     "italian": "Area coltivabile",
+     "japanese": "​耕作​地",
+     "korean": "​경작지",
+     "polish": "Obszar rolniczy",
+     "brazilian": "Área de cultivo",
+     "russian": "Место для возделывания",
+     "simplified_chinese": "​耕种​区域",
+     "traditional_chinese": "​耕種​區域"
+    },
+    "value": "+50%",
+    "kind": "BuffModuleLimitChange",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_generic_item.png"
+   },
+   {
+    "text": {
+     "english": "Base Productivity",
+     "german": "Basisproduktivität",
+     "spanish": "Productividad base",
+     "french": "Productivité de base",
+     "italian": "Produttività di base",
+     "japanese": "​基本​生産​性",
+     "korean": "​기본 ​생산성",
+     "polish": "Podstawowa wydajność",
+     "brazilian": "Produtividade básica",
+     "russian": "Баз. продуктивность",
+     "simplified_chinese": "​基础​生产​效率",
+     "traditional_chinese": "​基礎​生產​效率"
+    },
+    "value": "+50%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   }
+  ],
+  "99058": [
+   {
+    "text": {
+     "english": "Population",
+     "german": "Bevölkerung",
+     "spanish": "Población",
+     "french": "Population",
+     "italian": "Popolazione",
+     "japanese": "​人々",
+     "korean": "​인구",
+     "polish": "Populacja",
+     "brazilian": "População",
+     "russian": "Население",
+     "simplified_chinese": "​人口",
+     "traditional_chinese": "​人口"
+    },
+    "value": "+1",
+    "kind": "Attribute.Population",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
+   },
+   {
+    "text": {
+     "english": "Health",
+     "german": "Gesundheit",
+     "spanish": "Salud",
+     "french": "Santé",
+     "italian": "Salute",
+     "japanese": "​健康",
+     "korean": "​보건",
+     "polish": "Zdrowie",
+     "brazilian": "Vida",
+     "russian": "Здоровье",
+     "simplified_chinese": "​健康​度",
+     "traditional_chinese": "​健康​度"
+    },
+    "value": "+1",
+    "kind": "Attribute.Health",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_health.png"
+   }
+  ],
+  "27981": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+1%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   }
+  ],
+  "30871": [
+   {
+    "text": {
+     "english": "Hitpoints",
+     "german": "Trefferpunkte",
+     "spanish": "Puntos de impacto",
+     "french": "Points de vie",
+     "italian": "Punti danno",
+     "japanese": "​ヒット​ポイント",
+     "korean": "​내구도",
+     "polish": "Punkty zdrowia",
+     "brazilian": "Pontos de acerto",
+     "russian": "Прочность",
+     "simplified_chinese": "​生命​值",
+     "traditional_chinese": "​生命​值"
+    },
+    "value": "+1%",
+    "kind": "BuffHitpoints",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_plus.png"
+   },
+   {
+    "text": {
+     "english": "Upkeep Cost",
+     "german": "Unterhaltskosten",
+     "spanish": "Coste de sostenimiento",
+     "french": "Coût d'entretien",
+     "italian": "Costo manutenzione",
+     "japanese": "​維持​費",
+     "korean": "​유지비",
+     "polish": "Koszt utrzymania",
+     "brazilian": "Custo de Manutenção",
+     "russian": "Стоимость обслуживания",
+     "simplified_chinese": "​维护​成本",
+     "traditional_chinese": "​維護​費​成本"
+    },
+    "value": "-1%",
+    "kind": "BuffMaintenance",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_buy_sell.png"
+   }
+  ],
+  "27985": [
+   {
+    "text": {
+     "english": "Movement Speed",
+     "german": "Fahrt­geschwindigkeit",
+     "spanish": "Velocidad de desplazamiento",
+     "french": "Vitesse",
+     "italian": "Velocità movimento",
+     "japanese": "​移動​速度",
+     "korean": "​이동 ​속도",
+     "polish": "Szybkość ruchu",
+     "brazilian": "Velocidade de Movimento",
+     "russian": "Скорость передвижения",
+     "simplified_chinese": "​移动​速度",
+     "traditional_chinese": "​移動​速度"
+    },
+    "value": "+10%",
+    "kind": "BuffSpeed",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_rushing_to.png"
+   }
+  ],
+  "137876": [
+   {
+    "text": {
+     "english": "Belief Area Effect",
+     "german": "Glauben Bereichseffekt",
+     "spanish": "Efecto de área de Fe",
+     "french": "Effet de zone Foi",
+     "italian": "Effetto ad area Credenza",
+     "japanese": "​信仰 ​範囲​効果",
+     "korean": "​신념 ​지역 ​효과",
+     "polish": "Wiara - Efekt obszarowy",
+     "brazilian": "Efeito de Área Crença",
+     "russian": "Эффект по области: Верования",
+     "simplified_chinese": "​信仰​范围​效果",
+     "traditional_chinese": "​信仰​區域​效果"
+    },
+    "value": "+2",
+    "kind": "Attribute.Belief",
+    "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_religion.png"
+   }
+  ],
+  "99059": [
+   {
+    "text": {
+     "english": "Income",
+     "german": "Einkommen",
+     "spanish": "Ingresos",
+     "french": "Revenus",
+     "italian": "Entrate",
+     "japanese": "​収入",
+     "korean": "​수입",
+     "polish": "Przychody",
+     "brazilian": "Rendimento",
+     "russian": "Доход",
+     "simplified_chinese": "​收入",
+     "traditional_chinese": "​收入"
+    },
+    "value": "+1",
+    "kind": "Attribute.Money",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_income.png"
+   },
+   {
+    "text": {
+     "english": "Fire Safety",
+     "german": "Brandsicherheit",
+     "spanish": "Seguridad contra incendios",
+     "french": "Sécurité anti-incendie",
+     "italian": "Sicurezza antincendio",
+     "japanese": "​火災​安全​度",
+     "korean": "​소방 ​안전",
+     "polish": "Ochrona przeciwpożarowa",
+     "brazilian": "Segurança contra Incêndios",
+     "russian": "Пожарная безопасность",
+     "simplified_chinese": "​消防​安全",
+     "traditional_chinese": "​消防​安全"
+    },
+    "value": "+1",
+    "kind": "Attribute.FireSafety",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_fire_safety.png"
+   }
+  ],
+  "80565": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+1%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   }
+  ],
+  "80567": [
+   {
+    "text": {
+     "english": "Morale",
+     "german": "Moral",
+     "spanish": "Moral",
+     "french": "Moral",
+     "italian": "Morale",
+     "japanese": "​士気",
+     "korean": "​사기",
+     "polish": "Morale",
+     "brazilian": "Moral",
+     "russian": "Боевой дух",
+     "simplified_chinese": "​士气",
+     "traditional_chinese": "​士氣"
+    },
+    "value": "+1%",
+    "kind": "BuffUnitMaximumMorale",
+    "icon": "data/ui/fhd/base/icon_content/military/icon_2d_morale.png"
+   },
+   {
+    "text": {
+     "english": "Upkeep Cost",
+     "german": "Unterhaltskosten",
+     "spanish": "Coste de sostenimiento",
+     "french": "Coût d'entretien",
+     "italian": "Costo manutenzione",
+     "japanese": "​維持​費",
+     "korean": "​유지비",
+     "polish": "Koszt utrzymania",
+     "brazilian": "Custo de Manutenção",
+     "russian": "Стоимость обслуживания",
+     "simplified_chinese": "​维护​成本",
+     "traditional_chinese": "​維護​費​成本"
+    },
+    "value": "-1%",
+    "kind": "BuffMaintenance",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_buy_sell.png"
+   },
+   {
+    "text": {
+     "english": "Workforce Needed",
+     "german": "Arbeitskräfte benötigt",
+     "spanish": "Mano de obra necesaria",
+     "french": "Main-d'œuvre requise",
+     "italian": "Manodopera richiesta",
+     "japanese": "​必要​な​労働​力",
+     "korean": "​노동력 ​필요",
+     "polish": "Potrzebna siła robocza",
+     "brazilian": "Mão de obra necessária",
+     "russian": "Необходимая рабочая сила",
+     "simplified_chinese": "​劳动​力​需求",
+     "traditional_chinese": "​所需​勞動力"
+    },
+    "value": "-1%",
+    "kind": "BuffWorkforceAmount",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
+   }
+  ],
+  "80571": [
+   {
+    "text": {
+     "english": "Toughness",
+     "german": "Zähigkeit",
+     "spanish": "Firmeza",
+     "french": "Robustesse",
+     "italian": "Resistenza",
+     "japanese": "​強靭​度",
+     "korean": "​강인함",
+     "polish": "Wytrzymałość",
+     "brazilian": "Resistência",
+     "russian": "Стойкость",
+     "simplified_chinese": "​韧性",
+     "traditional_chinese": "​強韌​度"
+    },
+    "value": "+1",
+    "kind": "BuffUnitDefense",
+    "icon": "data/ui/fhd/base/icon_content/military/icon_2d_defense_base.png"
+   },
+   {
+    "text": {
+     "english": "Melee Offence",
+     "german": "Nahkampfangriff",
+     "spanish": "Ofensiva cercana",
+     "french": "Attaque (corps à corps)",
+     "italian": "Attacco in mischia",
+     "japanese": "​近接​攻撃​力",
+     "korean": "​근접 ​공격력",
+     "polish": "Ofensywa - walka wręcz",
+     "brazilian": "Ofensa corpo a corpo",
+     "russian": "Сила атаки (ближн.)",
+     "simplified_chinese": "​近​战​攻击力",
+     "traditional_chinese": "​近戰​攻擊力"
+    },
+    "value": "+1",
+    "kind": "BuffUnitOffenseMelee",
+    "icon": "data/ui/fhd/base/icon_content/military/icon_2d_offense.png"
+   },
+   {
+    "text": {
+     "english": "Charge Offence",
+     "german": "Sturmangriff",
+     "spanish": "Ofensiva de acometida",
+     "french": "Attaque (charge)",
+     "italian": "Attacco in carica",
+     "japanese": "​突撃​攻撃​力",
+     "korean": "​돌격 ​공격력",
+     "polish": "Ofensywa - szarża",
+     "brazilian": "Ofensa de investida",
+     "russian": "Стремительная атака",
+     "simplified_chinese": "​冲锋​攻击力",
+     "traditional_chinese": "​衝鋒​攻擊力"
+    },
+    "value": "+1",
+    "kind": "BuffUnitOffenseCharge",
+    "icon": "data/ui/fhd/base/icon_content/military/icon_2d_offense.png"
+   },
+   {
+    "text": {
+     "english": "Ranged Offence",
+     "german": "Fernangriff",
+     "spanish": "Ofensiva a distancia",
+     "french": "Attaque (distance)",
+     "italian": "Attacco a distanza",
+     "japanese": "​遠距離​攻撃​力",
+     "korean": "​원거리 ​공격력",
+     "polish": "Ofensywa - walka na dystans",
+     "brazilian": "Ofensa à distância",
+     "russian": "Сила атаки (дальн.)",
+     "simplified_chinese": "​远程​攻击力",
+     "traditional_chinese": "​遠程​攻擊力"
+    },
+    "value": "+1",
+    "kind": "BuffUnitOffenseRanged",
+    "icon": "data/ui/fhd/base/icon_content/military/icon_2d_offense.png"
+   }
+  ],
+  "99057": [
+   {
+    "text": {
+     "english": "Population",
+     "german": "Bevölkerung",
+     "spanish": "Población",
+     "french": "Population",
+     "italian": "Popolazione",
+     "japanese": "​人々",
+     "korean": "​인구",
+     "polish": "Populacja",
+     "brazilian": "População",
+     "russian": "Население",
+     "simplified_chinese": "​人口",
+     "traditional_chinese": "​人口"
+    },
+    "value": "+1",
+    "kind": "Attribute.Population",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
+   },
+   {
+    "text": {
+     "english": "Prestige",
+     "german": "Ansehen",
+     "spanish": "Prestigio",
+     "french": "Prestige",
+     "italian": "Prestigio",
+     "japanese": "​名声",
+     "korean": "​명성",
+     "polish": "Prestiż",
+     "brazilian": "Prestígio",
+     "russian": "Престиж",
+     "simplified_chinese": "​声望",
+     "traditional_chinese": "​名望"
+    },
+    "value": "+1",
+    "kind": "Attribute.Prestige",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
+   }
+  ],
+  "27983": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+1%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   }
+  ],
+  "30868": [
+   {
+    "text": {
+     "english": "Knowledge",
+     "german": "Wissen",
+     "spanish": "Conocimiento",
+     "french": "Connaissance",
+     "italian": "Conoscenza",
+     "japanese": "​知識",
+     "korean": "​지식",
+     "polish": "Wiedza",
+     "brazilian": "Conhecimento",
+     "russian": "Знания",
+     "simplified_chinese": "​知识",
+     "traditional_chinese": "​知識"
+    },
+    "value": "+1",
+    "kind": "Attribute.Knowledge",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_techtree_knowledge.png"
+   }
+  ],
+  "95709": [
+   {
+    "text": {
+     "english": "Prestige Area Effect",
+     "german": "Ansehen Bereichseffekt",
+     "spanish": "Efecto de área de Prestigio",
+     "french": "Effet de zone Prestige",
+     "italian": "Effetto ad area Prestigio",
+     "japanese": "​名声 ​範囲​効果",
+     "korean": "​명성 ​지역 ​효과",
+     "polish": "Prestiż - Efekt obszarowy",
+     "brazilian": "Efeito de Área Prestígio",
+     "russian": "Эффект по области: Престиж",
+     "simplified_chinese": "​声望​范围​效果",
+     "traditional_chinese": "​名望​區域​效果"
+    },
+    "value": "+1",
+    "kind": "Attribute.Prestige",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
+   }
+  ],
+  "99060": [
+   {
+    "text": {
+     "english": "Knowledge",
+     "german": "Wissen",
+     "spanish": "Conocimiento",
+     "french": "Connaissance",
+     "italian": "Conoscenza",
+     "japanese": "​知識",
+     "korean": "​지식",
+     "polish": "Wiedza",
+     "brazilian": "Conhecimento",
+     "russian": "Знания",
+     "simplified_chinese": "​知识",
+     "traditional_chinese": "​知識"
+    },
+    "value": "+1",
+    "kind": "Attribute.Knowledge",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_techtree_knowledge.png"
+   },
+   {
+    "text": {
+     "english": "Prestige",
+     "german": "Ansehen",
+     "spanish": "Prestigio",
+     "french": "Prestige",
+     "italian": "Prestigio",
+     "japanese": "​名声",
+     "korean": "​명성",
+     "polish": "Prestiż",
+     "brazilian": "Prestígio",
+     "russian": "Престиж",
+     "simplified_chinese": "​声望",
+     "traditional_chinese": "​名望"
+    },
+    "value": "+1",
+    "kind": "Attribute.Prestige",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
+   }
+  ],
+  "50315": [
+   {
+    "text": {
+     "english": "Trade Revenue",
+     "german": "Handelseinnahmen",
+     "spanish": "Ganancias comerciales",
+     "french": "Revenus commerciaux",
+     "italian": "Entrate commerciali",
+     "japanese": "​交易​収益",
+     "korean": "​무역 ​수익",
+     "polish": "Dochód z handlu",
+     "brazilian": "Renda de Comércio",
+     "russian": "Доход от торговли",
+     "simplified_chinese": "​贸易​收入",
+     "traditional_chinese": "​貿易​收益"
+    },
+    "value": "+1%",
+    "kind": "BuffPassiveTradeBonus",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_buy_sell.png"
+   }
+  ],
+  "50313": [
+   {
+    "text": {
+     "english": "Prestige",
+     "german": "Ansehen",
+     "spanish": "Prestigio",
+     "french": "Prestige",
+     "italian": "Prestigio",
+     "japanese": "​名声",
+     "korean": "​명성",
+     "polish": "Prestiż",
+     "brazilian": "Prestígio",
+     "russian": "Престиж",
+     "simplified_chinese": "​声望",
+     "traditional_chinese": "​名望"
+    },
+    "value": "+1",
+    "kind": "Attribute.Prestige",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
+   }
+  ],
+  "50317": [
+   {
+    "text": {
+     "english": "Goods Transfer Speed",
+     "german": "Warentransfergeschwindigkeit",
+     "spanish": "Velocidad de traslado de productos",
+     "french": "Vitesse de transfert des marchandises",
+     "italian": "Velocità di trasferimento merce",
+     "japanese": "​品物​の​移送​速度",
+     "korean": "​물품 ​이송 ​속도",
+     "polish": "Tempo przenoszenia towarów",
+     "brazilian": "Velocidade de Transferência de Mercadorias",
+     "russian": "Скорость погрузки и выгрузки",
+     "simplified_chinese": "​货物​转移​速度",
+     "traditional_chinese": "​貨物​轉移​速度"
+    },
+    "value": "+50%",
+    "kind": "BuffLoadingSpeed",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_ship_civilian.png"
+   }
+  ],
+  "99061": [
+   {
+    "text": {
+     "english": "Income",
+     "german": "Einkommen",
+     "spanish": "Ingresos",
+     "french": "Revenus",
+     "italian": "Entrate",
+     "japanese": "​収入",
+     "korean": "​수입",
+     "polish": "Przychody",
+     "brazilian": "Rendimento",
+     "russian": "Доход",
+     "simplified_chinese": "​收入",
+     "traditional_chinese": "​收入"
+    },
+    "value": "+2",
+    "kind": "Attribute.Money",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_income.png"
+   }
+  ],
+  "99110": [
+   {
+    "text": {
+     "english": "Health",
+     "german": "Gesundheit",
+     "spanish": "Salud",
+     "french": "Santé",
+     "italian": "Salute",
+     "japanese": "​健康",
+     "korean": "​보건",
+     "polish": "Zdrowie",
+     "brazilian": "Vida",
+     "russian": "Здоровье",
+     "simplified_chinese": "​健康​度",
+     "traditional_chinese": "​健康​度"
+    },
+    "value": "-2",
+    "kind": "Attribute.Health",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_health.png"
+   }
+  ],
+  "154217": [
+   {
+    "text": {
+     "english": "Health",
+     "german": "Gesundheit",
+     "spanish": "Salud",
+     "french": "Santé",
+     "italian": "Salute",
+     "japanese": "​健康",
+     "korean": "​보건",
+     "polish": "Zdrowie",
+     "brazilian": "Vida",
+     "russian": "Здоровье",
+     "simplified_chinese": "​健康​度",
+     "traditional_chinese": "​健康​度"
+    },
+    "value": "-2",
+    "kind": "Attribute.Health",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_health.png"
+   }
+  ],
+  "80863": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+1%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   }
+  ],
+  "80865": [
+   {
+    "text": {
+     "english": "Population",
+     "german": "Bevölkerung",
+     "spanish": "Población",
+     "french": "Population",
+     "italian": "Popolazione",
+     "japanese": "​人々",
+     "korean": "​인구",
+     "polish": "Populacja",
+     "brazilian": "População",
+     "russian": "Население",
+     "simplified_chinese": "​人口",
+     "traditional_chinese": "​人口"
+    },
+    "value": "+1",
+    "kind": "Attribute.Population",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
+   },
+   {
+    "text": {
+     "english": "Prestige",
+     "german": "Ansehen",
+     "spanish": "Prestigio",
+     "french": "Prestige",
+     "italian": "Prestigio",
+     "japanese": "​名声",
+     "korean": "​명성",
+     "polish": "Prestiż",
+     "brazilian": "Prestígio",
+     "russian": "Престиж",
+     "simplified_chinese": "​声望",
+     "traditional_chinese": "​名望"
+    },
+    "value": "+2",
+    "kind": "Attribute.Prestige",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
+   }
+  ],
+  "80867": [
+   {
+    "text": {
+     "english": "Road Transport Distances",
+     "german": "Straßentransportdistanzen",
+     "spanish": "Distancias de transporte por calzada",
+     "french": "Distances de transport routier",
+     "italian": "Distanze di trasporto su strada",
+     "japanese": "​道路​輸送​の​距離",
+     "korean": "​도로 ​운송 ​거리",
+     "polish": "Odległości w transporcie drogowym",
+     "brazilian": "Distâncias de transporte por estrada",
+     "russian": "Дальность дорожных перевозок",
+     "simplified_chinese": "​道路​运输​距离",
+     "traditional_chinese": "​陸路​運輸​距離"
+    },
+    "value": "+30%",
+    "kind": "BuffFactoryRangePercentage",
+    "icon": "data/ui/fhd/base/icon_content/transporter_cart/icon_2d_cart_empty.png"
+   }
+  ],
+  "99062": [
+   {
+    "text": {
+     "english": "Population",
+     "german": "Bevölkerung",
+     "spanish": "Población",
+     "french": "Population",
+     "italian": "Popolazione",
+     "japanese": "​人々",
+     "korean": "​인구",
+     "polish": "Populacja",
+     "brazilian": "População",
+     "russian": "Население",
+     "simplified_chinese": "​人口",
+     "traditional_chinese": "​人口"
+    },
+    "value": "+1",
+    "kind": "Attribute.Population",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
+   },
+   {
+    "text": {
+     "english": "Happiness",
+     "german": "Zufriedenheit",
+     "spanish": "Felicidad",
+     "french": "Bonheur",
+     "italian": "Felicità",
+     "japanese": "​幸福​度",
+     "korean": "​행복도",
+     "polish": "Zadowolenie",
+     "brazilian": "Felicidade",
+     "russian": "Уровень счастья",
+     "simplified_chinese": "​幸福​度",
+     "traditional_chinese": "​幸福​度"
+    },
+    "value": "+1",
+    "kind": "Attribute.Happiness",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_happiness.png"
+   }
+  ],
+  "77958": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+100%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   },
+   {
+    "text": {
+     "english": "Additional 1t every 3 cycles",
+     "german": "Zusätzlich 1 t alle 3 Zyklen",
+     "spanish": "1 t adicional(es) cada 3 ciclos",
+     "french": "1 t de plus tous les 3 cycles",
+     "italian": "Ulteriori 1 t ogni 3 cicli",
+     "japanese": "1​t​を3​サイクル​毎​に​追加​で​生産",
+     "korean": "1 ​탈렌툼 추가 ​생산​(3​주기마다)",
+     "polish": "Dodatkowe 1t co 3 cykle(i)",
+     "brazilian": "1 t adicional a cada 3 ciclos",
+     "russian": "Дополнительно 1 т. раз в 3 ц.",
+     "simplified_chinese": "​额外​产​出 1 ​塔​（每 3 ​个​生产​周期）",
+     "traditional_chinese": "​額外​產出 1 ​噸​（每 3 ​個​週期）"
+    },
+    "value": "",
+    "kind": "BuffAdditionalFactoryOutput"
+   }
+  ],
+  "77962": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+100%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   },
+   {
+    "text": {
+     "english": "Additional 1t every 3 cycles",
+     "german": "Zusätzlich 1 t alle 3 Zyklen",
+     "spanish": "1 t adicional(es) cada 3 ciclos",
+     "french": "1 t de plus tous les 3 cycles",
+     "italian": "Ulteriori 1 t ogni 3 cicli",
+     "japanese": "1​t​を3​サイクル​毎​に​追加​で​生産",
+     "korean": "1 ​탈렌툼 추가 ​생산​(3​주기마다)",
+     "polish": "Dodatkowe 1t co 3 cykle(i)",
+     "brazilian": "1 t adicional a cada 3 ciclos",
+     "russian": "Дополнительно 1 т. раз в 3 ц.",
+     "simplified_chinese": "​额外​产​出 1 ​塔​（每 3 ​个​生产​周期）",
+     "traditional_chinese": "​額外​產出 1 ​噸​（每 3 ​個​週期）"
+    },
+    "value": "",
+    "kind": "BuffAdditionalFactoryOutput"
+   }
+  ],
+  "153817": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+100%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   },
+   {
+    "text": {
+     "english": "Additional 1t every 3 cycles",
+     "german": "Zusätzlich 1 t alle 3 Zyklen",
+     "spanish": "1 t adicional(es) cada 3 ciclos",
+     "french": "1 t de plus tous les 3 cycles",
+     "italian": "Ulteriori 1 t ogni 3 cicli",
+     "japanese": "1​t​を3​サイクル​毎​に​追加​で​生産",
+     "korean": "1 ​탈렌툼 추가 ​생산​(3​주기마다)",
+     "polish": "Dodatkowe 1t co 3 cykle(i)",
+     "brazilian": "1 t adicional a cada 3 ciclos",
+     "russian": "Дополнительно 1 т. раз в 3 ц.",
+     "simplified_chinese": "​额外​产​出 1 ​塔​（每 3 ​个​生产​周期）",
+     "traditional_chinese": "​額外​產出 1 ​噸​（每 3 ​個​週期）"
+    },
+    "value": "",
+    "kind": "BuffAdditionalFactoryOutput"
+   }
+  ],
+  "50244": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+1%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   }
+  ],
+  "50246": [
+   {
+    "text": {
+     "english": "Health",
+     "german": "Gesundheit",
+     "spanish": "Salud",
+     "french": "Santé",
+     "italian": "Salute",
+     "japanese": "​健康",
+     "korean": "​보건",
+     "polish": "Zdrowie",
+     "brazilian": "Vida",
+     "russian": "Здоровье",
+     "simplified_chinese": "​健康​度",
+     "traditional_chinese": "​健康​度"
+    },
+    "value": "+1",
+    "kind": "Attribute.Health",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_health.png"
+   },
+   {
+    "text": {
+     "english": "Knowledge",
+     "german": "Wissen",
+     "spanish": "Conocimiento",
+     "french": "Connaissance",
+     "italian": "Conoscenza",
+     "japanese": "​知識",
+     "korean": "​지식",
+     "polish": "Wiedza",
+     "brazilian": "Conhecimento",
+     "russian": "Знания",
+     "simplified_chinese": "​知识",
+     "traditional_chinese": "​知識"
+    },
+    "value": "+1",
+    "kind": "Attribute.Knowledge",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_techtree_knowledge.png"
+   }
+  ],
+  "50262": [
+   {
+    "text": {
+     "english": "Additional 1t Wood every 3 cycles",
+     "german": "Zusätzlich 1 t Holz alle 3 Zyklen",
+     "spanish": "1 t de Madera adicional(es) cada 3 ciclos",
+     "french": "1 t de plus de Bois tous les 3 cycles",
+     "italian": "Ulteriori 1 t di Legno ogni 3 cicli",
+     "japanese": "1​t​の​木材​を3​サイクル​毎​に​追加​で​生産",
+     "korean": "1 ​탈렌툼의 ​나무 ​추가 ​생산​(3​주기마다)",
+     "polish": "Dodatkowe 1t towaru o nazwie Drewno co 3 cykle(i)",
+     "brazilian": "1 t de Madeira adicional a cada 3 ciclos",
+     "russian": "Дополнительно 1 т. продукции (Дерево) раз в 3 ц.",
+     "simplified_chinese": "​额外​产​出 1 ​塔​原木​（每 3 ​个​生产​周期）",
+     "traditional_chinese": "​額外​產出 1 ​噸​的​原木​（每 3 ​個​週期）"
+    },
+    "value": "",
+    "kind": "BuffAdditionalFactoryOutput",
+    "product": 2077,
+    "productLoca": {
+     "english": "Wood",
+     "german": "Holz",
+     "spanish": "Madera",
+     "french": "Bois",
+     "italian": "Legno",
+     "japanese": "​木材",
+     "korean": "​나무",
+     "polish": "Drewno",
+     "brazilian": "Madeira",
+     "russian": "Дерево",
+     "simplified_chinese": "​原木",
+     "traditional_chinese": "​原木"
+    },
+    "productIcon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_wood_goods.png"
+   },
+   {
+    "text": {
+     "english": "Additional 1t Resin every 3 cycles",
+     "german": "Zusätzlich 1 t Harz alle 3 Zyklen",
+     "spanish": "1 t de Resina adicional(es) cada 3 ciclos",
+     "french": "1 t de plus de Résine tous les 3 cycles",
+     "italian": "Ulteriori 1 t di Resina ogni 3 cicli",
+     "japanese": "1​t​の​樹脂​を3​サイクル​毎​に​追加​で​生産",
+     "korean": "1 ​탈렌툼의 ​수지 ​추가 ​생산​(3​주기마다)",
+     "polish": "Dodatkowe 1t towaru o nazwie Żywica co 3 cykle(i)",
+     "brazilian": "1 t de Resina adicional a cada 3 ciclos",
+     "russian": "Дополнительно 1 т. продукции (Смола) раз в 3 ц.",
+     "simplified_chinese": "​额外​产​出 1 ​塔​树脂​（每 3 ​个​生产​周期）",
+     "traditional_chinese": "​額外​產出 1 ​噸​的​樹脂​（每 3 ​個​週期）"
+    },
+    "value": "",
+    "kind": "BuffAdditionalFactoryOutput",
+    "product": 31695,
+    "productLoca": {
+     "english": "Resin",
+     "german": "Harz",
+     "spanish": "Resina",
+     "french": "Résine",
+     "italian": "Resina",
+     "japanese": "​樹脂",
+     "korean": "​수지",
+     "polish": "Żywica",
+     "brazilian": "Resina",
+     "russian": "Смола",
+     "simplified_chinese": "​树脂",
+     "traditional_chinese": "​樹脂"
+    },
+    "productIcon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_resin_goods.png"
+   },
+   {
+    "text": {
+     "english": "Additional 1t Coal every 3 cycles",
+     "german": "Zusätzlich 1 t Kohle alle 3 Zyklen",
+     "spanish": "1 t de Carbón adicional(es) cada 3 ciclos",
+     "french": "1 t de plus de Charbon tous les 3 cycles",
+     "italian": "Ulteriori 1 t di Carbone ogni 3 cicli",
+     "japanese": "1​t​の​石炭​を3​サイクル​毎​に​追加​で​生産",
+     "korean": "1 ​탈렌툼의 ​탄 ​추가 ​생산​(3​주기마다)",
+     "polish": "Dodatkowe 1t towaru o nazwie Węgiel co 3 cykle(i)",
+     "brazilian": "1 t de Carvão adicional a cada 3 ciclos",
+     "russian": "Дополнительно 1 т. продукции (Уголь) раз в 3 ц.",
+     "simplified_chinese": "​额外​产​出 1 ​塔​煤炭​（每 3 ​个​生产​周期）",
+     "traditional_chinese": "​額外​產出 1 ​噸​的​煤​（每 3 ​個​週期）"
+    },
+    "value": "",
+    "kind": "BuffAdditionalFactoryOutput",
+    "product": 2085,
+    "productLoca": {
+     "english": "Coal",
+     "german": "Kohle",
+     "spanish": "Carbón",
+     "french": "Charbon",
+     "italian": "Carbone",
+     "japanese": "​石炭",
+     "korean": "​탄",
+     "polish": "Węgiel",
+     "brazilian": "Carvão",
+     "russian": "Уголь",
+     "simplified_chinese": "​煤炭",
+     "traditional_chinese": "​煤"
+    },
+    "productIcon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_coal_ore_goods.png"
+   }
+  ],
+  "99063": [
+   {
+    "text": {
+     "english": "Health",
+     "german": "Gesundheit",
+     "spanish": "Salud",
+     "french": "Santé",
+     "italian": "Salute",
+     "japanese": "​健康",
+     "korean": "​보건",
+     "polish": "Zdrowie",
+     "brazilian": "Vida",
+     "russian": "Здоровье",
+     "simplified_chinese": "​健康​度",
+     "traditional_chinese": "​健康​度"
+    },
+    "value": "+1",
+    "kind": "Attribute.Health",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_health.png"
+   },
+   {
+    "text": {
+     "english": "Belief",
+     "german": "Glauben",
+     "spanish": "Fe",
+     "french": "Foi",
+     "italian": "Credenza",
+     "japanese": "​信仰",
+     "korean": "​신념",
+     "polish": "Wiara",
+     "brazilian": "Crença",
+     "russian": "Верования",
+     "simplified_chinese": "​信仰",
+     "traditional_chinese": "​信仰"
+    },
+    "value": "+1",
+    "kind": "Attribute.Belief",
+    "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_religion.png"
+   }
+  ],
+  "144802": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+1%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   }
+  ],
+  "144804": [
+   {
+    "text": {
+     "english": "Workforce from residents",
+     "german": "Arbeitskraft durch Einwohner",
+     "spanish": "Mano de obra de residentes",
+     "french": "Main-d'œuvre par les habitants",
+     "italian": "Manodopera residenti",
+     "japanese": "​住民​による​労働​力",
+     "korean": "​주민 ​노동력",
+     "polish": "Siła robocza dzięki mieszkańcom",
+     "brazilian": "Mão de obra de residentes",
+     "russian": "Рабочая сила от жителей",
+     "simplified_chinese": "​居民​提供​劳动​力",
+     "traditional_chinese": "​居民​勞動力"
+    },
+    "value": "+5%",
+    "kind": "BuffOutputWorkforce",
+    "icon": "data/ui/fhd/base/icon_content/construction_tools/icon_2d_tools.png"
+   }
+  ],
+  "144806": [
+   {
+    "text": {
+     "english": "Population Area Effect",
+     "german": "Bevölkerung Bereichseffekt",
+     "spanish": "Efecto de área de Población",
+     "french": "Effet de zone Population",
+     "italian": "Effetto ad area Popolazione",
+     "japanese": "​人々 ​範囲​効果",
+     "korean": "​인구 ​지역 ​효과",
+     "polish": "Populacja - Efekt obszarowy",
+     "brazilian": "Efeito de Área População",
+     "russian": "Эффект по области: Население",
+     "simplified_chinese": "​人口​范围​效果",
+     "traditional_chinese": "​人口​區域​效果"
+    },
+    "value": "+1",
+    "kind": "Attribute.Population",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
+   },
+   {
+    "text": {
+     "english": "Fire Safety Area Effect",
+     "german": "Brandsicherheit Bereichseffekt",
+     "spanish": "Efecto de área de Seguridad contra incendios",
+     "french": "Effet de zone Sécurité anti-incendie",
+     "italian": "Effetto ad area Sicurezza antincendio",
+     "japanese": "​火災​安全​度 ​範囲​効果",
+     "korean": "​소방 ​안전 ​지역 ​효과",
+     "polish": "Ochrona przeciwpożarowa - Efekt obszarowy",
+     "brazilian": "Efeito de Área Segurança contra Incêndios",
+     "russian": "Эффект по области: Пожарная безопасность",
+     "simplified_chinese": "​消防​安全​范围​效果",
+     "traditional_chinese": "​消防​安全​區域​效果"
+    },
+    "value": "+2",
+    "kind": "Attribute.FireSafety",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_fire_safety.png"
+   },
+   {
+    "text": {
+     "english": "Knowledge Area Effect",
+     "german": "Wissen Bereichseffekt",
+     "spanish": "Efecto de área de Conocimiento",
+     "french": "Effet de zone Connaissance",
+     "italian": "Effetto ad area Conoscenza",
+     "japanese": "​知識 ​範囲​効果",
+     "korean": "​지식 ​지역 ​효과",
+     "polish": "Wiedza - Efekt obszarowy",
+     "brazilian": "Efeito de Área Conhecimento",
+     "russian": "Эффект по области: Знания",
+     "simplified_chinese": "​知识​范围​效果",
+     "traditional_chinese": "​知識​區域​效果"
+    },
+    "value": "+1",
+    "kind": "Attribute.Knowledge",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_techtree_knowledge.png"
+   },
+   {
+    "text": {
+     "english": "Prestige Area Effect",
+     "german": "Ansehen Bereichseffekt",
+     "spanish": "Efecto de área de Prestigio",
+     "french": "Effet de zone Prestige",
+     "italian": "Effetto ad area Prestigio",
+     "japanese": "​名声 ​範囲​効果",
+     "korean": "​명성 ​지역 ​효과",
+     "polish": "Prestiż - Efekt obszarowy",
+     "brazilian": "Efeito de Área Prestígio",
+     "russian": "Эффект по области: Престиж",
+     "simplified_chinese": "​声望​范围​效果",
+     "traditional_chinese": "​名望​區域​效果"
+    },
+    "value": "+1",
+    "kind": "Attribute.Prestige",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
+   }
+  ],
+  "144816": [
+   {
+    "text": {
+     "english": "Fire Safety",
+     "german": "Brandsicherheit",
+     "spanish": "Seguridad contra incendios",
+     "french": "Sécurité anti-incendie",
+     "italian": "Sicurezza antincendio",
+     "japanese": "​火災​安全​度",
+     "korean": "​소방 ​안전",
+     "polish": "Ochrona przeciwpożarowa",
+     "brazilian": "Segurança contra Incêndios",
+     "russian": "Пожарная безопасность",
+     "simplified_chinese": "​消防​安全",
+     "traditional_chinese": "​消防​安全"
+    },
+    "value": "+2",
+    "kind": "Attribute.FireSafety",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_fire_safety.png"
+   }
+  ],
+  "146979": [
+   {
+    "text": {
+     "english": "Health",
+     "german": "Gesundheit",
+     "spanish": "Salud",
+     "french": "Santé",
+     "italian": "Salute",
+     "japanese": "​健康",
+     "korean": "​보건",
+     "polish": "Zdrowie",
+     "brazilian": "Vida",
+     "russian": "Здоровье",
+     "simplified_chinese": "​健康​度",
+     "traditional_chinese": "​健康​度"
+    },
+    "value": "-2",
+    "kind": "Attribute.Health",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_health.png"
+   }
+  ],
+  "154218": [
+   {
+    "text": {
+     "english": "Health",
+     "german": "Gesundheit",
+     "spanish": "Salud",
+     "french": "Santé",
+     "italian": "Salute",
+     "japanese": "​健康",
+     "korean": "​보건",
+     "polish": "Zdrowie",
+     "brazilian": "Vida",
+     "russian": "Здоровье",
+     "simplified_chinese": "​健康​度",
+     "traditional_chinese": "​健康​度"
+    },
+    "value": "-2",
+    "kind": "Attribute.Health",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_health.png"
+   }
+  ],
+  "153580": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+1%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   }
+  ],
+  "153582": [
+   {
+    "text": {
+     "english": "Consumption",
+     "german": "Verbrauch",
+     "spanish": "Tisis",
+     "french": "Consommation",
+     "italian": "Consumo",
+     "japanese": "​消費",
+     "korean": "​폐결핵",
+     "polish": "Wyczerpanie",
+     "brazilian": "Tuberculose",
+     "russian": "Истощение",
+     "simplified_chinese": "​消耗",
+     "traditional_chinese": "​消耗"
+    },
+    "value": "-1%",
+    "kind": "BuffConsumptionModifier",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_repeatable.png"
+   }
+  ],
+  "153584": [
+   {
+    "text": {
+     "english": "Festival Duration",
+     "german": "Festdauer",
+     "spanish": "Duración del festival",
+     "french": "Durée du festival",
+     "italian": "Durata festa",
+     "japanese": "​祝祭​の​開催​期間",
+     "korean": "​축제 ​지속 ​시간",
+     "polish": "Czas trwania festiwalu",
+     "brazilian": "Duração do Festival",
+     "russian": "Длительность празднества",
+     "simplified_chinese": "​庆典​持续​时间",
+     "traditional_chinese": "​慶典​持續​時間"
+    },
+    "value": "+50%",
+    "kind": "BuffFestivalDuration",
+    "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_festival.png"
+   }
+  ],
+  "153774": [
+   {
+    "text": {
+     "english": "Happiness",
+     "german": "Zufriedenheit",
+     "spanish": "Felicidad",
+     "french": "Bonheur",
+     "italian": "Felicità",
+     "japanese": "​幸福​度",
+     "korean": "​행복도",
+     "polish": "Zadowolenie",
+     "brazilian": "Felicidade",
+     "russian": "Уровень счастья",
+     "simplified_chinese": "​幸福​度",
+     "traditional_chinese": "​幸福​度"
+    },
+    "value": "+1",
+    "kind": "Attribute.Happiness",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_happiness.png"
+   },
+   {
+    "text": {
+     "english": "Health",
+     "german": "Gesundheit",
+     "spanish": "Salud",
+     "french": "Santé",
+     "italian": "Salute",
+     "japanese": "​健康",
+     "korean": "​보건",
+     "polish": "Zdrowie",
+     "brazilian": "Vida",
+     "russian": "Здоровье",
+     "simplified_chinese": "​健康​度",
+     "traditional_chinese": "​健康​度"
+    },
+    "value": "+2",
+    "kind": "Attribute.Health",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_health.png"
+   }
+  ],
+  "159732": [
+   {
+    "text": {
+     "english": "Population",
+     "german": "Bevölkerung",
+     "spanish": "Población",
+     "french": "Population",
+     "italian": "Popolazione",
+     "japanese": "​人々",
+     "korean": "​인구",
+     "polish": "Populacja",
+     "brazilian": "População",
+     "russian": "Население",
+     "simplified_chinese": "​人口",
+     "traditional_chinese": "​人口"
+    },
+    "value": "+1",
+    "kind": "Attribute.Population",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
+   },
+   {
+    "text": {
+     "english": "Income",
+     "german": "Einkommen",
+     "spanish": "Ingresos",
+     "french": "Revenus",
+     "italian": "Entrate",
+     "japanese": "​収入",
+     "korean": "​수입",
+     "polish": "Przychody",
+     "brazilian": "Rendimento",
+     "russian": "Доход",
+     "simplified_chinese": "​收入",
+     "traditional_chinese": "​收入"
+    },
+    "value": "+1",
+    "kind": "Attribute.Money",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_income.png"
+   },
+   {
+    "text": {
+     "english": "Prestige",
+     "german": "Ansehen",
+     "spanish": "Prestigio",
+     "french": "Prestige",
+     "italian": "Prestigio",
+     "japanese": "​名声",
+     "korean": "​명성",
+     "polish": "Prestiż",
+     "brazilian": "Prestígio",
+     "russian": "Престиж",
+     "simplified_chinese": "​声望",
+     "traditional_chinese": "​名望"
+    },
+    "value": "+2",
+    "kind": "Attribute.Prestige",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
+   }
+  ],
+  "153805": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+1%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   }
+  ],
+  "153807": [
+   {
+    "text": {
+     "english": "Population Area Effect",
+     "german": "Bevölkerung Bereichseffekt",
+     "spanish": "Efecto de área de Población",
+     "french": "Effet de zone Population",
+     "italian": "Effetto ad area Popolazione",
+     "japanese": "​人々 ​範囲​効果",
+     "korean": "​인구 ​지역 ​효과",
+     "polish": "Populacja - Efekt obszarowy",
+     "brazilian": "Efeito de Área População",
+     "russian": "Эффект по области: Население",
+     "simplified_chinese": "​人口​范围​效果",
+     "traditional_chinese": "​人口​區域​效果"
+    },
+    "value": "+1",
+    "kind": "Attribute.Population",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
+   },
+   {
+    "text": {
+     "english": "Water supply",
+     "german": "Wasserversorgung",
+     "spanish": "Suministro de agua",
+     "french": "Approvisionnement en eau",
+     "italian": "Approvvigionamento idrico",
+     "japanese": "​水​の​供給",
+     "korean": "​급수",
+     "polish": "Dostawy wody",
+     "brazilian": "Fornecimento de Água",
+     "russian": "Подача воды",
+     "simplified_chinese": "​水源​供给",
+     "traditional_chinese": "​水源​供給"
+    },
+    "value": "+20",
+    "kind": "BuffAqueductProduction",
+    "icon": "data/ui/fhd/base/icon_content/tech_tree/icon_2d_irrigation_water_capacity_1.png"
+   },
+   {
+    "text": {
+     "english": "Channel Capacity",
+     "german": "Grabenkapazität",
+     "spanish": "Capacidad de canales",
+     "french": "Capacité du canal",
+     "italian": "Capacità del canale",
+     "japanese": "​水路​の​容量",
+     "korean": "​수로 ​용량",
+     "polish": "Pojemność kanałów",
+     "brazilian": "Capacidade do Canal",
+     "russian": "Вместимость канала",
+     "simplified_chinese": "​水渠​容量",
+     "traditional_chinese": "​渠道​容量"
+    },
+    "value": "+20",
+    "kind": "BuffIrrigationCapacity",
+    "icon": "data/ui/fhd/base/icon_content/infrastructure/icon_3d_marsh_canal.png"
+   }
+  ],
+  "153780": [
+   {
+    "text": {
+     "english": "Fire Safety",
+     "german": "Brandsicherheit",
+     "spanish": "Seguridad contra incendios",
+     "french": "Sécurité anti-incendie",
+     "italian": "Sicurezza antincendio",
+     "japanese": "​火災​安全​度",
+     "korean": "​소방 ​안전",
+     "polish": "Ochrona przeciwpożarowa",
+     "brazilian": "Segurança contra Incêndios",
+     "russian": "Пожарная безопасность",
+     "simplified_chinese": "​消防​安全",
+     "traditional_chinese": "​消防​安全"
+    },
+    "value": "+1",
+    "kind": "Attribute.FireSafety",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_fire_safety.png"
+   },
+   {
+    "text": {
+     "english": "Belief",
+     "german": "Glauben",
+     "spanish": "Fe",
+     "french": "Foi",
+     "italian": "Credenza",
+     "japanese": "​信仰",
+     "korean": "​신념",
+     "polish": "Wiara",
+     "brazilian": "Crença",
+     "russian": "Верования",
+     "simplified_chinese": "​信仰",
+     "traditional_chinese": "​信仰"
+    },
+    "value": "+1",
+    "kind": "Attribute.Belief",
+    "icon": "data/ui/fhd/base/icon_content/religion/icon_2d_religion.png"
+   }
+  ],
+  "153821": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+50%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   },
+   {
+    "text": {
+     "english": "Additional 1t every 5 cycles",
+     "german": "Zusätzlich 1 t alle 5 Zyklen",
+     "spanish": "1 t adicional(es) cada 5 ciclos",
+     "french": "1 t de plus tous les 5 cycles",
+     "italian": "Ulteriori 1 t ogni 5 cicli",
+     "japanese": "1​t​を5​サイクル​毎​に​追加​で​生産",
+     "korean": "1 ​탈렌툼 추가 ​생산​(5​주기마다)",
+     "polish": "Dodatkowe 1t co 5 cykle(i)",
+     "brazilian": "1 t adicional a cada 5 ciclos",
+     "russian": "Дополнительно 1 т. раз в 5 ц.",
+     "simplified_chinese": "​额外​产​出 1 ​塔​（每 5 ​个​生产​周期）",
+     "traditional_chinese": "​額外​產出 1 ​噸​（每 5 ​個​週期）"
+    },
+    "value": "",
+    "kind": "BuffAdditionalFactoryOutput"
+   }
+  ],
+  "153810": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+1%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   }
+  ],
+  "153812": [
+   {
+    "text": {
+     "english": "This island gains Income based on its Knowledge",
+     "german": "Diese Insel erhält Einkommen auf Grundlage von Wissen",
+     "spanish": "La isla obtiene Ingresos en función de su Conocimiento",
+     "french": "Cette île gagne Revenus en fonction de sa Connaissance",
+     "italian": "Quest'isola ottiene Entrate in base al suo Conoscenza",
+     "japanese": "​この​島​は、 ​収入​に​応​じ​て​知識 ​を​得る",
+     "korean": "​이 ​섬은 ​수입​에 ​따라 ​지식​을 ​획득합니다.",
+     "polish": "Ta wyspa zyskuje Przychody w związku ze swoim: Wiedza",
+     "brazilian": "Esta ilha ganha Rendimento com base em seu Conhecimento",
+     "russian": "Показатель Доход на этом острове растет в зависимости от показателя Знания",
+     "simplified_chinese": "​根据​岛屿​的​收入，​此​岛屿​获得​知识",
+     "traditional_chinese": "​這​座​島​會​根據​它的 ​收入 ​獲得 ​知識"
+    },
+    "value": "+1%",
+    "kind": "BuffAttributeFromAttributes",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_income.png"
+   },
+   {
+    "text": {
+     "english": "This island gains Prestige based on its Knowledge",
+     "german": "Diese Insel erhält Ansehen auf Grundlage von Wissen",
+     "spanish": "La isla obtiene Prestigio en función de su Conocimiento",
+     "french": "Cette île gagne Prestige en fonction de sa Connaissance",
+     "italian": "Quest'isola ottiene Prestigio in base al suo Conoscenza",
+     "japanese": "​この​島​は、 ​名声​に​応​じ​て​知識 ​を​得る",
+     "korean": "​이 ​섬은 ​명성​에 ​따라 ​지식​을 ​획득합니다.",
+     "polish": "Ta wyspa zyskuje Prestiż w związku ze swoim: Wiedza",
+     "brazilian": "Esta ilha ganha Prestígio com base em seu Conhecimento",
+     "russian": "Показатель Престиж на этом острове растет в зависимости от показателя Знания",
+     "simplified_chinese": "​根据​岛屿​的​声望，​此​岛屿​获得​知识",
+     "traditional_chinese": "​這​座​島​會​根據​它的 ​名望 ​獲得 ​知識"
+    },
+    "value": "+1%",
+    "kind": "BuffAttributeFromAttributes",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
+   }
+  ],
+  "153864": [
+   {
+    "text": {
+     "english": "Productivity",
+     "german": "Produktivität",
+     "spanish": "Productividad",
+     "french": "Productivité",
+     "italian": "Produttività",
+     "japanese": "​生産​性",
+     "korean": "​생산성",
+     "polish": "Wydajność",
+     "brazilian": "Produtividade",
+     "russian": "Продуктивность",
+     "simplified_chinese": "​生产​力",
+     "traditional_chinese": "​生產​效率"
+    },
+    "value": "+20%",
+    "kind": "BuffProductivity",
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
+   }
+  ],
+  "153781": [
+   {
+    "text": {
+     "english": "Knowledge",
+     "german": "Wissen",
+     "spanish": "Conocimiento",
+     "french": "Connaissance",
+     "italian": "Conoscenza",
+     "japanese": "​知識",
+     "korean": "​지식",
+     "polish": "Wiedza",
+     "brazilian": "Conhecimento",
+     "russian": "Знания",
+     "simplified_chinese": "​知识",
+     "traditional_chinese": "​知識"
+    },
+    "value": "+2",
+    "kind": "Attribute.Knowledge",
+    "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_techtree_knowledge.png"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1880 @@
+{
+ "sets": [
+  {
+   "guid": 31312,
+   "name": "Fertility Set Roman 1st Island Easy",
+   "slot": "1",
+   "regions": [
+    "Roman"
+   ],
+   "islandTypes": [
+    "Starter"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL"
+   ],
+   "entries": [
+    31314,
+    4049,
+    31354,
+    31354,
+    31354,
+    31354
+   ]
+  },
+  {
+   "guid": 3656,
+   "name": "Fertility Set Roman 2nd Island Easy",
+   "slot": "2",
+   "regions": [
+    "Roman"
+   ],
+   "islandTypes": [
+    "Normal",
+    "VolcanicIsland"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large"
+   ],
+   "entries": [
+    31314,
+    31330,
+    31330,
+    31349,
+    31354,
+    31354
+   ]
+  },
+  {
+   "guid": 14198,
+   "name": "Fertility Set Roman 3rd Island Easy",
+   "slot": "3",
+   "regions": [
+    "Roman"
+   ],
+   "islandTypes": [
+    "Normal",
+    "VolcanicIsland"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large"
+   ],
+   "entries": [
+    31314,
+    31349,
+    31354,
+    31354,
+    31352,
+    31352
+   ]
+  },
+  {
+   "guid": 144793,
+   "name": "Fertility Set Roman Continental Easy",
+   "slot": "continental",
+   "regions": [
+    "Roman"
+   ],
+   "islandTypes": [
+    "Normal",
+    "VolcanicIsland"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Continental"
+   ],
+   "entries": [
+    31314,
+    31349,
+    31349,
+    31354,
+    31354,
+    31354,
+    31354
+   ]
+  },
+  {
+   "guid": 41833,
+   "name": "Fertility Set Roman 1st Island Medium",
+   "slot": "1",
+   "regions": [
+    "Roman"
+   ],
+   "islandTypes": [
+    "Starter"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Medium"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL"
+   ],
+   "entries": [
+    31314,
+    31314,
+    4049,
+    31354,
+    31354
+   ]
+  },
+  {
+   "guid": 41834,
+   "name": "Fertility Set Roman 2nd Island Medium",
+   "slot": "2",
+   "regions": [
+    "Roman"
+   ],
+   "islandTypes": [
+    "Normal",
+    "VolcanicIsland"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Medium"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large"
+   ],
+   "entries": [
+    31330,
+    31330,
+    31349,
+    31354,
+    31354
+   ]
+  },
+  {
+   "guid": 41835,
+   "name": "Fertility Set Roman 3rd Island Medium",
+   "slot": "3",
+   "regions": [
+    "Roman"
+   ],
+   "islandTypes": [
+    "Normal",
+    "VolcanicIsland"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Medium"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large"
+   ],
+   "entries": [
+    31314,
+    31349,
+    31354,
+    31352,
+    31352
+   ]
+  },
+  {
+   "guid": 145110,
+   "name": "Fertility Set Roman Continental Medium",
+   "slot": "continental",
+   "regions": [
+    "Roman"
+   ],
+   "islandTypes": [
+    "Normal",
+    "VolcanicIsland"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Medium"
+   ],
+   "islandSizes": [
+    "Continental"
+   ],
+   "entries": [
+    31314,
+    31349,
+    31349,
+    31354,
+    31354,
+    31354
+   ]
+  },
+  {
+   "guid": 41837,
+   "name": "Fertility Set Roman 1st Island Hard",
+   "slot": "1",
+   "regions": [
+    "Roman"
+   ],
+   "islandTypes": [
+    "Starter"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Low"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL"
+   ],
+   "entries": [
+    31314,
+    31349,
+    31354,
+    31352
+   ]
+  },
+  {
+   "guid": 41838,
+   "name": "Fertility Set Roman 2nd Island Hard",
+   "slot": "2",
+   "regions": [
+    "Roman"
+   ],
+   "islandTypes": [
+    "Normal",
+    "VolcanicIsland"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Low"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large"
+   ],
+   "entries": [
+    31349,
+    31330,
+    31354,
+    31354
+   ]
+  },
+  {
+   "guid": 41839,
+   "name": "Fertility Set Roman 3rd Island Hard",
+   "slot": "3",
+   "regions": [
+    "Roman"
+   ],
+   "islandTypes": [
+    "Normal",
+    "VolcanicIsland"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Low"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large"
+   ],
+   "entries": [
+    31314,
+    31354,
+    31354,
+    31352
+   ]
+  },
+  {
+   "guid": 145109,
+   "name": "Fertility Set Roman Continental Hard",
+   "slot": "continental",
+   "regions": [
+    "Roman"
+   ],
+   "islandTypes": [
+    "Normal",
+    "VolcanicIsland"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Low"
+   ],
+   "islandSizes": [
+    "Continental"
+   ],
+   "entries": [
+    31314,
+    4049,
+    31354,
+    31354,
+    31354
+   ]
+  },
+  {
+   "guid": 8174,
+   "name": "Fertility Set Celtic 1st Island Easy",
+   "slot": "1",
+   "regions": [
+    "Celtic"
+   ],
+   "islandTypes": [
+    "Starter"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL"
+   ],
+   "entries": [
+    31359,
+    144829,
+    8487,
+    4049,
+    31361,
+    31361
+   ]
+  },
+  {
+   "guid": 8179,
+   "name": "Fertility Set Celtic 2nd Island Easy",
+   "slot": "2",
+   "regions": [
+    "Celtic"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL"
+   ],
+   "entries": [
+    31359,
+    91229,
+    32460,
+    4064,
+    31361,
+    31361
+   ]
+  },
+  {
+   "guid": 8181,
+   "name": "Fertility Set Celtic 3rd Island Easy",
+   "slot": "3",
+   "regions": [
+    "Celtic"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL"
+   ],
+   "entries": [
+    31359,
+    91229,
+    32460,
+    51212,
+    31361,
+    31361
+   ]
+  },
+  {
+   "guid": 41852,
+   "name": "Fertility Set Celtic 1st Island Medium",
+   "slot": "1",
+   "regions": [
+    "Celtic"
+   ],
+   "islandTypes": [
+    "Starter"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Medium"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL"
+   ],
+   "entries": [
+    31359,
+    91229,
+    91229,
+    4049,
+    31361
+   ]
+  },
+  {
+   "guid": 41853,
+   "name": "Fertility Set Celtic 2nd Island Medium",
+   "slot": "2",
+   "regions": [
+    "Celtic"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Medium"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL"
+   ],
+   "entries": [
+    91229,
+    4064,
+    4066,
+    31361,
+    31361
+   ]
+  },
+  {
+   "guid": 41854,
+   "name": "Fertility Set Celtic 3rd Island Medium",
+   "slot": "3",
+   "regions": [
+    "Celtic"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Medium"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL"
+   ],
+   "entries": [
+    31359,
+    32460,
+    51212,
+    31361,
+    31361
+   ]
+  },
+  {
+   "guid": 41856,
+   "name": "Fertility Set Celtic 1st Island Hard",
+   "slot": "1",
+   "regions": [
+    "Celtic"
+   ],
+   "islandTypes": [
+    "Starter"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Low"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL"
+   ],
+   "entries": [
+    31359,
+    91229,
+    31361,
+    31361
+   ]
+  },
+  {
+   "guid": 41857,
+   "name": "Fertility Set Celtic 2nd Island Hard",
+   "slot": "2",
+   "regions": [
+    "Celtic"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Low"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL"
+   ],
+   "entries": [
+    91229,
+    32460,
+    4064,
+    31361
+   ]
+  },
+  {
+   "guid": 41858,
+   "name": "Fertility Set Celtic 3rd Island Hard",
+   "slot": "3",
+   "regions": [
+    "Celtic"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Low"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL"
+   ],
+   "entries": [
+    31359,
+    32460,
+    51212,
+    31361
+   ]
+  },
+  {
+   "guid": 149806,
+   "name": "Fertility Set Egyptian 1st Island Easy No Gold",
+   "slot": "1",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Starter"
+   ],
+   "islandDifficulties": [
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    149800,
+    150502,
+    4049,
+    150505,
+    150505,
+    150505
+   ]
+  },
+  {
+   "guid": 149807,
+   "name": "Fertility Set Egyptian 2nd Island Easy No Gold",
+   "slot": "2",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    149800,
+    150502,
+    150503,
+    150504,
+    150504,
+    150505
+   ]
+  },
+  {
+   "guid": 149808,
+   "name": "Fertility Set Egyptian 3rd Island Easy No Gold",
+   "slot": "3",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    149800,
+    150504,
+    150504,
+    159841,
+    150505,
+    150505
+   ]
+  },
+  {
+   "guid": 166396,
+   "name": "Fertility Set Egyptian 1st Island Easy Gold",
+   "slot": "1",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Starter"
+   ],
+   "islandDifficulties": [
+    "Normal"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    149800,
+    150502,
+    4049,
+    150505,
+    150505,
+    166385
+   ]
+  },
+  {
+   "guid": 166383,
+   "name": "Fertility Set Egyptian 2nd Island Easy Gold",
+   "slot": "2",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Normal"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    149800,
+    150502,
+    150503,
+    150504,
+    150504,
+    166385
+   ]
+  },
+  {
+   "guid": 166384,
+   "name": "Fertility Set Egyptian 3rd Island Easy Gold",
+   "slot": "3",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Normal"
+   ],
+   "resourceAmounts": [
+    "High"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    149800,
+    150504,
+    150504,
+    159841,
+    150505,
+    150506
+   ]
+  },
+  {
+   "guid": 149821,
+   "name": "Fertility Set Egyptian 1st Island Medium",
+   "slot": "1",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Starter"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Medium"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    149800,
+    150502,
+    4049,
+    150505,
+    150505
+   ]
+  },
+  {
+   "guid": 149822,
+   "name": "Fertility Set Egyptian 2nd Island Medium No Gold",
+   "slot": "2",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Medium"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    159842,
+    150503,
+    150504,
+    150504,
+    150505
+   ]
+  },
+  {
+   "guid": 149823,
+   "name": "Fertility Set Egyptian 3rd Island Medium No Gold",
+   "slot": "3",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Medium"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    149800,
+    159841,
+    150504,
+    150504,
+    150505
+   ]
+  },
+  {
+   "guid": 166386,
+   "name": "Fertility Set Egyptian 2nd Island Medium Gold",
+   "slot": "2",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Normal"
+   ],
+   "resourceAmounts": [
+    "Medium"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    159842,
+    150503,
+    150504,
+    150504,
+    166385
+   ]
+  },
+  {
+   "guid": 166387,
+   "name": "Fertility Set Egyptian 3rd Island Medium Gold",
+   "slot": "3",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Normal"
+   ],
+   "resourceAmounts": [
+    "Medium"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    149800,
+    159841,
+    150504,
+    150504,
+    166385
+   ]
+  },
+  {
+   "guid": 149824,
+   "name": "Fertility Set Egyptian 1st Island Hard",
+   "slot": "1",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Starter"
+   ],
+   "islandDifficulties": [
+    "Normal",
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Low"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    149800,
+    150502,
+    150505,
+    150505
+   ]
+  },
+  {
+   "guid": 149825,
+   "name": "Fertility Set Egyptian 2nd Island Hard No Gold",
+   "slot": "2",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Low"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    159842,
+    150503,
+    150504,
+    150505
+   ]
+  },
+  {
+   "guid": 149826,
+   "name": "Fertility Set Egyptian 3rd Island Hard No Gold",
+   "slot": "3",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Hard"
+   ],
+   "resourceAmounts": [
+    "Low"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    159843,
+    150504,
+    150504,
+    150505
+   ]
+  },
+  {
+   "guid": 166392,
+   "name": "Fertility Set Egyptian 2nd Island Hard Gold",
+   "slot": "2",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Normal"
+   ],
+   "resourceAmounts": [
+    "Low"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    159842,
+    150503,
+    150504,
+    166385
+   ]
+  },
+  {
+   "guid": 166393,
+   "name": "Fertility Set Egyptian 3rd Island Hard Gold",
+   "slot": "3",
+   "regions": [
+    "Egyptian"
+   ],
+   "islandTypes": [
+    "Normal"
+   ],
+   "islandDifficulties": [
+    "Normal"
+   ],
+   "resourceAmounts": [
+    "Low"
+   ],
+   "islandSizes": [
+    "Small",
+    "Medium",
+    "Large",
+    "XL",
+    "Continental"
+   ],
+   "entries": [
+    159843,
+    150504,
+    150504,
+    166385
+   ]
+  }
+ ],
+ "pools": {
+  "31314": {
+   "name": "Fertility Pool Roman Mackerel Lavender",
+   "members": [
+    2206,
+    2209
+   ]
+  },
+  "31330": {
+   "name": "Fertility Pool Roman Olives Resin",
+   "members": [
+    2210,
+    51212
+   ]
+  },
+  "31349": {
+   "name": "Fertility Pool Roman Iron Marble",
+   "members": [
+    4049,
+    4062
+   ]
+  },
+  "31354": {
+   "name": "Fertility Pool Roman Grapes Flax Sea Snails Oysters Sturgeon Gold",
+   "members": [
+    2205,
+    2202,
+    4051,
+    2208,
+    8577,
+    32027
+   ]
+  },
+  "31352": {
+   "name": "Fertility Pool Roman Sandarac Minerals",
+   "members": [
+    4052,
+    4053
+   ]
+  },
+  "31359": {
+   "name": "Fertility Pool Celtic Barley Herbs",
+   "members": [
+    2212,
+    2214
+   ]
+  },
+  "144829": {
+   "name": "Fertility Pool Celtic Dye Plants Copper",
+   "members": [
+    2217,
+    4063
+   ]
+  },
+  "91229": {
+   "name": "Fertility Pool Celtic Dye Plants Copper Silver",
+   "members": [
+    2217,
+    4063,
+    8487
+   ]
+  },
+  "32459": {
+   "name": "Fertility Pool Celtic Tin Resin",
+   "members": [
+    4064,
+    51212
+   ]
+  },
+  "32460": {
+   "name": "Fertility Pool Celtic Iron Granite",
+   "members": [
+    4049,
+    4066
+   ]
+  },
+  "31361": {
+   "name": "Fertility Pool Celtic Samphire Beavers Ponies Flax Birds Sea Shells",
+   "members": [
+    2218,
+    4082,
+    2211,
+    2202,
+    2219,
+    8432
+   ]
+  },
+  "149800": {
+   "name": "Fertility Pool Egyptian Barley Flax",
+   "members": [
+    2212,
+    2202
+   ]
+  },
+  "150502": {
+   "name": "Fertility Pool Egyptian Lavender Grapes",
+   "members": [
+    2209,
+    2205
+   ]
+  },
+  "150503": {
+   "name": "Fertility Pool Egyptian Iron Granite",
+   "members": [
+    4049,
+    4066
+   ]
+  },
+  "150504": {
+   "name": "Fertility Pool Egyptian Copper Sesame Olives Minerals",
+   "members": [
+    4063,
+    149818,
+    2210,
+    4053
+   ]
+  },
+  "150505": {
+   "name": "Fertility Pool Egyptian Lotus Hippos Pomegranates Tin",
+   "members": [
+    149819,
+    149820,
+    150477,
+    4064
+   ]
+  },
+  "159841": {
+   "name": "Fertility Pool Egyptian Granite Granite Lavender Grapes",
+   "members": [
+    4066,
+    4066,
+    2209,
+    2205
+   ]
+  },
+  "159842": {
+   "name": "Fertility Pool Egyptian Barley Flax Lavender Grapes",
+   "members": [
+    2212,
+    2202,
+    2209,
+    2205
+   ]
+  },
+  "159843": {
+   "name": "Fertility Pool Egyptian Barley Flax Iron Granite",
+   "members": [
+    2212,
+    2202,
+    4049,
+    4066
+   ]
+  },
+  "166385": {
+   "name": "Fertility Pool Egyptian Lotus Hippos Pomegranates Tin 6xGold",
+   "members": [
+    149819,
+    149820,
+    150477,
+    4064,
+    150506,
+    150506,
+    150506,
+    150506,
+    150506,
+    150506
+   ]
+  }
+ },
+ "fertilities": {
+  "2206": {
+   "name": "Fertility Roman Mackerel",
+   "loca": {
+    "english": "Mackerel Population",
+    "german": "Makrelenschwärme",
+    "spanish": "Población de caballas",
+    "french": "Population de maquereaux",
+    "italian": "Popolosità degli sgombri",
+    "japanese": "​サバ​の​生産​力",
+    "korean": "​고등어 ​개체군",
+    "polish": "Populacja - makrele",
+    "brazilian": "População de cavalas",
+    "russian": "Популяция скумбрии",
+    "simplified_chinese": "​鲭鱼​群",
+    "traditional_chinese": "​鯖​魚群"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_mackerels_goods.png"
+  },
+  "2209": {
+   "name": "Fertility Roman Lavender",
+   "loca": {
+    "english": "Lavender Fertility",
+    "german": "Lavandulaanbau",
+    "spanish": "Fertilidad de lavandas",
+    "french": "Fertilité (lavande)",
+    "italian": "Fertilità lavanda",
+    "japanese": "​ラベンダー​の​生産​力",
+    "korean": "​라벤더 ​토착 ​자원",
+    "polish": "Urodzaj - lawenda",
+    "brazilian": "Fertilidade de lavanda",
+    "russian": "Ареал лаванды",
+    "simplified_chinese": "​薰​衣​草​物产​条件",
+    "traditional_chinese": "​薰​衣​草​生產力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_lavender_goods.png"
+  },
+  "2210": {
+   "name": "Fertility Roman Olives",
+   "loca": {
+    "english": "Olive Fertility",
+    "german": "Olivenanbau",
+    "spanish": "Fertilidad de aceitunas",
+    "french": "Fertilité (olives)",
+    "italian": "Fertilità olive",
+    "japanese": "​オリーブ​の​生産​力",
+    "korean": "​올리브 ​토착 ​자원",
+    "polish": "Urodzaj - oliwki",
+    "brazilian": "Fertilidade de azeitonas",
+    "russian": "Ареал оливкового дерева",
+    "simplified_chinese": "​橄榄​物产​条件",
+    "traditional_chinese": "​橄欖​生產力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_olives_goods.png"
+  },
+  "51212": {
+   "name": "Fertility Resin",
+   "loca": {
+    "english": "Resin Fertility",
+    "german": "Harzvorkommen",
+    "spanish": "Fertilidad de resinas",
+    "french": "Fertilité (résine)",
+    "italian": "Fertilità resina",
+    "japanese": "​樹脂​の​生産​力",
+    "korean": "​수지 ​토착 ​자원",
+    "polish": "Urodzaj - żywica",
+    "brazilian": "Fertilidade de resina",
+    "russian": "Ареал смолоносных растений",
+    "simplified_chinese": "​树脂​物产​条件",
+    "traditional_chinese": "​樹脂​生產力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_resin_goods.png"
+  },
+  "4049": {
+   "name": "Deposit Iron",
+   "loca": {
+    "english": "Iron Deposit",
+    "german": "Eisenvorkommen",
+    "spanish": "Yacimiento de hierro",
+    "french": "Gisement de fer",
+    "italian": "Giacimento di ferro",
+    "japanese": "​鉄​鉱床",
+    "korean": "​철광석 ​매장지",
+    "polish": "Złoże żelaza",
+    "brazilian": "Depósito de ferro",
+    "russian": "Месторождение железной руды",
+    "simplified_chinese": "​铁​矿床",
+    "traditional_chinese": "​鐵礦​床"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_iron_ore_goods.png"
+  },
+  "4062": {
+   "name": "Deposit Roman Marble",
+   "loca": {
+    "english": "Marble Deposit",
+    "german": "Marmorvorkommen",
+    "spanish": "Yacimiento de mármol",
+    "french": "Gisement de marbre",
+    "italian": "Giacimento di marmo",
+    "japanese": "​大理石​鉱床",
+    "korean": "​대리석 ​매장지",
+    "polish": "Złoże marmuru",
+    "brazilian": "Depósito de mármore",
+    "russian": "Месторождение мрамора",
+    "simplified_chinese": "​大理石​矿床",
+    "traditional_chinese": "​大理石​礦床"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_marble_goods.png"
+  },
+  "2205": {
+   "name": "Fertility Roman Grapes",
+   "loca": {
+    "english": "Grape Fertility",
+    "german": "Traubenanbau",
+    "spanish": "Fertilidad de uvas",
+    "french": "Fertilité (raisins)",
+    "italian": "Fertilità uva",
+    "japanese": "​ブドウ​の​生産​力",
+    "korean": "​포도 ​토착 ​자원",
+    "polish": "Urodzaj - winogrona",
+    "brazilian": "Fertilidade de uva",
+    "russian": "Ареал винограда",
+    "simplified_chinese": "​葡萄​物产​条件",
+    "traditional_chinese": "​葡萄​生產力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_grapes_goods.png"
+  },
+  "2202": {
+   "name": "Fertility Flax",
+   "loca": {
+    "english": "Flax Fertility",
+    "german": "Flachsanbau",
+    "spanish": "Fertilidad de lino",
+    "french": "Fertilité (lin)",
+    "italian": "Fertilità lino",
+    "japanese": "​亜麻​の​生産​力",
+    "korean": "​아마 ​토착 ​자원",
+    "polish": "Urodzaj - len",
+    "brazilian": "Fertilidade de linho",
+    "russian": "Ареал льна",
+    "simplified_chinese": "​亚麻​物产​条件",
+    "traditional_chinese": "​亞麻​生產力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_flax_goods.png"
+  },
+  "4051": {
+   "name": "Fertility Roman Sea Snails",
+   "loca": {
+    "english": "Murex Snail Population",
+    "german": "Purpurschneckenpopulation",
+    "spanish": "Población de cañadillas",
+    "french": "Population de murex",
+    "italian": "Popolosità dei murici",
+    "japanese": "​ムレックス​貝​の​生産​力",
+    "korean": "​뿔고둥 ​개체군",
+    "polish": "Populacja - ślimaki mureks",
+    "brazilian": "População de caramujos múrex",
+    "russian": "Популяция моллюсков-иглянок",
+    "simplified_chinese": "​骨​螺​群",
+    "traditional_chinese": "​骨​螺​群"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_murex_snails_goods.png"
+  },
+  "2208": {
+   "name": "Fertility Roman Oysters",
+   "loca": {
+    "english": "Oyster Population",
+    "german": "Austernbänke",
+    "spanish": "Población de ostras",
+    "french": "Population d'huîtres",
+    "italian": "Popolosità delle ostriche",
+    "japanese": "​カキ​の​生産​力",
+    "korean": "​굴 ​개체군",
+    "polish": "Populacja - ostrygi",
+    "brazilian": "População de ostras",
+    "russian": "Популяция устриц",
+    "simplified_chinese": "​牡蛎​群",
+    "traditional_chinese": "​牡蠣​群"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_oysters_goods.png"
+  },
+  "8577": {
+   "name": "Fertility Roman Sturgeon",
+   "loca": {
+    "english": "Sturgeon Population",
+    "german": "Störpopulation",
+    "spanish": "Población de esturiones",
+    "french": "Population d'esturgeons",
+    "italian": "Popolosità degli storioni",
+    "japanese": "​チョウザメ​の​生産​力",
+    "korean": "​철갑상어 ​개체군",
+    "polish": "Populacja - jesiotry",
+    "brazilian": "População de esturjões",
+    "russian": "Популяция осетров",
+    "simplified_chinese": "​鲟鱼​群",
+    "traditional_chinese": "​鱘魚​群"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_sturgeons_goods.png"
+  },
+  "32027": {
+   "name": "Deposit Roman Gold Ore",
+   "loca": {
+    "english": "Gold Ore Deposit",
+    "german": "Golderzvorkommen",
+    "spanish": "Yacimiento de menas de oro",
+    "french": "Gisement d'or",
+    "italian": "Giacimento minerario d'oro",
+    "japanese": "​金​鉱床",
+    "korean": "​금광석 ​매장지",
+    "polish": "Złoże rudy złota",
+    "brazilian": "Depósito de minério de ouro",
+    "russian": "Месторождение золотой руды",
+    "simplified_chinese": "​金​矿石​矿床",
+    "traditional_chinese": "​金​礦石​礦床"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_gold_ore_goods.png"
+  },
+  "4052": {
+   "name": "Fertility Roman Sandarac",
+   "loca": {
+    "english": "Sandarac Fertility",
+    "german": "Sandarakanbau",
+    "spanish": "Fertilidad de sandáracas",
+    "french": "Fertilité (sandaraque)",
+    "italian": "Fertilità sandracca",
+    "japanese": "​サンダラック​の​生産​力",
+    "korean": "​샌드락 ​나무 ​토착 ​자원",
+    "polish": "Urodzaj - sandarak",
+    "brazilian": "Fertilidade de sandáraca",
+    "russian": "Ареал сандаракового дерева",
+    "simplified_chinese": "​山​达​树​物产​条件",
+    "traditional_chinese": "​山​達​樹​生產力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_cypress_wood_goods.png"
+  },
+  "4053": {
+   "name": "Deposit Roman Minerals",
+   "loca": {
+    "english": "Mineral Deposit",
+    "german": "Mineralienvorkommen",
+    "spanish": "Yacimiento de minerales",
+    "french": "Gisement minéral",
+    "italian": "Giacimento minerale",
+    "japanese": "​鉱石​鉱床",
+    "korean": "​광물 ​매장지",
+    "polish": "Złoże minerałów",
+    "brazilian": "Depósito mineral",
+    "russian": "Месторождение минералов",
+    "simplified_chinese": "​矿床",
+    "traditional_chinese": "​礦床"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_minerals_goods.png"
+  },
+  "2212": {
+   "name": "Fertility Celtic Barley",
+   "loca": {
+    "english": "Barley Fertility",
+    "german": "Gerstenanbau",
+    "spanish": "Fertilidad de cebada",
+    "french": "Fertilité (orge)",
+    "italian": "Fertilità orzo",
+    "japanese": "​大麦​の​生産​力",
+    "korean": "​보리 ​토착 ​자원",
+    "polish": "Urodzaj - jęczmień",
+    "brazilian": "Fertilidade de cevada",
+    "russian": "Ареал ячменя",
+    "simplified_chinese": "​大麦​物产​条件",
+    "traditional_chinese": "​大麥​生產力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_barley_goods.png"
+  },
+  "2214": {
+   "name": "Fertility Celtic Herbs",
+   "loca": {
+    "english": "Herbs Fertility",
+    "german": "Kräuteranbau",
+    "spanish": "Fertilidad de hierbas",
+    "french": "Fertilité (herbes)",
+    "italian": "Fertilità erbe",
+    "japanese": "​ハーブ​の​生産​力",
+    "korean": "​약초 ​토착 ​자원",
+    "polish": "Urodzaj - zioła",
+    "brazilian": "Fertilidade de ervas",
+    "russian": "Ареал трав",
+    "simplified_chinese": "​药​草​物产​条件",
+    "traditional_chinese": "​藥草​生產力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_herbs_goods.png"
+  },
+  "2217": {
+   "name": "Fertility Celtic Dye Plant",
+   "loca": {
+    "english": "Dye Plant Fertility",
+    "german": "Färberpflanzenanbau",
+    "spanish": "Fertilidad de plantas tintóreas",
+    "french": "Fertilité (plantes tinctoriales)",
+    "italian": "Fertilità erbe tintorie",
+    "japanese": "​染料​植物​の​生産​力",
+    "korean": "​염료 ​식물 ​토착 ​자원",
+    "polish": "Urodzaj - rośliny barwnikowe",
+    "brazilian": "Fertilidade de plantas tintoriais",
+    "russian": "Ареал красильных растений",
+    "simplified_chinese": "​染料​植物​物产​条件",
+    "traditional_chinese": "​染料​植物​生產力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_dye_plants_goods.png"
+  },
+  "4063": {
+   "name": "Deposit Celtic Copper",
+   "loca": {
+    "english": "Copper Deposit",
+    "german": "Kupfervorkommen",
+    "spanish": "Yacimiento de cobre",
+    "french": "Gisement de cuivre",
+    "italian": "Giacimento di rame",
+    "japanese": "​銅鉱​床",
+    "korean": "​구리 ​매장지",
+    "polish": "Złoże miedzi",
+    "brazilian": "Depósito de cobre",
+    "russian": "Месторождение медной руды",
+    "simplified_chinese": "​铜​矿床",
+    "traditional_chinese": "​銅礦​床"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_copper_ore_goods.png"
+  },
+  "8487": {
+   "name": "Deposit Celtic Silver",
+   "loca": {
+    "english": "Silver Deposit",
+    "german": "Silbervorkommen",
+    "spanish": "Yacimiento de plata",
+    "french": "Gisement d'argent",
+    "italian": "Giacimento di argento",
+    "japanese": "​銀​鉱床",
+    "korean": "​은 ​매장지",
+    "polish": "Złoże srebra",
+    "brazilian": "Depósito de prata",
+    "russian": "Месторождение серебряной руды",
+    "simplified_chinese": "​银​矿床",
+    "traditional_chinese": "​銀礦​床"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_silver_ore_goods.png"
+  },
+  "4064": {
+   "name": "Deposit Celtic Tin",
+   "loca": {
+    "english": "Tin Deposit",
+    "german": "Zinnvorkommen",
+    "spanish": "Yacimiento de estaño",
+    "french": "Gisement d'étain",
+    "italian": "Giacimento di stagno",
+    "japanese": "​錫​鉱床",
+    "korean": "​주석 ​매장지",
+    "polish": "Złoże cyny",
+    "brazilian": "Depósito de estanho",
+    "russian": "Месторождение оловянной руды",
+    "simplified_chinese": "​锡​矿床",
+    "traditional_chinese": "​錫礦​床"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_tin_ore_goods.png"
+  },
+  "4066": {
+   "name": "Deposit Celtic Granite",
+   "loca": {
+    "english": "Granite Deposit",
+    "german": "Granitvorkommen",
+    "spanish": "Yacimiento de granito",
+    "french": "Gisement de granite",
+    "italian": "Giacimento di granito",
+    "japanese": "​花崗岩​鉱床",
+    "korean": "​화강암 ​매장지",
+    "polish": "Złoże granitu",
+    "brazilian": "Depósito de granito",
+    "russian": "Месторождение гранита",
+    "simplified_chinese": "​花岗岩​矿床",
+    "traditional_chinese": "​花崗岩​礦床"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_granite_goods.png"
+  },
+  "2218": {
+   "name": "Fertility Celtic Samphire",
+   "loca": {
+    "english": "Saltwort Fertility",
+    "german": "Salzkrautanbau",
+    "spanish": "Fertilidad de salicornias",
+    "french": "Fertilité (salicorne)",
+    "italian": "Fertilità salicornia",
+    "japanese": "​アッ​ケシ​ソウ​の​生産​力",
+    "korean": "​함초 ​토착 ​자원",
+    "polish": "Urodzaj - solanka",
+    "brazilian": "Fertilidade de barrilhas",
+    "russian": "Ареал солероса",
+    "simplified_chinese": "​海​蓬​菜​物产​条件",
+    "traditional_chinese": "​海​蓬​菜​生產力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_samphire_goods.png"
+  },
+  "4082": {
+   "name": "Fertility Celtic Beavers",
+   "loca": {
+    "english": "Beaver Population",
+    "german": "Biberpopulation",
+    "spanish": "Población de castores",
+    "french": "Population de castors",
+    "italian": "Popolosità dei castori",
+    "japanese": "​ビーバー​の​生産​力",
+    "korean": "​비버 ​개체군",
+    "polish": "Populacja - bobry",
+    "brazilian": "População de castores",
+    "russian": "Популяция бобров",
+    "simplified_chinese": "​河​狸​群",
+    "traditional_chinese": "​河​狸​群"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_beaver_goods.png"
+  },
+  "2211": {
+   "name": "Fertility Celtic Dartmoor Ponies",
+   "loca": {
+    "english": "Pony Population",
+    "german": "Ponyherden",
+    "spanish": "Población de ponis",
+    "french": "Population de poneys",
+    "italian": "Popolosità dei cavallini",
+    "japanese": "​ポニー​の​生産​力",
+    "korean": "​조랑말 ​개체군",
+    "polish": "Populacja - kucyki",
+    "brazilian": "População de pôneis",
+    "russian": "Популяция пони",
+    "simplified_chinese": "​马​匹​群",
+    "traditional_chinese": "​馬匹​群"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_ponies_goods.png"
+  },
+  "2219": {
+   "name": "Fertility Celtic Birds",
+   "loca": {
+    "english": "Small Bird Population",
+    "german": "Kleinvogelpopulation",
+    "spanish": "Población de aves pequeñas",
+    "french": "Population de petits oiseaux",
+    "italian": "Popolosità degli uccelli",
+    "japanese": "​小鳥​の​生産​力",
+    "korean": "​소형 ​조류 ​개체군",
+    "polish": "Populacja - małe ptaki",
+    "brazilian": "População de pássaros pequenos",
+    "russian": "Популяция маленьких птиц",
+    "simplified_chinese": "​小型​鸟类​群",
+    "traditional_chinese": "​小型​鳥類​群"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_marsh_birds_goods.png"
+  },
+  "8432": {
+   "name": "Fertility Celtic Sea Shells",
+   "loca": {
+    "english": "Sea Shell Population",
+    "german": "Kammmuschelbänke",
+    "spanish": "Población de conchas marinas",
+    "french": "Population de coquillages",
+    "italian": "Popolosità delle conchiglie",
+    "japanese": "​貝殻​の​生産​力",
+    "korean": "​조개류 ​개체군",
+    "polish": "Populacja - małże",
+    "brazilian": "População de conchas marinhas",
+    "russian": "Популяция моллюсков",
+    "simplified_chinese": "​海贝​群",
+    "traditional_chinese": "​海貝​群"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_seashells_goods.png"
+  },
+  "149818": {
+   "name": "Fertility Egyptian Sesame",
+   "loca": {
+    "english": "Sesame Fertility",
+    "german": "Sesamanbau",
+    "spanish": "Fertilidad de sésamo",
+    "french": "Fertilité (sésame)",
+    "italian": "Fertilità del sesamo",
+    "japanese": "​ゴマ​の​生産​力",
+    "korean": "​참깨 ​토착 ​자원",
+    "polish": "Urodzaj - sezam",
+    "brazilian": "Fertilidade de gergelim",
+    "russian": "Ареал кунжута",
+    "simplified_chinese": "​芝麻​物产​条件",
+    "traditional_chinese": "​芝麻​生產力"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_sesame_goods.png"
+  },
+  "149819": {
+   "name": "Fertility Egyptian Blue Lotus",
+   "loca": {
+    "english": "Blue Lotus Fertility",
+    "german": "Lotusanbau",
+    "spanish": "Fertilidad de loto azul",
+    "french": "Fertilité (lotus bleu)",
+    "italian": "Fertilità del loto blu",
+    "japanese": "​スイレン​の​生産​力",
+    "korean": "​푸른 ​연꽃 ​토착 ​자원",
+    "polish": "Urodzaj - błękitny lotos",
+    "brazilian": "Fertilidade de lótus azul",
+    "russian": "Ареал голубого лотоса",
+    "simplified_chinese": "​蓝​莲花​物产​条件",
+    "traditional_chinese": "​藍​蓮花​生產力"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_blue_lotus_goods.png"
+  },
+  "149820": {
+   "name": "Fertility Egyptian Hippos",
+   "loca": {
+    "english": "Hippo Population",
+    "german": "Flusspferdpopulation",
+    "spanish": "Población de hipopótamos",
+    "french": "Population d'hippopotames",
+    "italian": "Popolazione ippopotami",
+    "japanese": "​カバ​の​生息​数",
+    "korean": "​하마 ​개체 ​수",
+    "polish": "Populacja hipopotamów",
+    "brazilian": "População de hipopótamos",
+    "russian": "Популяция гиппопотамов",
+    "simplified_chinese": "​河马​数量",
+    "traditional_chinese": "​河馬​群"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_hippos_goods.png"
+  },
+  "150477": {
+   "name": "Fertility Egyptian Pomegranate",
+   "loca": {
+    "english": "Pomegranate Fertility",
+    "german": "Granatapfelanbau",
+    "spanish": "Fertilidad de granadas",
+    "french": "Fertilité (grenades)",
+    "italian": "Fertilità del melograno",
+    "japanese": "​ザクロ​の​生産​力",
+    "korean": "​석류 ​토착 ​자원",
+    "polish": "Urodzaj - granaty",
+    "brazilian": "Fertilidade de romã",
+    "russian": "Ареал граната",
+    "simplified_chinese": "​石榴​物产​条件",
+    "traditional_chinese": "​石榴​生產力"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_pomegranates_goods.png"
+  },
+  "150506": {
+   "name": "Deposit Egyptian Gold Ore",
+   "loca": {
+    "english": "Gold Ore Deposit",
+    "german": "Golderzvorkommen",
+    "spanish": "Yacimiento de menas de oro",
+    "french": "Gisement d'or",
+    "italian": "Giacimento minerario d'oro",
+    "japanese": "​金​鉱床",
+    "korean": "​금광석 ​매장지",
+    "polish": "Złoże rudy złota",
+    "brazilian": "Depósito de minério de ouro",
+    "russian": "Месторождение золотой руды",
+    "simplified_chinese": "​金​矿石​矿床",
+    "traditional_chinese": "​金​礦石​礦床"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_gold_ore_goods.png"
+  }
+ }
+}

@@ -1,0 +1,2858 @@
+{
+ "populationGroups": [
+  {
+   "guid": 1494,
+   "name": "Population Group Roman",
+   "loca": {
+    "english": "Romans",
+    "german": "Römer",
+    "spanish": "Romanos",
+    "french": "Romains",
+    "italian": "Romani",
+    "japanese": "​ローマ​人",
+    "korean": "​로마인",
+    "polish": "Rzymianie",
+    "brazilian": "Romanos",
+    "russian": "Римляне",
+    "simplified_chinese": "​罗马​人",
+    "traditional_chinese": "​羅馬​人"
+   },
+   "icon": null,
+   "region": "Roman",
+   "populationLevels": [
+    1499,
+    1496,
+    1497,
+    1498
+   ]
+  },
+  {
+   "guid": 1495,
+   "name": "Population Group Celtic",
+   "loca": {
+    "english": "Celts",
+    "german": "Kelten",
+    "spanish": "Celtas",
+    "french": "Celtes",
+    "italian": "Celti",
+    "japanese": "​ケルト​人",
+    "korean": "​켈트족",
+    "polish": "Celtowie",
+    "brazilian": "Celtas",
+    "russian": "Кельты",
+    "simplified_chinese": "​凯​尔​特​人",
+    "traditional_chinese": "​凱​爾​特​人"
+   },
+   "icon": null,
+   "region": "Celtic",
+   "populationLevels": [
+    1500,
+    1501,
+    1502,
+    1503,
+    1504
+   ]
+  },
+  {
+   "guid": 149680,
+   "name": "Population Group Egyptian",
+   "loca": {
+    "english": "Aegyptians",
+    "german": "Aegypter",
+    "spanish": "Egipcianos",
+    "french": "Égyptiens",
+    "italian": "Popolo dell'Aegyptus",
+    "japanese": "​アイギュプト​人",
+    "korean": "​아이깁투스인",
+    "polish": "Egipcjanie",
+    "brazilian": "Aegypcios",
+    "russian": "Эгиптяне",
+    "simplified_chinese": "​埃及​人",
+    "traditional_chinese": "​埃及​人"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/generic/icon_2d_population_egypt.png",
+   "region": "Egyptian",
+   "populationLevels": [
+    149681,
+    150510,
+    150511,
+    150534,
+    150542
+   ]
+  }
+ ],
+ "populationLevels": [
+  {
+   "guid": 1499,
+   "name": "Population Level Roman 01 Peasants",
+   "loca": {
+    "english": "Liberti",
+    "german": "Liberti",
+    "spanish": "Libertos",
+    "french": "Liberti",
+    "italian": "Liberti",
+    "japanese": "​リベルトゥス",
+    "korean": "​자유민",
+    "polish": "Wyzwoleńcy",
+    "brazilian": "Liberti",
+    "russian": "Либертины",
+    "simplified_chinese": "​自由​民",
+    "traditional_chinese": "​自由​民"
+   },
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_resident_roman_tier1_libertus.png",
+   "workforce": 2181,
+   "populationToWorkforceFactor": 0.5,
+   "regions": [
+    "Roman"
+   ],
+   "residence": 3087,
+   "group": 1494,
+   "tier": 0
+  },
+  {
+   "guid": 1496,
+   "name": "Population Level Roman 02 Plebeians",
+   "loca": {
+    "english": "Plebeians",
+    "german": "Plebejer",
+    "spanish": "Plebeyos",
+    "french": "Plébéiens",
+    "italian": "Plebei",
+    "japanese": "​プレブス",
+    "korean": "​평민",
+    "polish": "Plebejusze",
+    "brazilian": "Plebeus",
+    "russian": "Плебеи",
+    "simplified_chinese": "​平民",
+    "traditional_chinese": "​平民"
+   },
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_resident_roman_tier2_plebeian.png",
+   "workforce": 2184,
+   "populationToWorkforceFactor": 0.3,
+   "regions": [
+    "Roman"
+   ],
+   "residence": 3141,
+   "group": 1494,
+   "tier": 1
+  },
+  {
+   "guid": 1497,
+   "name": "Population Level Roman 03 Equites",
+   "loca": {
+    "english": "Equites",
+    "german": "Equites",
+    "spanish": "Équites",
+    "french": "Equites",
+    "italian": "Equites",
+    "japanese": "​エクィテス",
+    "korean": "​기사",
+    "polish": "Ekwici",
+    "brazilian": "Equites",
+    "russian": "Эквиты",
+    "simplified_chinese": "​骑士",
+    "traditional_chinese": "​騎士"
+   },
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_resident_roman_tier3_eques.png",
+   "workforce": 2185,
+   "populationToWorkforceFactor": 0.2,
+   "regions": [
+    "Roman"
+   ],
+   "residence": 3142,
+   "group": 1494,
+   "tier": 2
+  },
+  {
+   "guid": 1498,
+   "name": "Population Level Roman 04 Patricians",
+   "loca": {
+    "english": "Patricians",
+    "german": "Patrizier",
+    "spanish": "Patricios",
+    "french": "Patriciens",
+    "italian": "Patrizi",
+    "japanese": "​パトリキ",
+    "korean": "​파트리키",
+    "polish": "Patrycjusze",
+    "brazilian": "Patrícios",
+    "russian": "Патриции",
+    "simplified_chinese": "​贵族",
+    "traditional_chinese": "​貴族"
+   },
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_resident_roman_tier4_patrician.png",
+   "workforce": 2186,
+   "populationToWorkforceFactor": 0.1,
+   "regions": [
+    "Roman"
+   ],
+   "residence": 3145,
+   "group": 1494,
+   "tier": 3
+  },
+  {
+   "guid": 1500,
+   "name": "Population Level Celtic 01 Tribesmen",
+   "loca": {
+    "english": "Waders",
+    "german": "Wanderer",
+    "spanish": "Légamos",
+    "french": "Tourbiers",
+    "italian": "Limicoli",
+    "japanese": "​ウェーダー",
+    "korean": "​물지기",
+    "polish": "Wędrowcy",
+    "brazilian": "Pernaltas",
+    "russian": "Болотники",
+    "simplified_chinese": "​沼​人",
+    "traditional_chinese": "​沼​人"
+   },
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_resident_celtic_tier1_wader.png",
+   "workforce": 2192,
+   "populationToWorkforceFactor": 0.5,
+   "regions": [
+    "Celtic"
+   ],
+   "residence": 6414,
+   "group": 1495,
+   "tier": 0
+  },
+  {
+   "guid": 1501,
+   "name": "Population Level Celtic 02 Smiths",
+   "loca": {
+    "english": "Smiths",
+    "german": "Schmiede",
+    "spanish": "Forjeros",
+    "french": "Forgerons",
+    "italian": "Fabbri",
+    "japanese": "​スミス",
+    "korean": "​대장장이",
+    "polish": "Rzemieślnicy",
+    "brazilian": "Ferreiros",
+    "russian": "Кузнецы",
+    "simplified_chinese": "​铁匠",
+    "traditional_chinese": "​鐵匠"
+   },
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_resident_celtic_tier2_smith.png",
+   "workforce": 2196,
+   "populationToWorkforceFactor": 0.3,
+   "regions": [
+    "Celtic"
+   ],
+   "residence": 6471,
+   "group": 1495,
+   "tier": 1
+  },
+  {
+   "guid": 1502,
+   "name": "Population Level Celtic 03 Mystics",
+   "loca": {
+    "english": "Aldermen",
+    "german": "Älteste",
+    "spanish": "Álderes",
+    "french": "Aldermen",
+    "italian": "Aldermanni",
+    "japanese": "​アルダー",
+    "korean": "​장로",
+    "polish": "Starsi",
+    "brazilian": "Edis",
+    "russian": "Олдермены",
+    "simplified_chinese": "​长老",
+    "traditional_chinese": "​長老"
+   },
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_resident_celtic_tier3_alderman.png",
+   "workforce": 2197,
+   "populationToWorkforceFactor": 0.2,
+   "regions": [
+    "Celtic"
+   ],
+   "residence": 6472,
+   "group": 1495,
+   "tier": 2
+  },
+  {
+   "guid": 1503,
+   "name": "Population Level Roman Celtic 02 Merchants",
+   "loca": {
+    "english": "Mercators",
+    "german": "Mercatoren",
+    "spanish": "Mercadores",
+    "french": "Mercators",
+    "italian": "Mercator",
+    "japanese": "​メルカトル",
+    "korean": "​상인",
+    "polish": "Merkatorzy",
+    "brazilian": "Mercatores",
+    "russian": "Меркаторы",
+    "simplified_chinese": "​商人",
+    "traditional_chinese": "​商人"
+   },
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_resident_celtic_roman_tier2_mercator.png",
+   "workforce": 2198,
+   "populationToWorkforceFactor": 0.3,
+   "regions": [
+    "Celtic"
+   ],
+   "residence": 6475,
+   "group": 1495,
+   "tier": 3
+  },
+  {
+   "guid": 1504,
+   "name": "Population Level Roman Celtic 03 Nobles",
+   "loca": {
+    "english": "Nobles",
+    "german": "Edelmänner",
+    "spanish": "Nobles",
+    "french": "Nobles",
+    "italian": "Nobili",
+    "japanese": "​ノビレス",
+    "korean": "​귀족",
+    "polish": "Wielmożowie",
+    "brazilian": "Nobres",
+    "russian": "Кельтская знать",
+    "simplified_chinese": "​领​主",
+    "traditional_chinese": "​領主"
+   },
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_resident_celtic_roman_tier3_noble.png",
+   "workforce": 2199,
+   "populationToWorkforceFactor": 0.2,
+   "regions": [
+    "Celtic"
+   ],
+   "residence": 6514,
+   "group": 1495,
+   "tier": 4
+  },
+  {
+   "guid": 149681,
+   "name": "Population Level Egyptian 01 Threshers",
+   "loca": {
+    "english": "Threshers",
+    "german": "Kornleser",
+    "spanish": "Trilladoras",
+    "french": "Batteuses",
+    "italian": "Trebbiatrici",
+    "japanese": "​麦打ち​人",
+    "korean": "​타작꾼",
+    "polish": "Rolniczki",
+    "brazilian": "Debulhadoras",
+    "russian": "Молотильщицы",
+    "simplified_chinese": "​打​谷​工",
+    "traditional_chinese": "​打穀​工"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/portraits/portrait_dlc03_resident_tier1_thresher.png",
+   "workforce": 149685,
+   "populationToWorkforceFactor": 0.5,
+   "regions": [
+    "Egyptian"
+   ],
+   "residence": 149684,
+   "group": 149680,
+   "tier": 0
+  },
+  {
+   "guid": 150510,
+   "name": "Population Level Egyptian 02 Potters",
+   "loca": {
+    "english": "Potters",
+    "german": "Töpfer",
+    "spanish": "Alfareros",
+    "french": "Façonniers",
+    "italian": "Vasai",
+    "japanese": "​陶工",
+    "korean": "​도공",
+    "polish": "Garncarze",
+    "brazilian": "Oleiros",
+    "russian": "Гончары",
+    "simplified_chinese": "​陶匠",
+    "traditional_chinese": "​陶工"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/portraits/portrait_dlc03_resident_tier2_potter.png",
+   "workforce": 150543,
+   "populationToWorkforceFactor": 0.3,
+   "regions": [
+    "Egyptian"
+   ],
+   "residence": 150584,
+   "group": 149680,
+   "tier": 1
+  },
+  {
+   "guid": 150511,
+   "name": "Population Level Egyptian 03 Priests",
+   "loca": {
+    "english": "Chanters",
+    "german": "Priester",
+    "spanish": "Cantoras",
+    "french": "Chantresses",
+    "italian": "Cantori",
+    "japanese": "​奉唱​巫女",
+    "korean": "​찬가사",
+    "polish": "Śpiewaczki",
+    "brazilian": "Cantores",
+    "russian": "Певчие",
+    "simplified_chinese": "​吟诵​者",
+    "traditional_chinese": "​吟誦​者"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/portraits/portrait_dlc03_resident_tier3_priestess.png",
+   "workforce": 150544,
+   "populationToWorkforceFactor": 0.2,
+   "regions": [
+    "Egyptian"
+   ],
+   "residence": 150585,
+   "group": 149680,
+   "tier": 2
+  },
+  {
+   "guid": 150534,
+   "name": "Population Level Greco-Roman 02 Scribes",
+   "loca": {
+    "english": "Scribes",
+    "german": "Schreiber",
+    "spanish": "Escribas",
+    "french": "Scribes",
+    "italian": "Scribi",
+    "japanese": "​書記",
+    "korean": "​서기",
+    "polish": "Skrybowie",
+    "brazilian": "Escribas",
+    "russian": "Писцы",
+    "simplified_chinese": "​抄写员",
+    "traditional_chinese": "​抄寫​員"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/portraits/portrait_dlc03_resident_tier2_scribe.png",
+   "workforce": 150545,
+   "populationToWorkforceFactor": 0.3,
+   "regions": [
+    "Egyptian"
+   ],
+   "residence": 150586,
+   "group": 149680,
+   "tier": 3
+  },
+  {
+   "guid": 150542,
+   "name": "Population Level Greco-Roman 03 Gymnasiarchs",
+   "loca": {
+    "english": "Gymnasiarchs",
+    "german": "Gymnasiarchen",
+    "spanish": "Gimnasiarcas",
+    "french": "Gymnasiarques",
+    "italian": "Ginnasiarchi",
+    "japanese": "​ギムナシアリコス",
+    "korean": "​김나시아르코스",
+    "polish": "Gimnazjarchinie",
+    "brazilian": "Gymnasiarcas",
+    "russian": "Гимнасиархи",
+    "simplified_chinese": "​体育​官",
+    "traditional_chinese": "​體育​官"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/portraits/portrait_dlc03_resident_tier3_gymnasiarch.png",
+   "workforce": 150546,
+   "populationToWorkforceFactor": 0.2,
+   "regions": [
+    "Egyptian"
+   ],
+   "residence": 150587,
+   "group": 149680,
+   "tier": 4
+  }
+ ],
+ "residences": [
+  {
+   "guid": 3087,
+   "name": "Residence Roman 01 Peasants",
+   "loca": {
+    "english": "Libertus Residence",
+    "german": "Liberti-Wohnhaus",
+    "spanish": "Residencia liberta",
+    "french": "Résidence de Liberti",
+    "italian": "Residenza del liberto",
+    "japanese": "​リベルトゥス​の​住居",
+    "korean": "​자유민 ​주거지",
+    "polish": "Dom Wyzwoleńca",
+    "brazilian": "Residência de libertus",
+    "russian": "Жилой дом либертина",
+    "simplified_chinese": "​自由​民​住所",
+    "traditional_chinese": "​自由​民​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 1499,
+   "regions": [
+    "Roman"
+   ],
+   "needs": [
+    {
+     "need": 2665,
+     "consumptionRate": 0.01785,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2668,
+     "consumptionRate": 0.01388,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2689,
+     "consumptionRate": 0.016185,
+     "onlyThroughBuff": true
+    },
+    {
+     "need": 2750,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2751,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2768,
+     "consumptionRate": 0.01785,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2769,
+     "consumptionRate": 0.01666,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 71188,
+     "consumptionRate": 0.01428,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [
+    3141
+   ],
+   "upgradeThresholds": {
+    "Public": 1.0,
+    "Food": 1.0,
+    "Fashion": 1.0,
+    "Household": 0.0,
+    "Wonders": 0.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "None",
+    "value": 0.0
+   }
+  },
+  {
+   "guid": 3141,
+   "name": "Residence Roman 02 Plebeians",
+   "loca": {
+    "english": "Plebeian Residence",
+    "german": "Plebejer-Wohnhaus",
+    "spanish": "Residencia plebeya",
+    "french": "Résidence de Plébéiens",
+    "italian": "Residenza del plebeo",
+    "japanese": "​プレブス​の​住居",
+    "korean": "​평민 ​주거지",
+    "polish": "Dom Plebejusza",
+    "brazilian": "Residência de plebeu",
+    "russian": "Жилой дом плебея",
+    "simplified_chinese": "​平民​住所",
+    "traditional_chinese": "​平民​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 1496,
+   "regions": [
+    "Roman"
+   ],
+   "needs": [
+    {
+     "need": 2665,
+     "consumptionRate": 0.01376,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2668,
+     "consumptionRate": 0.01136,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2750,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2751,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2768,
+     "consumptionRate": 0.01376,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2769,
+     "consumptionRate": 0.01303,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 71188,
+     "consumptionRate": 0.01154,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2689,
+     "consumptionRate": 0.016185,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2746,
+     "consumptionRate": 0.0087,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2690,
+     "consumptionRate": 0.015385,
+     "onlyThroughBuff": true
+    },
+    {
+     "need": 2753,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2754,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2771,
+     "consumptionRate": 0.006504,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2770,
+     "consumptionRate": 0.01425,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2777,
+     "consumptionRate": 0.012,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2778,
+     "consumptionRate": 0.007353,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 173173,
+     "consumptionRate": 0.004285,
+     "onlyThroughBuff": true
+    }
+   ],
+   "upgrades": [
+    3142
+   ],
+   "upgradeThresholds": {
+    "Public": 3.0,
+    "Food": 3.0,
+    "Fashion": 3.0,
+    "Household": 2.0,
+    "Wonders": 0.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "None",
+    "value": 0.0
+   }
+  },
+  {
+   "guid": 3142,
+   "name": "Residence Roman 03 Equites",
+   "loca": {
+    "english": "Eques Residence",
+    "german": "Equites-Wohnhaus",
+    "spanish": "Residencia équite",
+    "french": "Résidence d'Equites",
+    "italian": "Residenza dell'equite",
+    "japanese": "​エクィテス​の​住居",
+    "korean": "​기사 ​주거지",
+    "polish": "Dom Ekwity",
+    "brazilian": "Residência de eques",
+    "russian": "Жилой дом эквита",
+    "simplified_chinese": "​骑士​住所",
+    "traditional_chinese": "​騎士​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 1497,
+   "regions": [
+    "Roman"
+   ],
+   "needs": [
+    {
+     "need": 2665,
+     "consumptionRate": 0.0112,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2668,
+     "consumptionRate": 0.00962,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2750,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2751,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2768,
+     "consumptionRate": 0.01119,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2769,
+     "consumptionRate": 0.01072,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 71188,
+     "consumptionRate": 0.00968,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2689,
+     "consumptionRate": 0.013725,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2746,
+     "consumptionRate": 0.00714,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2753,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2754,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2771,
+     "consumptionRate": 0.005343,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2770,
+     "consumptionRate": 0.01151,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2777,
+     "consumptionRate": 0.00994,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2778,
+     "consumptionRate": 0.006215,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2690,
+     "consumptionRate": 0.012902,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2747,
+     "consumptionRate": 0.005725,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157040,
+     "consumptionRate": 0.0112,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 173172,
+     "consumptionRate": 0.00519,
+     "onlyThroughBuff": true
+    },
+    {
+     "need": 68747,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2756,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 31758,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2772,
+     "consumptionRate": 0.01,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2773,
+     "consumptionRate": 0.005669,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157041,
+     "consumptionRate": 0.0061,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2779,
+     "consumptionRate": 0.005001,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2780,
+     "consumptionRate": 0.004922,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 174983,
+     "consumptionRate": 0.00515,
+     "onlyThroughBuff": true
+    },
+    {
+     "need": 145223,
+     "consumptionRate": 0.003529,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157042,
+     "consumptionRate": 0.004023,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2755,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2782,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [
+    3145
+   ],
+   "upgradeThresholds": {
+    "Public": 7.0,
+    "Food": 7.0,
+    "Fashion": 7.0,
+    "Household": 6.0,
+    "Wonders": 4.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "None",
+    "value": 0.0
+   }
+  },
+  {
+   "guid": 3145,
+   "name": "Residence Roman 04 Patricians",
+   "loca": {
+    "english": "Patrician Residence",
+    "german": "Patrizier-Wohnhaus",
+    "spanish": "Residencia patricia",
+    "french": "Résidence de Patriciens",
+    "italian": "Residenza del patrizio",
+    "japanese": "​パトリキ​の​住居",
+    "korean": "​파트리키 ​주거지",
+    "polish": "Dom Patrycjusza",
+    "brazilian": "Residência de patrício",
+    "russian": "Жилой дом патриция",
+    "simplified_chinese": "​贵族​住所",
+    "traditional_chinese": "​貴族​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 1498,
+   "regions": [
+    "Roman"
+   ],
+   "needs": [
+    {
+     "need": 2665,
+     "consumptionRate": 0.00943,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2668,
+     "consumptionRate": 0.00833,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2750,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2751,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2768,
+     "consumptionRate": 0.009433,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2769,
+     "consumptionRate": 0.00909,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 71188,
+     "consumptionRate": 0.00833,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2689,
+     "consumptionRate": 0.011907,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2746,
+     "consumptionRate": 0.00606,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2753,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2754,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2771,
+     "consumptionRate": 0.004535,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2770,
+     "consumptionRate": 0.00966,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2777,
+     "consumptionRate": 0.00848,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2778,
+     "consumptionRate": 0.005375,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2690,
+     "consumptionRate": 0.01111,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2747,
+     "consumptionRate": 0.004808,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157040,
+     "consumptionRate": 0.00944,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 173172,
+     "consumptionRate": 0.004425,
+     "onlyThroughBuff": true
+    },
+    {
+     "need": 68747,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2756,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 31758,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2772,
+     "consumptionRate": 0.0085,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2773,
+     "consumptionRate": 0.004768,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157041,
+     "consumptionRate": 0.00529,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2779,
+     "consumptionRate": 0.004288,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2780,
+     "consumptionRate": 0.004228,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 174983,
+     "consumptionRate": 0.004395,
+     "onlyThroughBuff": true
+    },
+    {
+     "need": 145223,
+     "consumptionRate": 0.003,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157042,
+     "consumptionRate": 0.003545,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2755,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2782,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2748,
+     "consumptionRate": 0.007528,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2749,
+     "consumptionRate": 0.006012,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157043,
+     "consumptionRate": 0.005594,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2759,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2752,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2774,
+     "consumptionRate": 0.0054645,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2775,
+     "consumptionRate": 0.008658,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157044,
+     "consumptionRate": 0.004162,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 173169,
+     "consumptionRate": 0.005495,
+     "onlyThroughBuff": true
+    },
+    {
+     "need": 2776,
+     "consumptionRate": 0.0043745,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2784,
+     "consumptionRate": 0.004474,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157045,
+     "consumptionRate": 0.005102,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2785,
+     "consumptionRate": 0.006814,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2781,
+     "consumptionRate": 0.004596,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 145225,
+     "consumptionRate": 0.005333,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157046,
+     "consumptionRate": 0.00373,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 2783,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 152717,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [],
+   "upgradeThresholds": {
+    "Public": 15.0,
+    "Food": 15.0,
+    "Fashion": 15.0,
+    "Household": 14.0,
+    "Wonders": 12.0,
+    "Culture": 8.0
+   },
+   "romanization": {
+    "type": "None",
+    "value": 0.0
+   }
+  },
+  {
+   "guid": 6475,
+   "name": "Residence Roman Celtic 02 Merchants",
+   "loca": {
+    "english": "Mercator Residence",
+    "german": "Mercatoren-Wohnhaus",
+    "spanish": "Residencia mercadora",
+    "french": "Résidence de Mercators",
+    "italian": "Residenza dei mercator",
+    "japanese": "​メルカトル​の​住居",
+    "korean": "​상인 ​주거지",
+    "polish": "Domy merkatora",
+    "brazilian": "Residência de mercator",
+    "russian": "Жилой дом меркатора",
+    "simplified_chinese": "​商人​住所",
+    "traditional_chinese": "​商人​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 1503,
+   "regions": [
+    "Celtic"
+   ],
+   "needs": [
+    {
+     "need": 6429,
+     "consumptionRate": 0.0158,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6424,
+     "consumptionRate": 0.013756,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6716,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6720,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6437,
+     "consumptionRate": 0.006601,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6438,
+     "consumptionRate": 0.01376,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 71187,
+     "consumptionRate": 0.0087,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6434,
+     "consumptionRate": 0.016185,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6435,
+     "consumptionRate": 0.0105,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6723,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6721,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6443,
+     "consumptionRate": 0.006543,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6444,
+     "consumptionRate": 0.01425,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 55960,
+     "consumptionRate": 0.012,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 55961,
+     "consumptionRate": 0.00893,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 145224,
+     "consumptionRate": 0.003529,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157050,
+     "consumptionRate": 0.004641,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [
+    6514
+   ],
+   "upgradeThresholds": {
+    "Public": 3.0,
+    "Food": 3.0,
+    "Fashion": 3.0,
+    "Household": 2.0,
+    "Wonders": 0.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "Roman",
+    "value": 2.0
+   }
+  },
+  {
+   "guid": 6514,
+   "name": "Residence Roman Celtic 03 Nobles",
+   "loca": {
+    "english": "Noble Residence",
+    "german": "Edelmänner-Wohnhaus",
+    "spanish": "Residencia noble",
+    "french": "Résidence de Nobles",
+    "italian": "Residenza dei nobili",
+    "japanese": "​ノビレス​の​住居",
+    "korean": "​귀족 ​주거지",
+    "polish": "Dom wielmoży",
+    "brazilian": "Residência de nobre",
+    "russian": "Жилой дом знати",
+    "simplified_chinese": "​领​主​住所",
+    "traditional_chinese": "​領主​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 1504,
+   "regions": [
+    "Celtic"
+   ],
+   "needs": [
+    {
+     "need": 6429,
+     "consumptionRate": 0.0132,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6424,
+     "consumptionRate": 0.0112,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6716,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6720,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6437,
+     "consumptionRate": 0.00542,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6438,
+     "consumptionRate": 0.01119,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 71187,
+     "consumptionRate": 0.00606,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6434,
+     "consumptionRate": 0.013725,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6435,
+     "consumptionRate": 0.0089,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6723,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6721,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6443,
+     "consumptionRate": 0.00537,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6444,
+     "consumptionRate": 0.01151,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 55960,
+     "consumptionRate": 0.00994,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 55961,
+     "consumptionRate": 0.0073,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 145224,
+     "consumptionRate": 0.003,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157050,
+     "consumptionRate": 0.004022,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6436,
+     "consumptionRate": 0.00669,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 8423,
+     "consumptionRate": 0.012902,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157053,
+     "consumptionRate": 0.005083,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 68748,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 37175,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 37176,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6449,
+     "consumptionRate": 0.00637,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6446,
+     "consumptionRate": 0.01,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157052,
+     "consumptionRate": 0.00643,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6445,
+     "consumptionRate": 0.00468,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6452,
+     "consumptionRate": 0.005303,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 173168,
+     "consumptionRate": 0.0043745,
+     "onlyThroughBuff": true
+    },
+    {
+     "need": 6722,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6458,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [],
+   "upgradeThresholds": {
+    "Public": 7.0,
+    "Food": 7.0,
+    "Fashion": 7.0,
+    "Household": 6.0,
+    "Wonders": 4.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "Roman",
+    "value": 3.0
+   }
+  },
+  {
+   "guid": 6414,
+   "name": "Residence Celtic 01 Tribesmen",
+   "loca": {
+    "english": "Wader Residence",
+    "german": "Wanderer-Wohnhaus",
+    "spanish": "Residencia légama",
+    "french": "Résidence de Tourbiers",
+    "italian": "Residenza dei limicoli",
+    "japanese": "​ウェーダー​の​住居",
+    "korean": "​물지기 ​주거지",
+    "polish": "Domy Wędrowca",
+    "brazilian": "Residência de pernalta",
+    "russian": "Жилой дом болотника",
+    "simplified_chinese": "​沼​人​住所",
+    "traditional_chinese": "​沼​人​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 1500,
+   "regions": [
+    "Celtic"
+   ],
+   "needs": [
+    {
+     "need": 6429,
+     "consumptionRate": 0.02,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6424,
+     "consumptionRate": 0.01785,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6716,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6720,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6437,
+     "consumptionRate": 0.00847,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6438,
+     "consumptionRate": 0.01785,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 71187,
+     "consumptionRate": 0.01111,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [
+    6475,
+    6471
+   ],
+   "upgradeThresholds": {
+    "Public": 1.0,
+    "Food": 1.0,
+    "Fashion": 1.0,
+    "Household": 0.0,
+    "Wonders": 0.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "Regional",
+    "value": 1.0
+   }
+  },
+  {
+   "guid": 6471,
+   "name": "Residence Celtic 02 Smiths",
+   "loca": {
+    "english": "Smith Residence",
+    "german": "Schmiede-Wohnhaus",
+    "spanish": "Residencia forjera",
+    "french": "Résidence de forgerons",
+    "italian": "Residenza dei fabbri",
+    "japanese": "​スミス​の​住居",
+    "korean": "​대장장이 ​주거지",
+    "polish": "Dom Rzemieślnika",
+    "brazilian": "Residência de ferreiro",
+    "russian": "Жилой дом кузнеца",
+    "simplified_chinese": "​铁匠​住所",
+    "traditional_chinese": "​鐵匠​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 1501,
+   "regions": [
+    "Celtic"
+   ],
+   "needs": [
+    {
+     "need": 6429,
+     "consumptionRate": 0.0158,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6424,
+     "consumptionRate": 0.013756,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6716,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6720,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6437,
+     "consumptionRate": 0.006601,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6438,
+     "consumptionRate": 0.01376,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 71187,
+     "consumptionRate": 0.0087,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6430,
+     "consumptionRate": 0.00635,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6431,
+     "consumptionRate": 0.01153,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6718,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6721,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6439,
+     "consumptionRate": 0.00905,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6442,
+     "consumptionRate": 0.00909,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157047,
+     "consumptionRate": 0.00719,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 55946,
+     "consumptionRate": 0.006,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6453,
+     "consumptionRate": 0.00695,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157048,
+     "consumptionRate": 0.00615,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [
+    6472
+   ],
+   "upgradeThresholds": {
+    "Public": 3.0,
+    "Food": 3.0,
+    "Fashion": 3.0,
+    "Household": 2.0,
+    "Wonders": 0.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "Regional",
+    "value": 2.0
+   }
+  },
+  {
+   "guid": 6472,
+   "name": "Residence Celtic 03 Alderman",
+   "loca": {
+    "english": "Alderman Residence",
+    "german": "Ältesten-Wohnhaus",
+    "spanish": "Residencia álder",
+    "french": "Résidences d'Aldermen",
+    "italian": "Residenza degli aldermanni",
+    "japanese": "​アルダー​の​住居",
+    "korean": "​장로 ​주거지",
+    "polish": "Dom Starszego",
+    "brazilian": "Residência de edil",
+    "russian": "Жилой дом олдермена",
+    "simplified_chinese": "​长老​住所",
+    "traditional_chinese": "​長老​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 1502,
+   "regions": [
+    "Celtic"
+   ],
+   "needs": [
+    {
+     "need": 6429,
+     "consumptionRate": 0.0132,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6424,
+     "consumptionRate": 0.0112,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6716,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6720,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6437,
+     "consumptionRate": 0.00542,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6438,
+     "consumptionRate": 0.01119,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 71187,
+     "consumptionRate": 0.00606,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6430,
+     "consumptionRate": 0.005245,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6431,
+     "consumptionRate": 0.00968,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6718,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6721,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6439,
+     "consumptionRate": 0.00738,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6442,
+     "consumptionRate": 0.007405,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157047,
+     "consumptionRate": 0.0061,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 55946,
+     "consumptionRate": 0.005,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6453,
+     "consumptionRate": 0.0059,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157048,
+     "consumptionRate": 0.005333,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6432,
+     "consumptionRate": 0.00519,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 8423,
+     "consumptionRate": 0.012902,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157049,
+     "consumptionRate": 0.007033,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6719,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 37175,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 37176,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6441,
+     "consumptionRate": 0.008745,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6440,
+     "consumptionRate": 0.00532,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 174425,
+     "consumptionRate": 0.0054645,
+     "onlyThroughBuff": true
+    },
+    {
+     "need": 6454,
+     "consumptionRate": 0.005102,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 6452,
+     "consumptionRate": 0.005303,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 145226,
+     "consumptionRate": 0.005333,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 55950,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 55951,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [],
+   "upgradeThresholds": {
+    "Public": 7.0,
+    "Food": 7.0,
+    "Fashion": 7.0,
+    "Household": 6.0,
+    "Wonders": 4.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "Regional",
+    "value": 3.0
+   }
+  },
+  {
+   "guid": 149684,
+   "name": "Residence Egyptian 01 Threshers",
+   "loca": {
+    "english": "Thresher Residence",
+    "german": "Kornleser-Wohnhaus",
+    "spanish": "Residencia trilladora",
+    "french": "Résidence de Batteuse",
+    "italian": "Residenza dei trebbiatori",
+    "japanese": "​麦打ち​人​の​住居",
+    "korean": "​타작꾼 ​주거지",
+    "polish": "Domostwo rolniczki",
+    "brazilian": "Residência de debulhadora",
+    "russian": "Жилище молотильщицы",
+    "simplified_chinese": "​打​谷​工​住所",
+    "traditional_chinese": "​打穀​工​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 149681,
+   "regions": [
+    "Egyptian"
+   ],
+   "needs": [
+    {
+     "need": 149798,
+     "consumptionRate": 0.01785,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151715,
+     "consumptionRate": 0.01388,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 149797,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151720,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151725,
+     "consumptionRate": 0.00925333,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151726,
+     "consumptionRate": 0.01785,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [
+    150586,
+    150584
+   ],
+   "upgradeThresholds": {
+    "Public": 1.0,
+    "Food": 1.0,
+    "Fashion": 1.0,
+    "Household": 0.0,
+    "Wonders": 0.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "Regional",
+    "value": 1.0
+   }
+  },
+  {
+   "guid": 150584,
+   "name": "Residence Egyptian 02 Potters",
+   "loca": {
+    "english": "Potter Residence",
+    "german": "Töpfer-Wohnhaus",
+    "spanish": "Residencia alfarera",
+    "french": "Résidence de Façonnier",
+    "italian": "Residenza dei vasai",
+    "japanese": "​陶工​の​住居",
+    "korean": "​도공 ​주거지",
+    "polish": "Domostwo garncarza",
+    "brazilian": "Residência de oleiro",
+    "russian": "Жилище гончара",
+    "simplified_chinese": "​陶匠​住所",
+    "traditional_chinese": "​陶工​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 150510,
+   "regions": [
+    "Egyptian"
+   ],
+   "needs": [
+    {
+     "need": 149798,
+     "consumptionRate": 0.01376,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151715,
+     "consumptionRate": 0.01136,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 149797,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151720,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151725,
+     "consumptionRate": 0.00757333,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151726,
+     "consumptionRate": 0.01376,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151716,
+     "consumptionRate": 0.00644,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151717,
+     "consumptionRate": 0.01154,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151722,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151721,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151728,
+     "consumptionRate": 0.00662,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151727,
+     "consumptionRate": 0.00719,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151731,
+     "consumptionRate": 0.00615,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151732,
+     "consumptionRate": 0.0065,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157054,
+     "consumptionRate": 0.006,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151753,
+     "consumptionRate": 0.003529,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [
+    150585
+   ],
+   "upgradeThresholds": {
+    "Public": 3.0,
+    "Food": 3.0,
+    "Fashion": 3.0,
+    "Household": 2.0,
+    "Wonders": 0.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "Regional",
+    "value": 2.0
+   }
+  },
+  {
+   "guid": 150585,
+   "name": "Residence Egyptian 03 Priests",
+   "loca": {
+    "english": "Chanter Residence",
+    "german": "Wohnhaus der Priesterin",
+    "spanish": "Residencia cantora",
+    "french": "Résidence de Chantresse",
+    "italian": "Residenza delle cantrici",
+    "japanese": "​奉唱​巫女​の​住居",
+    "korean": "​찬가사 ​주거지",
+    "polish": "Domostwo śpiewaczki",
+    "brazilian": "Residência de corista",
+    "russian": "Жилище певчей",
+    "simplified_chinese": "​吟诵​者​住所",
+    "traditional_chinese": "​吟誦​者​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 150511,
+   "regions": [
+    "Egyptian"
+   ],
+   "needs": [
+    {
+     "need": 149798,
+     "consumptionRate": 0.0112,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151715,
+     "consumptionRate": 0.00962,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 149797,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151720,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151725,
+     "consumptionRate": 0.00641333,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151726,
+     "consumptionRate": 0.01119,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151716,
+     "consumptionRate": 0.0053,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151717,
+     "consumptionRate": 0.00968,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151722,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151721,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151728,
+     "consumptionRate": 0.005685,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151727,
+     "consumptionRate": 0.0061,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151731,
+     "consumptionRate": 0.005333,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151732,
+     "consumptionRate": 0.0056,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157054,
+     "consumptionRate": 0.006,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151753,
+     "consumptionRate": 0.003529,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151719,
+     "consumptionRate": 0.006503,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151718,
+     "consumptionRate": 0.007035,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151723,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 179639,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 185597,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151729,
+     "consumptionRate": 0.006166,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151730,
+     "consumptionRate": 0.00643,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157055,
+     "consumptionRate": 0.008745,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151733,
+     "consumptionRate": 0.004261,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151735,
+     "consumptionRate": 0.005303,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151736,
+     "consumptionRate": 0.005259,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151754,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151724,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 155858,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [],
+   "upgradeThresholds": {
+    "Public": 7.0,
+    "Food": 7.0,
+    "Fashion": 7.0,
+    "Household": 6.0,
+    "Wonders": 4.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "Regional",
+    "value": 3.0
+   }
+  },
+  {
+   "guid": 150586,
+   "name": "Residence Greco-Roman 02 Scribes",
+   "loca": {
+    "english": "Scribe Residence",
+    "german": "Schreiber-Wohnhaus",
+    "spanish": "Residencia escriba",
+    "french": "Résidence de Scribe",
+    "italian": "Residenza degli scribi",
+    "japanese": "​書記​の​住居",
+    "korean": "​서기 ​주거지",
+    "polish": "Domostwo skryby",
+    "brazilian": "Residência de escriba",
+    "russian": "Жилище писца",
+    "simplified_chinese": "​抄写员​住所",
+    "traditional_chinese": "​抄寫​員​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 150534,
+   "regions": [
+    "Egyptian"
+   ],
+   "needs": [
+    {
+     "need": 149798,
+     "consumptionRate": 0.01376,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151715,
+     "consumptionRate": 0.01136,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 149797,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151720,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151725,
+     "consumptionRate": 0.00757333,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151726,
+     "consumptionRate": 0.01376,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151739,
+     "consumptionRate": 0.016185,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151738,
+     "consumptionRate": 0.00679,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151742,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151721,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151744,
+     "consumptionRate": 0.00644,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151745,
+     "consumptionRate": 0.01425,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151746,
+     "consumptionRate": 0.006545,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151749,
+     "consumptionRate": 0.004642,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151750,
+     "consumptionRate": 0.008475,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [
+    150587
+   ],
+   "upgradeThresholds": {
+    "Public": 3.0,
+    "Food": 3.0,
+    "Fashion": 3.0,
+    "Household": 2.0,
+    "Wonders": 0.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "Roman",
+    "value": 2.0
+   }
+  },
+  {
+   "guid": 150587,
+   "name": "Residence Greco-Roman 03 Gymnasiarchs",
+   "loca": {
+    "english": "Gymnasiarch Residence",
+    "german": "Gymnasiarch-Wohnhaus",
+    "spanish": "Residencia gimnasiarca",
+    "french": "Résidence de Gymnasiarque",
+    "italian": "Residenza dei ginnasiarchi",
+    "japanese": "​ギムナシアリコス​の​住居",
+    "korean": "​김나시아르코스 ​주거지",
+    "polish": "Domostwo gimnazjarchini",
+    "brazilian": "Residência de gymnasiarca",
+    "russian": "Жилище гимнасиарха",
+    "simplified_chinese": "​体育​官​住所",
+    "traditional_chinese": "​體育​官​住所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_residence.png",
+   "populationLevel": 150542,
+   "regions": [
+    "Egyptian"
+   ],
+   "needs": [
+    {
+     "need": 149798,
+     "consumptionRate": 0.0112,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151715,
+     "consumptionRate": 0.00962,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 149797,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151720,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151725,
+     "consumptionRate": 0.00641333,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151726,
+     "consumptionRate": 0.01119,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151739,
+     "consumptionRate": 0.013725,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151738,
+     "consumptionRate": 0.005535,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151742,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151721,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151744,
+     "consumptionRate": 0.0053,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151745,
+     "consumptionRate": 0.01151,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151746,
+     "consumptionRate": 0.00537,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151749,
+     "consumptionRate": 0.004022,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151750,
+     "consumptionRate": 0.00699,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151740,
+     "consumptionRate": 0.005083,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151741,
+     "consumptionRate": 0.01356,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157056,
+     "consumptionRate": 0.00669,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151743,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 179639,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 185597,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151747,
+     "consumptionRate": 0.006536,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151748,
+     "consumptionRate": 0.004833,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 157057,
+     "consumptionRate": 0.00637,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151751,
+     "consumptionRate": 0.005848,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151752,
+     "consumptionRate": 0.005121,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151756,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 151755,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    },
+    {
+     "need": 155858,
+     "consumptionRate": null,
+     "onlyThroughBuff": false
+    }
+   ],
+   "upgrades": [],
+   "upgradeThresholds": {
+    "Public": 7.0,
+    "Food": 7.0,
+    "Fashion": 7.0,
+    "Household": 6.0,
+    "Wonders": 4.0,
+    "Culture": 0.0
+   },
+   "romanization": {
+    "type": "Roman",
+    "value": 3.0
+   }
+  }
+ ],
+ "workforce": [
+  {
+   "guid": 2181,
+   "name": "Workforce Peasants",
+   "loca": {
+    "english": "Libertus Workforce",
+    "german": "Liberti-Arbeitskraft",
+    "spanish": "Mano de obra liberta",
+    "french": "Main-d'œuvre (Liberti)",
+    "italian": "Manodopera dei liberti",
+    "japanese": "​リベルトゥス​の​労働​力",
+    "korean": "​자유민 ​노동력",
+    "polish": "Siła robocza - wyzwoleńcy",
+    "brazilian": "Mão de obra de liberti",
+    "russian": "Рабочая сила - либертины",
+    "simplified_chinese": "​自由​民​劳动​力",
+    "traditional_chinese": "​自由​民​勞動力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/workforce/icon_2d_libertus_workforce_roman.png",
+   "regions": [
+    "Roman"
+   ]
+  },
+  {
+   "guid": 2184,
+   "name": "Workforce Plebeians",
+   "loca": {
+    "english": "Plebeian Workforce",
+    "german": "Plebejer-Arbeitskraft",
+    "spanish": "Mano de obra plebeya",
+    "french": "Main-d'œuvre (Plébéiens)",
+    "italian": "Manodopera dei plebei",
+    "japanese": "​プレブス​の​労働​力",
+    "korean": "​평민 ​노동력",
+    "polish": "Siła robocza - plebejusze",
+    "brazilian": "Força de trabalho dos plebeus",
+    "russian": "Рабочая сила - плебеи",
+    "simplified_chinese": "​平民​劳动​力",
+    "traditional_chinese": "​平民​勞動力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/workforce/icon_2d_plebeians_workforce_roman.png",
+   "regions": [
+    "Roman"
+   ]
+  },
+  {
+   "guid": 2185,
+   "name": "Workforce Equites",
+   "loca": {
+    "english": "Equites Workforce",
+    "german": "Equites-Arbeitskraft",
+    "spanish": "Mano de obra équite",
+    "french": "Main-d'œuvre (Equites)",
+    "italian": "Manodopera degli equites",
+    "japanese": "​エクィテス​の​労働​力",
+    "korean": "​기사 ​노동력",
+    "polish": "Siła robocza - ekwici",
+    "brazilian": "Força de trabalho dos equites",
+    "russian": "Рабочая сила – эквиты",
+    "simplified_chinese": "​骑士​劳动​力",
+    "traditional_chinese": "​騎士​勞動力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/workforce/icon_2d_equites_workforce_roman.png",
+   "regions": [
+    "Roman"
+   ]
+  },
+  {
+   "guid": 2186,
+   "name": "Workforce Patricians",
+   "loca": {
+    "english": "Patrician Workforce",
+    "german": "Patrizier-Arbeitskraft",
+    "spanish": "Mano de obra patricia",
+    "french": "Main-d'œuvre (Patriciens)",
+    "italian": "Manodopera dei patrizi",
+    "japanese": "​パトリキ​の​労働​力",
+    "korean": "​파트리키 ​노동력",
+    "polish": "Siła robocza - patrycjusze",
+    "brazilian": "Força de trabalho dos patrícios",
+    "russian": "Рабочая сила – патриции",
+    "simplified_chinese": "​贵族​劳动​力",
+    "traditional_chinese": "​貴族​勞動力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/workforce/icon_2d_patricians_workforce_roman.png",
+   "regions": [
+    "Roman"
+   ]
+  },
+  {
+   "guid": 2198,
+   "name": "Workforce Merchants",
+   "loca": {
+    "english": "Mercators Workforce",
+    "german": "Mercator-Arbeitskraft",
+    "spanish": "Mano de obra mercadora",
+    "french": "Main-d'œuvre (Mercators)",
+    "italian": "Manodopera dei mercator",
+    "japanese": "​メルカトル​の​労働​力",
+    "korean": "​상인 ​노동력",
+    "polish": "Siła robocza - merkatorzy",
+    "brazilian": "Força de trabalho dos mercatores",
+    "russian": "Рабочая сила – меркаторы",
+    "simplified_chinese": "​商人​劳动​力",
+    "traditional_chinese": "​商人​勞動力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/workforce/icon_2d_mercators_workforce_albion.png",
+   "regions": [
+    "Celtic"
+   ]
+  },
+  {
+   "guid": 2199,
+   "name": "Workforce Nobles",
+   "loca": {
+    "english": "Nobles Workforce",
+    "german": "Edelmänner-Arbeitskraft",
+    "spanish": "Mano de obra noble",
+    "french": "Main-d'œuvre (Nobles)",
+    "italian": "Manodopera dei nobili",
+    "japanese": "​ノビレス​の​労働​力",
+    "korean": "​귀족 ​노동력",
+    "polish": "Siła robocza - wielmożowie",
+    "brazilian": "Força de trabalho dos nobres",
+    "russian": "Рабочая сила – кельтская знать",
+    "simplified_chinese": "​领​主​劳动​力",
+    "traditional_chinese": "​領主​勞動力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/workforce/icon_2d_nobles_workforce_albion.png",
+   "regions": [
+    "Celtic"
+   ]
+  },
+  {
+   "guid": 2192,
+   "name": "Workforce Tribesmen",
+   "loca": {
+    "english": "Wader Workforce",
+    "german": "Wanderer-Arbeitskraft",
+    "spanish": "Mano de obra légama",
+    "french": "Main-d'œuvre (Tourbiers)",
+    "italian": "Manodopera dei limicoli",
+    "japanese": "​ウェーダー​の​労働​力",
+    "korean": "​물지기 ​노동력",
+    "polish": "Siła robocza - wędrowcy",
+    "brazilian": "Mão de obra de pernaltas",
+    "russian": "Рабочая сила - болотники",
+    "simplified_chinese": "​沼​人​劳动​力",
+    "traditional_chinese": "​沼​人​勞動力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/workforce/icon_2d_walders_workforce_albion.png",
+   "regions": [
+    "Celtic"
+   ]
+  },
+  {
+   "guid": 2196,
+   "name": "Workforce Smiths",
+   "loca": {
+    "english": "Smith Workforce",
+    "german": "Schmied-Arbeitskraft",
+    "spanish": "Mano de obra forjera",
+    "french": "Main-d'œuvre (Forgerons)",
+    "italian": "Manodopera dei fabbri",
+    "japanese": "​スミス​の​労働​力",
+    "korean": "​대장장이 ​노동력",
+    "polish": "Siła robocza - rzemieślnicy",
+    "brazilian": "Mão de obra de ferreiros",
+    "russian": "Рабочая сила – кузнецы",
+    "simplified_chinese": "​铁匠​劳动​力",
+    "traditional_chinese": "​鐵匠​勞動力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/workforce/icon_2d_smiths_workforce_albion.png",
+   "regions": [
+    "Celtic"
+   ]
+  },
+  {
+   "guid": 2197,
+   "name": "Workforce Mystics",
+   "loca": {
+    "english": "Alderman Workforce",
+    "german": "Ältesten-Arbeitskraft",
+    "spanish": "Mano de obra álder",
+    "french": "Main-d'œuvre (Aldermen)",
+    "italian": "Manodopera degli aldermanni",
+    "japanese": "​アルダー​の​労働​力",
+    "korean": "​장로 ​노동력",
+    "polish": "Siła robocza - starsi",
+    "brazilian": "Mão de obra de edis",
+    "russian": "Рабочая сила – олдермены",
+    "simplified_chinese": "​长老​劳动​力",
+    "traditional_chinese": "​長老​勞動力"
+   },
+   "icon": "data/ui/fhd/base/icon_content/workforce/icon_2d_aldermen_workforce_albion.png",
+   "regions": [
+    "Celtic"
+   ]
+  },
+  {
+   "guid": 149685,
+   "name": "Workforce Threshers",
+   "loca": {
+    "english": "Thresher Workforce",
+    "german": "Kornleser-Arbeitskraft",
+    "spanish": "Mano de obra trilladora",
+    "french": "Main-d'œuvre (Batteuses)",
+    "italian": "Manodopera delle trebbiatrici",
+    "japanese": "​麦打ち​人​の​労働​力",
+    "korean": "​타작꾼 ​노동력",
+    "polish": "Siła robocza - rolniczki",
+    "brazilian": "Mão de obra de debulhadoras",
+    "russian": "Рабочая сила – молотильщицы",
+    "simplified_chinese": "​打​谷​工​劳动​力",
+    "traditional_chinese": "​打穀​工​勞動力"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/workforce/icon_2d_thresher_workforce.png",
+   "regions": [
+    "Egyptian"
+   ]
+  },
+  {
+   "guid": 150543,
+   "name": "Workforce Potters",
+   "loca": {
+    "english": "Potter Workforce",
+    "german": "Töpfer-Arbeitskraft",
+    "spanish": "Mano de obra alfarera",
+    "french": "Main-d'œuvre (Façonniers)",
+    "italian": "Manodopera dei vasai",
+    "japanese": "​陶工​の​労働​力",
+    "korean": "​도공 ​노동력",
+    "polish": "Siła robocza - garncarze",
+    "brazilian": "Mão de obra de oleiros",
+    "russian": "Рабочая сила – гончары",
+    "simplified_chinese": "​陶匠​劳动​力",
+    "traditional_chinese": "​陶工​勞動力"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/workforce/icon_2d_potter_workforce.png",
+   "regions": [
+    "Egyptian"
+   ]
+  },
+  {
+   "guid": 150544,
+   "name": "Workforce Priests",
+   "loca": {
+    "english": "Chanter Workforce",
+    "german": "Priester-Arbeitskraft",
+    "spanish": "Mano de obra cantora",
+    "french": "Main-d'œuvre (Chantresses)",
+    "italian": "Manodopera dei cantori",
+    "japanese": "​奉唱​巫女​の​労働​力",
+    "korean": "​찬가사 ​노동력",
+    "polish": "Siła robocza - śpiewaczki",
+    "brazilian": "Mão de obra de cantores",
+    "russian": "Рабочая сила - певчие",
+    "simplified_chinese": "​吟诵​者​劳动​力",
+    "traditional_chinese": "​吟誦​者​勞動力"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/workforce/icon_2d_priestress_workforce.png",
+   "regions": [
+    "Egyptian"
+   ]
+  },
+  {
+   "guid": 150545,
+   "name": "Workforce Scribes",
+   "loca": {
+    "english": "Scribe Workforce",
+    "german": "Schreiber-Arbeitskraft",
+    "spanish": "Mano de obra escriba",
+    "french": "Main-d'œuvre (Scribes)",
+    "italian": "Manodopera degli scribi",
+    "japanese": "​書記​の​労働​力",
+    "korean": "​서기 ​노동력",
+    "polish": "Siła robocza - skrybowie",
+    "brazilian": "Mão de obra de escribas",
+    "russian": "Рабочая сила – писцы",
+    "simplified_chinese": "​抄写员​劳动​力",
+    "traditional_chinese": "​抄寫​員​勞動力"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/workforce/icon_2d_scribe_workforce.png",
+   "regions": [
+    "Egyptian"
+   ]
+  },
+  {
+   "guid": 150546,
+   "name": "Workforce Gymnasiarchs",
+   "loca": {
+    "english": "Gymnasiarch Workforce",
+    "german": "Gymnasiarch-Arbeitskraft",
+    "spanish": "Mano de obra gimnasiarca",
+    "french": "Main-d'œuvre (Gymnasiarques)",
+    "italian": "Manodopera dei ginnasiarchi",
+    "japanese": "​ギムナシアリコス​の​労働​力",
+    "korean": "​김나시아르코스 ​노동력",
+    "polish": "Siła robocza - gimnazjarchinie",
+    "brazilian": "Mão de obra de gymnasiarcas",
+    "russian": "Рабочая сила – гимнасиархи",
+    "simplified_chinese": "​体育​官​劳动​力",
+    "traditional_chinese": "​體育​官​勞動力"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/workforce/icon_2d_gymnasiarch_workforce.png",
+   "regions": [
+    "Egyptian"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "productivity": "data/ui/2kimages/main/icons/icon_productivity_statistic_2d.png",
+ "consumption": "data/ui/2kimages/main/icons/icon_filter_consumption_goods.png",
+ "storage": "data/ui/2kimages/main/icons/icon_goods_storage.png",
+ "trade": "data/ui/2kimages/main/icons/icon_trade.png",
+ "passiveTrade": "data/ui/2kimages/main/icons/icon_passive_trade_history.png",
+ "productivityBase": "data/ui/2kimages/main/icons/icon_productivity_base.png",
+ "tiles": "data/ui/4k/base/icon_content/items_general/icon_2d_item_island_area.png",
+ "buildings": "data/ui/2kimages/main/icons/icon_build_menu.png",
+ "productivityWhite": "data/ui/2kimages/main/icons/limestone_generic/icon_productivity.png",
+ "timeWhite": "data/ui/2kimages/main/icons/limestone_incident/icon_resolve_time.png",
+ "baseGame": "data/ui/4k/base/icon_content/generic/icon_3d_game_logo.png",
+ "goods": "data/ui/4k/base/icon_content/generic/icon_2d_generic_goods.png",
+ "scopeRadius": "data/ui/4k/base/icon_content/items_general/icon_2d_item_scope_radius.png",
+ "fertility": "data/ui/4k/base/icon_content/generic/icon_2d_fertility.png",
+ "replaceGoods": "data/ui/4k/base/icon_content/generic/icon_2d_generic_rotation.png",
+ "needs": "data/ui/4k/base/icon_content/generic/icon_2d_consumption.png",
+ "fame": "data/ui/4k/base/icon_content/currency/icon_3d_currency_fame.png"
+}
