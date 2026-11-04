@@ -388,19 +388,6 @@ class AttributePanel(Panel):
         island = self.tab.island()
         if island is not None:
             row = QHBoxLayout()
-            row.addWidget(label(t("calc.publicCoverage")))
-            coverage = NoWheelSpinBox()
-            coverage.setRange(0, 100)
-            coverage.setSuffix(" %")
-            coverage.setValue(round(island.public_coverage))
-            coverage.setToolTip(t("calc.publicCoverageTip"))
-            coverage.setKeyboardTracking(False)  # typing 72 recalculates once, not at 7
-            coverage.setKeyboardTracking(False)  # typing 72 recalculates once, not at 7
-            coverage.valueChanged.connect(self._coverage_changed)
-            row.addWidget(coverage)
-            row.addStretch(1)
-            self.layout_.addLayout(row)
-            row = QHBoxLayout()
             row.addWidget(label(t("calc.villaCoverage")))
             villa = NoWheelSpinBox()
             villa.setRange(0, 100)
@@ -413,12 +400,6 @@ class AttributePanel(Panel):
             row.addStretch(1)
             self.layout_.addLayout(row)
         self.layout_.addStretch(1)
-
-    def _coverage_changed(self, value: int) -> None:
-        island = self.tab.island()
-        if island is not None:
-            island.public_coverage = float(value)
-            self.tab.ctx.plan_modified()
 
     def _villa_changed(self, value: int) -> None:
         island = self.tab.island()
@@ -796,7 +777,9 @@ class CalculatorTab(QWidget):
         residence = self.ctx.data.residence_by_level.get(level)
         if island is None or residence is None:
             return
-        dialog = NeedsPickDialog(self.ctx, self.icons, self.ctx.name(level), residence, set(island.disabled_needs.get(level, [])), self)
+        disabled_needs = set(island.disabled_needs.get(level, []))
+        coverage = self.ctx.engine().tier_public_coverage(island, level)
+        dialog = NeedsPickDialog(self.ctx, self.icons, self.ctx.name(level), residence, disabled_needs, self, coverage)
 
         def apply() -> None:
             disabled = dialog.disabled()
@@ -804,6 +787,9 @@ class CalculatorTab(QWidget):
                 island.disabled_needs[level] = disabled
             else:
                 island.disabled_needs.pop(level, None)
+            changed = dialog.coverage_changes()
+            if changed:
+                island.public_coverages.setdefault(level, {}).update(changed)
             self._changed()
 
         run_dialog(dialog, apply)

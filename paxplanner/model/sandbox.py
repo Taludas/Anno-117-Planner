@@ -391,6 +391,7 @@ def residence_trial(
         residence_items=list(items),
         villa_coverage=100.0,
         residence_effects={level: {e: 100.0 for e in effects}} if effects else {},
+        public_coverages={},
         public_coverage=100.0,
         extra_demand={},
         supplied_by={},
@@ -437,7 +438,7 @@ def residence_breakdown(engine: Engine, trial: IslandPlan, result: LevelResult) 
             continue
         share = rboost.additional_needs.get(need["guid"], 0.0) if entry["onlyThroughBuff"] else 1.0
         if need["isPublicService"] and need["guid"] not in engine.wonder_needs:
-            share *= engine.public_share(trial)
+            share *= engine.public_share(trial, result.level, engine.public_building_of_need.get(need["guid"]))
         if share <= 0:
             continue
         supplied.add(need["product"])

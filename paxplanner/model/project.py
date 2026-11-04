@@ -148,8 +148,10 @@ class IslandPlan:
     materials_on: bool = False
     materials: dict[int, int] = field(default_factory=dict)
     wonders: dict[int, WonderSettings] = field(default_factory=dict)  # wonder building GUID -> splendour
-    # share (%) of the buildings reached by public buildings (needs like the bathhouse and their attribute effects);
-    # Amphitheatre and Hippodrome reach the whole island
+    # population level -> {public building GUID: share (%) of the tier's residences in its range}, for buildings of the
+    # tier's needs and others that reach it (a Temple for Liberti); Amphitheatre and Hippodrome reach the whole island
+    public_coverages: dict[int, dict[int, float]] = field(default_factory=dict)
+    # the share without a value of its own (plans from when one share applied to all public buildings)
     public_coverage: float = 100.0
     # items in villas / officia affecting residences (radius effects) and the share (%) of residences in their range
     residence_items: list[ItemSlot] = field(default_factory=list)
@@ -271,6 +273,10 @@ class Plan:
                     materials_on=bool(raw.get("materials_on", False)),
                     materials={int(k): int(v) for k, v in (raw.get("materials") or {}).items()},
                     wonders={int(k): WonderSettings(**v) for k, v in (raw.get("wonders") or {}).items()},
+                    public_coverages={
+                        int(level): {int(b): float(v) for b, v in shares.items()}
+                        for level, shares in (raw.get("public_coverages") or {}).items()
+                    },
                     public_coverage=float(raw.get("public_coverage", 100.0)),
                     residence_items=[ItemSlot(**s) for s in raw.get("residence_items", [])],
                     villa_coverage=float(raw.get("villa_coverage", 100.0)),

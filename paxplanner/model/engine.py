@@ -13,8 +13,9 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field, replace
+from functools import partial
 from typing import Any
 
 from paxplanner.model import city_status as cs
@@ -198,6 +199,11 @@ class Engine:
             need
             for service in data.infrastructure.get("publicServices", [])
             if service["guid"] in data.wonders
+            for need in service.get("providedNeeds") or []
+        }
+        self.public_building_of_need: dict[int, int] = {
+            need: service["guid"]
+            for service in data.infrastructure.get("publicServices", [])
             for need in service.get("providedNeeds") or []
         }
         self._silo_by_guid = {m["guid"]: m for m in data.silo_modules}
@@ -845,7 +851,7 @@ class Engine:
                 # needs added by buffs (e.g. Bread for Liberti near a splendid Amphitheatre) for part of the houses
                 share = rboost.additional_needs.get(need["guid"], 0.0) if entry["onlyThroughBuff"] else 1.0
                 if need["isPublicService"] and need["guid"] not in self.wonder_needs:
-                    share *= self.public_share(island)
+                    share *= self.public_share(island, level_guid, self.public_building_of_need.get(need["guid"]))
                 if share <= 0:
                     continue
                 residents_per_house += share * need.get("residents", 0.0)
@@ -997,46 +1003,76 @@ class Engine:
                 for attribute, value in ((self.data.buffs.get(buff_guid) or {}).get("calc") or {}).get("attributes", {}).items():
                     if attribute != "Population":  # residents live in residences only
                         result[attribute] += source.scale * value * sum(count for _, count in targeted)
-        houses = {
-            self.data.residence_by_level[lvl.level]["guid"]: lvl.houses for lvl in levels if lvl.level in self.data.residence_by_level
-        }
-        for effect, share in self._public_area_effects(island, region, levels):
+        for effect, reach in self._public_area_effects(island, region, levels):
             targets = set(effect["targets"])
-            covered = sum(h for guid, h in houses.items() if guid in targets) + sum(c for guid, c in counts.items() if guid in targets)
+            covered = sum(
+                lvl.houses * reach(lvl.level)
+                for lvl in levels
+                if (self.data.residence_by_level.get(lvl.level) or {}).get("guid") in targets
+            ) + sum(c * reach(self._building_tier(guid)) for guid, c in counts.items() if guid in targets)
             for attribute, value in effect["attributes"].items():
                 if attribute != "Population":  # residents of residences in range are part of the residents (see solve_island)
-                    result[attribute] += value * covered * share
+                    result[attribute] += value * covered
         return dict(result)
 
     def _public_area_effects(
         self, island: IslandPlan | None, region: str | None, levels: list[LevelResult]
-    ) -> list[tuple[dict[str, Any], float]]:
-        """Attribute effects of the island's public buildings (one per supplied service) with the share they reach."""
-        coverage = self.public_share(island)
+    ) -> list[tuple[dict[str, Any], Callable[[int | None], float]]]:
+        """Attribute effects of the island's public buildings (one per supplied service), each with the share it reaches
+        of a tier's buildings."""
         supplied_public = {need for lvl in levels for need in lvl.public_needs}
-        used_needs: set[int] = set()
-        result: list[tuple[dict[str, Any], float]] = []
-        for service in self.data.infrastructure.get("publicServices", []):
-            provided = set(service.get("providedNeeds") or []) & supplied_public
-            if not provided or (region and region not in (service.get("regions") or [])) or provided <= used_needs:
-                continue
-            used_needs |= provided
-            share = 1.0 if service["guid"] in self.data.wonders else coverage
-            result.extend((effect, share) for effect in service.get("attributeEffects") or [])
+        result: list[tuple[dict[str, Any], Callable[[int | None], float]]] = []
+        for service in self._public_buildings(island, region, levels):
+            needed = bool(set(service.get("providedNeeds") or []) & supplied_public)
+            reach = partial(self._public_reach, island, service["guid"], needed)
+            result.extend((effect, reach) for effect in service.get("attributeEffects") or [])
         return result
 
-    def _public_buildings(self, region: str | None, levels: list[LevelResult]) -> list[dict[str, Any]]:
-        """One building of each public service the island's residents use."""
+    def _public_buildings(self, island: IslandPlan | None, region: str | None, levels: list[LevelResult]) -> list[dict[str, Any]]:
+        """One building of each public service the island's residents use, and those entered for tiers without their need."""
         supplied_public = {need for lvl in levels for need in lvl.public_needs}
+        entered = self._entered_public_buildings(island) if island is not None else set()
         used_needs: set[int] = set()
         result: list[dict[str, Any]] = []
         for service in self.data.infrastructure.get("publicServices", []):
+            if region and region not in (service.get("regions") or []):
+                continue
             provided = set(service.get("providedNeeds") or []) & supplied_public
-            if not provided or (region and region not in (service.get("regions") or [])) or provided <= used_needs:
+            if (not provided or provided <= used_needs) and service["guid"] not in entered:
                 continue
             used_needs |= provided
             result.append(service)
         return result
+
+    def _entered_public_buildings(self, island: IslandPlan) -> set[int]:
+        """Public buildings with a share above 0 for a tier that has residences and no need for them."""
+        result: set[int] = set()
+        for level, shares in island.public_coverages.items():
+            residence = self.data.residence_by_level.get(level)
+            if residence and island.residences.get(level, 0) > 0:
+                needs = {entry["need"] for entry in residence["needs"]}
+                result |= {
+                    building
+                    for building, share in shares.items()
+                    if share > 0 and not any(self.public_building_of_need.get(need) == building for need in needs)
+                }
+        return result
+
+    def _public_reach(self, island: IslandPlan | None, building: int, needed: bool, tier: int | None) -> float:
+        """The share of a tier's buildings in range of a public building: as entered for the tier, else the island's default
+        if a tier there needs the building, else none. Wonders reach the whole island."""
+        if building in self.data.wonders:
+            return 1.0
+        if island is not None and tier is not None and building in (island.public_coverages.get(tier) or {}):
+            return self.public_share(island, tier, building)
+        return self.public_share(island, None, None) if needed else 0.0
+
+    def _building_tier(self, guid: int) -> int | None:
+        """The tier whose coverage counts for a production or public building."""
+        factory = self.data.factories.get(guid)
+        if factory is not None:
+            return factory.raw.get("populationLevel")
+        return next((s.get("populationLevel") for s in self.data.infrastructure.get("publicServices", []) if s["guid"] == guid), None)
 
     def _add_building_residents(
         self, island: IslandPlan, region: str | None, levels: list[LevelResult], lines: dict[int, ProductionLine]
@@ -1050,7 +1086,7 @@ class Engine:
                 buildings.append(
                     (line.factory.guid, count, line.factory.raw.get("populationLevel"), line.factory.raw.get("attributes") or {})
                 )
-        for service in self._public_buildings(region, levels):
+        for service in self._public_buildings(island, region, levels):
             buildings.append((service["guid"], 1.0, service.get("populationLevel"), service.get("attributes") or {}))
         if not buildings:
             return
@@ -1061,7 +1097,9 @@ class Engine:
             if tier is None or count <= 0:
                 continue
             population = own.get("Population", 0.0)
-            population += sum(effect["attributes"].get("Population", 0.0) * share for effect, share in area if guid in effect["targets"])
+            population += sum(
+                effect["attributes"].get("Population", 0.0) * reach(tier) for effect, reach in area if guid in effect["targets"]
+            )
             for source in sources:
                 if guid in source.targets:
                     for buff in source.buffs:
@@ -1093,7 +1131,9 @@ class Engine:
             if not residence:
                 continue
             per_house = sum(
-                effect["attributes"].get("Population", 0.0) * share for effect, share in effects if residence["guid"] in effect["targets"]
+                effect["attributes"].get("Population", 0.0) * reach(lvl.level)
+                for effect, reach in effects
+                if residence["guid"] in effect["targets"]
             )
             if per_house:
                 lvl.per_house["public"] = lvl.per_house.get("public", 0.0) + per_house
@@ -1138,8 +1178,51 @@ class Engine:
         return math.inf
 
     @staticmethod
-    def public_share(island: IslandPlan | None) -> float:
-        return max(0.0, min(100.0, island.public_coverage)) / 100.0 if island is not None else 1.0
+    def public_share(island: IslandPlan | None, level: int | None, building: int | None) -> float:
+        """The share of a tier's residences in range of a public building."""
+        if island is None:
+            return 1.0
+        shares = island.public_coverages.get(level) or {} if level is not None else {}
+        value = shares.get(building, island.public_coverage) if building is not None else island.public_coverage
+        return max(0.0, min(100.0, value)) / 100.0
+
+    def tier_public_coverage(self, island: IslandPlan, level: int) -> dict[int, float]:
+        """Share (%) per public building for a tier as the calculation uses it: the buildings of its needs and the others
+        that reach its residences. Without the wonders, which reach the whole island."""
+        residence = self.data.residence_by_level.get(level)
+        if residence is None:
+            return {}
+        needs = {entry["need"] for entry in residence["needs"]}
+        region = self.data.session_region(island.session)
+        shares = island.public_coverages.get(level) or {}
+        result: dict[int, float] = {}
+        for service in self.data.infrastructure.get("publicServices", []):
+            guid = service["guid"]
+            if guid in self.data.wonders or (region and region not in (service.get("regions") or [])):
+                continue
+            provided = set(service.get("providedNeeds") or [])
+            if provided & needs:
+                result[guid] = shares.get(guid, island.public_coverage)
+            elif any(residence["guid"] in effect["targets"] for effect in service.get("attributeEffects") or []):
+                result[guid] = shares.get(guid, island.public_coverage if self._needed_on_island(island, provided) else 0.0)
+        return result
+
+    def _needed_on_island(self, island: IslandPlan, provided: set[int]) -> bool:
+        """Does a tier of the island have one of these needs, ticked and with residences in range?"""
+        for level, houses in island.residences.items():
+            residence = self.data.residence_by_level.get(level)
+            if not residence or houses <= 0:
+                continue
+            disabled = set(island.disabled_needs.get(level, []))
+            for entry in residence["needs"]:
+                need = entry["need"]
+                if (
+                    need in provided
+                    and need not in disabled
+                    and self.public_share(island, level, self.public_building_of_need.get(need)) > 0
+                ):
+                    return True
+        return False
 
     @staticmethod
     def villa_share(island: IslandPlan | None) -> float:

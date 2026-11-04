@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from PySide6.QtCore import QSize, Qt
-from PySide6.QtGui import QColor, QFont
+from PySide6.QtGui import QColor, QFont, QShowEvent
 from PySide6.QtWidgets import (
     QCheckBox,
     QDialog,
@@ -19,6 +19,7 @@ from PySide6.QtWidgets import (
     QSpinBox,
     QTreeWidget,
     QTreeWidgetItem,
+    QTreeWidgetItemIterator,
     QVBoxLayout,
     QWidget,
 )
@@ -27,7 +28,7 @@ from paxplanner.context import AppContext
 from paxplanner.model.sandbox import public_building_attributes, public_buildings_for
 from paxplanner.ui import theme
 from paxplanner.ui.describe import effect_lines
-from paxplanner.ui.widgets import Icons, fmt, icon_html, label
+from paxplanner.ui.widgets import Icons, NoWheelSpinBox, fmt, icon_html, label
 
 CHIP_STYLE = f"border: 1px solid {theme.GOLD_SOFT}; border-radius: 4px; padding: 1px 4px;"
 AREA_CATEGORIES = ("production", "public", "granted", "other")
@@ -364,25 +365,45 @@ class AreaEffectsDialog(QDialog):
         return result
 
 
+ATTRIBUTES_COLUMN = 2
+NAMES_WIDTH, CELL_PADDING, RANGE_WIDTH, SCROLLBAR_WIDTH = 320, 16, 150, 14
+
+
 class NeedsPickDialog(QDialog):
     """The needs the tier's residences get, by category as in the game (Food, Fashion, Public, ...), with the sum of
-    the ticked needs per category and in total."""
+    the ticked needs per category and in total. ``coverage`` (public building -> share in % of the residences in its
+    range): a box for each, and a category for those that reach the tier without being its need."""
 
     def __init__(
-        self, ctx: AppContext, icons: Icons, title: str, residence: dict[str, Any], disabled: set[int], parent: QWidget | None = None
+        self,
+        ctx: AppContext,
+        icons: Icons,
+        title: str,
+        residence: dict[str, Any],
+        disabled: set[int],
+        parent: QWidget | None = None,
+        coverage: dict[int, float] | None = None,
     ):
         super().__init__(parent)
         self.ctx = ctx
         data = ctx.data
         self.setWindowTitle(ctx.t("calc.needsOf", level=title))
-        self.resize(820, 680)
+        self.resize(920 if coverage is not None else 820, 680)
         layout = QVBoxLayout(self)
         layout.addWidget(label(ctx.t("sandbox.needsTip"), "dim", wrap=True))
         self.tree = QTreeWidget()
-        self.tree.setHeaderLabels([ctx.t("game.needs"), ctx.t("game.residents"), ctx.t("game.attributes")])
+        headers = [ctx.t("game.needs"), ctx.t("game.residents"), ctx.t("game.attributes")]
+        self.tree.setHeaderLabels([*headers, ctx.t("calc.needsInRange")] if coverage is not None else headers)
         self.tree.setIconSize(QSize(26, 26))
-        self.tree.setColumnWidth(0, 320)
+        self.tree.setColumnWidth(0, NAMES_WIDTH)
         self.tree.setColumnWidth(1, 100)
+        if coverage is not None:
+            self.tree.setColumnWidth(2, 320)
+        self.coverage = coverage or {}
+        self.spins: dict[int, QSpinBox] = {}
+        self.row_spins: dict[int, QSpinBox] = {}  # id(row) -> its box
+        services = {s["guid"]: s for s in data.infrastructure.get("publicServices", [])}
+        building_of_need = {need: guid for guid in self.coverage for need in services[guid].get("providedNeeds") or []}
         self.rows: list[tuple[QTreeWidgetItem, int]] = []
         # (sum row, its needs or None for the total) - updated when needs are ticked
         self.sums: list[tuple[QTreeWidgetItem, list[tuple[QTreeWidgetItem, dict[str, Any]]] | None]] = []
@@ -409,6 +430,8 @@ class NeedsPickDialog(QDialog):
                 self.tree.setItemWidget(row, 1, label(self._residents(need.get("residents", 0.0))))
                 self.tree.setItemWidget(row, 2, label(self._attributes(need.get("attributes", {}))))
                 self.rows.append((row, need["guid"]))
+                if need["guid"] in building_of_need:
+                    self._add_spin(row, building_of_need[need["guid"]])
                 # needs that come only through effects count in the sums only where an effect adds them
                 if not entry["onlyThroughBuff"]:
                     group.append((row, need))
@@ -419,22 +442,102 @@ class NeedsPickDialog(QDialog):
             node.addChild(total)
             self.sums.append((total, group))
             node.setExpanded(True)
-        grand = QTreeWidgetItem([ctx.t("sandbox.needsTotal"), "", ""])
+        needed = {building_of_need[n["guid"]] for _, n in entries if n["guid"] in building_of_need}
+        others = [services[guid] for guid in self.coverage if guid not in needed]
+        if others:
+            # right below the tier's own public buildings
+            public = {n.get("category") or "" for _, n in entries if n["isPublicService"]}
+            position = next((index + 1 for index, category in enumerate(categories) if category in public), 0)
+            self._add_other_buildings(others, residence, icons, bold, position)
+        grand = QTreeWidgetItem([ctx.t("calc.needsTotalInRange" if others else "sandbox.needsTotal"), "", ""])
         grand.setFont(0, bold)
         grand.setFlags(Qt.ItemFlag.ItemIsEnabled)
         grand.setForeground(0, QColor(theme.GOLD))
         self.tree.addTopLevelItem(grand)
         self.sums.append((grand, None))
-        self.tree.itemChanged.connect(lambda *_: self._update_sums())
-        self._update_sums()
+        self.tree.itemChanged.connect(lambda *_: self._ticks_changed())
+        self._ticks_changed()
         layout.addWidget(self.tree, 1)
         layout.addWidget(label(ctx.t("sandbox.needsSumTip"), "dim", wrap=True))
+        if others:
+            layout.addWidget(label(ctx.t("calc.needsPublicExtraHint"), "dim", wrap=True))
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         buttons.button(QDialogButtonBox.StandardButton.Ok).setText(ctx.t("game.apply"))
         buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(ctx.t("game.cancel"))
         buttons.accepted.connect(self.accept)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
+
+    def _add_spin(self, row: QTreeWidgetItem, building: int) -> None:
+        spin = NoWheelSpinBox()
+        spin.setRange(0, 100)
+        spin.setSuffix(" %")
+        spin.setValue(round(self.coverage[building]))
+        spin.setToolTip(self.ctx.t("calc.publicCoverageTip"))
+        spin.valueChanged.connect(lambda _=0: self._update_sums())
+        self.tree.setItemWidget(row, 3, spin)
+        self.spins[building] = spin
+        self.row_spins[id(row)] = spin
+
+    def _add_other_buildings(
+        self, services: list[dict[str, Any]], residence: dict[str, Any], icons: Icons, bold: QFont, position: int
+    ) -> None:
+        """Public buildings that reach the tier although it has no need for them (Temple for Liberti)."""
+        ctx = self.ctx
+        node = QTreeWidgetItem([ctx.t("calc.needsPublicExtra"), "", ""])
+        node.setFlags(node.flags() & ~Qt.ItemFlag.ItemIsSelectable)
+        node.setForeground(0, QColor(theme.GOLD_SOFT))
+        self.tree.insertTopLevelItem(position, node)
+        group: list[tuple[QTreeWidgetItem, dict[str, Any]]] = []
+        for service in services:
+            attributes = public_building_attributes(service, residence["guid"])
+            row = QTreeWidgetItem([ctx.i18n.loca(service), "", ""])
+            row.setIcon(0, icons.icon(service.get("icon"), 26))
+            row.setFlags(row.flags() & ~Qt.ItemFlag.ItemIsUserCheckable)  # no tick: its box says how much counts
+            node.addChild(row)
+            residents = attributes.get("Population", 0.0)
+            self.tree.setItemWidget(row, 1, label(self._residents(residents)))
+            self.tree.setItemWidget(row, 2, label(self._attributes(attributes)))
+            self._add_spin(row, service["guid"])
+            group.append((row, {"residents": residents, "attributes": attributes}))
+        self.needs += group
+        total = QTreeWidgetItem([ctx.t("sandbox.needsSum"), "", ""])
+        total.setFont(0, bold)
+        total.setFlags(Qt.ItemFlag.ItemIsEnabled)
+        node.addChild(total)
+        self.sums.append((total, group))
+        # starts collapsed: a developed tier's list is long, and its needs come below
+
+    def _fit_attributes(self) -> None:
+        """The attributes column as wide as its longest line (a sum can list them all), the window with it."""
+        widest = 0
+        iterator = QTreeWidgetItemIterator(self.tree)
+        while iterator.value():
+            widget = self.tree.itemWidget(iterator.value(), ATTRIBUTES_COLUMN)
+            if widget is not None:
+                widget.ensurePolished()
+                widest = max(widest, widget.sizeHint().width())
+            iterator += 1
+        widest += CELL_PADDING
+        self.tree.setColumnWidth(ATTRIBUTES_COLUMN, widest)
+        self.tree.resizeColumnToContents(0)  # the names and totals are longer in some languages
+        self.tree.setColumnWidth(0, max(NAMES_WIDTH, self.tree.columnWidth(0)))
+        columns = self.tree.columnWidth(0) + self.tree.columnWidth(1) + widest + (RANGE_WIDTH if self.coverage else 0)
+        needed = columns + 2 * self.tree.frameWidth() + SCROLLBAR_WIDTH + self.width() - self.tree.width()
+        screen = self.screen().availableGeometry().width()
+        if self.width() < needed:
+            self.resize(min(needed, screen), self.height())
+
+    def showEvent(self, event: QShowEvent) -> None:
+        super().showEvent(event)
+        self._fit_attributes()  # with the theme's fonts, which apply only now
+
+    def _ticks_changed(self) -> None:
+        for row, _ in self.rows:
+            spin = self.row_spins.get(id(row))
+            if spin is not None:
+                spin.setEnabled(row.checkState(0) == Qt.CheckState.Checked)
+        self._update_sums()
 
     def _residents(self, value: float, bold: bool = False) -> str:
         if not value:
@@ -454,13 +557,22 @@ class NeedsPickDialog(QDialog):
             residents = 0.0
             attributes: dict[str, float] = {}
             for item, need in members:
-                if item.checkState(0) != Qt.CheckState.Checked:
+                tickable = bool(item.flags() & Qt.ItemFlag.ItemIsUserCheckable)
+                if tickable and item.checkState(0) != Qt.CheckState.Checked:
                     continue
-                residents += need.get("residents", 0.0)
+                spin = self.row_spins.get(id(item))
+                share = spin.value() / 100.0 if spin is not None else 1.0
+                residents += share * need.get("residents", 0.0)
                 for attribute, value in need.get("attributes", {}).items():
-                    attributes[attribute] = attributes.get(attribute, 0.0) + value
+                    attributes[attribute] = attributes.get(attribute, 0.0) + share * value
             self.tree.setItemWidget(row, 1, label(self._residents(residents, bold=True)))
-            self.tree.setItemWidget(row, 2, label(self._attributes(attributes, bold=True)))
+            self.tree.setItemWidget(row, ATTRIBUTES_COLUMN, label(self._attributes(attributes, bold=True)))
+        if self.isVisible():
+            self._fit_attributes()
 
     def disabled(self) -> list[int]:
         return [guid for row, guid in self.rows if row.checkState(0) != Qt.CheckState.Checked]
+
+    def coverage_changes(self) -> dict[int, float]:
+        """The shares set here: others keep following their default."""
+        return {guid: float(spin.value()) for guid, spin in self.spins.items() if spin.value() != round(self.coverage[guid])}

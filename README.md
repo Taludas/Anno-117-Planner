@@ -211,14 +211,13 @@ Residents never need Timber or Concrete, so a normal plan leaves them out. To ad
 
 Each resident tier has a tile. Enter the number of residences, and the tile shows residents and workforce. Two buttons sit on it:
 
-* **Needs:** untick a need to stop supplying it. Its residents and attributes go too.
+* **Needs:** untick a need to stop supplying it. Its residents and attributes go too. **In range** sets, per public building, the share of this tier's residences it reaches: those outside get neither its need nor its residents, and this tier's production buildings count with the same share. A separate category lists public buildings the tier doesn't need but which still reach it, like a Temple for Liberti. They start at 100 % if another tier on the island needs them, otherwise at 0 %. Amphitheatre and Hippodrome reach the whole island.
 * **Area effects & specialists:** tick what reaches this tier's residences (shrines, Epicure of Water, porridge stands with Thermopolia, deity boons) and set the share in range. Effects from research, festivals or deities list under their own name. **Only effects available on this island** hides the rest.
 
 The **panel on the right** shows:
 
 * the island's attributes and city status, with progress to the next status,
 * **Income**, **Maintenance**, **Passive trade** (if you sent any) and the resulting **Balance**,
-* **Public building coverage:** the share of buildings reached by public services. Residences outside get neither the need nor its residents.
 * **Villa / officium coverage:** the share of residences in range of villa items.
 
 **Below it**, a bar shows population, workforce needed against available per type, and the imports.

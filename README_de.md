@@ -211,14 +211,13 @@ Bewohner brauchen weder Holz noch Beton, also lässt ein normaler Plan sie weg. 
 
 Jede Bewohnerstufe hat eine Kachel. Trage die Zahl der Wohnhäuser ein, und die Kachel zeigt Bewohner und Arbeitskraft. Zwei Knöpfe sitzen darauf:
 
-* **Bedürfnisse:** Hake ein Bedürfnis ab, um es nicht mehr zu versorgen. Seine Bewohner und Attribute verschwinden mit.
+* **Bedürfnisse:** Hake ein Bedürfnis ab, um es nicht mehr zu versorgen. Seine Bewohner und Attribute verschwinden mit. **In Reichweite** legt je öffentlichem Gebäude den Anteil der Wohnhäuser dieser Stufe in seiner Reichweite fest: Wohnhäuser außerhalb bekommen weder sein Bedürfnis noch dessen Bewohner, und die Produktionsgebäude dieser Stufe zählen mit demselben Anteil. Eine eigene Kategorie zeigt öffentliche Gebäude, die die Stufe nicht braucht, die sie aber trotzdem erreichen, etwa einen Tempel für Liberti. Sie beginnen bei 100 %, wenn eine andere Stufe der Insel sie braucht, sonst bei 0 %. Amphitheater und Hippodrom erreichen die ganze Insel.
 * **Flächeneffekte & Spezialisten:** hake an, was die Wohnhäuser dieser Stufe erreicht (Schreine, Epikur des Wassers, Breistände mit Thermopolien, Effekte von Gottheiten), und setze den Anteil in Reichweite. Effekte aus Forschung, Festen oder von Gottheiten stehen unter ihrem Namen. **Nur auf dieser Insel verfügbare Effekte** blendet den Rest aus.
 
 Das **Feld rechts** zeigt:
 
 * die Attribute der Insel und den Stadtstatus mit dem Fortschritt zum nächsten,
 * **Einkommen**, **Unterhalt**, **Passiver Handel** (falls du welchen gesendet hast) und die **Bilanz**,
-* **Abdeckung öffentlicher Gebäude:** der Anteil der Gebäude, den öffentliche Dienste erreichen. Wohnhäuser außerhalb bekommen weder das Bedürfnis noch dessen Bewohner.
 * **Villa-/Officium-Abdeckung:** der Anteil der Wohnhäuser in Reichweite der Villa-Items.
 
 **Darunter** zeigt ein Balken die Bevölkerung, die benötigte gegen die verfügbare Arbeitskraft je Art und die Importe.
