@@ -13,6 +13,7 @@ from PySide6.QtGui import QCursor, QPixmap
 from PySide6.QtWidgets import QFrame, QGridLayout, QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QScrollArea, QVBoxLayout, QWidget
 
 from paxplanner.context import AppContext
+from paxplanner.i18n import fold
 from paxplanner.model.quests import pretty_name
 from paxplanner.model.wiki import unnamed_pool
 from paxplanner.ui import theme
@@ -142,8 +143,36 @@ class PoolHover:
     def members(self, guid: int) -> list[int]:
         return list((self.assets.get(str(guid)) or {}).get("members") or [])
 
-    def link(self, guid: int) -> str:
-        return f"<a href='pool:{guid}' style='color:#7fb3ff'>{html.escape(self.name(guid))}</a>"
+    def link(self, guid: int, size: int = 20) -> str:
+        """The pool's name as a link (hovering lists its members) behind its icon."""
+        icon = icon_html(self.ctx.data.icon_path(self.icon(guid)), size)
+        return f"{icon} <a href='pool:{guid}' style='color:#7fb3ff'>{html.escape(self.name(guid))}</a>".strip()
+
+    def icon(self, guid: int) -> Any:
+        """An asset's icon; a pool without one shows the icon of its first member that has one."""
+        own = (self.assets.get(str(guid)) or {}).get("icon")
+        if own:
+            return own
+        return next((icon for g in self.members(guid) if (icon := (self.assets.get(str(g)) or {}).get("icon"))), None)
+
+    def plain_name(self, guid: int) -> str:
+        """A building's name without the suffix the app gives floodplain farms (their land twin has the same name)."""
+        data = self.ctx.data
+        raw = data.factories[guid].raw if guid in data.factories else data.buildings.get(guid) or data.residences.get(guid)
+        if raw and raw.get("loca"):
+            return self.ctx.i18n.loca(raw["loca"], self.name(guid))
+        return self.name(guid)
+
+    def _variants(self) -> dict[str, dict[str | None, set[bool]]]:
+        """Which versions of a building the game has: name -> region -> {floodplain?} (all buildings)."""
+        if getattr(self, "_variants_for", None) != self.ctx.language:
+            data = self.ctx.data
+            variants: dict[str, dict[str | None, set[bool]]] = {}
+            for guid in (*data.factories, *data.buildings, *data.residences):
+                for region in self.regions_of(guid) or [None]:
+                    variants.setdefault(self.plain_name(guid), {}).setdefault(region, set()).add(guid in data.floodplain_factories)
+            self._variant_cache, self._variants_for = variants, self.ctx.language
+        return self._variant_cache
 
     def regions_of(self, guid: int) -> list[str]:
         data = self.ctx.data
@@ -156,18 +185,63 @@ class PoolHover:
         return " ".join(icon_html(self.ctx.data.icon_path(icons.get(r)), size) for r in regions if icons.get(r))
 
     def entries(self, guid: int) -> list[str]:
-        """The pool's members by name; buildings of the same name in several regions each with their region."""
-        members = sorted(self.members(guid), key=self.name)
-        counts: dict[str, int] = {}
-        for g in members:
-            counts[self.name(g)] = counts.get(self.name(g), 0) + 1
-        entries: list[str] = []
-        for g in members:
-            name = self.name(g)
-            marks = self.region_marks(self.regions_of(g)) if counts[name] > 1 else ""
-            icon = (self.assets.get(str(g)) or {}).get("icon")
-            entries.append(f"{icon_html(self.ctx.data.icon_path(icon), 18)} {html.escape(name)} {marks}".strip())
-        return list(dict.fromkeys(entries))
+        """The pool's members, one line per building: its regional and land / floodplain versions together, with the
+        region icons where the game has the building in several regions and the terrain icons where it has both a land
+        and a floodplain version (as in the standalone Item Inspector)."""
+        data = self.ctx.data
+        grouped: dict[str, dict[str, Any]] = {}
+        for g in self.members(guid):
+            name = self.plain_name(g)
+            entry = grouped.setdefault(name, {"icon": None, "regions": {}})
+            flood = g in data.floodplain_factories
+            regions = self.regions_of(g) or [None]
+            icon = (self.assets.get(str(g)) or {}).get("icon") or (data.asset(g) or {}).get("icon")
+            # the land version in Latium stands for the line
+            if icon and (entry["icon"] is None or ("Roman" in regions and not flood)):
+                entry["icon"] = icon
+            for region in regions:
+                entry["regions"].setdefault(region, set()).add(flood)
+        lines: list[str] = []
+        for name in sorted(grouped, key=fold):
+            entry = grouped[name]
+            icon = icon_html(data.icon_path(entry["icon"]), 18) or "•"
+            lines.append(f"{icon} {html.escape(name)} {self.marks(name, entry['regions'])}".rstrip())
+        return lines
+
+    def marks(self, name: str, regions: dict[str | None, set[bool]]) -> str:
+        """The region icons of a building's versions where the game has it in several regions, and its land / floodplain
+        versions as ([land]|[floodplain]) where the game has both."""
+        data = self.ctx.data
+        order = [r.get("id") for r in data.regions.values()]
+        in_game = self._variants().get(name, {})
+        several = len({r for r in (set(in_game) | set(regions)) if r}) > 1
+        terrain = {flag: icon_html(data.ui_icon(key), 16) for flag, key in ((False, "terrainLand"), (True, "terrainFloodplain"))}
+        marks: list[str] = []
+        for region in sorted(regions, key=lambda r: order.index(r) if r in order else len(order)):
+            parts = [self.region_marks([region])] if several and region else []
+            if (in_game.get(region, set()) | regions[region]) >= {True, False}:
+                parts.append(f"({'|'.join(terrain[flag] for flag in (False, True) if flag in regions[region])})")
+            if any(parts):
+                marks.append(" ".join(part for part in parts if part))
+        return " · ".join(marks)
+
+    def target_marks(self, guid: int) -> str:
+        """The marks of a single target (a tin mine of Albion: the game also has one in Aegyptus)."""
+        regions: dict[str | None, set[bool]] = {r: {guid in self.ctx.data.floodplain_factories} for r in self.regions_of(guid)}
+        return self.marks(self.plain_name(guid), regions) if regions else ""
+
+    def target_html(self, guid: int, size: int = 20) -> str:
+        """A target: a pool as a link, a building with its icon and region marks."""
+        if self.members(guid):
+            return self.link(guid, size)
+        icon = (self.assets.get(str(guid)) or {}).get("icon") or (self.ctx.data.asset(guid) or {}).get("icon")
+        text = f"{icon_html(self.ctx.data.icon_path(icon), size)} {html.escape(self.name(guid))}".strip()
+        marks = self.target_marks(guid)
+        return f"{text} {marks}" if marks else text
+
+    def count(self, guid: int) -> int:
+        """Buildings in a pool: every regional and land / floodplain version counts."""
+        return len(set(self.members(guid)))
 
     def hover(self, link: str) -> None:
         if self.popup.pinned and self.popup.isVisible():
@@ -177,7 +251,7 @@ class PoolHover:
             return
         guid = int(link.split(":", 1)[1])
         entries = self.entries(guid)
-        self.popup.fill(f"{self.name(guid)} ({len(entries)})", entries, self.ctx.t("wiki.poolPin"))
+        self.popup.fill(f"{self.name(guid)} ({self.count(guid)})", entries, self.ctx.t("wiki.poolPin"))
         self.popup.show_at(QCursor.pos() + QPoint(14, 14), pinned=False)
 
     def pin(self, link: str) -> None:
@@ -185,7 +259,7 @@ class PoolHover:
             return
         guid = int(link.split(":", 1)[1])
         entries = self.entries(guid)
-        self.popup.fill(f"{self.name(guid)} ({len(entries)})", entries, "")
+        self.popup.fill(f"{self.name(guid)} ({self.count(guid)})", entries, "")
         self.popup.show_at(QCursor.pos() + QPoint(14, 14), pinned=True)
 
 
@@ -196,11 +270,7 @@ def effect_block(
     then the infotip lines with icons and the area effects its buildings give."""
     parts: list[str] = []
     for guid in effect.get("targets") or []:
-        if pools.members(guid):
-            parts.append(pools.link(guid))
-        else:
-            icon = (pools.assets.get(str(guid)) or {}).get("icon")
-            parts.append(f"{icon_html(ctx.data.icon_path(icon), 20)} {html.escape(pools.name(guid))}".strip())
+        parts.append(pools.target_html(guid))
     if parts:
         scope = effect.get("scope")
         shown = "Radius" if scope == "Local" else scope

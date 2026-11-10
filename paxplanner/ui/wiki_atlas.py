@@ -434,8 +434,15 @@ class IslandCard(QFrame):
         title = label(name)
         title.setFont(QFont(theme.TITLE_FONT, 12, QFont.Weight.Bold))
         head.addWidget(title, 1)
-        if island.get("dlc") == "DLC01":
-            head.addWidget(label(t("atlas.withDlc01"), "dim"))
+        if island.get("dlc"):
+            # the DLC's logo, its name in the tooltip
+            from paxplanner.ui.wiki_items import origin_logo  # (the Item Inspector imports the Workshop)
+
+            logo, dlc_name = origin_logo(view.ctx, island["dlc"])
+            dlc = QLabel()
+            dlc.setPixmap(view.icons.pixmap(logo, 26))
+            dlc.setToolTip(dlc_name)
+            head.addWidget(dlc)
         if island.get("starter"):
             star = label("★")
             star.setStyleSheet(f"color: {theme.GOLD};")
@@ -854,6 +861,8 @@ class TemplateMap(QWidget):
                 self._slot(p, polygon, self.labels.get("raider", "RAIDER"), SLOT_LIGHT, QColor(theme.BURGUNDY), 0.22, False, BORDER_RAIDER)
             elif kind == "continental":
                 self._slot(p, polygon, "C", SLOT_DARK, QColor(theme.GOLD), 0.55, True, BORDER_VOLCANIC)
+            elif kind == "decoration":
+                continue  # the campaign's landmarks (Stonehenge, the legion's eagle): nobody settles them
             else:
                 island_size = element.get("size", "")
                 letter = SIZE_LETTERS.get(island_size, "?")
@@ -990,15 +999,17 @@ class MapTemplatesPage(QWidget):
         self.averages_dlc01 = size_averages(self.islands, with_dlc01=True)
         types: dict[int, Json] = {}
         for template in self.templates:
-            if template["region"] in ("Roman", "Celtic") and template.get("type"):
+            if template["region"] in ("Roman", "Celtic") and template.get("type") and not template.get("campaign"):
                 types.setdefault(template["type"], template)
         self.types = list(types.values())
+        # the campaign's maps of Latium and Albion: the last tab, without the island size option
+        self.campaign = {tpl["region"]: tpl for tpl in self.templates if tpl.get("campaign")}
         self.sizes = ["Large", "Medium", "Small"]
         self.setStyleSheet(atlas_style())
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 6, 0, 0)
         top = QHBoxLayout()
-        self.type_tabs = TabStrip([""] * len(self.types), "subTab", stretch=False)
+        self.type_tabs = TabStrip([""] * (len(self.types) + bool(self.campaign)), "subTab", stretch=False)
         self.type_tabs.currentChanged.connect(lambda _: self.refresh())
         top.addWidget(self.type_tabs)
         top.addSpacing(16)
@@ -1034,13 +1045,16 @@ class MapTemplatesPage(QWidget):
 
     def retranslate(self) -> None:
         t = self.ctx.t
-        self.type_tabs.set_labels([self.ctx.i18n.loca(tpl.get("typeLoca"), tpl["name"]) for tpl in self.types])
+        self.type_tabs.set_labels(
+            [self.ctx.i18n.loca(tpl.get("typeLoca"), tpl["name"]) for tpl in self.types] + ([t("atlas.campaign")] if self.campaign else [])
+        )
         category = self.ctx.data.difficulty_category("StartSessionIslandSize") or {}
         self.size_label.setText(self.ctx.i18n.loca(category.get("loca"), "") + ":")
         self.size_tabs.set_labels([self.size_name(s) for s in self.sizes])
-        paragraphs = (t("atlas.templatesExplain"), t("atlas.templatesExplainEgypt"))
-        self.explain.setText("".join(f"<p style='margin:0 0 4px 0'>{html.escape(p)}</p>" for p in paragraphs))
         self.refresh()
+
+    def is_campaign(self) -> bool:
+        return bool(self.campaign) and self.type_tabs.current() == len(self.types)
 
     def counts(self, template: Json) -> dict[str, int]:
         result: dict[str, int] = defaultdict(int)
@@ -1082,8 +1096,13 @@ class MapTemplatesPage(QWidget):
         if not self.types:
             return
         t = self.ctx.t
-        kind = self.types[max(0, self.type_tabs.current())]["type"]
+        campaign = self.is_campaign()
+        kind = None if campaign else self.types[max(0, self.type_tabs.current())]["type"]
         size = self.sizes[max(0, self.size_tabs.current())]
+        self.size_label.setVisible(not campaign)
+        self.size_tabs.setVisible(not campaign)
+        paragraphs = (t("atlas.templatesExplain"), t("atlas.templatesExplainCampaign" if campaign else "atlas.templatesExplainEgypt"))
+        self.explain.setText("".join(f"<p style='margin:0 0 4px 0'>{html.escape(p)}</p>" for p in paragraphs))
         size_rows = [
             ("XL", "atlas.islandsXL"),
             ("Large", "atlas.islandsLarge"),
@@ -1093,9 +1112,15 @@ class MapTemplatesPage(QWidget):
         for region, column in self.columns.items():
             if region == "Egyptian":
                 template = next((tpl for tpl in self.templates if tpl["region"] == region), None)
+            elif campaign:
+                template = self.campaign.get(region)
             else:
                 template = next(
-                    (tpl for tpl in self.templates if tpl["region"] == region and tpl.get("type") == kind and tpl["islandSize"] == size),
+                    (
+                        tpl
+                        for tpl in self.templates
+                        if tpl["region"] == region and tpl.get("type") == kind and tpl["islandSize"] == size and not tpl.get("campaign")
+                    ),
                     None,
                 )
             if template is None:

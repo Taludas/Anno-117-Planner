@@ -114,6 +114,12 @@ class NeedTile(QFrame):
                 layout.addLayout(_centered(house, count, needed_text))
             color = theme.GREEN if built + 1e-6 >= line.buildings else theme.RED
             self.setStyleSheet(f"QFrame#panel {{ border: 1px solid {color}; }}")
+            # the difference to build (+) or built beyond the need (−), as the Missing column
+            missing = (math.ceil(line.buildings - 1e-6) if line.buildings > 1e-6 else 0) - built
+            difference = label(fmt(missing, 0, sign=True) if missing else "✓")
+            difference.setStyleSheet(f"color: {theme.RED if missing > 0 else theme.GREEN};")
+            difference.setToolTip(ctx.t("calc.missingTip", needed=fmt(missing + built, 0), built=fmt(built, 0)))
+            layout.addLayout(_centered(difference))
         amount = line.amount if line is not None else 0.0
         per_minute = label(ctx.t("tiles.perMinute", amount=fmt(amount, 2)), "dim")
         per_minute.setAlignment(Qt.AlignmentFlag.AlignCenter)

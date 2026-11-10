@@ -11,7 +11,7 @@ import re
 from collections.abc import Callable
 from typing import Any
 
-from PySide6.QtCore import QSize, Qt
+from PySide6.QtCore import QSize, Qt, QTimer
 from PySide6.QtGui import QColor, QStandardItemModel
 from PySide6.QtWidgets import (
     QComboBox,
@@ -24,12 +24,13 @@ from PySide6.QtWidgets import (
     QScrollArea,
     QSplitter,
     QTableWidget,
+    QToolButton,
     QVBoxLayout,
     QWidget,
 )
 
 from paxplanner.context import AppContext
-from paxplanner.i18n import number_separators
+from paxplanner.i18n import fold, number_separators
 from paxplanner.model import quests as Q
 from paxplanner.model.gamedata import MONEY
 from paxplanner.model.wiki import ConditionLine, Describer, WikiData, zone_text
@@ -38,9 +39,31 @@ from paxplanner.ui.hub_tab import SortableItem, setup_table
 from paxplanner.ui.widgets import Icons, clear_layout, fmt, icon_html, label, remember_splitter
 from paxplanner.ui.wiki_common import FALLBACK_ICONS, PoolHover, Section, icon_row, line_html, rich, separator
 
+
+def _is_unit(template: str) -> bool:
+    """Ships and units (NavalUnit, ...), which items reach through their pools."""
+    return any(word in template for word in ("Ship", "Unit", "Vehicle", "Naval"))
+
+
+# effect types whose lines show the good they concern: the effect filter shows a fixed symbol (ui_icons.json)
+STATIC_KIND_ICONS = {"AddedFertility": "fertility", "BuffResidenceProvidedNeedText": "needs"}
+# source kind -> the symbol of its tab (ui_icons.json)
+SOURCE_ICONS = {
+    "festival": "sourceFestival",
+    "trader": "sourceTrader",
+    "contract": "sourceContract",
+    "shipDrop": "sourceShipDrop",
+    "visitors": "sourceVisitors",
+    "research": "sourceResearch",
+    "rival": "sourceRival",
+    "quest": "sourceQuest",
+    "hallOfFame": "sourceHallOfFame",
+}
 RARITY_ORDER = ("Common", "Rare", "Epic", "Legendary", "Unique", "Mythic", "Narrative", "Quest")
 SOURCE_ORDER = ("festival", "trader", "contract", "shipDrop", "visitors", "research", "rival", "quest", "hallOfFame")
 ALL = "*"
+SEARCH_DELAY_MS = 250  # the list follows the search once typing pauses
+SOURCE_COLUMNS_FROM = 4  # entries from which a source tab uses two columns
 
 
 class ItemInspector(QWidget):
@@ -51,6 +74,7 @@ class ItemInspector(QWidget):
         data: WikiData,
         quest_data: Callable[[], Q.QuestData | None],
         open_quest: Callable[[int], None] = lambda _: None,
+        open_tech: Callable[[int], None] = lambda _: None,
     ):
         super().__init__()
         self.ctx = ctx
@@ -58,6 +82,7 @@ class ItemInspector(QWidget):
         self.data = data.items
         self.quest_data = quest_data
         self.open_quest = open_quest
+        self.open_tech = open_tech
         self.items: list[dict[str, Any]] = [i for i in self.data.get("items", []) if not self._disabled(i)]
         for item in self.items:
             # bought in the Hall of Fame: one per profile, no trade price (shown as unique)
@@ -77,7 +102,15 @@ class ItemInspector(QWidget):
         filters.setHorizontalSpacing(6)
         self.search = QLineEdit()
         self.search.setClearButtonEnabled(True)
-        self.search.textChanged.connect(lambda _: self.refresh())
+        # filtering on every key press makes typing lag: the list follows once typing pauses
+        self.search_timer = QTimer(self)
+        self.search_timer.setSingleShot(True)
+        self.search_timer.setInterval(SEARCH_DELAY_MS)
+        self.search_timer.timeout.connect(self.refresh)
+        self.search.textChanged.connect(lambda _: self.search_timer.start())
+        self.search.returnPressed.connect(self.refresh)
+        self._haystacks: dict[int, str] = {}  # item -> its searchable texts, folded (for the current language)
+        self.source_kind: str | None = None  # the source tab shown, kept while browsing items that have it
         self.combos: dict[str, QComboBox] = {}
         self.filter_labels: dict[str, QLabel] = {}
         keys = ("slot", "rarity", "niche", "target", "effect", "source", "owner", "dlc")
@@ -143,6 +176,21 @@ class ItemInspector(QWidget):
             for guid in effect.get("targets") or []:
                 found.add(guid)
                 found.update(self.members(guid))
+            for buff in effect.get("buffs") or []:
+                add(buff.get("functional"))
+
+        add(item.get("effect"))
+        add(item.get("heroic"))
+        return found
+
+    def _direct_targets(self, item: dict[str, Any]) -> set[int]:
+        """The targets the item's effects name themselves (not the members of their pools)."""
+        found: set[int] = set()
+
+        def add(effect: dict[str, Any] | None) -> None:
+            if not effect:
+                return
+            found.update(effect.get("targets") or [])
             for buff in effect.get("buffs") or []:
                 add(buff.get("functional"))
 
@@ -231,28 +279,57 @@ class ItemInspector(QWidget):
         self._fill_combo("dlc", [(self.origin_name(d), d, self.origin_icon(d)) for d in ["base", *dlcs]])
 
     def _fill_targets(self) -> None:
-        """Targets by name (regional variants together), grouped: production, residences, public and other buildings,
-        ships."""
+        """Targets by name and region (the tin mines of Albion and of Aegyptus apart), grouped: production, residences,
+        public and other buildings, ships. Ships and units without a name of their own (raiders, NPC flagships) are left
+        out: the items reach them through their pools ("Ships"), which are listed instead. Buildings without a game name
+        (the dummies of walls) are left out."""
         data = self.ctx.data
-        by_name: dict[str, set[int]] = {}
+        by_key: dict[str, set[int]] = {}
+        titles: dict[str, tuple[str, str | None, int]] = {}
+        direct: set[int] = {g for item in self.items for g in self._direct_targets(item)}
         for guids in self._targets.values():
             for guid in guids:
-                if not self.members(guid):
-                    by_name.setdefault(self.name(guid), set()).add(guid)
-        self.target_names = by_name
+                entry = self.assets.get(str(guid)) or {}
+                template = str(entry.get("template") or "")
+                ship = _is_unit(template)
+                if self.members(guid):
+                    # pools only for ships: their members are the many unnamed ships of other participants
+                    if guid in direct and any(_is_unit(self.template(m)) for m in self.members(guid)):
+                        by_key.setdefault(f"pool:{guid}", set()).add(guid)
+                        titles[f"pool:{guid}"] = (self.name(guid), None, guid)
+                    continue
+                if not entry.get("loca") and self.ctx.name(guid) == str(guid):
+                    continue
+                if not entry.get("loca") and "Dummy" in str(entry.get("name") or ""):
+                    continue
+                if ship and guid not in direct:
+                    continue
+                regions = self.pools.regions_of(guid)
+                region = regions[0] if len(regions) == 1 else None
+                key = f"{self.name(guid)}|{region or ''}"
+                by_key.setdefault(key, set()).add(guid)
+                titles[key] = (self.name(guid), region, guid)
+        # a region in the name only where the same name exists in several regions
+        regions_of_name: dict[str, set[str | None]] = {}
+        for name, region, _ in titles.values():
+            regions_of_name.setdefault(name, set()).add(region)
+        self.target_names = by_key
         groups: dict[str, list[tuple[str, Any, Any]]] = {}
-        for name, guids in by_name.items():
-            first = min(guids)
+        for key, guids in by_key.items():
+            name, region, first = titles[key]
             template = str((self.assets.get(str(first)) or {}).get("template") or "")
-            if any(g in data.factories for g in guids):
+            if key.startswith("pool:") or _is_unit(template):
+                group = "ships"
+            elif any(g in data.factories for g in guids):
                 group = "production"
             elif any(g in data.residences for g in guids) or "Residence" in template:
                 group = "residences"
-            elif "Ship" in template or "Unit" in template or "Vehicle" in template:
-                group = "ships"
             else:
                 group = "buildings"
-            groups.setdefault(group, []).append((name, name, self.asset_icon(first)))
+            text = name
+            if region and len(regions_of_name[name]) > 1:
+                text = f"{name} ({self.ctx.i18n.loca(data.region_by_id.get(region), region)})"
+            groups.setdefault(group, []).append((text, key, self.pools.icon(first)))
         sections = [
             (self.ctx.t(f"wiki.targetGroup.{g}"), sorted(groups[g]))
             for g in ("production", "residences", "buildings", "ships")
@@ -290,7 +367,10 @@ class ItemInspector(QWidget):
         for kind, lines in by_kind.items():
             icons = [line.get("icon") for line in lines if line.get("icon")]
             icon = max(set(icons), key=icons.count) if icons else None
-            if icon is None and kind in FALLBACK_ICONS:
+            if kind in STATIC_KIND_ICONS:
+                # these lines show the good they are about; the filter takes the game's plain symbol
+                icon = self.ctx.data.ui_icons.get(STATIC_KIND_ICONS[kind])
+            elif icon is None and kind in FALLBACK_ICONS:
                 icon = self.ctx.data.ui_icons.get(FALLBACK_ICONS[kind])
             entries.append((self.kind_name(kind, lines), kind, icon))
         merged: dict[str, tuple[str, list[str], Any]] = {}
@@ -373,18 +453,28 @@ class ItemInspector(QWidget):
             return False
         if value["dlc"] not in (None, ALL) and (item.get("dlc") or "base") != value["dlc"]:
             return False
-        query = self.search.text().strip().lower()
-        if query:
-            haystack = [self.ctx.i18n.loca(item), str(item["guid"]), item.get("name") or ""]
-            haystack += [self.ctx.i18n.loca(line.get("text"), "") for line in self.all_lines(item)]
-            haystack += [self.name(g) for g in self._targets[item["guid"]]]
-            if not any(query in text.lower() for text in haystack):
-                return False
-        return True
+        query = fold(self.search.text().strip())
+        return not query or query in self.haystack(item)
+
+    def show_guid(self, guid: int) -> None:
+        """Show one item (opened from another page): its GUID as the search, the list filtered at once."""
+        self.search.setText(str(guid))
+        self.refresh()
+
+    def haystack(self, item: dict[str, Any]) -> str:
+        """Name, GUID, internal name, effect lines and targets, folded once per language."""
+        cached = self._haystacks.get(item["guid"])
+        if cached is None:
+            texts = [self.ctx.i18n.loca(item), str(item["guid"]), item.get("name") or ""]
+            texts += [self.ctx.i18n.loca(line.get("text"), "") for line in self.all_lines(item)]
+            texts += [self.name(g) for g in self._targets[item["guid"]]]
+            cached = self._haystacks[item["guid"]] = fold("\n".join(texts))
+        return cached
 
     # ------------------------------------------------------------------ list
 
     def refresh(self) -> None:
+        self.search_timer.stop()
         table = self.table
         shown = [i for i in self.items if self.matches(i)]
         table.setSortingEnabled(False)
@@ -515,10 +605,8 @@ class ItemInspector(QWidget):
             name = html.escape(self.name(guid))
             if ship:
                 parts.append(f"{icon_html(self.ctx.data.icon_path(self.ui_icon('ItemAllocation', 'Ship')), 20)} {name}")
-            elif self.members(guid):
-                parts.append(f"<a href='pool:{guid}' style='color:#7fb3ff'>{name}</a>")
             else:
-                parts.append(f"{icon_html(self.ctx.data.icon_path(self.asset_icon(guid)), 20)} {name}")
+                parts.append(self.pools.target_html(guid))
         return ", ".join(parts)
 
     def _lines(self, section: Section, lines: list[dict[str, Any]], depth: int) -> None:
@@ -659,61 +747,147 @@ class ItemInspector(QWidget):
         return section
 
     def _sources_section(self, item: dict[str, Any]) -> QWidget:
-        """Every source with its own chance (per reward pool), in two columns."""
+        """The sources as tabs by kind (festival, trader, contract, ...): a tab shows its symbol and count, the chosen
+        one also its name. The chosen kind stays while browsing items that have it."""
         t = self.ctx.t
         section = Section(t("wiki.sources"))
         sources = item.get("sources") or []
         if not sources:
             section.add(label(t("wiki.noSource"), "dim"))
             return section
-        grid_holder = QWidget()
-        grid_holder.setStyleSheet("background: transparent;")
-        grid = QGridLayout(grid_holder)
-        grid.setContentsMargins(0, 0, 0, 0)
+        self._clashing = self.clashing_owners()
+        kinds = list(dict.fromkeys(s["kind"] for s in sources))
+        shown: str = self.source_kind if self.source_kind is not None and self.source_kind in kinds else kinds[0]
+        tabs = QWidget()
+        tabs.setStyleSheet("background: transparent;")
+        row = QHBoxLayout(tabs)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(6)
+        list_holder = QWidget()
+        list_holder.setStyleSheet("background: transparent;")
+        grid = QGridLayout(list_holder)
+        grid.setContentsMargins(0, 4, 0, 0)
         grid.setHorizontalSpacing(24)
         grid.setVerticalSpacing(3)
-        rows = (len(sources) + 1) // 2
-        # NPCs of the same name (Valeria in Latium and in Aegyptus): their region, or "campaign"
-        self._clashing = self.clashing_owners()
-        for index, source in enumerate(sources):
-            entry = label(self.source_html(source))
-            entry.setTextFormat(Qt.TextFormat.RichText)
-            grid.addWidget(entry, index % rows, index // rows)
-        section.add(grid_holder)
-        # quest rewards: open the quest line in the Quests page (like the achievements)
-        quests = self.quest_data()
-        owners = list(dict.fromkeys(s["owner"] for s in sources if s["kind"] == "quest" and s.get("owner")))
-        if quests is not None and owners:
-            buttons = QHBoxLayout()
-            buttons.setContentsMargins(0, 4, 0, 0)
-            for owner in owners:
-                quest = quests.by_guid.get(owner)
-                if quest is None:
-                    continue
-                button = QPushButton(t("wiki.openQuest", quest=quests.title(quest, self.ctx.language)))
-                giver_icon = (quests.assets.get(quest.get("giver") or -1) or {}).get("icon")
-                if giver_icon:
-                    button.setIcon(self.icons.icon(giver_icon, 20))
-                button.setToolTip(t("wiki.openQuestItemTip"))
-                button.clicked.connect(lambda _=False, g=owner: self.open_quest(g))
-                buttons.addWidget(button)
-            buttons.addStretch(1)
-            holder = QWidget()
-            holder.setStyleSheet("background: transparent;")
-            holder.setLayout(buttons)
-            section.add(holder)
+        self.source_tabs: dict[str, QToolButton] = {}
+        for kind in kinds:
+            button = QToolButton()
+            button.setCheckable(True)
+            button.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+            button.setIcon(self.icons.icon(self.ctx.data.ui_icons.get(SOURCE_ICONS.get(kind, "")), 24))
+            button.setIconSize(QSize(24, 24))
+            button.setToolTip(t(f"wiki.source.{kind}"))
+            button.setCursor(Qt.CursorShape.PointingHandCursor)
+            button.clicked.connect(lambda _=False, k=kind: self._show_sources(k, sources, grid))
+            self.source_tabs[kind] = button
+            row.addWidget(button)
+        row.addStretch(1)
+        section.add(tabs)
+        section.add(list_holder)
+        self._show_sources(shown, sources, grid)
         return section
 
-    def source_html(self, source: dict[str, Any]) -> str:
+    def _show_sources(self, kind: str, sources: list[dict[str, Any]], grid: QGridLayout) -> None:
         t = self.ctx.t
-        kind = source["kind"]
-        text = t("wiki.source.contractTier", tier=int(source.get("tier", 0)) + 1) if kind == "contract" else t(f"wiki.source.{kind}")
-        owner = "" if kind in ("visitors", "hallOfFame") else self.owner_html(source)
-        chance = source.get("chance")
-        tail = (
-            f" <span style='color:{theme.GOLD_SOFT}'>[{percent_text(chance)}]</span>" if chance is not None and kind != "research" else ""
-        )
-        return f"<span style='color:{theme.FG_DIM}'>{html.escape(text)}</span>{' – ' + owner if owner else ''}{tail}"
+        self.source_kind = kind
+        counts = {k: len(self._source_entries(k, sources)) for k in self.source_tabs}
+        for key, button in self.source_tabs.items():
+            count = f" ({counts[key]})" if counts[key] > 1 else ""
+            chosen = key == kind
+            button.setChecked(chosen)
+            button.setText(f"{t(f'wiki.source.{key}')}{count}" if chosen else count.strip(" ()"))
+            border = theme.GOLD if chosen else theme.FG_DIM
+            background = "#24446e" if chosen else "transparent"
+            button.setStyleSheet(f"QToolButton {{ border: 1px solid {border}; background: {background}; padding: 2px 6px; }}")
+        clear_layout(grid)
+        entries = self._source_entries(kind, sources)
+        best = max((chance for _, chances, _ in entries for _, chance in chances), default=0.0)
+        rows = (len(entries) + 1) // 2 if len(entries) >= SOURCE_COLUMNS_FROM and kind not in ("quest", "research") else len(entries)
+        for index, (text, chances, action) in enumerate(entries):
+            line = label(f"{text}{self._chances_html(kind, chances, best)}")
+            line.setTextFormat(Qt.TextFormat.RichText)
+            cell: QWidget = line
+            if action is not None:
+                # the quest line / the discovery opens right behind its entry
+                cell = QWidget()
+                cell.setStyleSheet("background: transparent;")
+                box = QHBoxLayout(cell)
+                box.setContentsMargins(0, 0, 0, 0)
+                box.addWidget(line)
+                box.addWidget(self._quest_button(action[1]) if action[0] == "quest" else self._tech_button(action[1]))
+                box.addStretch(1)
+            grid.addWidget(cell, index % max(1, rows), index // max(1, rows))
+
+    def _source_entries(
+        self, kind: str, sources: list[dict[str, Any]]
+    ) -> list[tuple[str, list[tuple[str, float]], tuple[str, int] | None]]:
+        """(text, [(label, chance)], what its button opens: ("quest", quest) or ("tech", discovery)) per line: one line per
+        NPC (a contract's tiers, the same trader in two regions together); the honoured guests per rarity pool."""
+        t = self.ctx.t
+        lines: dict[Any, tuple[str, list[tuple[str, float]], tuple[str, int] | None]] = {}
+        for source in sources:
+            if source["kind"] != kind:
+                continue
+            owner = source.get("owner")
+            if kind == "visitors":
+                rarity = str(source.get("rarity") or "")
+                icon = icon_html(self.ctx.data.icon_path(self.ui_icon("Rarity", rarity)), 18)
+                key: Any = ("visitors", rarity)
+                text = f"{icon} {html.escape(self.ui_text('Rarity', rarity) or rarity)}".strip()
+            elif kind == "hallOfFame":
+                key, text = kind, html.escape(t("wiki.source.hallOfFame"))
+            else:
+                key, text = owner, self.owner_html(source)
+            action: tuple[str, int] | None = None
+            if kind == "quest" and owner and self._quest_known(owner):
+                action = ("quest", owner)
+            elif kind == "research" and owner and owner in self.ctx.data.techs:
+                action = ("tech", owner)
+            entry = lines.setdefault(key, (text, [], action))
+            chance = source.get("chance")
+            if chance is not None:
+                tier = t("wiki.source.tier", tier=int(source.get("tier", 0)) + 1) if kind == "contract" else ""
+                entry[1].append((tier, float(chance)))
+        return list(lines.values())
+
+    @staticmethod
+    def _chances_html(kind: str, chances: list[tuple[str, float]], best: float) -> str:
+        """The chances behind an entry; the best one of the tab in gold."""
+        if not chances:
+            return ""
+        parts = []
+        for tier, chance in chances:
+            color = theme.GOLD if chance >= best - 1e-12 else theme.FG_MAIN
+            parts.append(f"{html.escape(tier)} <span style='color:{color}'>{percent_text(chance)}</span>".strip())
+        if kind == "contract":
+            return " – " + " · ".join(parts)
+        return " " + " · ".join(f"[{part}]" for part in parts)
+
+    def _tech_button(self, tech: int) -> QPushButton:
+        t = self.ctx.t
+        button = QPushButton(t("wiki.openResearch"))
+        icon = (self.ctx.data.techs.get(tech) or {}).get("icon")
+        if icon:
+            button.setIcon(self.icons.icon(icon, 20))
+        button.setToolTip(t("wiki.openResearchTip"))
+        button.clicked.connect(lambda _=False, g=tech: self.open_tech(g))
+        return button
+
+    def _quest_known(self, owner: int) -> bool:
+        quests = self.quest_data()
+        return quests is not None and owner in quests.by_guid
+
+    def _quest_button(self, owner: int) -> QPushButton:
+        t = self.ctx.t
+        quests = self.quest_data()
+        button = QPushButton(t("wiki.openQuestButton"))
+        quest = quests.by_guid.get(owner) if quests else None
+        giver_icon = (quests.assets.get((quest or {}).get("giver") or -1) or {}).get("icon") if quests else None
+        if giver_icon:
+            button.setIcon(self.icons.icon(giver_icon, 20))
+        button.setToolTip(t("wiki.openQuestItemTip"))
+        button.clicked.connect(lambda _=False, g=owner: self.open_quest(g))
+        return button
 
     def clashing_owners(self) -> set[Any]:
         """Source NPCs that share their name with another NPC anywhere in the catalogue."""
@@ -749,6 +923,7 @@ class ItemInspector(QWidget):
         for key, widget in self.filter_labels.items():
             widget.setText(t(f"wiki.filter.{key}"))
         self.table.setHorizontalHeaderLabels([t("wiki.itemName"), "GUID"])
+        self._haystacks.clear()
         self._fill_filters()
         self.refresh()
         if self.current is not None:
@@ -782,3 +957,54 @@ def percent_text(chance: float) -> str:
     if value >= 0.01:
         return f"{fmt(value, 3)} %"
     return f"{value:.2g} %".replace(".", number_separators()[1])
+
+
+_CATALOGS: dict[str, WikiData] = {}
+
+
+def _catalog(ctx: AppContext) -> WikiData:
+    """The item catalogue, read once per data folder."""
+    key = str(ctx.data.directory)
+    if key not in _CATALOGS:
+        _CATALOGS[key] = WikiData(ctx.data.directory)
+    return _CATALOGS[key]
+
+
+def origin_logo(ctx: AppContext, origin: str) -> tuple[Any, str]:
+    """A DLC's logo and name ("DLC01": Prophecies of Ash); the game's logo for "base"."""
+    entry = ((_catalog(ctx).items.get("uiTexts") or {}).get("origins") or {}).get(origin) or {}
+    icon = ctx.data.ui_icons.get("baseGame") if origin == "base" else entry.get("icon")
+    return icon, ctx.i18n.loca(entry["loca"], origin) if entry.get("loca") else origin
+
+
+def boost_condition(ctx: AppContext, item: int) -> str:
+    """The condition the game checks for an item's boost, in one line (the Item Inspector's wording); "" if unknown.
+    The item catalogue is read once per data folder."""
+    data = _catalog(ctx).items
+    entry = next((i for i in data.get("items", []) if i.get("guid") == item), None)
+    condition = ((entry or {}).get("boost") or {}).get("condition")
+    if not condition:
+        return ""
+    assets: dict[str, Any] = data.get("assets", {})
+
+    def name(guid: int) -> str:
+        found = assets.get(str(guid)) or {}
+        return ctx.i18n.loca(found["loca"], str(guid)) if found.get("loca") else ctx.name(guid)
+
+    def members(guid: int) -> list[int]:
+        return list((assets.get(str(guid)) or {}).get("members") or [])
+
+    def text(text_id: int) -> str:
+        values = (data.get("conditionTexts") or {}).get(str(text_id)) or {}
+        return ctx.i18n.loca(values, "") if values else ""
+
+    zones = (data.get("uiTexts") or {}).get("reputationZones") or {}
+    describer = Describer(
+        ctx.t,
+        name,
+        members,
+        text,
+        attribute=lambda literal: ctx.i18n.loca(ctx.data.need_attributes.get(literal), literal),
+        zone=lambda literal: zone_text(ctx.t, zones, literal, ctx.i18n.loca),
+    )
+    return condition_inline(describer.lines(condition))

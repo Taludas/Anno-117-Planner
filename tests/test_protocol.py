@@ -2,7 +2,7 @@
 import json
 import struct
 
-from paxplanner.live.protocol import AreaStatistics, MessageType, ProductionEntry, encode_area, parse_message
+from paxplanner.live.protocol import AreaStatistics, MessageType, ProductionEntry, decode_text, encode_area, parse_message
 from paxplanner.live.store import StatisticsStore
 from paxplanner.paths import REPLAY_DIR
 
@@ -33,6 +33,18 @@ def test_version_and_session_messages() -> None:
     message = parse_message(bytes([1, len(name)]) + name)
     assert message.type == MessageType.SESSION_START and message.session_name == "Pax"
     assert parse_message(bytes([2])).type == MessageType.SESSION_END
+
+
+def test_umlauts_in_both_encodings() -> None:
+    for encoding in ("utf-8", "cp1252"):
+        name = "Kölner Häfen".encode(encoding)
+        message = parse_message(bytes([MessageType.SESSION_START, len(name)]) + name)
+        assert message is not None and message.session_name == "Kölner Häfen", encoding
+    raw = encode_area(_area("Großgrün"))[4:]  # without the size prefix
+    utf8, single = "Großgrün".encode(), "Großgrün".encode("cp1252")
+    message = parse_message(raw.replace(bytes([len(utf8)]) + utf8, bytes([len(single)]) + single))
+    assert message is not None and message.area is not None and message.area.area_name == "Großgrün"
+    assert decode_text('data: {"name": "Würzburg"}'.encode("cp1252")).endswith('"Würzburg"}')
 
 
 def test_truncated_payload_does_not_raise() -> None:

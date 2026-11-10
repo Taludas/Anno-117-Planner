@@ -11,6 +11,7 @@ from PySide6.QtWidgets import QComboBox, QHBoxLayout, QHeaderView, QTreeWidget, 
 
 from paxplanner.live.protocol import ProductionEntry
 from paxplanner.model.engine import IslandResult
+from paxplanner.model.game_island import ALL_AREAS, AREA, AUTO, area_key, link_mode, set_link_mode, split_key
 from paxplanner.model.project import IslandPlan
 from paxplanner.ui import theme
 from paxplanner.ui.widgets import fmt, label
@@ -18,9 +19,6 @@ from paxplanner.ui.widgets import fmt, label
 if TYPE_CHECKING:
     from paxplanner.context import AppContext
     from paxplanner.ui.widgets import Icons
-
-AUTO = ""  # link by island name
-ALL_AREAS = "*"  # every island of the session
 
 (COL_GOOD, COL_PLANNED, COL_BUILT, COL_PROGRESS, COL_PLANNED_AMOUNT, COL_PRODUCED, COL_PRODUCTIVITY, COL_MISSING) = range(8)
 
@@ -86,9 +84,6 @@ class ProgressView(QWidget):
 
     # ------------------------------------------------------------------ linking plan islands to game islands
 
-    def _links(self) -> dict[str, str]:
-        return self.ctx.settings.setdefault("live_links", {})
-
     def _areas(self) -> list[Any]:
         store = self.ctx.live_store
         return list(store.areas.values()) if store is not None else []
@@ -98,13 +93,16 @@ class ProgressView(QWidget):
         areas = self._areas()
         if island is None:
             return [a.key for a in areas]
-        link = self._links().get(island.id, AUTO)
         same_session = [a for a in areas if a.session_guid == island.session]
-        if link == ALL_AREAS:
+        if link_mode(island) == ALL_AREAS:
             return [a.key for a in same_session]
-        if link:
-            return [a.key for a in areas if a.name == link]
-        return [a.key for a in areas if a.name.strip().casefold() == island.name.strip().casefold()]
+        if island.game_key is not None:
+            island_id, area_index, _ = split_key(island.game_key)
+            found = [a.key for a in same_session if (a.island_id, a.area_index) == (island_id, area_index)]
+            if found:
+                return found
+        name = (island.game_name or island.name).strip().casefold()
+        return [a.key for a in areas if a.name.strip().casefold() == name]
 
     def _fill_links(self) -> None:
         t = self.ctx.t
@@ -115,26 +113,34 @@ class ProgressView(QWidget):
             self.link.setEnabled(False)
         else:
             self.link.setEnabled(True)
-            self.link.addItem(t("progress.byName", island=self.island.name), AUTO)
+            self.link.addItem(t("progress.byName", island=self.island.game_name or self.island.name), AUTO)
             self.link.addItem(t("progress.wholeSession"), ALL_AREAS)
-            names = sorted({a.name for a in self._areas() if a.name})
-            for name in names:
-                self.link.addItem(name, name)
-            current = self._links().get(self.island.id, AUTO)
-            if self.link.findData(current) < 0:
-                self.link.addItem(current, current)  # linked game island not reported (yet)
+            current = link_mode(self.island)
+            key = self.island.game_key
+            for area in sorted(self._areas(), key=lambda a: (a.name.casefold(), a.key)):
+                if not area.name:
+                    continue
+                data = f"{AREA}{area.session_guid}:{area.island_id}:{area.area_index}:{area.name}"
+                self.link.addItem(area.name, data)
+                region = self.ctx.data.session_region(area.session_guid)
+                if current == AUTO and key is not None and key == area_key(region, area.island_id, area.area_index):
+                    current = data  # the game island the plan island is linked to
             self.link.setCurrentIndex(max(0, self.link.findData(current)))
         self.link.blockSignals(False)
 
     def _link_changed(self) -> None:
         if self.island is None:
             return
-        value = self.link.currentData()
-        if value:
-            self._links()[self.island.id] = value
+        value = str(self.link.currentData() or "")
+        if value.startswith(AREA):
+            session, island_id, area_index, name = value[len(AREA) :].split(":", 3)
+            region = self.ctx.data.session_region(int(session))
+            self.island.game_key = area_key(region, int(island_id), int(area_index))
+            self.island.game_name = name
+            set_link_mode(self.island, AUTO)
         else:
-            self._links().pop(self.island.id, None)
-        self.ctx.save_settings()
+            set_link_mode(self.island, value)
+        self.ctx.plan_touched()
         self.fill(self.island, self.result)
 
     # ------------------------------------------------------------------ table

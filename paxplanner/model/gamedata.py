@@ -9,6 +9,7 @@ import json
 import re
 from collections import defaultdict
 from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
 from typing import Any
 
@@ -81,6 +82,8 @@ class GameData:
         self.regions: dict[int, dict[str, Any]] = {r["guid"]: r for r in regions["regions"]}
         self.region_by_id: dict[str, dict[str, Any]] = {r["id"]: r for r in regions["regions"] if r.get("id")}
         self.sessions: dict[int, dict[str, Any]] = {s["guid"]: s for s in regions["sessions"]}
+        # island names of the game by text line: the regions' default names, rival cities, names set by quests
+        self.island_names: dict[str, dict[str, str]] = regions.get("islandNames") or {}
 
         population = _load(directory, "population")
         self.population_groups = population["populationGroups"]
@@ -342,6 +345,13 @@ class GameData:
     def session_region(self, session_guid: int) -> str | None:
         session = self.sessions.get(session_guid)
         return session.get("regionId") if session else None
+
+    @cached_property
+    def campaign_maps(self) -> dict[str, dict[str, Any]]:
+        """The campaign's map templates (region id -> template; Latium with its Prophecies of Ash version under
+        ``"dlc01"``) from the island atlas: fixed islands and random slots, read from the game's template files."""
+        atlas = _load(self.directory, "island_atlas", {})
+        return {t["region"]: t for t in atlas.get("templates", []) if t.get("campaign")}
 
     def natural_fertility(self, fertility: int, region: str | None) -> bool:
         """Can islands of ``region`` have the fertility at all (e.g. grapes never grow in Albion)? Fertilities the

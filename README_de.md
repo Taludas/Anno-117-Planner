@@ -26,15 +26,17 @@ Fast alle Daten stammen direkt aus den Spieldateien, ausgelesen mit dem [Asset E
 3. [Wie die Teile zusammenspielen](#wie-die-teile-zusammenspielen)
 4. [Das Hauptfenster](#das-hauptfenster)
 5. [Spieleinstellungen](#spieleinstellungen)
-6. [Statistiken](#statistiken)
-7. [Rechner](#rechner)
-8. [Handelsrouten](#handelsrouten)
-9. [Werkstatt](#werkstatt)
-10. [Wiki](#wiki)
-11. [Schätzungen und Unbekanntes](#schätzungen-und-unbekanntes)
-12. [Einschränkungen](#einschränkungen)
-13. [Für Entwickler](#für-entwickler)
-14. [Danksagung](#danksagung)
+6. [Spielstand-Import](#spielstand-import)
+7. [Austauschdateien](#austauschdateien)
+8. [Statistiken](#statistiken)
+9. [Rechner](#rechner)
+10. [Handelsrouten](#handelsrouten)
+11. [Werkstatt](#werkstatt)
+12. [Wiki](#wiki)
+13. [Schätzungen und Unbekanntes](#schätzungen-und-unbekanntes)
+14. [Einschränkungen](#einschränkungen)
+15. [Für Entwickler](#für-entwickler)
+16. [Danksagung](#danksagung)
 
 ---
 
@@ -90,7 +92,8 @@ Die Wiki-Seite **Feste** dient nur dem Nachschlagen. Damit ein Fest zählt, haks
 | Schwierigkeit, Entdeckungen, Schutzpatrone, Vulkan an/aus, Jahreszeiten in Aegyptus | Auf der Seite Handel gewählte Waren, Spielphasen der Händler |
 | Schiffsvorlagen, Routen, Kartenpositionen, Häfen | Gebäude-Sandkasten und Flotten-Testbereich |
 | Gesendeter passiver Handel, Besuchszeiten der Händler und Häfen der Statthalter | Erreichte Errungenschaften, Belohnungen der Ruhmeshalle |
-| | Verknüpfungen zwischen Planinseln und Inseln des Spielstands |
+| Verknüpfungen zwischen Planinseln und Spielinseln | |
+| Daten von Austauschdateien, die der Planer aufbewahrt, ohne sie zu nutzen | |
 
 Ein weitergegebener Plan rechnet genauso, auch mit gesendetem Handel. Die andere Person sieht nur deine Sandkasten-Setups und Warenauswahl nicht.
 
@@ -101,7 +104,7 @@ Ein weitergegebener Plan rechnet genauso, auch mit gesendetem Handel. Die andere
 * **Die Reiter** liegen oben.
 * **Die Sprachauswahl** (oben rechts) stellt alle Texte auf einmal um. Namen von Waren, Gebäuden und Bewohnern kommen aus dem Spiel.
 * **Einstellungen** öffnet die [Spieleinstellungen](#spieleinstellungen).
-* **Menü ☰:** **Neuer Plan**, **Plan öffnen …**, **Plan speichern unter …** (eine `.json`-Datei, zum Weitergeben oder für mehrere Pläne) und **Über** (App-Version, Version der Spieldaten, Exportdatum).
+* **Menü ☰:** **Neuer Plan**, **Plan öffnen …**, **Plan speichern unter …** (eine `.json`-Datei, zum Weitergeben oder für mehrere Pläne), der [Spielstand-Import](#spielstand-import), die [Austauschdateien](#austauschdateien) und **Über** (App-Version, Version der Spieldaten, Exportdatum).
 
 Die meisten Werte haben einen Tooltip, der zeigt, wie sie berechnet werden oder woher sie kommen. Wenn dich eine Zahl überrascht, fahre zuerst mit der Maus darüber.
 
@@ -121,6 +124,52 @@ Diese Einstellungen gelten für den ganzen Plan.
   * Sie bestimmt auch, wie viel des Obsidian-Vorkommens die Ausbrüche auffüllen.
 * **Jahreszeiten (Aegyptus):** die Jahreszeiten des Nils als Durchschnitt über das Jahr einrechnen. Die Flut verändert die Leistung der Gebäude in der Schwemmlandzone.
 * **DLCs:** schalte ab, was du nicht besitzt/nutzt. Waren, Gebäude, Items, Entdeckungen und Regionen daraus verschwinden nach einem Neustart aus der ganzen App.
+
+---
+
+## Spielstand-Import
+
+Lies den Stand deines Spiels aus einem Spielstand (`.a8s`), statt ihn einzutippen. Im ☰-Menü:
+
+* **Spielstand als neuen Plan importieren…** baut einen Plan aus dem Spielstand und speichert ihn als neue Plan-Datei.
+* **Spielstand in diesen Plan übernehmen…** aktualisiert den offenen Plan mit dem, was im Spiel steht.
+
+Was ein Spielstand mitbringt: deine Inseln mit ihren Namen, die gebauten Gebäude mit Items, Aquädukten, Modulen und Gebäuden in Reichweite, Wohnhäuser, Schutzgötter und Hingabe, Fruchtbarkeiten, Inselgröße und Kartenlage (auf der Kampagnenkarte jede Insel, auf einer Zufallskarte die Inseln von Aegyptus und Cinis), Häfen und Anleger, erforschte Entdeckungen, den dominanten Schutzgott, abgeschaltete Bedürfnisse und deine Handelsrouten als Lieferanten mit Schiffsvorlagen.
+
+**Was in Reichweite ist**, misst der Import aus dem Spielstand, je Gebäudetyp und je Stufe:
+
+* Für Produktionsgebäude: der Anteil der Gebäude eines Typs, den jedes Item, jeder Radiuseffekt, das Aquädukt und das Modul erreicht (z. B. 62 % der Haferfarmen am Aquädukt). Das Produktivitätsfenster zeigt ihn unter **In Reichweite** und lässt ihn ändern.
+* Für Wohnhäuser: der Anteil der Wohnhäuser jeder Stufe in Reichweite jedes öffentlichen Gebäudes, jedes Radiuseffekts von Gebäuden (Epicure of Water, Schreine, Feuerwachen, …, auch die negativen) und der Villen mit Items für Wohnhäuser. Sie fließen in die Abdeckung und die Flächeneffekte der Stufe ein, so dass die berechneten Attribute dem Spiel näher kommen.
+
+**Übernehmen** findet die Inseln deines Plans über die Spielinsel (ab der ersten Übernahme) oder über Region und Name und fügt Inseln hinzu, die der Plan noch nicht hat. Es übernimmt immer die gebauten Gebäude mit ihrer Item-Ausstattung und dem, was in Reichweite ist, Schutzgötter und Hingabe, Fruchtbarkeiten, Inselgröße und -lage, Häfen und Forschung. Im **Schutzmodus** (Standard) bleiben deine geplanten Wohnhäuser, Lieferanten und Bedürfnis-Auswahl, wie sie sind; schalte ihn in den Einstellungen aus, um auch die Wohnhäuser aus dem Spielstand zu nehmen.
+
+**Autosaves:** Hake unter **Einstellungen → Spielstand-Import** **Neue Autosaves automatisch übernehmen** an, wähle deinen Spielstand-Ordner (`Dokumente\Anno 117 - Pax Romana\accounts\…`) und ein Intervall. Der Planer übernimmt dann den neuesten Autosave, sobald das Spiel einen neuen geschrieben hat.
+
+**Werkzeuge:** Zum Dekodieren braucht es zwei freie Werkzeuge der Anno-Modding-Community, RdaConsole (RDAExplorer) und FileDBReader, sowie die .NET-Laufzeit (Version 6 oder neuer, z. B. .NET 8). Beim ersten Import bietet der Planer an, die Werkzeuge von GitHub zu laden, oder du wählst, wo du sie aufbewahrst; ihre Pfade lassen sich unter **Einstellungen → Spielstand-Import** ändern. Ein Spielstand aus dem späten Spiel braucht etwa eine halbe Minute. Die Inseln bekommen ihre Namen aus dem Spiel: die, die du ihnen gegeben hast, sonst die Standardnamen des Spiels, auch die von Rivalen übernommener Inseln.
+
+---
+
+## Austauschdateien
+
+Eine Austauschdatei trägt einen Plan zwischen Werkzeugen: diesem Planer, dem Anno-117-Rechner (anno-117-calculator) und Programmen, die Spielstände auslesen. Das Format ist das [Anno 117 savegame exchange format](https://github.com/anno-mods/anno-117-savegame-exchange-format); der Planer folgt seiner aktuellen Spezifikation (Formatversion 1.0, noch ohne veröffentlichte Version). Im ☰-Menü:
+
+* **Austauschdatei importieren …** liest eine Datei, nennt, was ersetzt würde, und ersetzt nach deiner Bestätigung den offenen Plan. Deine App-Einstellungen (Sprache, DLCs, Sandkasten) bleiben.
+* **Austauschdatei exportieren …** schreibt den offenen Plan.
+
+**Unterwegs geht nichts verloren.** Was der Planer nicht abbildet (Notizen und geplante Zahlen des Rechners, eigene Daten anderer Werkzeuge, unbekannte Gebäude oder Regionen einer neueren Spielversion, Handelsrouten, aufgezeichnete Besuche, Verlauf), bleibt bei seiner Insel in der Plandatei und wird beim Export zurückgeschrieben. Löschst du eine Insel, gehen ihre Daten mit; benennst du sie um, bleiben sie. Wo du im Planer etwas änderst, gilt deine Änderung.
+
+**Was übernommen wird:** Inseln mit ihrer Spielinsel, Wohnhäuser, gebaute Gebäude, Baumaterialien, Items, Aquädukte, Module, Reichweitenanteile, Bedürfnis-Auswahl, Fruchtbarkeiten, Schutzgötter und Hingabe, gewählte Hersteller, Lieferanten, Häfen, Kartenpositionen, Abdeckungen, Entdeckungen, Schwierigkeit, Vulkan und Jahreszeiten, Flotte, Häfen der Statthalter, Schifffahrt und passiver Handel. Eine vom Planer geschriebene Datei ergibt genau denselben Plan zurück.
+
+**Messwerte eines Spielstands:** Nach einem [Spielstand-Import](#spielstand-import) trägt der Export auch, was der Spielstand gemessen hat: Einwohner je Stufe, die Items in Villen und Officia mit ihrer Lage, das Modul jeder Farm, den Anteil eines Gebäudetyps, den ein Reichweiteneffekt erreicht. Eine Datei des Spielstand-Programms des Layout-Tools bringt diese ebenfalls mit; der Planer macht aus den gemessenen Reichweitenanteilen die Anteile des Produktivitätsfensters.
+
+**Der Bericht** nach einem Import oder Export nennt in fünf Gruppen, was nicht genau übernommen wurde:
+
+* *Abweichend von der Berechnung der Datei:* Einwohner, Gebäude und Importe der Datei gegen die des Planers (mehr als 1 % oder 0,1 auseinander).
+* *Nicht verwendet:* etwa zwei Standardlieferanten für eine Ware, Lieferungen einer Ware, die die Insel auch selbst herstellt (der Planer importiert sie dann ganz), Entdeckungen, die ein Rechner nur anwendet.
+* *Angenähert:* etwa Wohnhäuser nach Gebäude, die von denen nach Stufe abweichen, die Modul-Regel (ein Modul zählt für einen Gebäudetyp, wenn mehr als die Hälfte seiner Gebäude eines hat), Lieferanten, die keine Insel des Plans sind (bei Händlern gekauft).
+* *Unverändert aufbewahrt und zurückgeschrieben* und *Nicht in der Datei*.
+
+Wunder: Die Hingabe aller Inseln, die eine Gottheit verehren, zählt zusammen, wie im Spiel. Drei Inseln mit 1500 schalten ein Wunder ab 4000 frei wie eine Insel mit 4500.
 
 ---
 
@@ -190,7 +239,7 @@ Die Liste links enthält deine Inseln nach Region, mit ihren Bewohnern. **Alle I
 
 Der Knopf oben rechts öffnet die Einstellungen der gewählten Insel:
 
-* **Schutzpatron und Hingabe:** lokale Effekte wachsen mit dem höchsten erreichten Hingabe-Meilenstein. Erreichst du die Hingabe des Wunders, wird es für alle Inseln aktiv, was auch Module wie Silos freischaltet.
+* **Schutzpatron und Hingabe:** lokale Effekte wachsen mit dem höchsten erreichten Hingabe-Meilenstein. Erreicht die Hingabe aller Inseln, die die Gottheit verehren, zusammen die Hingabe des Wunders, wirkt es auf allen Inseln, was auch Module wie Silos freischaltet.
 * **Inselgröße** (Latium mit Vulkan): wie viel das Vorkommen nach jedem Ausbruch enthält.
 * **Romanisierung** (Albion, Aegyptus): der Wert, den das Spiel anzeigt. Ohne ihn schätzt die App einen aus deinen Bewohnern und deinem Schutzpatron. Er mischt die Werte des Stadtstatus.
 * **Heroische Items:** Effekte auf die ganze Insel. Auf Gebäuden platzierte Items bringen ihre automatisch mit.
@@ -230,12 +279,12 @@ Das **Feld rechts** zeigt:
 | **Produktionsgebäude** | Jede hier hergestellte Ware mit ihren Gebäuden. Hier triffst du die Entscheidungen, siehe unten. |
 | **Importe** | Waren von anderen Inseln oder Händlern. Dazu kommt, was passiver Handel bringt (grün) und was diese Insel exportiert. |
 | **Handelsrouten** | Der Routenplaner, siehe [Handelsrouten](#handelsrouten). |
-| **Im Spiel (Pipe)** | Nur mit eingeschaltetem *An Rechner senden*. Je Ware: geplante gegen gebaute Gebäude, Fortschritt, was fehlt, geplante gegen produzierte t/min und Produktivität. Verknüpfe jede Planinsel mit einer Insel des Spielstands; gleiche Namen werden automatisch verknüpft. |
+| **Im Spiel (Pipe)** | Nur mit eingeschaltetem *An Rechner senden*. Je Ware: geplante gegen gebaute Gebäude, Fortschritt, was fehlt, geplante gegen produzierte t/min und Produktivität. Verknüpfe jede Planinsel mit einer Spielinsel. Inseln aus einem Spielstand oder einer Austauschdatei sind über die Inselkennung des Spiels verknüpft, andere über den gleichen Namen. |
 
 ### Produktionsgebäude
 
 * **Gebäude:** wie viele du brauchst. **Gebäude aufrunden** schaltet auf ganze Gebäude um.
-* **Gebaut / Fehlend:** trage ein, was du hast, und der Rest erscheint als fehlend.
+* **Gebaut / Fehlend:** trage ein, was du hast, und die Differenz erscheint als fehlend (+) oder als über Bedarf gebaut (−). Die Ansichten **Bedürfnisse** und **Alle Gebäude** haben beide diese Spalten, und auch die Kacheln zeigen die Differenz. Die gebaute Zahl gilt je Gebäudetyp für die ganze Insel.
 * **Produktion:** woher die Ware kommt:
   * selbst hergestellt, mit Wahl des Herstellers, falls es mehrere gibt,
   * **Import von** *einer anderen Insel* (der Lieferant produziert dann mehr, und eine Route erscheint),
@@ -268,7 +317,7 @@ Wähle in der Spalte **Produktion** der empfangenden Insel **Import von** *dem L
 
 ### 2. Inselpositionen
 
-Wähle deine **Kartenvorlage**, die **Größe** und ob du mit **Verheißung des Vulkans** spielst (größeres Latium mit Cinis). Wähle eine Region, links eine Insel und klicke ihren Platz an. Hinzugefügte Häfen von Statthaltern stehen ebenfalls in der Liste; setze sie dorthin, wo die Hauptinsel des Statthalters in deinem Spiel liegt. Aegyptus hat eine feste Karte. Routen mit Inseln ohne Position stehen mit einer Warnung in der Liste.
+Wähle deine **Kartenvorlage**, die **Größe** und ob du mit **Verheißung des Vulkans** spielst (größeres Latium mit Cinis). Wähle eine Region, links eine Insel und klicke ihren Platz an. Hinzugefügte Häfen von Statthaltern stehen ebenfalls in der Liste; setze sie dorthin, wo die Hauptinsel des Statthalters in deinem Spiel liegt. Aegyptus hat eine feste Karte. **Kampagne** ist die Karte der Kampagne für Latium und Albion: Die festen Inseln heißen nach ihrer Datei (Player 01, Large 01), die zufälligen Plätze sind nummeriert; die Größe spielt dort keine Rolle. Routen mit Inseln ohne Position stehen mit einer Warnung in der Liste. **Große Karte…** öffnet die Liste und die Karte in einem Fenster, das fast so groß wie dein Bildschirm ist.
 
 ![Inselpositionen](docs/screenshots/1.0.0/calculator_positions.png)
 *Inseln und der Hafen eines Statthalters auf der Latium-Karte, mit ihrer Route.*
@@ -277,7 +326,7 @@ Wähle deine **Kartenvorlage**, die **Größe** und ob du mit **Verheißung des 
 
 Eine **Schiffsvorlage** ist ein Schiff mit Modulen und einem Kapitän. Hake *verstärkt* an, wenn die Bedingung des Kapitäns in deinem Spiel erfüllt ist.
 
-**Schiffswerte** vergleicht das nackte Schiff mit deiner Vorlage: Geschwindigkeit je Windrichtung, voll beladen und auf dem Nil, Fracht, Beladen, Überfahrtszeiten, Unterhalt und Baukosten. Die **Windrose** zeigt, wo Wind hilft oder bremst, und für Aegyptus kommt eine für die Flussströmung hinzu.
+**Schiffswerte** vergleicht deine Vorlage mit dem nackten Schiff oder, unter **Vergleichen mit** gewählt, mit der Vorlage wie gespeichert oder einer anderen Vorlage der Flotte: Geschwindigkeit je Windrichtung, voll beladen und auf dem Nil, Fracht, Beladen, Überfahrtszeiten, Unterhalt und Baukosten. Die **Windrose** zeigt, wo Wind hilft oder bremst, und für Aegyptus kommt eine für die Flussströmung hinzu. **Vergleichen …** neben den Knöpfen der Flotte stellt zwei beliebige Vorlagen nebeneinander. Fahre über einen Wert für seine Rechnung: Eine Transferzeit etwa hängt von Geschwindigkeits- und Transferboni zusammen ab, ein Kapitän mit +15 % Geschwindigkeit und +15 % Transfer ist zwischen den Provinzen also so schnell wie einer mit +30 % Transfer.
 
 **Effekte auf alle Schiffe** listet, was dein Plan jedem Schiff gibt. Effekte aus Entscheidungen oder Quests lassen sich dort einschalten, weil der Plan sie nicht kennen kann.
 
@@ -297,6 +346,7 @@ Jede Route nennt ihre Waren, t/min, Entfernung, Überfahrtszeit und einfache Fah
 * **Schiffe:** *auto* nutzt die vorgeschlagene Zahl. Bei weniger wird die Ladung rot und warnt dich.
 * **Umweg:** gesegelte Strecke in % der Luftlinie. Erhöhe ihn, wenn der Hafen weit um die Insel herum liegt. Der Standardwert steht oben auf der Seite. Sobald du eine Rundfahrt einträgst, wirkt er nicht mehr.
 * **Kanäle** (Aegyptus): Der schnellste Kanal zwischen den Inseln hindurch wird gewählt; wähle einen anderen, wenn du beobachtest, dass deine Schiffe ihn statt dem berechneten nehmen.
+* **Inselhopping…:** Waren für eine Insel kommen über eine Drehscheiben-Insel, die andere Inseln beliefern (A bekommt Brot von B, C und D liefern es an B). Hake die Waren an und wähle je Ware, woher die Drehscheibe sie bekommt. Die Bewohner der Drehscheibe nutzen die ausgeladenen Waren mit, also tragen ihre eigenen Lieferungen beides. Waren, die eine Route nur weitergibt, zeigen ↪, und der Tooltip nennt ihre Herkunft. Ketten jeder Länge zählen; ein Kreis (A von B, B von A) wird bei Händlern gekauft.
 
 **Kosten der Handelsflotte** summiert Schiffe, Unterhalt, Arbeitskraft und Baukosten je Vorlage.
 
@@ -325,7 +375,7 @@ Vergleiche **Item-Setups** nebeneinander, für **Produktionsgebäude** und **Woh
 
 * Wähle links ein Gebäude, eine Kette oder eine Stufe. Füge mit **+ Setup** Setups hinzu und fülle ihre Plätze. Die Platzzahl folgt dem Spiel: Officium, Villa und Sockel aus Entdeckungen und Prestige.
 * **Vorschläge** füllt Setups mit den besten Itemsn für höchste Leistung oder geringsten Unterhalt.
-* Markiere je Gebäude eine Bestückung als **Favorit**, damit Ketten und Kacheln pro Ware sie nutzen können.
+* Markiere je Gebäude eine Bestückung als **Favorit**, damit Ketten und Kacheln pro Ware sie nutzen können. Im Rechner bietet der Boost-Dialog eines Produktionsgebäudes seine gespeicherten Bestückungen unter **Werkstatt-Ausstattungen** an, den Favoriten zuerst; eine Auswahl hakt ihre Items, Aquädukt, Modul und Gebäude in Reichweite an.
 * Der Sandkasten hat eigene Schutzpatrone, Wunder, Vulkan, Jahreszeiten und Stadtstatus. **Entdeckungen und Reichseffekte meines Plans** bezieht diese mit ein. Die Schwierigkeit kommt immer aus dem Plan.
 * Wohnhaus-Karten haben dieselben Dialoge *Bedürfnisse* und *In Reichweite von* wie der Rechner, und jeder Wert hat einen Tooltip mit seinen Quellen.
 
@@ -339,7 +389,7 @@ Vergleiche **Item-Setups** nebeneinander, für **Produktionsgebäude** und **Woh
 
 Stelle **Straßen** und **Produktionsgebäude pro Lagerhaus** ein und wähle dieselben **Boni** wie oben.
 
-**Öffentliche Gebäude:** Ist ein Gebäude seine Fläche wert? Für jedes öffentliche Gebäude, jeden Schrein und jedes Produktionsgebäude mit Bewohnerbonus berechnet die Seite in einem idealen Blocklayout:
+**Öffentliche Gebäude:** Ist ein Gebäude seine Fläche wert? Für jedes öffentliche Gebäude, jeden Prachtbau, jeden Schrein, jedes Produktionsgebäude mit Bewohnerbonus und jedes Gebäude, das einen durch ein eingesetztes Item erhält (Iphitus von Iolia für die Schneider; in einem öffentlichen Gebäude oder Schrein reicht ein Item wie das Gebäude entlang der Straßen), in dieser Reihenfolge gruppiert, berechnet die Seite in einem idealen Blocklayout:
 
 * die Reichweite und die erreichten Wohnhäuser,
 * hinzugefügte Bewohner, Bewohner je Kachel,
@@ -403,7 +453,7 @@ Der Abschnitt zeigt, wie viel du von jeder Ware nutzt, etwa *Brot: 5 von 5 t/min
 
 ### Flotten-Testbereich
 
-Probiere Schiffsvorlagen aus, ohne deine Routen anzufassen. **Flotte des Plans übernehmen** startet mit deinen aktuellen. Die Entdeckungen und Schutzpatrone deines Plans zählen weiterhin.
+Probiere Schiffsvorlagen aus, ohne deine Routen anzufassen. **Flotte des Plans übernehmen** startet mit deinen aktuellen. Die Entdeckungen und Schutzpatrone deines Plans zählen weiterhin. Die Übersicht nennt je Vorlage Grundgeschwindigkeit, Geschwindigkeit mit Boni, voll beladen, Fracht, Wind- und Flussgeschwindigkeit, Transfergeschwindigkeit und die Zeit jedes Transfers zwischen den Provinzen; fahre über einen Wert für seine Rechnung.
 
 ### Forschungsplaner
 
@@ -424,11 +474,11 @@ Nachschlageseiten aus den Spieldaten. Sie ändern deinen Plan nicht. Viele haben
 
 ### Item-Inspektor
 
-Jedes Item, mit Filtern für Suche, Platz, Seltenheit, Nische, Ziel, Effekt, Quelle, Quellen-NPC und DLC.
+Jedes Item, mit Filtern für Suche, Platz, Seltenheit, Nische, Ziel, Effekt, Quelle, Quellen-NPC und DLC. Die Suche ignoriert Akzente („e" findet „é") und filtert, sobald du beim Tippen innehältst.
 
-* **Effekte** lesen sich wie die Tooltips des Spiels, einschließlich Flächen- und heroischer Effekte und der Verstärkung mit ihrer Bedingung. Fahre über einen blauen Ziel-Pool oder klicke ihn an, um seine Gebäude zu sehen.
+* **Effekte** lesen sich wie die Tooltips des Spiels, einschließlich Flächen- und heroischer Effekte und der Verstärkung mit ihrer Bedingung. Fahre über einen blauen Ziel-Pool oder klicke ihn an, um seine Gebäude zu sehen: eine Zeile je Gebäude, mit Regionssymbolen, wo es in mehreren Regionen steht, und Land-/Schwemmland-Symbolen, wo es beide Varianten gibt.
 * **Preis** in Münzen, oder Obsidian bei Tauschhändlern.
-* **Quellen** mit Chancen: Händler, Forschung, Quests, Feste, Schiffsbeute, Rivalen und mehr. Ein Knopf listet alles aus demselben Pool, und Questquellen springen zur Quest.
+* **Quellen** als Reiter je Art (Fest, Händler, Auftrag, Schiffsbeute, Ehrengäste, Forschung, Rivale, Quest, Ruhmeshalle), jeweils mit ihren Chancen. Die Stufen eines Auftrags-NPCs teilen sich eine Zeile, die beste Chance ist golden, Ehrengäste zeigen ihren Seltenheits-Pool, hinter einer Questquelle steht **Questreihe öffnen**, und eine Forschungsquelle zeigt ihre Chance und **Im Forschungsplaner zeigen**.
 
 ### Inselatlas
 
@@ -441,7 +491,7 @@ Jedes Item, mit Filtern für Suche, Platz, Seltenheit, Nische, Ziel, Effekt, Que
 * **Werte:** Gesamtkacheln (Albion: Land und Sumpf; Aegyptus: trocken, fruchtbar und Schwemmland), Küsten mit Küstenkacheln, Bebaubarkeit von A (leicht) bis E (schwer) und geschätzte Höchstzahl der Häuser. Eine Tabelle darüber zeigt die Platzbereiche je Rohstoff-Einstellung. Aegyptus-Inseln mit kleinerer Version haben einen Umschalter auf der Karte.
 * **Farben:** Grün ist gut, Rot ist schlecht. Woher sie kommen, steht unter [Schätzungen und Unbekanntes](#schätzungen-und-unbekanntes).
 
-**Kartenvorlagen:** jeder Kartentyp und jede Größe, gezeichnet wie im Spiel, mit Inselplätzen, Drittparteien, Piraten und Cinis. Unter jeder Karte: Inseln je Größe und durchschnittliche bebaubare Kacheln.
+**Kartenvorlagen:** jeder Kartentyp und jede Größe, gezeichnet wie im Spiel, mit Inselplätzen, Drittparteien, Piraten und Cinis. Unter jeder Karte: Inseln je Größe und durchschnittliche bebaubare Kacheln. Der letzte Reiter zeigt die Karten der Kampagne für Latium und Albion.
 
 ### Fruchtbarkeiten
 
@@ -450,6 +500,20 @@ Die Sets des Kartengenerators je Region, Inselschwierigkeit und Einstellung *Fru
 ### Religion
 
 Jede Gottheit mit Artwork, lokalen Effekten je Hingabe-Meilenstein (mit dem Regler **Hingabe** siehst du die Werte), dominantem Effekt, Wunder, freigeschalteten Gebäuden und den vollständigen Ketten, die sie verstärkt.
+
+### Verbrauch
+
+Was eine Stufe braucht: wähle oben die Region und links die Stufe. Die Bedürfnisse sind nach Kategorie gruppiert (Nahrung, Öffentliche Dienste, Mode, Haushalt, Prachtbauten, Kultur), mit einer Linie zwischen zwei Kategorien. Je Bedürfnis: wann es freigeschaltet wird (die Einwohnerzahl einer Stufe, *von Anfang an* oder die Entdeckung, die es freischaltet), sein Gewicht für den Aufstieg der Stufe (als *Aufstieg zu …* über der Stufe) und seine Attribute; für Waren der Verbrauch je Wohnhaus und Minute, für eine eingegebene Zahl von Wohnhäusern, und wie viele Wohnhäuser eine Tonne pro Minute versorgt. Öffentliche Gebäude und Wunder stehen ebenfalls darin. Den Bedarfsverbrauch wählst du über der Tabelle: aus den Spieleinstellungen deines Plans oder eine der Optionen des Spiels (100 % bis 175 %). Items, Schutzgötter und andere Effekte, die den Verbrauch ändern, sind nicht eingerechnet.
+
+**Übersicht** (oben in der linken Liste): für jedes Wohnhaus jeder Region die meisten Einwohner, die es bei voller Versorgung fassen kann. Die Spalten zeigen die Zahl der Bedürfnisse und teilen die Einwohner auf in:
+* seine Bedürfnisse und die Bedürfnisse, die nur Effekte hinzufügen;
+* die Radiuseffekte von Gebäuden (Epicure of Water, Schreine, ein Tempel für Stufen, die ihn nicht brauchen, …);
+* Forschung, auch wo sie über ein anderes Gebäude wirkt (Thermopolia: +1 nahe Haferbrei-Ständen);
+* den Schutzgott bei höchster Hingabe: seine lokalen Effekte beim letzten Meilenstein, seine Effekte als vorherrschender Schutzgott und sein Wunder (Ceres: +7; Sobek: +5 je Zisterne und Wasserkanal-Sammelbecken, in Aegyptus also +10);
+* die Pracht von Amphitheater und Hippodrom;
+* die Items, die du wählst.
+
+Über der Tabelle wählst du den Schutzgott (*Bester Schutzgott*, *Kein Schutzgott* oder eine Gottheit, um etwa Ceres und Sobek zu vergleichen) und die Pracht jedes Wunders. **Items (n) …** öffnet die Itemliste: Hake die Items an, die zählen, jedes mit oder ohne Verstärkung (eine Villa oder ein Officium nimmt nur wenige auf), oder übernimm die Lieblingsausstattung einer Wohnstufe aus dem Gebäude-Sandkasten. Die Liste und der Tooltip der Spalte Items sagen, wovon die Einwohner eines Items abhängen: von der Reichweite seiner Villa, einer gelieferten Ware (Bäcker Augcrusta: +2, wo Brot geliefert wird), dem Gebäude, in das es eingesetzt ist (Iphitus von Iolia: um eine Spinnerei), oder der ganzen Insel (heroische Effekte). Fahre über eine Zahl für ihre Quellen, jede mit ihrem Symbol.
 
 ### Stadtstatus
 
@@ -560,9 +624,7 @@ Diese App will exakt sein, aber manche Werte stehen nicht in den Spieldateien. H
 ### Ruhmeshalle
 
 * Das Spiel lädt Stufen und Preise online, daher sind alle **aus dem Spielmenü übertragen**.
-* **Aegyptus: Der Ruhm, der Stufe III öffnet, fehlt.** Stufe II öffnet sich bei 75. Solange der Wert unbekannt ist, gilt Stufe III als offen.
-* **Zuordnung in Aegyptus:** Zwei Musikkarten und zwei Schiffs-Skins haben identische Bilder, diese Paare könnten also vertauscht sein.
-* Weitere Stufen: Latium II bei 50, III bei 160, IV bei 320, V bei 540, VI bei 980. Albion II bei 100, III bei 240, IV bei 500.
+* Stufen: Latium II bei 50, III bei 160, IV bei 320, V bei 540, VI bei 980. Albion II bei 100, III bei 240, IV bei 500. Aegyptus II bei 75, III bei 200.
 * **Ruhm je Errungenschaft** (Bronze 15, Silber 30, Gold 50) steht nicht in den Dateien. Er wurde im Spiel geprüft.
 
 ### Feste und Entscheidungen
@@ -664,6 +726,8 @@ Die Texte der App liegen in `paxplanner/data/i18n/<sprache>.json`, mit `english.
 * [Asset Extractor](https://github.com/anno-mods/asset-extractor) von DuxVitae.
 * [anno117-game-connector](https://github.com/anno-mods/anno117-game-connector), für das Protokoll der Statistik-Pipe.
 * [Anno 117 Seed Finder](https://github.com/Taludas/Anno-117-Seed-Finder), für die Inselpositionen der Kartenvorlagen.
+* [Anno 117 savegame exchange format](https://github.com/anno-mods/anno-117-savegame-exchange-format) (MIT): das Auslesen von Spielständen und die Umwandlung in einen Plan sowie die Spezifikation der Austauschdateien.
+* Anno 117 Layout Tool: das Dekodieren der Spielstände. [RDAExplorer](https://github.com/lysanntranvouez/RDAExplorer) (RdaConsole) und [FileDBReader](https://github.com/anno-mods/FileDBReader), auf Wunsch für den Spielstand-Import geladen.
 * Schriften: Playfair Display SC und Marcellus (SIL Open Font License).
 
 Fanprojekt, nicht mit Ubisoft verbunden. Spieldaten und Symbole © Ubisoft.

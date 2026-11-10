@@ -391,3 +391,37 @@ def test_chosen_city_status_acts_on_the_residences(data: GameData) -> None:
     full = next(lvl for lvl in engine.solve_island(trial).levels if lvl.level == LIBERTI)
     parts = residence_breakdown(engine, trial, full)
     assert any(p.source == "cityStatus" for ps in parts.values() for p in ps)
+
+
+def test_workshop_setups_are_presets_in_the_boost_dialog(data: GameData) -> None:
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QApplication
+
+    _app = QApplication.instance() or QApplication([])
+
+    from paxplanner.context import AppContext
+    from paxplanner.model.project import IslandPlan
+    from paxplanner.model.sandbox import BuildingSetups, Setup
+    from paxplanner.ui.dialogs import FactoryBoostDialog
+    from paxplanner.ui.widgets import Icons
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    factory = next(f for f in ctx.data.factories.values() if "Roman" in f.regions and f.raw.get("aqueduct"))
+    usable = [i["guid"] for i in ctx.data.items.values() if factory.guid in i["effect"]["targets"]][:3]
+    assert len(usable) >= 2
+    setups = BuildingSetups(setups=[Setup([ItemSlot(usable[0])]), Setup([ItemSlot(usable[1])])], favourite=1, aqueduct=True)
+    ctx.settings["hub_production"] = {"factories": {str(factory.guid): setups.to_json()}}
+    session = next(s["guid"] for s in ctx.data.playable_sessions() if s.get("regionId") == "Roman")
+    dialog = FactoryBoostDialog(ctx, Icons(ctx.data), IslandPlan("A", session), factory)
+    # the favourite comes first, with its star
+    assert dialog.presets.count() == 3 and dialog.presets.itemText(1).startswith("★")
+    dialog._apply_preset(1)
+    ticked = [g for g, (row, _) in dialog._item_rows.items() if row.checkState(0) == Qt.CheckState.Checked]
+    assert ticked == [usable[1]] and dialog.settings.items == [ItemSlot(usable[1])]
+    assert dialog.settings.aqueduct
+    dialog._apply_preset(2)
+    assert [s.item for s in dialog.settings.items] == [usable[0]]
+    # without setups in the Workshop the choice is off
+    ctx.settings["hub_production"] = {}
+    assert not FactoryBoostDialog(ctx, Icons(ctx.data), IslandPlan("B", session), factory).presets.isEnabled()

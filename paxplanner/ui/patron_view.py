@@ -9,6 +9,8 @@ from PySide6.QtGui import QColor, QMouseEvent, QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QToolTip, QVBoxLayout, QWidget
 
 from paxplanner.context import AppContext
+from paxplanner.model.engine import active_wonder_patrons
+from paxplanner.model.project import IslandPlan
 from paxplanner.ui import theme
 from paxplanner.ui.describe import effect_lines
 from paxplanner.ui.widgets import clear_layout, fmt, label
@@ -79,7 +81,8 @@ class PatronOverview(QWidget):
         self.layout_ = QVBoxLayout(self)
         self.layout_.setContentsMargins(0, 0, 0, 0)
 
-    def show_patron(self, patron: dict[str, Any] | None, devotion: float) -> None:
+    def show_patron(self, patron: dict[str, Any] | None, devotion: float, island: IslandPlan | None = None) -> None:
+        """``devotion``: the value being edited, for ``island`` (None: the sandbox, which is no island of the plan)."""
         clear_layout(self.layout_)
         if not patron:
             return
@@ -112,10 +115,11 @@ class PatronOverview(QWidget):
         wonder_name = ctx.i18n.loca(wonder) if wonder else (ctx.i18n.loca(patron["wonderName"]) if patron.get("wonderName") else "")
         if wonder_name:
             threshold = ctx.data.religion_balancing.get("wonderThreshold", 4000)
-            # unlocked by any island reaching the threshold, then it works on every island of the empire
-            active = devotion >= threshold or any(
-                other.patron == patron["guid"] and other.devotion >= threshold for other in ctx.plan.islands
-            )
+            # unlocked by the devotion of all islands worshipping the patron, summed; then it works on every island
+            if island is not None:
+                active = patron["guid"] in active_wonder_patrons(ctx.data, ctx.plan.islands, (island, patron["guid"], devotion))
+            else:
+                active = devotion >= threshold or patron["guid"] in active_wonder_patrons(ctx.data, ctx.plan.islands)
             text = (
                 f"<b>{t('patron.wonder')}: {wonder_name}</b> ({t('patron.from', devotion=fmt(threshold, 0))}, {t('patron.wonderGlobal')})"
             )

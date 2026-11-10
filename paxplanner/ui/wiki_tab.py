@@ -25,6 +25,7 @@ class WikiTab(QWidget):
         "fertility",
         "religion",
         "cityStatus",
+        "consumption",
         "festivals",
         "rivals",
         "seasons",
@@ -68,6 +69,7 @@ class WikiTab(QWidget):
         from paxplanner.ui.wiki_achievements import AchievementsView
         from paxplanner.ui.wiki_atlas import AtlasView
         from paxplanner.ui.wiki_city_status import CityStatusView
+        from paxplanner.ui.wiki_consumption import ConsumptionView
         from paxplanner.ui.wiki_fertility import FertilityView
         from paxplanner.ui.wiki_festivals import FestivalsView
         from paxplanner.ui.wiki_hall_of_fame import HallOfFameView
@@ -79,8 +81,9 @@ class WikiTab(QWidget):
         ctx, icons = self.ctx, self.icons
         return {
             "cityStatus": lambda: CityStatusView(ctx, icons),
+            "consumption": lambda: ConsumptionView(ctx, icons, self),
             "religion": lambda: ReligionView(ctx, icons),
-            "items": lambda: ItemInspector(ctx, icons, self.data, self.quest_data, self.open_quest),
+            "items": lambda: ItemInspector(ctx, icons, self.data, self.quest_data, self.open_quest, ctx.openResearchTech.emit),
             "fertility": lambda: FertilityView(ctx, icons, self.data),
             "atlas": lambda: AtlasView(ctx, icons, self.data.island_atlas),
             "achievements": lambda: AchievementsView(ctx, icons, self.data, self.quest_data, self.open_quest),
@@ -112,9 +115,9 @@ class WikiTab(QWidget):
         kind, guid = unlocks.get("kind"), int(unlocks.get("guid") or 0)
         if kind == "item":
             self.strip.set_current(self.PAGES.index("items"))
-            search = getattr(self.page("items"), "search", None)
-            if search is not None:
-                search.setText(str(guid))
+            show_guid = getattr(self.page("items"), "show_guid", None)
+            if show_guid is not None:
+                show_guid(guid)
         elif kind == "patron":
             self.strip.set_current(self.PAGES.index("religion"))
             religion = self.page("religion")
@@ -125,7 +128,7 @@ class WikiTab(QWidget):
                     if item is not None and item.data(Qt.ItemDataRole.UserRole) == guid:
                         listing.setCurrentRow(row)
         elif kind == "tech":
-            self.ctx.openResearch.emit()
+            self.ctx.openResearchTech.emit(guid)
 
     def open_quest(self, guid: int) -> None:
         """Show a quest line in the Quests page (from an achievement)."""

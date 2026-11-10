@@ -1,12 +1,23 @@
 # pyright: reportOptionalMemberAccess=false, reportOptionalSubscript=false, reportOptionalIterable=false, reportArgumentType=false, reportAttributeAccessIssue=false
 import math
+from itertools import pairwise
 
 import pytest
 
 from paxplanner.model.engine import Engine
 from paxplanner.model.gamedata import GameData
 from paxplanner.model.project import IslandPlan, Plan, RouteSettings, ShipTemplate
-from paxplanner.model.routes import Route, edge_distance, island_position, map_bounds, map_positions, plan_routes, ship_stats
+from paxplanner.model.routes import (
+    CAMPAIGN,
+    Route,
+    edge_distance,
+    island_position,
+    map_bounds,
+    map_positions,
+    map_specials,
+    plan_routes,
+    ship_stats,
+)
 
 LIBERTI = 1499
 SARDINES = 2088
@@ -51,6 +62,30 @@ def test_map_positions_and_edges(data: GameData) -> None:
     # north-west is the upper left edge (y = max), south-east the lower right one (y = 0)
     assert edge_distance((500.0, 1800.0), "NorthWest", (0.0, 2048.0)) == pytest.approx(248.0)
     assert edge_distance((500.0, 1800.0), "SouthEast", (0.0, 2048.0)) == pytest.approx(1800.0)
+
+
+def test_campaign_map_positions(data: GameData) -> None:
+    """The campaign's maps of Latium and Albion: fixed islands by their file, numbered random slots, third parties."""
+    plan = Plan()
+    plan.map.template, plan.map.dlc01 = CAMPAIGN, False
+    latium = {p["slot"]: p for p in map_positions(data, plan, "Roman")}
+    assert {"player_01", "large_01", "large_02"} <= set(latium) and len(latium) == 15
+    assert [f"#{n}" for n in range(12)] == [k for k in latium if k.startswith("#")]
+    # the fixed island's centre: its corner plus half its 512 file; the starting islands are marked
+    assert (latium["large_01"]["x"], latium["large_01"]["y"], latium["large_01"]["size"]) == (800.0, 840.0, "Large")
+    assert latium["player_01"]["starter"] and latium["player_01"]["label"] == "Player 01"
+    assert map_bounds(data, plan, "Roman") == (0.0, 2048.0)
+    assert len(map_specials(data, plan, "Roman")) == 4  # two traders, Calidus, the raider
+    albion = {p["slot"] for p in map_positions(data, plan, "Celtic")}
+    assert {"player_01", "player_02", "player_03"} <= albion and len(albion) == 16
+    assert len(map_positions(data, plan, "Egyptian")) == 18  # Aegyptus has one map anyway
+    # Prophecies of Ash: the enlarged map adds Cinis and the volcanic slots, the numbers of the others stay
+    plan.map.dlc01 = True
+    enlarged = {p["slot"]: p for p in map_positions(data, plan, "Roman")}
+    assert "Cinis" in enlarged and len(enlarged) == 22
+    assert enlarged["#0"]["x"] == latium["#0"]["x"] and map_bounds(data, plan, "Roman") == (0.0, 2688.0)
+    island = IslandPlan("Roma", _session(data, "Roman"), map_slot="player_01")
+    assert island_position(data, plan, island) == (enlarged["player_01"]["x"], enlarged["player_01"]["y"])
 
 
 def test_ship_stats_with_modules_captain_and_techs(data: GameData) -> None:
@@ -450,3 +485,86 @@ def test_time_from_the_statistics_replaces_the_round_trip(data: GameData) -> Non
     assert entered.computed_round_trip == pytest.approx(entered.outbound + entered.back + entered.handling)
     assert sum(entered.loads.values()) == pytest.approx(entered.rate * entered.round_trip / 60.0)
     assert entered.suggested >= computed.suggested
+
+
+def test_large_map_window_and_back() -> None:
+    from PySide6.QtCore import QTimer
+    from PySide6.QtWidgets import QApplication
+
+    _app = QApplication.instance() or QApplication([])
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui.routes_view import LARGE_MAP_SHARE, TradeRoutesView
+    from paxplanner.ui.widgets import Icons
+
+    ctx = AppContext()
+    view = TradeRoutesView(ctx, Icons(ctx.data))
+    page = view.map_area.parentWidget()
+    seen: list[tuple[bool, int, int]] = []
+
+    def check_and_close() -> None:
+        dialog = view.large_map
+        assert dialog is not None
+        screen = dialog.screen().availableGeometry()
+        seen.append((view.map_area.parentWidget() is dialog, dialog.width(), int(screen.width() * LARGE_MAP_SHARE)))
+        dialog.reject()
+
+    QTimer.singleShot(0, check_and_close)
+    view._open_large_map()
+    assert seen and seen[0][0] and seen[0][1] == seen[0][2]  # the list and map moved into the large window
+    assert view.map_area.parentWidget() is page and view.large_map is None  # and back when it closed
+    view.deleteLater()
+
+
+def test_island_hopping_chains_and_loops(data: GameData) -> None:
+    from paxplanner.model.engine import Engine
+    from paxplanner.model.project import IslandPlan
+
+    session = next(s["guid"] for s in data.playable_sessions() if s.get("regionId") == "Roman")
+    fish = data.needs[2665]["product"]
+    islands = [IslandPlan(name, session, residences={1499: 100} if name == "A" else {}) for name in "ABCDE"]
+    for receiver, supplier in pairwise(islands):
+        receiver.producers[fish] = 0
+        receiver.supplied_by[fish] = {supplier.id: -1.0}
+    results = Engine(data, Plan(islands=islands)).solve()
+    need = results[islands[0].id].imports[fish]
+    # the demand of A travels along the whole chain: E at its end produces it
+    last = results[islands[-1].id].lines[fish]
+    assert not last.imported and last.amount == pytest.approx(need)
+    # a loop (A from B, B from A): nobody produces it, so A buys it and B passes nothing on (not counted twice)
+    a, b = IslandPlan("A", session, residences={1499: 100}), IslandPlan("B", session)
+    a.producers[fish] = b.producers[fish] = 0
+    a.supplied_by[fish], b.supplied_by[fish] = {b.id: -1.0}, {a.id: -1.0}
+    engine = Engine(data, Plan(islands=[a, b]))
+    results = engine.solve()
+    assert engine.import_split(a, fish, results[a.id].imports[fish]) == {"trade": pytest.approx(results[a.id].imports[fish])}
+    assert results[b.id].imports.get(fish, 0.0) == 0.0
+
+
+def test_island_hopping_dialog_sets_the_suppliers() -> None:
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QApplication
+
+    _app = QApplication.instance() or QApplication([])
+
+    from paxplanner.context import AppContext
+    from paxplanner.model.project import IslandPlan
+    from paxplanner.ui.island_hopping import IslandHoppingDialog
+    from paxplanner.ui.widgets import Icons
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    session = next(s["guid"] for s in ctx.data.playable_sessions() if s.get("regionId") == "Roman")
+    a, b, c = IslandPlan("A", session, residences={1499: 100}), IslandPlan("B", session), IslandPlan("C", session)
+    ctx.plan.islands = [a, b, c]
+    dialog = IslandHoppingDialog(ctx, Icons(ctx.data))
+    dialog.target.setCurrentIndex(0)
+    dialog.hub.setCurrentIndex(1)
+    fish = ctx.data.needs[2665]["product"]
+    row, _, combo = next(entry for entry in dialog.rows if entry[1] == fish)
+    row.setCheckState(0, Qt.CheckState.Checked)
+    combo.setCurrentIndex(combo.findData(c.id))
+    dialog.apply()
+    assert a.supplied_by[fish] == {b.id: -1.0} and b.supplied_by[fish] == {c.id: -1.0}
+    results = ctx.engine().solve()
+    assert results[c.id].lines[fish].amount == pytest.approx(results[a.id].imports[fish])

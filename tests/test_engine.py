@@ -424,6 +424,168 @@ def test_houses_supplied_per_limiting_building(data: GameData) -> None:
     assert per_building / rates[patricians] == pytest.approx(88.56, abs=0.05)
 
 
+def test_public_coverage_per_tier_and_building(data: GameData) -> None:
+    from paxplanner.model.project import Plan as StoredPlan
+
+    market, tavern = 3527, 3528
+    island = IslandPlan("A", _session(data, "Roman"), residences={LIBERTI: 300, PLEBEIANS: 300})
+
+    def solve() -> dict[int, float]:
+        result = Engine(data, Plan(islands=[island])).solve()[island.id]
+        return {lvl.level: lvl.residents - lvl.building_residents for lvl in result.levels}
+
+    full = solve()
+    # only this tier loses this building's need, for this share of its residences
+    island.public_coverages = {LIBERTI: {market: 50.0}}
+    half = solve()
+    assert half[LIBERTI] == pytest.approx(full[LIBERTI] - 300 * 0.5 * data.needs[2750]["residents"])
+    assert half[PLEBEIANS] == pytest.approx(full[PLEBEIANS])
+    # at 0 % for one tier the building still serves the other
+    island.public_coverages = {LIBERTI: {market: 0.0}}
+    engine = Engine(data, Plan(islands=[island]))
+    assert engine.tier_public_coverage(island, LIBERTI)[market] == 0.0
+    assert engine.tier_public_coverage(island, PLEBEIANS)[market] == 100.0
+    assert tavern in engine.tier_public_coverage(island, LIBERTI)
+    assert not set(engine.tier_public_coverage(island, LIBERTI)) & set(data.wonders)
+
+    # the values survive saving, and a plan from before keeps its one share for all tiers and buildings
+    island.public_coverages = {LIBERTI: {market: 40.0}}
+    restored = StoredPlan.from_json(json.loads(json.dumps(Plan(islands=[island]).to_json()))).islands[0]
+    assert restored.public_coverages == island.public_coverages
+    old = Plan(islands=[IslandPlan("B", _session(data, "Roman"), residences={LIBERTI: 300}, public_coverage=50.0)]).to_json()
+    del old["islands"][0]["public_coverages"]
+    loaded = StoredPlan.from_json(old).islands[0]
+    assert Engine.public_share(loaded, LIBERTI, market) == 0.5
+
+
+def test_public_building_that_is_no_need_of_the_tier(data: GameData) -> None:
+    temple = next(s for s in data.infrastructure["publicServices"] if s["guid"] == 3619)
+    effect = temple["attributeEffects"][0]
+    residence = data.residence_by_level[LIBERTI]
+    assert residence["guid"] in effect["targets"] and not {e["need"] for e in residence["needs"]} & set(temple["providedNeeds"])
+    per_house = effect["attributes"]["Population"]
+    belief = effect["attributes"]["Belief"]
+
+    def solve(island: IslandPlan) -> IslandResult:
+        return Engine(data, Plan(islands=[island])).solve()[island.id]
+
+    def houses(result: IslandResult) -> float:
+        lvl = next(lvl for lvl in result.levels if lvl.level == LIBERTI)
+        return lvl.residents - lvl.building_residents
+
+    # nobody on the island needs a temple: it isn't there until it's entered for the tier
+    alone = IslandPlan("A", _session(data, "Roman"), residences={LIBERTI: 300})
+    engine = Engine(data, Plan(islands=[alone]))
+    assert engine.tier_public_coverage(alone, LIBERTI)[3619] == 0.0
+    base = solve(alone)
+    alone.public_coverages = {LIBERTI: {3619: 50.0}}
+    entered = solve(alone)
+    assert houses(entered) == pytest.approx(houses(base) + 300 * 0.5 * per_house)
+    assert entered.attributes["Belief"] - base.attributes.get("Belief", 0.0) >= 300 * 0.5 * belief - 1e-6
+
+    # a tier with the need brings the temple: Liberti count at the island's default until a share is entered
+    tier = next(g for g, r in data.residence_by_level.items() if 2759 in {e["need"] for e in r["needs"]})
+    shared = IslandPlan("B", _session(data, "Roman"), residences={LIBERTI: 300, tier: 100})
+    assert Engine(data, Plan(islands=[shared])).tier_public_coverage(shared, LIBERTI)[3619] == 100.0
+    full = solve(shared)
+    shared.public_coverages = {LIBERTI: {3619: 25.0}}
+    assert houses(solve(shared)) == pytest.approx(houses(full) - 300 * 0.75 * per_house)
+
+
+def test_needs_dialog_edits_public_coverage() -> None:
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QApplication, QTreeWidgetItemIterator
+
+    _app = QApplication.instance() or QApplication([])
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui.residence_options import NeedsPickDialog
+    from paxplanner.ui.widgets import Icons
+
+    ctx = AppContext()
+    island = IslandPlan("A", _session(ctx.data, "Roman"), residences={LIBERTI: 300})
+    residence = ctx.data.residence_by_level[LIBERTI]
+    coverage = ctx.engine().tier_public_coverage(island, LIBERTI)
+    dialog = NeedsPickDialog(ctx, Icons(ctx.data), "Liberti", residence, set(), None, coverage)
+    assert 3527 in dialog.spins and 3619 in dialog.spins  # Market is a need, Temple reaches them anyway
+    assert dialog.spins[3527].value() == 100 and dialog.spins[3619].value() == 0
+    assert dialog.coverage_changes() == {}
+    # directly below the tier's own public buildings
+    others = dialog.tree.topLevelItem(1)
+    assert others.text(0) == ctx.t("calc.needsPublicExtra") and not others.isExpanded()
+    assert dialog.tree.topLevelItem(0).isExpanded()
+    assert dialog.tree.topLevelItem(0).text(0) == ctx.i18n.loca(ctx.data.need_categories[ctx.data.needs[2750]["category"]])
+
+    def row(text: str):
+        iterator = QTreeWidgetItemIterator(dialog.tree)
+        while iterator.value():
+            if iterator.value().text(0) == text:
+                return iterator.value()
+            iterator += 1
+        raise AssertionError(text)
+
+    def residents_of(text: str) -> str:
+        return dialog.tree.itemWidget(row(text), 1).text()
+
+    total = ctx.t("calc.needsTotalInRange")
+    before = residents_of(total)
+    dialog.spins[3527].setValue(50)
+    dialog.spins[3619].setValue(50)
+    assert dialog.coverage_changes() == {3527: 50.0, 3619: 50.0}
+    assert "+6" in before and "+6.5" in residents_of(total)  # Market -0.5, Temple +1
+    # an unticked need's box is off
+    market = row(ctx.i18n.loca(ctx.data.needs[2750]))
+    market.setCheckState(0, Qt.CheckState.Unchecked)
+    assert not dialog.spins[3527].isEnabled()
+    # the Workshop's dialog stays without boxes
+    plain = NeedsPickDialog(ctx, Icons(ctx.data), "Liberti", residence, set())
+    assert plain.tree.columnCount() == 3 and not plain.spins
+
+
+def test_needs_dialog_shows_long_sums_in_full() -> None:
+    from PySide6.QtCore import Qt
+    from PySide6.QtGui import QFontMetrics
+    from PySide6.QtWidgets import QApplication, QTreeWidgetItemIterator
+
+    app = QApplication.instance() or QApplication([])
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui import theme
+    from paxplanner.ui.residence_options import ATTRIBUTES_COLUMN, NeedsPickDialog
+    from paxplanner.ui.widgets import Icons
+
+    ctx = AppContext()
+    tier = next(g for g, r in ctx.data.residence_by_level.items() if 2759 in {e["need"] for e in r["needs"]})
+    island = IslandPlan("A", _session(ctx.data, "Roman"), residences={LIBERTI: 300, tier: 100})
+    residence = ctx.data.residence_by_level[LIBERTI]
+    dialog = NeedsPickDialog(ctx, Icons(ctx.data), "Liberti", residence, set(), None, ctx.engine().tier_public_coverage(island, LIBERTI))
+    theme.load_fonts()
+    dialog.setStyleSheet(theme.stylesheet())
+    dialog.setFont(theme.body_font(11))
+    dialog.setAttribute(Qt.WidgetAttribute.WA_DontShowOnScreen)
+    dialog.show()
+    app.processEvents()
+    dialog.tree.topLevelItem(1).setExpanded(True)
+    app.processEvents()
+    column = dialog.tree.columnWidth(ATTRIBUTES_COLUMN)
+    iterator = QTreeWidgetItemIterator(dialog.tree)
+    widest = 0
+    while iterator.value():
+        widget = dialog.tree.itemWidget(iterator.value(), ATTRIBUTES_COLUMN)
+        if widget is not None:
+            assert widget.sizeHint().width() <= column
+            widest = max(widest, widget.sizeHint().width())
+        iterator += 1
+    assert widest > 320  # the sum of this category is longer than the column used to be
+    # the total's name isn't cut off either
+    total = dialog.tree.topLevelItem(dialog.tree.topLevelItemCount() - 1)
+    assert QFontMetrics(total.font(0)).horizontalAdvance(total.text(0)) < dialog.tree.columnWidth(0)
+    # nothing is pushed out of the window (unless the screen is too small for it): the boxes still fit beside the column
+    fits = dialog.tree.header().length() <= dialog.tree.viewport().width()
+    assert fits or dialog.width() >= dialog.screen().availableGeometry().width()
+    dialog.close()
+
+
 def test_residents_per_house_and_villa_coverage(data: GameData) -> None:
     def population(item: dict) -> float:
         return sum(

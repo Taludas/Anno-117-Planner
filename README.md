@@ -26,15 +26,17 @@ Nearly all data comes straight from the game files, extracted with the [Asset Ex
 3. [How the parts work together](#how-the-parts-work-together)
 4. [The main window](#the-main-window)
 5. [Game settings](#game-settings)
-6. [Statistics](#statistics)
-7. [Calculator](#calculator)
-8. [Trade routes](#trade-routes)
-9. [Workshop](#workshop)
-10. [Wiki](#wiki)
-11. [Estimates and unknowns](#estimates-and-unknowns)
-12. [Limitations](#limitations)
-13. [For developers](#for-developers)
-14. [Credits](#credits)
+6. [Savegame import](#savegame-import)
+7. [Exchange files](#exchange-files)
+8. [Statistics](#statistics)
+9. [Calculator](#calculator)
+10. [Trade routes](#trade-routes)
+11. [Workshop](#workshop)
+12. [Wiki](#wiki)
+13. [Estimates and unknowns](#estimates-and-unknowns)
+14. [Limitations](#limitations)
+15. [For developers](#for-developers)
+16. [Credits](#credits)
 
 ---
 
@@ -90,7 +92,8 @@ Wiki **Festivals** are reference only. To count a festival, tick it under **Isla
 | Difficulty, discoveries, patrons, volcano, seasons | Goods chosen on the Trade page, trader game phases |
 | Ship templates, routes, map positions, harbours | Building sandbox and Fleet sandbox |
 | Sent passive trades, visit times and governor harbours | Solved achievements, owned Hall of Fame rewards |
-| | Links between plan islands and savegame islands |
+| Links between plan islands and game islands | |
+| Data of exchange files the planner keeps without using it | |
 
 A plan you pass on still calculates the same, including sent trades. The other person just won't see your sandbox setups or goods choices.
 
@@ -101,7 +104,7 @@ A plan you pass on still calculates the same, including sent trades. The other p
 * **Tabs** run along the top.
 * **Language** (top right) switches every text at once. Names of goods, buildings and residents come from the game.
 * **Settings** opens the [game settings](#game-settings).
-* **☰ menu:** **New plan**, **Open plan…**, **Save plan as…** (a `.json` file, to share or to keep several plans) and **About** (app version, game data version, export date).
+* **☰ menu:** **New plan**, **Open plan…**, **Save plan as…** (a `.json` file, to share or to keep several plans), the [savegame import](#savegame-import), the [exchange files](#exchange-files) and **About** (app version, game data version, export date).
 
 Most values have a tooltip with how they're calculated or where they come from. When a number surprises you, hover it first.
 
@@ -121,6 +124,52 @@ These apply to the whole plan.
   * It also sets how much of the deposit the eruptions refill.
 * **Seasons (Aegyptus):** include the Nile's seasons as an average over the year. The flood changes the output of floodplain buildings.
 * **DLCs:** switch off what you don't own. Its goods, buildings, items, discoveries and regions disappear from the whole app after a restart.
+
+---
+
+## Savegame import
+
+Read your game's state from a savegame (`.a8s`) instead of entering it by hand. In the ☰ menu:
+
+* **Import savegame as new plan…** builds a plan from the save and stores it as a new plan file.
+* **Merge savegame into this plan…** updates the open plan with what is in the game.
+
+What a savegame brings: your islands with their names, the built buildings with their items, aqueducts, modules and buildings in range, residences, patrons and devotion, fertilities, island size and map position (on the campaign map every island, on a random map the Aegyptus islands and Cinis), harbours and piers, researched discoveries, the dominant patron, switched-off needs, and your trade routes as suppliers with ship templates.
+
+**What is in range** is measured from the save, per building type and per tier:
+
+* For production buildings: the share of a type's buildings that each item, radius effect, aqueduct and module reaches (e.g. 62 % of the Oat Farms at the aqueduct). The productivity window shows it under **In range** and lets you change it.
+* For residences: the share of each tier's residences in range of each public building, of each building's radius effect (Epicure of Water, shrines, fire stations, …, also the negative ones) and of villas holding items for residences. These go into the tier's coverage and area effects, so the calculated attributes match the game more closely.
+
+**Merging** finds your plan's islands by the game island (after the first merge) or by region and name, and adds islands the plan doesn't have yet. It always takes over the built buildings with their item setups and what is in range, patrons and devotion, fertilities, island size and position, harbours and research. In **protected mode** (the default) your planned residences, suppliers and need choices stay as they are; switch it off in Settings to take the residences from the save too.
+
+**Autosaves:** under **Settings → Savegame import**, tick **Merge new autosaves automatically**, choose your saves folder (`Documents\Anno 117 - Pax Romana\accounts\…`) and an interval. The planner then merges the newest autosave whenever the game has written a new one.
+
+**Tools:** decoding a save needs two free tools of the Anno modding community, RdaConsole (RDAExplorer) and FileDBReader, and the .NET runtime (version 6 or newer, e.g. .NET 8). The first time you import, the planner offers to download the tools from GitHub, or you choose where you keep them; their paths can be changed under **Settings → Savegame import**. A late-game save takes about half a minute. Islands get their names from the game: the ones you gave them, else the game's default names, also those of islands taken over from rivals.
+
+---
+
+## Exchange files
+
+An exchange file carries a plan between tools: this planner, the Anno 117 calculator (anno-117-calculator) and savegame writers. The format is the [Anno 117 savegame exchange format](https://github.com/anno-mods/anno-117-savegame-exchange-format); the planner follows its current specification (format version 1.0, no tagged release yet). In the ☰ menu:
+
+* **Import exchange file…** reads a file, names what would be replaced and, once you confirm, replaces the open plan. Your app settings (language, DLCs, sandbox) stay.
+* **Export exchange file…** writes the open plan.
+
+**Nothing gets lost on the way.** What the planner doesn't model (the calculator's notes and planned counts, another tool's own data, unknown buildings or regions of a newer game version, trade routes, recorded visits, history) stays with its island in the plan file and is written back on export. Delete an island and its data goes with it; rename it and the data stays. Where you change something in the planner, your change wins.
+
+**What it takes over:** islands with their game island, residences, buildings built, construction materials, items, aqueducts, modules, range shares, need choices, fertilities, patrons and devotion, chosen producers, suppliers, harbours, map positions, coverages, discoveries, difficulty, volcano and seasons, fleet, governor harbours, shipping and passive trade. A file written by the planner gives exactly the same plan back.
+
+**Measurements of a savegame:** after a [savegame import](#savegame-import) the export also carries what the save measured: residents per tier, the items in villas and officia with their position, the module of each farm, the share of each building type a range effect reaches. A file of the layout tool's savegame writer brings these as well; the planner turns the measured range shares into the shares of the productivity window.
+
+**The report** after an import or export lists in five groups what didn't come over exactly:
+
+* *Differs from the file's calculation:* the file's residents, buildings and imports against the planner's (more than 1 % or 0.1 apart).
+* *Not used:* for example two default suppliers for one good, deliveries of a good the island also produces (the planner then imports it in full), discoveries a calculator only applies.
+* *Approximated:* for example per-building residences that differ from per-tier ones, the module rule (a module counts for a building type when more than half of its buildings have one), suppliers that are no island of the plan (bought from traders).
+* *Kept unchanged and written back* and *Not in the file*.
+
+Wonders: the devotion of all islands worshipping a deity counts together, as in the game. Three islands of 1500 unlock a wonder of 4000 like one island of 4500.
 
 ---
 
@@ -190,7 +239,7 @@ The list on the left holds your islands, grouped by region, with their residents
 
 The button at the top right opens the settings of the selected island:
 
-* **Patron and devotion:** local effects scale with the highest devotion milestone reached. Reaching the wonder's devotion activates the wonder for all islands, which also unlocks modules like silos.
+* **Patron and devotion:** local effects scale with the highest devotion milestone reached. When the devotion of all islands worshipping the deity adds up to the wonder's devotion, the wonder works on all islands, which also unlocks modules like silos.
 * **Island size** (Latium with volcano): how much the deposit holds after each eruption.
 * **Romanization** (Albion, Aegyptus): the value the game shows. Without it, the app estimates one from your residents and patron. It blends the city status values.
 * **Heroic items:** effects on the whole island. Items placed on a building add theirs automatically.
@@ -230,12 +279,12 @@ The **panel on the right** shows:
 | **Production buildings** | Every good produced here, with buildings. This is where you make decisions, see below. |
 | **Imports** | Goods from other islands or traders. It also lists what passive trade brings (green) and what this island exports. |
 | **Trade routes** | The route planner, see [Trade routes](#trade-routes). |
-| **In game (pipe)** | Only with *Send to calculator* on. Per good: planned against built buildings, progress, what's missing, planned against produced t/min, and productivity. Link each plan island to a savegame island; the same name links automatically. |
+| **In game (pipe)** | Only with *Send to calculator* on. Per good: planned against built buildings, progress, what's missing, planned against produced t/min, and productivity. Link each plan island to a game island. Islands from a savegame or an exchange file are linked by the game's own island reference, others by the same name. |
 
 ### Production buildings
 
 * **Buildings:** how many you need. **Round up buildings** switches to whole buildings.
-* **Built / Missing:** enter what you have, and the rest shows as missing.
+* **Built / Missing:** enter what you have, and the difference shows as missing (+) or as built beyond the need (−). Both the **Needs** and the **All buildings** views have these columns, and the tiles show the difference too. The built count is per building type for the whole island.
 * **Production:** where the good comes from:
   * yourself, choosing the producer if there are several,
   * **Import from** *another island* (the supplier then produces more, and a route appears),
@@ -268,7 +317,7 @@ In the receiving island's **Production** column, choose **Import from** *the sup
 
 ### 2. Island positions
 
-Choose your **map template**, **size** and whether you play with **Prophecies of Ash** (larger Latium with Cinis). Pick a region, select an island on the left and click its spot. Governor harbours you've added are listed too, so place them where that governor's main island is in your game. Aegyptus has one fixed map. Routes with unplaced islands are listed with a warning.
+Choose your **map template**, **size** and whether you play with **Prophecies of Ash** (larger Latium with Cinis). Pick a region, select an island on the left and click its spot. Governor harbours you've added are listed too, so place them where that governor's main island is in your game. Aegyptus has one fixed map. **Campaign** is the campaign's map of Latium and Albion: the fixed islands are named after their file (Player 01, Large 01), the random slots are numbered; the size choice doesn't apply. Routes with unplaced islands are listed with a warning. **Large map…** opens the list and the map in a window almost the size of your screen.
 
 ![Island positions](docs/screenshots/1.0.0/calculator_positions.png)
 *Islands and a governor's harbour placed on the Latium map, with their route.*
@@ -277,7 +326,7 @@ Choose your **map template**, **size** and whether you play with **Prophecies of
 
 A **ship template** is a ship with modules and a captain. Tick *boosted* if the captain's condition holds in your game.
 
-**Ship values** compares the bare ship with your template: speed by wind direction, fully loaded and on the Nile, cargo, loading, transfer times, upkeep and build cost. The **wind rose** shows where wind helps or hurts, and Aegyptus adds one for the river current.
+**Ship values** compares your template with the bare ship, or, picked under **Compare with**, with the template as saved or another template of the fleet: speed by wind direction, fully loaded and on the Nile, cargo, loading, transfer times, upkeep and build cost. The **wind rose** shows where wind helps or hurts, and Aegyptus adds one for the river current. **Compare …** next to the fleet's buttons puts any two templates side by side. Hover a value for its calculation: a transfer time, for example, depends on speed and transfer buffs added together, so a captain with +15 % speed and +15 % transfer is as fast between the provinces as one with +30 % transfer.
 
 **Effects on all ships** lists what your plan gives every ship. Effects from decisions or quests can be switched on there, because the plan can't know them.
 
@@ -297,6 +346,7 @@ Each route lists its goods, t/min, distance, transfer time and one-way time.
 * **Ships:** *auto* uses the suggested number. With fewer, the load turns red and warns you.
 * **Detour:** sailed distance in % of the straight line. Raise it if the harbour lies far around the island. The default is at the top of the page. It has no effect once you've entered a round trip.
 * **Channels** (Aegyptus): the fastest channel between two islands is chosen; pick another if your ships take it.
+* **Island hopping…:** goods for one island come via a hub island, which other islands supply (A gets bread from B, and C and D deliver it to B). Tick the goods and choose per good where the hub gets it. The hub's residents use the unloaded goods too, so its own deliveries carry both. Goods a route only passes on show ↪, and the tooltip names where they come from. Chains of any length count; a loop (A from B, B from A) is bought from traders.
 
 **Costs of the Trade Route Fleet** sums ships, upkeep, workforce and build cost per template.
 
@@ -325,7 +375,7 @@ Compare **item setups** side by side, for **Production buildings** and **Residen
 
 * Choose a building, chain or tier on the left. Add setups with **+ Setup** and fill their slots. Slot counts follow the game: Officium, governor villa, plus sockets from discoveries and prestige.
 * **Suggest** fills setups with the best items for highest output or lowest maintenance.
-* Mark one setup per building as **favourite**, so Chains and Tiles per product can use it.
+* Mark one setup per building as **favourite**, so Chains and Tiles per product can use it. In the Calculator, a production building's boost dialog offers its saved setups under **Workshop setups**, the favourite first; choosing one ticks its items, aqueduct, module and buildings in range.
 * The sandbox has its own patrons, wonders, volcano, seasons and city status. **Discoveries and empire effects of my plan** pulls those in. Difficulty always comes from the plan.
 * Residence cards have the same *Needs* and *In range of* dialogs as the Calculator, and every value has a tooltip with its sources.
 
@@ -339,7 +389,7 @@ Compare **item setups** side by side, for **Production buildings** and **Residen
 
 Set **Streets** and **Production buildings per warehouse**, and choose the same **Boosts** as above.
 
-**Public buildings:** is a building worth its footprint? For each public building, shrine, and production building with a residents boost, the page calculates, in an ideal block layout:
+**Public buildings:** is a building worth its footprint? For each public building, wonder, shrine, production building with a residents boost and building that gets one from an item placed in it (Iphitus of Iolia for the Clothiers; in a public building or shrine an item reaches along the streets like the building), grouped in that order, the page calculates, in an ideal block layout:
 
 * the range and the residences it reaches,
 * residents it adds, residents per tile,
@@ -403,7 +453,7 @@ The section lists what you use of each good, such as *Bread: 5 of 5 t/min used*.
 
 ### Fleet sandbox
 
-Try ship templates without touching your routes. **Copy the plan's fleet** starts from your current ones. Your plan's discoveries and patrons still count.
+Try ship templates without touching your routes. **Copy the plan's fleet** starts from your current ones. Your plan's discoveries and patrons still count. The overview lists per template the base speed, the speed with its buffs, fully loaded, cargo, wind and river speeds, the transfer speed and the time of every province transfer; hover a value for its calculation.
 
 ### Research planner
 
@@ -424,11 +474,11 @@ Reference pages built from the game data. They don't change your plan. Many have
 
 ### Item Inspector
 
-Every item, with filters for search, slot, rarity, niche, target, effect, source, source NPC and DLC.
+Every item, with filters for search, slot, rarity, niche, target, effect, source, source NPC and DLC. The search ignores accents ("e" finds "é") and filters once you pause typing.
 
-* **Effects** read like the game's tooltips, including area and heroic effects and the boost with its condition. Hover or click a blue target pool to list its buildings.
+* **Effects** read like the game's tooltips, including area and heroic effects and the boost with its condition. Hover or click a blue target pool to list its buildings: one line per building, with region icons where it exists in several regions and land/floodplain icons where it has both versions.
 * **Price** in coins, or obsidian at barter traders.
-* **Sources** with chances: traders, research, quests, festivals, ship drops, rivals and more. A button lists everything in the same pool, and quest sources jump to the quest.
+* **Sources** as tabs per kind (festival, trader, contract, ship drop, honoured guests, research, rival, quest, Hall of Fame), each with its chances. A contract NPC's tiers share one line, the best chance is gold, honoured guests show their rarity pool, a quest source has **Open quest line** right behind it, and a research source its chance and **Show in Research Planner**.
 
 ### Island Atlas
 
@@ -441,7 +491,7 @@ Every item, with filters for search, slot, rarity, niche, target, effect, source
 * **Values:** total tiles (Albion: land and swamp; Aegyptus: dry, fertile and riverbank), coasts with coast tiles, buildability from A (easy) to E (hard), and estimated maximum houses. A table above shows slot ranges by raw materials setting. Aegyptus islands with a smaller version have a toggle on the card.
 * **Colours:** green is good, red is poor. See [Estimates and unknowns](#estimates-and-unknowns) for where they come from.
 
-**Map templates:** every map type and size, drawn as in the game, with island slots, third parties, raiders and Cinis. Below each map: islands per size and average buildable tiles.
+**Map templates:** every map type and size, drawn as in the game, with island slots, third parties, raiders and Cinis. Below each map: islands per size and average buildable tiles. The last tab shows the campaign's maps of Latium and Albion.
 
 ### Fertilities
 
@@ -450,6 +500,20 @@ The sets the map generator uses per region, island difficulty and the *Fertiliti
 ### Religion
 
 Each deity with artwork, local effects per devotion milestone (move the **Devotion** control to see values), dominant effect, wonder, unlocked buildings, and the complete chains it buffs.
+
+### Consumption
+
+What a tier needs: pick the region at the top and the tier on the left. The needs are grouped by category (Food, Public Service, Fashion, Household, Marvels, Culture), with a line between two categories. Per need: when it unlocks (the population of a tier, *from the start*, or the discovery that unlocks it), its weight toward the tier's upgrade (shown as *Upgrade to …* above the tier) and its attributes; for goods the consumption per residence and minute, for a number of residences you enter, and how many residences one ton per minute supplies. Public buildings and wonders are listed too. The need consumption is picked above the table: your plan's Game Setup, or one of the game's options (Low 100 % to Very High 175 %). Items, patrons and other effects that change consumption aren't included.
+
+**Overview** (top of the left list): for every residence of every region, the most residents it can hold when everything is supplied. The columns show the number of needs and split the residents into:
+* its needs and the needs that only effects add;
+* the radius effects of buildings (Epicure of Water, shrines, a Temple for tiers that don't need it, …);
+* research, also where it works through another building (Thermopolia: +1 near Porridge Stands);
+* the patron at the highest devotion: its local effects at their last milestone, its effects as dominant patron and its wonder (Ceres: +7; Sobek: +5 per Cistern and Water Channel Sump, so +10 in Aegyptus);
+* the splendour of the Amphitheatre and Hippodrome;
+* the items you choose.
+
+Above the table, pick the patron (*Best patron*, *No patron* or one deity, to compare for example Ceres and Sobek) and the splendour of each wonder. **Items (n) …** opens the item list: tick the items that count, each with or without its boost (a villa or officium holds only a few), or take over the favourite setup of a residence tier from the building sandbox. The list and the tooltip of the Items column say what each item's residents depend on: the range of its villa, a supplied good (Baker Augcrusta: +2 where Bread is supplied), the building it is placed in (Iphitus of Iolia: around a Spinner) or the whole island (heroic effects). Hover a number for its sources, each with its icon.
 
 ### City Status
 
@@ -560,9 +624,7 @@ This app tries to be exact, but some values aren't in the game files. Here's eve
 ### Hall of Fame
 
 * The game loads tiers and prices online, so all of them are **transcribed from the game's menu**.
-* **Aegyptus: the fame that opens tier III is missing.** Tier II opens at 75. Until the value is known, tier III counts as open.
-* **Aegyptus tile assignments:** two music cards and two ship skins have identical pictures, so those pairs could be swapped.
-* Other tiers: Latium II at 50, III at 160, IV at 320, V at 540, VI at 980. Albion II at 100, III at 240, IV at 500.
+* Tiers: Latium II at 50, III at 160, IV at 320, V at 540, VI at 980. Albion II at 100, III at 240, IV at 500. Aegyptus II at 75, III at 200.
 * **Fame per achievement** (Bronze 15, Silver 30, Gold 50) isn't in the files. It was checked in the game.
 
 ### Festivals and decisions
@@ -664,6 +726,8 @@ App texts are in `paxplanner/data/i18n/<language>.json`, with `english.json` as 
 * [Asset Extractor](https://github.com/anno-mods/asset-extractor) by DuxVitae.
 * [anno117-game-connector](https://github.com/anno-mods/anno117-game-connector), for the statistics pipe protocol.
 * [Anno 117 Seed Finder](https://github.com/Taludas/Anno-117-Seed-Finder), for the island positions of the map templates.
+* [Anno 117 savegame exchange format](https://github.com/anno-mods/anno-117-savegame-exchange-format) (MIT): the savegame reader and its conversion to a plan, and the specification of the exchange files.
+* Anno 117 Layout Tool: the savegame decoder. [RDAExplorer](https://github.com/lysanntranvouez/RDAExplorer) (RdaConsole) and [FileDBReader](https://github.com/anno-mods/FileDBReader), downloaded on request for the savegame import.
 * Fonts: Playfair Display SC and Marcellus (SIL Open Font License).
 
 Fan project, not affiliated with Ubisoft. Game data and icons © Ubisoft.

@@ -101,7 +101,7 @@ class ReligionView(QWidget):
         self.show_patron()
 
     def stored_devotion(self, patron: dict[str, Any]) -> int:
-        return int((self.ctx.settings.get("wiki_devotions") or {}).get(str(patron["guid"]), 7000))
+        return int((self.ctx.settings.get("wiki_devotions") or {}).get(str(patron["guid"]), 0))
 
     def patrons(self) -> list[dict[str, Any]]:
         return sorted(self.ctx.data.patrons.values(), key=lambda p: p.get("order", 99))

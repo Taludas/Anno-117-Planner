@@ -11,8 +11,12 @@ from PySide6.QtCore import QObject, QTimer, Signal
 
 from paxplanner.i18n import LANGUAGE_NAMES, I18n
 from paxplanner.model.engine import Engine
+from paxplanner.model.exchange import ExchangeReport, parse_exchange
+from paxplanner.model.exchange_export import plan_to_document
+from paxplanner.model.exchange_import import import_plan
+from paxplanner.model.game_island import migrate_live_links
 from paxplanner.model.gamedata import DLCS, GameData
-from paxplanner.model.project import Plan
+from paxplanner.model.project import Plan, PlanVersionError
 from paxplanner.paths import user_dir
 
 DEFAULT_SETTINGS: dict[str, Any] = {
@@ -60,6 +64,7 @@ class AppContext(QObject):
     openResearchTech = Signal(int)  # the same, centred on this discovery
     openQuest = Signal(int)  # the Quests page of the wiki with this quest line
     openTrader = Signal(int)  # the Trade page of the Workshop with this trader or governor
+    openUnlock = Signal(str, int)  # the wiki with this asset: "item" (Item Inspector), "patron" (Religion), "tech"
 
     def __init__(self, data: GameData | None = None):
         super().__init__()
@@ -73,10 +78,12 @@ class AppContext(QObject):
         # switched off DLCs are removed from the game data (applies on start)
         self.data = data or GameData(disabled_dlcs=self.disabled_dlcs)
         self.live_store: Any = None  # StatisticsStore of the Statistics tab
+        self.savegame: Any = None  # SavegameImporter of the main window (menu entries, autosave watcher)
         language = self.settings.get("language") or _system_language()
         self.i18n = I18n(self.data, language if language in LANGUAGE_NAMES else "english")
         self.plan_path = Path(self.settings["plan_file"]) if self.settings.get("plan_file") else user_dir() / "plan.json"
         self.plan = self._load_plan(self.plan_path)
+        self._migrate_links()
         self._save_timer = QTimer(self)
         self._save_timer.setSingleShot(True)
         self._save_timer.setInterval(800)
@@ -124,10 +131,19 @@ class AppContext(QObject):
         if path.exists():
             try:
                 return Plan.load(path)
+            except PlanVersionError:
+                # a plan of a newer planner: keep it out of the autosave's way
+                path.replace(path.with_suffix(".newer-version.json"))
             except (OSError, ValueError, KeyError, TypeError):
                 backup = path.with_suffix(".broken.json")
                 path.replace(backup)
         return Plan()
+
+    def _migrate_links(self) -> None:
+        """Live links of older versions move from the app settings into the plan."""
+        if migrate_live_links(self.plan, self.settings):
+            self.save_settings()
+            self.save_plan()
 
     def plan_modified(self) -> None:
         """Call after changing the plan: notifies views and saves (debounced)."""
@@ -146,10 +162,31 @@ class AppContext(QObject):
 
     def open_plan(self, path: Path) -> None:
         self.plan = Plan.load(path)
+        self._migrate_links()
         self.plan_path = path
         self.settings["plan_file"] = str(path)
         self.save_settings()
         self.planChanged.emit()
+
+    # ------------------------------------------------------------------ exchange format
+
+    def read_exchange(self, path: Path) -> tuple[Plan, ExchangeReport]:
+        """The plan of an exchange file and its report, without touching the open plan (raises ExchangeError)."""
+        document = parse_exchange(path.read_text(encoding="utf-8"))
+        return import_plan(document, self.data, self.i18n.language)
+
+    def apply_import(self, plan: Plan) -> None:
+        """Replace the open plan with an imported one (the plan file stays the same)."""
+        self.plan = plan
+        self.plan_modified()
+
+    def export_exchange(self, path: Path) -> ExchangeReport:
+        owned = [dlc for dlc in DLCS if dlc not in self.disabled_dlcs]
+        document, report = plan_to_document(self.plan, self.data, owned, self.i18n.language)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(document, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(path)
+        return report
 
     def save_plan_as(self, path: Path) -> None:
         self.plan_path = path

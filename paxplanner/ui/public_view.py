@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from PySide6.QtCore import QRectF, QSize, Qt
-from PySide6.QtGui import QColor, QPainter, QPen
+from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -34,6 +34,9 @@ from paxplanner.ui.residence_options import granters
 from paxplanner.ui.widgets import FlowLayout, Icons, RefreshWhenShown, fmt, icon_html, label, remember_splitter, two_lines
 
 PAVED_RANGE = 1.5  # paved roads carry the range of public buildings this much further than dirt roads
+# the groups of the table, in this order (texts "public.group<Name>")
+PUBLIC, WONDERS, SHRINES, PRODUCTION, ITEMS, OTHER = range(6)
+GROUPS = ("Public", "Wonders", "Shrines", "Production", "Items", "Other")
 
 
 @dataclass
@@ -53,6 +56,9 @@ class Row:
     granted: str = ""  # research / deity that gives the building this effect
     tech: int | None = None  # the research among them (a button leads there)
     slot: bool = False  # stands on a fixed slot: no residences around it
+    group: int = PUBLIC  # public building, wonder, shrine, production building, through an item or other
+    item: int | None = None  # the item that gives the building this effect
+    patron: int | None = None  # the deity that gives it (a button leads to its Religion page)
 
 
 PLAIN_ROW, REMARK_ROW = 36, 66  # height of a row, with a remark below its stats
@@ -200,7 +206,7 @@ class PublicBuildingsView(QWidget):
         splitter.addWidget(right)
         remember_splitter(self.ctx, splitter, "public", [1100, 380])
         root.addWidget(splitter, 1)
-        self._rows: list[Row] = []
+        self._rows: list[Row | None] = []  # per table row its building (None: a group's title)
         ctx.languageChanged.connect(self.retranslate)
         ctx.planChanged.connect(RefreshWhenShown(self, self.refresh).changed)
         self.retranslate()
@@ -355,8 +361,19 @@ class PublicBuildingsView(QWidget):
             distance = service["streetDistance"] * (1.0 + bonus / 100.0)
             width, height = service.get("width") or 4, service.get("height") or 4
             result = best_coverage(distance, house_w, house_h, block, width, height)
-            stats = " · ".join(
+            stats = "<br>".join(
                 f"{html.escape(self.ctx.name(n))} {self._stats_html(data.needs.get(n, {}).get('attributes') or {})}" for n in needs
+            )
+            if splendour and needs:
+                # the Amphitheatre and Hippodrome with splendour: their need's attributes and the rank's together
+                total = dict(splendour)
+                for need in needs:
+                    for attribute, value in (data.needs.get(need, {}).get("attributes") or {}).items():
+                        total[attribute] = total.get(attribute, 0.0) + value
+                stats = f"{html.escape(', '.join(self.ctx.name(n) for n in needs))} {self._stats_html(total)}"
+                splendour = {}
+            wonder = service["guid"] in data.wonders or any(
+                (data.needs.get(n) or {}).get("category") == "Wonders" for n in service["providedNeeds"]
             )
             rows.append(
                 Row(
@@ -368,22 +385,43 @@ class PublicBuildingsView(QWidget):
                     False,
                     bonus,
                     residents,
-                    " · ".join(p for p in (stats or self._stats_html(own), self._stats_html(splendour)) if p),
+                    "<br>".join(p for p in (stats or self._stats_html(own), self._stats_html(splendour)) if p),  # (summed above)
                     result,
+                    group=WONDERS if wonder else PUBLIC,
                 )
             )
         return [*rows, *self._effect_rows(region, residence, house_w, house_h)]
 
+    def _item_carriers(self, item: int, effect: int) -> list[int]:
+        """The buildings an item gives an area effect to: the targets of the item's effect (or its island-wide one)
+        whose buff adds it (Iphitus of Iolia: the Clothiers)."""
+        data = self.ctx.data
+        entry = data.items.get(item) or {}
+        own = entry.get("effect") or {}
+        for part, targets in (
+            (own, own),
+            (entry.get("boost") or {}, own),
+            (entry.get("heroicEffect") or {}, entry.get("heroicEffect") or {}),
+        ):
+            if any(((data.buffs.get(b) or {}).get("calc") or {}).get("functionalEffect") == effect for b in part.get("buffs") or []):
+                return list(targets.get("targets") or [])
+        return []
+
     def _effect_rows(self, region: str, residence: dict[str, Any], house_w: int, house_h: int) -> list[Row]:
         """Shrines and production buildings whose area effect adds residents to this tier (also effects research and
-        deities give them). Shrines reach along the streets and profit from range bonuses; production buildings and
-        granaries reach a circle around their centre, which nothing enlarges."""
+        deities give them, and items placed in them: one row per building and item). Shrines reach along the streets
+        and profit from range bonuses; production buildings and granaries reach a circle around their centre, which
+        nothing enlarges."""
         data = self.ctx.data
         block = self.block.value()
         rows: dict[str, Row] = {}
+        shrines = {g for patron in data.patrons.values() for g in patron.get("shrineBuildings") or []}
+        # the category a shrine has (also the shrines of a deity's wonder, as the Replica Sphinx Shrine)
+        shrine_categories = [(data.buildings.get(g) or {}).get("category") for g in shrines]
         for area in data.residence_area_effects.values():
             effect = area["effect"]
-            if not residence or residence["guid"] not in effect["targets"] or area.get("item"):
+            item = area.get("item")
+            if not residence or residence["guid"] not in effect["targets"]:
                 continue
             attributes: dict[str, float] = {}
             for buff in effect["buffs"]:
@@ -392,22 +430,30 @@ class PublicBuildingsView(QWidget):
             residents = attributes.get("Population", 0.0)
             if residents <= 0:
                 continue
-            circle = effect.get("scope") == "Radius"
+            radius = effect.get("scope") == "Radius"
             granted = ""
-            tech = None
-            if area.get("grantedBy") is not None:
+            tech = patron = None
+            if item:
+                granted = self.ctx.name(item)
+            elif area.get("grantedBy") is not None:
                 sources = granters(self.ctx, area["grantedBy"])
                 granted = ", ".join(dict.fromkeys(self.ctx.name(g) for g in sources if not self.ctx.name(g).isdigit()))
                 tech = next((g for g in sources if g in data.techs), None)
+                patron = next((g for g in sources if g in data.patrons), None)
             # the building of this region (a region's own version of a shrine comes first)
-            emitters = sorted(area["emitters"], key=lambda g: (data.buildings.get(g) or {}).get("regions") != [region])
+            emitters = area["emitters"] or (self._item_carriers(item, effect["guid"]) if item else [])
+            emitters = sorted(emitters, key=lambda g: (data.buildings.get(g) or {}).get("regions") != [region])
             for guid in emitters:
                 building = data.buildings.get(guid) or {}
                 if region not in (building.get("regions") or []):
                     continue
+                # an item spreads its effect like the building it sits in: a public building or shrine along the
+                # streets, a production building in a circle
+                circle = radius and not (item and guid not in data.factories)
                 reach = float(building.get("effectRadius" if circle else "effectStreet") or 0.0)
                 name = self.ctx.name(guid)
-                if reach <= 0 or name in rows:
+                key = f"{name}|{item or ''}"
+                if reach <= 0 or (key in rows and rows[key].residents >= residents):
                     continue
                 bonus = 0.0 if circle else self._range_bonus(guid)
                 distance = reach * (1.0 + bonus / 100.0)
@@ -419,7 +465,15 @@ class PublicBuildingsView(QWidget):
                 )
                 slot = bool(building.get("riverBuilding") or building.get("mountainBuilding") or building.get("waterBuilding"))
                 stats = self._stats_html(attributes)
-                rows[name] = Row(guid, name, width, height, distance, circle, bonus, residents, stats, result, granted, tech, slot)
+                if item:
+                    group = ITEMS
+                elif guid in shrines or (building.get("category") and building.get("category") in shrine_categories):
+                    group = SHRINES
+                else:
+                    group = PRODUCTION if guid in data.factories else OTHER
+                rows[key] = Row(
+                    guid, name, width, height, distance, circle, bonus, residents, stats, result, granted, tech, slot, group, item, patron
+                )
         return list(rows.values())
 
     def refresh(self) -> None:
@@ -433,13 +487,24 @@ class PublicBuildingsView(QWidget):
         house_w, house_h = footprint.get("width") or 3, footprint.get("height") or 3
         per_house = self._residents_per_house(level)
         rows = self._rows_for(region, level, residence, house_w, house_h)
-        rows.sort(key=lambda r: (r.residents <= 0, r.slot, -r.result.houses))
-        self._rows = rows
+        rows.sort(key=lambda r: (r.group, r.residents <= 0, r.slot, -r.result.houses))
+        self._rows = []
+        groups: list[int] = []  # per title row its group
+        for row in rows:
+            if not groups or groups[-1] != row.group:
+                groups.append(row.group)
+                self._rows.append(None)
+            self._rows.append(row)
+        titles = iter(groups)
+        self.table.clearSpans()
         self.table.clearContents()
-        self.table.setRowCount(len(rows))
+        self.table.setRowCount(len(self._rows))
         t = self.ctx.t
         house_tiles = house_w * house_h
-        for r, row in enumerate(rows):
+        for r, row in enumerate(self._rows):
+            if row is None:
+                self._group_title(r, next(titles))
+                continue
             result = row.result
             # residents this building adds: per residence it reaches (not the whole house)
             gained = result.houses * row.residents
@@ -491,14 +556,36 @@ class PublicBuildingsView(QWidget):
                     item.setToolTip(t("public.slotBuildingTip"))
                     item.setForeground(QColor(theme.FG_DIM))
                 self.table.setItem(r, column, item)
+        # names in full; the needs (one per line) take the rest
+        header = self.table.horizontalHeader()
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Interactive)
         self.table.resizeColumnsToContents()
-        widgets = (self.table.cellWidget(r, self.STATS_COLUMN) for r in range(len(rows)))
+        widgets = (self.table.cellWidget(r, self.STATS_COLUMN) for r in range(len(self._rows)))
         hints = [w.sizeHint().width() for w in widgets if w is not None]
-        self.table.setColumnWidth(self.STATS_COLUMN, max([self.table.columnWidth(self.STATS_COLUMN), *hints]) + 8)
-        self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
-        if rows:
-            self.table.setCurrentCell(0, 0)
+        needed = max([self.table.columnWidth(self.STATS_COLUMN), *hints]) + 8
+        others = sum(self.table.columnWidth(c) for c in range(self.COLUMNS) if c != self.STATS_COLUMN)
+        # the needs fill the rest of the table; only longer ones widen it (and scroll)
+        fits = needed <= self.table.viewport().width() - others
+        header.setStretchLastSection(fits)
+        if not fits:
+            self.table.setColumnWidth(self.STATS_COLUMN, needed)
+        first = next((r for r, row in enumerate(self._rows) if row is not None), None)
+        if first is not None:
+            self.table.setCurrentCell(first, 0)
         self._show_map()
+
+    def _group_title(self, r: int, group: int) -> None:
+        """A row naming the group of the buildings below it."""
+        title = QTableWidgetItem(self.ctx.t(f"public.group{GROUPS[group]}"))
+        font = QFont(self.table.font())
+        font.setBold(True)
+        title.setFont(font)
+        title.setForeground(QColor(theme.GOLD_SOFT))
+        title.setBackground(QColor(theme.BG_SECTION))
+        title.setFlags(Qt.ItemFlag.ItemIsEnabled)
+        self.table.setItem(r, 0, title)
+        self.table.setSpan(r, 0, 1, self.COLUMNS)
+        self.table.setRowHeight(r, PLAIN_ROW - 6)
 
     def _add_widgets(self, r: int, row: Row) -> None:
         """The gained attributes of a row and, below them, its remarks (with the way to the research)."""
@@ -517,13 +604,29 @@ class PublicBuildingsView(QWidget):
             remarks.append(t("public.slotBuilding"))
         if row.tech is not None:
             remarks.append(t("public.researchOnly", source=row.granted))
+        elif row.item is not None:
+            # the item's name up to its title, a link to the Item Inspector
+            icon = icon_html(self.ctx.data.icon_of(row.item), 18)
+            short = html.escape(row.granted.split(",")[0])
+            link = f"<a href='item:{row.item}' style='color:{theme.GOLD_SOFT}'>{short}</a>"
+            remarks.append(t("public.grantedBy", source=f"{icon}&nbsp;{link}"))
+        elif row.patron is not None:
+            link = f"<a href='patron:{row.patron}' style='color:{theme.GOLD_SOFT}'>{html.escape(row.granted)}</a>"
+            remarks.append(t("public.grantedBy", source=link))
         elif row.granted:
             remarks.append(t("public.grantedBy", source=row.granted))
         if remarks:
             line = QHBoxLayout()
             line.setSpacing(8)
             text = label(" · ".join(remarks), "dim")
-            text.setToolTip(t("public.slotBuildingTip") if row.slot else "")
+            text.setTextFormat(Qt.TextFormat.RichText)
+            text.linkActivated.connect(lambda link: self.ctx.openUnlock.emit(link.split(":")[0], int(link.split(":")[1])))
+            tip = t("public.slotBuildingTip") if row.slot else ""
+            if row.item is not None:
+                tip = t("public.toItem") + ": " + row.granted
+            elif row.patron is not None:
+                tip = t("public.toPatron")
+            text.setToolTip(tip)
             line.addWidget(text)
             if row.tech is not None:
                 button = QPushButton(t("public.toResearch"))
@@ -533,18 +636,16 @@ class PublicBuildingsView(QWidget):
                 line.addWidget(button)
             line.addStretch(1)
             box.addLayout(line)
-            self.table.setRowHeight(r, REMARK_ROW)
-        else:
-            self.table.setRowHeight(r, PLAIN_ROW)
+        self.table.setRowHeight(r, max(REMARK_ROW if remarks else PLAIN_ROW, holder.sizeHint().height() + 4))
         self.table.setCellWidget(r, self.STATS_COLUMN, holder)
 
     def _show_map(self) -> None:
-        row = self.table.currentRow()
-        if 0 <= row < len(self._rows) and self._rows[row].slot:
-            self.map_title.setText(self._rows[row].name)
+        index = self.table.currentRow()
+        entry = self._rows[index] if 0 <= index < len(self._rows) else None
+        if entry is not None and entry.slot:
+            self.map_title.setText(entry.name)
             self.map.set_result(None)
-        elif 0 <= row < len(self._rows):
-            entry = self._rows[row]
+        elif entry is not None:
             self.map_title.setText(self.ctx.t("public.mapTitle", building=entry.name, houses=entry.result.houses))
             self.map.set_result(entry.result)
         else:

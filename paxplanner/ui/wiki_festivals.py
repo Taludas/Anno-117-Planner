@@ -206,16 +206,18 @@ class FestivalsView(QWidget):
         grid.setVerticalSpacing(2)
         for column, phase in enumerate(self.cost_factors, 1):
             head = label(ctx.t(f"trade.governorPhase.{phase}"), "dim")
-            grid.addWidget(head, 0, column, Qt.AlignmentFlag.AlignRight)
+            grid.addWidget(head, 0, column, Qt.AlignmentFlag.AlignCenter)
         for row, good in enumerate(goods, 1):
             name = html.escape(ctx.i18n.loca(good.get("loca"), ""))
-            grid.addWidget(icon_row(ctx.data.icon_path(good.get("icon")), name, COST_ICON), row, 0)
+            grid.addWidget(
+                icon_row(ctx.data.icon_path(good.get("icon")), name, COST_ICON, stretch=True), row, 0, Qt.AlignmentFlag.AlignVCenter
+            )
             price = float((ctx.data.products.get(good.get("guid")) or {}).get("basePrice") or 0.0)
             money = good.get("guid") == MONEY or not option.get("perPrice")
             for column, factors in enumerate(self.cost_factors.values(), 1):
                 cost = decision_cost(amount, scaling, float(factors["money" if money else "goods"]))
                 text = fmt(cost, 0) if money else f"{goods_amount(cost, price)} t" if price > 0 else "–"
-                grid.addWidget(rich(f"<b>{text}</b>"), row, column, Qt.AlignmentFlag.AlignRight)
+                grid.addWidget(rich(f"<b>{text}</b>"), row, column, Qt.AlignmentFlag.AlignCenter)  # under its phase
         grid.setColumnStretch(grid.columnCount(), 1)
         return holder
 

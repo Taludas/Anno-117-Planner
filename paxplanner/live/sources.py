@@ -18,7 +18,7 @@ import urllib.request
 from collections.abc import Callable
 from pathlib import Path
 
-from paxplanner.live.protocol import MAX_MESSAGE_SIZE, PIPE_NAME, AreaStatistics, MessageType, parse_message
+from paxplanner.live.protocol import MAX_MESSAGE_SIZE, PIPE_NAME, AreaStatistics, MessageType, decode_text, parse_message
 
 DEFAULT_FEED_URL = "http://127.0.0.1:53117/statistics"
 
@@ -154,7 +154,7 @@ class SseSource(Source):
                     for raw in response:
                         if self.stopped:
                             return
-                        line = raw.decode("utf-8", errors="replace").rstrip("\r\n")
+                        line = decode_text(raw).rstrip("\r\n")
                         if line.startswith("data:"):
                             data_lines.append(line[5:].lstrip())
                         elif line == "" and data_lines:

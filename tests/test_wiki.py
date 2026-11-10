@@ -74,7 +74,10 @@ def test_fertility_sets(wiki: WikiData) -> None:
 
 
 def test_pages_build() -> None:
+    from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QApplication
+
+    from paxplanner.i18n import fold
 
     app = QApplication.instance() or QApplication([])
     from paxplanner.context import AppContext
@@ -89,10 +92,17 @@ def test_pages_build() -> None:
     items = wiki.page("items")
     items.search.setText("54025")
     app.processEvents()
+    assert items.search_timer.isActive(), "typing doesn't filter on every key press"
+    items.search_timer.timeout.emit()
     assert items.table.rowCount() == 1 and items.current == 54025
     items.search.setText("41350")
-    app.processEvents()
+    items.search_timer.timeout.emit()
     assert items.current == 41350, "the details follow the filtered list"
+    # the search ignores accents: the folded form of a name finds it
+    accented = next(i for i in items.items if fold(ctx.i18n.loca(i)) != ctx.i18n.loca(i).casefold())
+    items.search.setText(fold(ctx.i18n.loca(accented)))
+    items.search_timer.timeout.emit()
+    assert any(items.table.item(r, 0).data(Qt.ItemDataRole.UserRole + 1) == accented["guid"] for r in range(items.table.rowCount()))
 
 
 def test_city_status_game_value() -> None:
@@ -318,6 +328,15 @@ def test_island_atlas(wiki: WikiData) -> None:
     egypt = next(t for t in data["templates"] if t["region"] == "Egyptian")
     assert sum(page.counts(egypt).values()) == 18, "the 18 fertile Aegyptus islands"
     assert page.egypt_tiles("Small") < page.egypt_tiles("Large"), "smaller island sizes use the smaller versions"
+    # the campaign's maps: the last tab, without the island size option; Latium with and without Prophecies of Ash
+    page.type_tabs.set_current(len(page.types))
+    assert page.is_campaign() and page.size_tabs.isHidden()
+    latium = page.columns["Roman"]
+    assert [template.get("campaign") for _, template in latium.variants] == [None, True]  # the enlarged one first
+    # 13 random slots and the three player islands (one large, two medium)
+    assert page.counts(page.campaign["Celtic"]) == {"Large": 5, "Medium": 7, "Small": 4}
+    page.type_tabs.set_current(0)
+    assert not page.is_campaign() and not any(t.get("campaign") for _, t in latium.variants)
     AtlasView(ctx, Icons(ctx.data), data)
 
 
@@ -338,7 +357,7 @@ def test_coverage_radius_and_break_even() -> None:
     ctx.save_settings = lambda: None  # type: ignore[method-assign]
     icons = Icons(ctx.data)
     view = PublicBuildingsView(ctx, icons, lambda: region_combo(ctx, icons))
-    rows = {row.name: row for row in view._rows}
+    rows = {row.name: row for row in view._rows if row is not None and row.item is None}
     assert view.tier.currentData() is not None
     circles = [row for row in rows.values() if row.circle]
     assert circles and all(row.bonus == 0 for row in circles), "nothing enlarges a production building's circle"
@@ -346,6 +365,8 @@ def test_coverage_radius_and_break_even() -> None:
     column = 8
     for index, row in enumerate(view._rows):
         item = view.table.item(index, column)
+        if row is None:
+            continue  # a group's title
         assert item is not None
         if row.residents > 0:
             instead = row.width * row.height / 9 * view._residents_per_house(view.tier.currentData())
@@ -421,7 +442,7 @@ def test_public_buildings_slot_and_research_rows() -> None:
     icons = Icons(ctx.data)
     view = PublicBuildingsView(ctx, icons, lambda: region_combo(ctx, icons))
     view.tier.setCurrentIndex(view.tier.count() - 1)
-    rows = {row.name: (i, row) for i, row in enumerate(view._rows)}
+    rows = {row.name: (i, row) for i, row in enumerate(view._rows) if row is not None and row.item is None}
     index, glass = rows["Glass Smelter"]
     assert glass.slot and view.table.item(index, 2).text() == "–" and view.table.item(index, 8).text() != "–"
     assert view.tier.minimumWidth() > view.tier.fontMetrics().horizontalAdvance(view.tier.currentText())
@@ -435,6 +456,25 @@ def test_public_buildings_slot_and_research_rows() -> None:
     holder = view.table.cellWidget(index, view.STATS_COLUMN)
     holder.findChild(QPushButton).click()
     assert emitted == [porridge.tech]
+    # grouped: public buildings, wonders, shrines, production buildings, through items, further buildings; each group
+    # under its title
+    from paxplanner.ui.public_view import ITEMS, PRODUCTION, PUBLIC, SHRINES, WONDERS
+
+    groups = [row.group for row in view._rows if row is not None]
+    assert groups == sorted(groups) and {PUBLIC, WONDERS, SHRINES, PRODUCTION, ITEMS} <= set(groups)
+    titles = [i for i, row in enumerate(view._rows) if row is None]
+    assert len(titles) == len(set(groups)) and view._rows[0] is None
+    assert view.table.item(titles[0], 0).text() == ctx.t("public.groupPublic")
+    by_guid = {row.guid: row for row in view._rows if row is not None and row.item is None}
+    assert by_guid[3621].group == WONDERS and by_guid[3527].group == PUBLIC  # Amphitheatre, Market
+    # items that give the buildings they sit in a residents radius: Iphitus of Iolia for the Clothiers
+    spinner = next(row for row in view._rows if row is not None and row.item == 160048 and row.guid == 3187)
+    assert spinner.group == ITEMS and spinner.residents == 1.0 and spinner.circle
+    # an item in a public building or shrine reaches along the streets like the building (Semias in a Tavern)
+    tavern = next(row for row in view._rows if row is not None and row.item == 160534)
+    assert not tavern.circle and tavern.bonus >= 0
+    # a deity's effect leads to its Religion page (Vulcan: Furnace, Goldsmith)
+    assert any(row is not None and row.patron in ctx.data.patrons for row in view._rows)
 
 
 def test_production_chains_boost_choice() -> None:
@@ -539,7 +579,8 @@ def test_festival_targets_link_their_pools() -> None:
     links = [lb for lb in page.findChildren(QLabel) if f"pool:{bread}" in lb.text()]
     assert links
     entries = page.pools.entries(bread)
-    assert len(entries) >= 3 and "Asset Pool" not in links[0].text()
+    # the bakeries of the three regions in one line, each region with its icon
+    assert len(entries) == 1 and entries[0].count("icon_2d_region") >= 3 and "Asset Pool" not in links[0].text()
 
 
 def test_emperor_titles_and_decisions() -> None:
@@ -676,7 +717,7 @@ def test_hall_of_fame_has_aegyptus() -> None:
     data = WikiData(ctx.data.directory).hall_of_fame
     region = next(r for r in data["layout"]["regions"] if r["id"] == "Egyptian")
     assert [sum(t["cost"] for t in tier["tiles"]) for tier in region["tiers"]] == [180, 270, 360]
-    assert region["unlocks"][0] == 75
+    assert region["unlocks"][:2] == [75, 200]
     for tier in region["tiers"]:
         cells = [(t["col"] + x, t["row"] + y) for t in tier["tiles"] for x in range(t["w"]) for y in range(t["h"])]
         assert len(cells) == len(set(cells)) and all(0 <= c < 5 and 0 <= r < 3 for c, r in cells)
@@ -743,14 +784,14 @@ def test_public_view_splendour_and_paved_roads() -> None:
     level = view.tier.itemData(view.tier.count() - 1)
     residence = ctx.data.residence_by_level[level]
     amphitheatre = 3621
-    rows = {r.guid: r for r in view._rows_for(region, level, residence, 3, 3)}
+    rows = {r.guid: r for r in view._rows_for(region, level, residence, 3, 3) if r.item is None}
     base = rows[amphitheatre]
     view.splendour[amphitheatre].setValue(10)
-    rows = {r.guid: r for r in view._rows_for(region, level, residence, 3, 3)}
+    rows = {r.guid: r for r in view._rows_for(region, level, residence, 3, 3) if r.item is None}
     assert rows[amphitheatre].residents > base.residents  # rank X: +4 for everything in range, +1 for the supplied
     view.splendour[amphitheatre].setValue(0)
     view.roads.setCurrentIndex(1)
-    rows = {r.guid: r for r in view._rows_for(region, level, residence, 3, 3)}
+    rows = {r.guid: r for r in view._rows_for(region, level, residence, 3, 3) if r.item is None}
     assert rows[amphitheatre].distance == pytest.approx(base.distance * PAVED_RANGE)
     view.roads.setCurrentIndex(0)
 
@@ -824,6 +865,7 @@ def test_wiki_tab_order() -> None:
         "fertility",
         "religion",
         "cityStatus",
+        "consumption",
         "festivals",
         "rivals",
         "seasons",
@@ -943,3 +985,199 @@ def test_bloom_counts_the_carried_over_time_in_the_calculator() -> None:
     engine = Engine(data, Plan())
     assert engine.volcano_cycle_minutes(config) == 687.5
     assert engine.volcano_phase_weights(config)[bloom["guid"]] == 93.5 / 687.5
+
+
+def test_consumption_page() -> None:
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QApplication
+
+    _app = QApplication.instance() or QApplication([])
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui.widgets import Icons, fmt
+    from paxplanner.ui.wiki_tab import WikiTab
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    wiki = WikiTab(ctx, Icons(ctx.data))
+    page = wiki.page("consumption")
+    page.region_tabs.set_current(next(i for i, r in enumerate(page.regions) if r["id"] == "Roman"))
+    factor = ctx.engine().consumption_factor
+    tiers = {level["guid"]: needs for level, needs in page.rows("Roman")}
+    sardines = next(row for row in tiers[1499] if row.need["guid"] == 2665)
+    assert sardines.rate == pytest.approx(0.01785 * factor)
+    # public buildings are listed too (they consume nothing), and the needs follow the game's categories
+    market = next(row for row in tiers[1499] if row.need["guid"] == 2750)
+    assert market.rate is None
+    from paxplanner.ui.wiki_consumption import CATEGORY_ORDER, population_sources
+
+    # Food first, then Public, Fashion, Household, Marvels, Culture
+    categories = [CATEGORY_ORDER.index(row.need["category"]) for row in tiers[1496]]
+    assert categories == sorted(categories) and categories[0] == 0
+    assert any(row.buff_only for row in tiers[1499])
+    assert "Plebeians" in page.upgrade_text(ctx.data.levels[1499])
+    # when the needs unlock: the starting goods, the market at 20 Liberti; Plebeians carry them over
+    assert sardines.unlock == {"level": 1499, "amount": 0.0} and market.unlock == {"level": 1499, "amount": 20.0}
+    assert page.unlock_text(sardines)[0] == ctx.t("consumption.fromStart")
+    assert page.unlock_text(market)[0].startswith("20 ")
+    assert next(row for row in tiers[1496] if row.need["guid"] == 2750).unlock == market.unlock
+    # through what provides the need: the Cistern with the aqueduct (150 Equites), item needs and the Pyramid project
+    # (the Aegyptus main story's reward) link their items, the latter also its quest
+    assert next(row for row in tiers[1497] if row.need["guid"] == 68747).unlock == {"level": 1497, "amount": 150.0}
+    roast_beef = next(row for row in tiers[1497] if row.need["guid"] == 173172)
+    links = page.unlock_links(roast_beef)
+    assert links and all(kind == "item" for kind, _ in links)
+    priests = {level["guid"]: needs for level, needs in page.rows("Egyptian")}[150511]
+    pyramid = next(row for row in priests if row.need["guid"] == 155858)
+    # finishing the Egypt Sector Project (its storyline in the Quests page); the main story reward item provides it too
+    assert page.unlock_links(pyramid) == [("project", 152976), ("item", 175090)]
+    assert "quest:154921" in page.unlock_html(pyramid) and "Pyramid Restorations" in page.unlock_html(pyramid)
+    if wiki.quest_data() is not None:
+        assert "quest:173096" in page.unlock_html(pyramid)
+
+    def choose(guid: int) -> None:
+        page.tiers.setCurrentRow(next(i for i in range(page.tiers.count()) if page.tiers.item(i).data(Qt.ItemDataRole.UserRole) == guid))
+
+    # the chosen tier alone is shown
+    choose(1499)
+    page.houses.setValue(200)
+    texts = [page.table.item(r, 0).text() for r in range(page.table.rowCount())]
+    # the tier's needs, no other tier, a separator between two categories; its name above the column headers
+    groups = len({row.need["category"] for row in tiers[1499]})
+    assert len(texts) == len(tiers[1499]) + groups - 1 and len(page._separators) == groups - 1
+    assert all(texts[r] == "" for r in page._separators) and ctx.i18n.loca(ctx.data.levels[1499]) in page.title.text()
+    row = texts.index(ctx.i18n.loca(sardines.need))
+    assert page.table.item(row, 2).text() == ctx.t("consumption.fromStart")
+    assert page.table.item(row, 5).textAlignment() == int(Qt.AlignmentFlag.AlignCenter)
+    assert page.table.item(row, 5).text() == fmt(0.01785 * factor * 200, 2)
+    assert page.table.item(row, 6).text() == fmt(1 / (0.01785 * factor), 1)
+    assert "icon" in page.table.cellWidget(row, 7).text()  # the attributes with their icons
+    # the need consumption: the plan's setting first, then the game's options (Low = the base values)
+    assert page.consumption.itemData(0) == "plan" and page.consumption.count() == 5
+    page.consumption.setCurrentIndex(page.consumption.findData("Low"))
+    assert page.table.item(row, 4).text() == fmt(0.01785, 4)
+    # long unlock links (items with their quest) are not cut off
+    choose(1497)
+    widths = [page.table.cellWidget(r, 2).sizeHint().width() for r in range(page.table.rowCount()) if page.table.cellWidget(r, 2)]
+    assert widths and page.table.columnWidth(2) >= max(widths)
+    choose(1496)
+    assert ctx.i18n.loca(ctx.data.levels[1496]) in page.title.text()
+    # the overview: the most residents per residence of every region, from needs, buildings, research, patron,
+    # splendour and (if ticked) items
+    choose(0)
+    assert page.table.columnCount() == 10 and page.overview_bar.isVisibleTo(page) and not page.tier_bar.isVisibleTo(page)
+    names = [page.table.item(r, 0).text() if page.table.item(r, 0) else "" for r in range(page.table.rowCount())]
+    patricians = names.index(ctx.i18n.loca(ctx.data.levels[1498]))
+    assert int(page.table.item(patricians, 1).text()) == len(ctx.data.residence_by_level[1498]["needs"])
+    assert "<img" in page.table.item(patricians, 1).toolTip()  # the needs, each with its icon
+    needs = float(page.table.item(patricians, 2).text())
+    most = float(page.table.item(patricians, 9).text())
+    assert most > needs > 0
+    assert "<img" in page.table.item(patricians, 4).toolTip()  # the buildings whose radius gives residents
+    assert "Thermopolia" in page.table.item(patricians, 5).toolTip()  # +1 through the Porridge Stands
+    residence = ctx.data.residence_by_level[1498]
+    sources = population_sources(ctx.data, residence, "english")
+    # every patron at the highest devotion: Ceres' Confarreatio at its last milestone
+    assert sum(v for _, _, v in sources.patrons[43594]) == 7.0
+    page.patron.setCurrentIndex(page.patron.findData(0))  # no patron
+    assert float(page.table.item(patricians, 9).text()) == most - sources.patron()[1][0][2]
+    page.patron.setCurrentIndex(page.patron.findData(-1))
+    # the Amphitheatre's splendour counts once chosen, items only when ticked (each at its best)
+    page.ranks[3621].setCurrentIndex(10)
+    assert page.table.item(patricians, 7).text() == fmt(sources.splendour[3621][9][2], 0)
+    assert float(page.table.item(patricians, 9).text()) == most + sources.splendour[3621][9][2]
+    page.ranks[3621].setCurrentIndex(0)
+    # Sobek: Cisterns and Water Sumps give +1 per milestone point, +5 at the highest devotion, each of them (Aegyptus
+    # has both: +10)
+    assert sum(v for _, _, v in sources.patrons[153802]) == 5.0
+    egyptian = population_sources(ctx.data, ctx.data.residence_by_level[150511], "english")
+    assert sum(v for _, _, v in egyptian.patrons[153802]) == 10.0
+    # items count only when chosen, with or without their boost
+    assert sources.items[51835].plain == 2.0  # Baker Augcrusta: +2 with Bread
+    assert 180653 not in sources.items  # no test items
+    ancharia = sources.items[149292]
+    assert ancharia.boosted > ancharia.plain > 0
+    for boosted in (False, True):
+        page.items = {149292: boosted}
+        page.refresh()
+        added = ancharia.boosted if boosted else ancharia.plain
+        assert float(page.table.item(patricians, 8).text()) == added
+        assert float(page.table.item(patricians, 9).text()) == most + added
+    # the dialog takes over a residence tier's favourite of the building sandbox
+    from paxplanner.ui.wiki_consumption import ItemChoiceDialog
+
+    ctx.settings["hub_production"] = {"residences": {"1498": {"setups": [{"items": [[149292, False]]}], "favourite": 0}}}
+    dialog = ItemChoiceDialog(page, page.item_residents(), {51835: False})
+    (title, slots), *_ = dialog.favourites()
+    assert ctx.i18n.loca(ctx.data.levels[1498]) in title
+    dialog.take(slots)
+    assert dialog.chosen() == {149292: False}
+    # each item says what its residents depend on: a supplied good, the building it sits in, an island-wide effect
+    assert page.item_effect(sources.items[51835].plain_parts) == ctx.t("consumption.itemNeed", value="+2", needs="Bread")
+    iphitus = page.item_effect(sources.items[160048].plain_parts)
+    assert "Spinner" in iphitus and iphitus.startswith("+1")
+    page.items = {51835: False}
+    page.refresh()
+    assert "Bread" in page.table.item(patricians, 8).toolTip()
+    page.items = {}
+    page.refresh()
+
+
+def test_item_inspector_targets_and_research_sources() -> None:
+    from PySide6.QtWidgets import QApplication
+
+    _app = QApplication.instance() or QApplication([])
+
+    from paxplanner.context import AppContext
+    from paxplanner.ui.widgets import Icons
+    from paxplanner.ui.wiki_tab import WikiTab
+
+    ctx = AppContext()
+    ctx.save_settings = lambda: None  # type: ignore[method-assign]
+    ctx.set_language("english")
+    wiki = WikiTab(ctx, Icons(ctx.data))
+    page = wiki.page("items")
+    # a single target that the game also has in another region gets its region icon (Albion's tin mine)
+    assert "icon_2d_region" in page.pools.target_html(5291)
+    # a pool of the horse breeders of all regions: one line, three buildings counted
+    horses = next(int(g) for g, a in page.assets.items() if a.get("members") and {2794, 15514, 152259} <= set(a["members"]))
+    assert page.pools.count(horses) >= 3
+    # floodplain farms: (land|floodplain) behind the region
+    farms = next(int(g) for g, a in page.assets.items() if a.get("members") and {152143, 155407} <= set(a["members"]))
+    wheat = next(line for line in page.pools.entries(farms) if "Wheat Farm" in line)
+    assert "(<img" in wheat and "icon_2d_harvest" in wheat and "|" in wheat
+    # the target filter: regions apart, no wall dummies, ships as their pools
+    combo = page.combos["target"]
+    texts = [combo.itemText(i) for i in range(combo.count())]
+    assert "Tin Mine (Albion)" in texts and "Tin Mine (Aegyptus)" in texts
+    assert not any("Dummy" in text for text in texts) and "Raider I" not in texts and "Ships" in texts
+    # research: its chance and a button to the discovery
+    opened: list[int] = []
+    page.open_tech = opened.append
+    item = next(i for i in page.items if any(s["kind"] == "research" for s in i.get("sources", [])))
+    entries = page._source_entries("research", item["sources"])
+    assert entries and entries[0][1] and entries[0][2] is not None and entries[0][2][0] == "tech"
+    page._tech_button(entries[0][2][1]).click()
+    assert opened == [entries[0][2][1]]
+
+
+def test_atlas_island_card_shows_the_dlc_logo() -> None:
+    """An island of a DLC (Prophecies of Ash) carries the DLC's logo, its name in the tooltip, instead of a text tag."""
+    from PySide6.QtWidgets import QApplication, QLabel
+
+    _app = QApplication.instance() or QApplication([])
+
+    from paxplanner.context import AppContext
+    from paxplanner.model.wiki import WikiData
+    from paxplanner.ui.widgets import Icons
+    from paxplanner.ui.wiki_atlas import IslandAtlasPage, IslandCard
+
+    ctx = AppContext()
+    ctx.set_language("english")
+    data = WikiData(ctx.data.directory).island_atlas
+    page = IslandAtlasPage(ctx, Icons(ctx.data), data)
+    island = next(i for i in data["islands"] if i.get("dlc") == "DLC01")
+    card = IslandCard(page, island)
+    logos = [w for w in card.findChildren(QLabel) if w.toolTip() == "Prophecies of Ash"]
+    assert logos and not logos[0].pixmap().isNull()
+    assert not any(w.text() == ctx.t("atlas.withDlc01") for w in card.findChildren(QLabel))

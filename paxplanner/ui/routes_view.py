@@ -7,13 +7,14 @@ provinces), loading at the piers and the ships needed so that the goods arrive a
 
 from __future__ import annotations
 
+import html
 import math
 import re
 from collections.abc import Callable
 from typing import Any, ClassVar
 
-from PySide6.QtCore import QPointF, QRectF, QSize, Qt, Signal
-from PySide6.QtGui import QBrush, QColor, QFont, QImage, QMouseEvent, QPainter, QPen, QPolygonF, QTransform
+from PySide6.QtCore import QEvent, QPointF, QRect, QRectF, QSize, Qt, QTimer, Signal
+from PySide6.QtGui import QBrush, QColor, QFont, QImage, QMouseEvent, QPainter, QPen, QPixmap, QPolygonF, QTransform
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QButtonGroup,
@@ -30,6 +31,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QListWidget,
     QListWidgetItem,
+    QMessageBox,
     QPushButton,
     QRadioButton,
     QScrollArea,
@@ -47,6 +49,7 @@ from paxplanner.context import AppContext
 from paxplanner.model.navigation import Navigation, navigation
 from paxplanner.model.project import GOVERNOR_PREFIX, GovernorSource, IslandPlan, ItemSlot, Plan, RouteSettings, ShipTemplate
 from paxplanner.model.routes import (
+    CAMPAIGN,
     REGION_MAP,
     Route,
     ShipStats,
@@ -63,6 +66,7 @@ from paxplanner.model.routes import (
     map_specials,
     optional_ship_effects,
     plan_routes,
+    ship_buff_sources,
     ship_stats,
     short_island,
     supplier_island,
@@ -82,11 +86,14 @@ from paxplanner.ui.widgets import (
     icon_html,
     label,
     supplier_name,
+    two_lines,
 )
 
 TEMPLATES = ["Archipelago", "Atoll", "Corners", "IslandChains", "Rift"]
 SIZES = ["Small", "Medium", "Large"]
 _ROUTE_COLUMNS = 12
+FLEX_COLUMNS = (2, 11)  # goods and loads: they share the free width and wrap
+FLEX_MIN = 120
 
 
 def duration(seconds: float) -> str:
@@ -606,6 +613,17 @@ class MapCanvas(QWidget):
 # ---------------------------------------------------------------------- ship template dialog
 
 
+def buff_text(ctx: AppContext, key: str, value: float) -> str:
+    """One summed ship buff as the game words it: "Speed +15%", "Headwind penalty −70%"."""
+    if key in ("headwind", "current", "cargoImpact"):
+        text = fmt(value, 0)  # "−70%" of the penalty
+    elif key == "tailwind":
+        text = fmt(-value, 0, sign=True)  # -75 = the favourable wind works 75 % stronger
+    else:
+        text = fmt(value, 0, sign=True)
+    return ctx.t(f"routes.buff.{key}", value=text)
+
+
 class ShipTemplateDialog(QDialog):
     """Ship type, modules (up to the ship's module count) and captain of a ship template, with the resulting stats."""
 
@@ -661,7 +679,21 @@ class ShipTemplateDialog(QDialog):
         layout.addLayout(captain_row)
         self.captain_info = label("", "dim", wrap=True)
         layout.addWidget(self.captain_info)
-        layout.addWidget(label(f"<b>{t('routes.statsTitle')}</b>"))
+        compare_row = QHBoxLayout()
+        compare_row.addWidget(label(f"<b>{t('routes.statsTitle')}</b>"))
+        compare_row.addStretch(1)
+        compare_row.addWidget(label(t("routes.compareWith")))
+        # what the values are compared with: the game values, this template as saved or another template of the fleet
+        self.compare = QComboBox()
+        self.compare.addItem(t("routes.statBase"), None)
+        if any(x.id == template.id for x in self.plan.ship_templates):
+            self.compare.addItem(t("routes.compareSaved"), SAVED)
+        for other in self.plan.ship_templates:
+            if other.id != template.id:
+                self.compare.addItem(other.name, other.id)
+        self.compare.currentIndexChanged.connect(self._update)
+        compare_row.addWidget(self.compare)
+        layout.addLayout(compare_row)
         values_row = QHBoxLayout()
         self.stats_grid = QGridLayout()
         self.stats_grid.setHorizontalSpacing(24)
@@ -702,21 +734,11 @@ class ShipTemplateDialog(QDialog):
 
     @staticmethod
     def _format_buffs(ctx: AppContext, buffs: list[int]) -> str:
-        t = ctx.t
         total: dict[str, float] = {}
         for buff in buffs:
             for key, value in (ctx.data.ships.get("buffs", {}).get(str(buff)) or {}).items():
                 total[key] = total.get(key, 0.0) + value
-        parts: list[str] = []
-        for key, value in total.items():
-            if key in ("headwind", "current", "cargoImpact"):
-                text = fmt(value, 0)  # "−70%" of the penalty
-            elif key == "tailwind":
-                text = fmt(-value, 0, sign=True)  # -75 = the favourable wind works 75 % stronger
-            else:
-                text = fmt(value, 0, sign=True)
-            parts.append(t(f"routes.buff.{key}", value=text))
-        return ", ".join(parts)
+        return ", ".join(buff_text(ctx, key, value) for key, value in total.items())
 
     def _ship_changed(self) -> None:
         while self.modules_grid.count():
@@ -783,27 +805,36 @@ class ShipTemplateDialog(QDialog):
         if captain:
             buffs = captain["boostBuffs"] if self.boosted.isChecked() and captain["boostBuffs"] else captain["buffs"]
             hint = self.ctx.i18n.loca(captain["boostHint"]) if captain.get("boostHint") else ""
-            self.captain_info.setText(self._buff_text(buffs) + (f"<br><i>{t('routes.boostHint')}: {hint}</i>" if hint else ""))
+            from paxplanner.ui.wiki_items import boost_condition  # (the Item Inspector imports the Workshop)
+
+            checked = boost_condition(self.ctx, captain["guid"]) if captain["boostBuffs"] else ""
+            condition = f"<br><i>{t('routes.boostCondition')}: {html.escape(checked)}</i>" if checked else ""
+            self.captain_info.setText(self._buff_text(buffs) + (f"<br><i>{t('routes.boostHint')}: {hint}</i>" if hint else "") + condition)
         else:
             self.captain_info.setText("")
         self._fill_stats(ship)
 
-    def _fill_stats(self, ship: dict[str, Any]) -> None:
-        """The bare ship (game values) next to the template with its modules, captain and the plan's effects; better
-        values green, worse red."""
+    def _reference(self, ship: dict[str, Any]) -> tuple[ShipTemplate, Plan | None, str]:
+        """What the template is compared with: the bare ship (game values), the template as saved or another one."""
         t = self.ctx.t
-        data = self.ctx.data
-        while self.stats_grid.count():
-            item = self.stats_grid.takeAt(0)
-            widget = item.widget() if item else None
-            if widget:
-                widget.setParent(None)
+        choice = self.compare.currentData()
+        if choice == SAVED:
+            return self.template, self.plan, t("routes.compareSaved")
+        other = next((x for x in self.plan.ship_templates if x.id == choice), None)
+        if other is not None:
+            return other, self.plan, other.name
+        return ShipTemplate("", ship["guid"]), None, t("routes.statBase")
+
+    def _fill_stats(self, ship: dict[str, Any]) -> None:
+        """The reference (game values, the saved template or another template) next to the template with its modules,
+        captain and the plan's effects; better values green, worse red."""
+        t = self.ctx.t
         template = self.result_template()
-        stats = ship_stats(data, self.plan, template)
-        base = ship_stats(data, Plan(), ShipTemplate("", ship["guid"]))
-        if stats is None or base is None:
+        reference, reference_plan, title = self._reference(ship)
+        found = stat_rows(self.ctx, reference, reference_plan, template, self.plan)
+        if found is None:
             return
-        rows: list[tuple[str, str, str, float]] = []  # name, game value, template value, > 0 better / < 0 worse
+        rows, base, stats = found
         self.wind_rose.set_values(stats, base.tail_angle)
         self.current_rose.set_values(stats)
         self.current_rose_text.setText(
@@ -824,71 +855,342 @@ class ShipTemplateDialog(QDialog):
                 average=fmt(stats.average_wind_factor, 2),
             )
         )
+        show_stat_rows(self.stats_grid, rows, title, t("routes.statTemplate"))
 
-        def add(name: str, a: float, b: float, text=lambda v: fmt(v, 2), higher_better: bool = True) -> None:
-            diff = 0.0 if abs(a - b) < 1e-6 else (b - a) * (1 if higher_better else -1)
-            rows.append((name, text(a), text(b), diff))
 
-        add(t("routes.statSpeed"), base.speed, stats.speed)
-        add(t("routes.statTailwind"), base.speed_at(base.good_factor), stats.speed_at(stats.good_factor))
-        add(t("routes.statSidewind"), base.speed_at(base.wind_factor(90.0)), stats.speed_at(stats.wind_factor(90.0)))
-        add(t("routes.statHeadwind"), base.speed_at(base.bad_factor), stats.speed_at(stats.bad_factor))
-        add(t("routes.statAverage"), base.average_speed, stats.average_speed)
-        add(t("routes.statFull"), base.average_speed * base.cargo_full, stats.average_speed * stats.cargo_full)
-        if "Egyptian" in data.region_by_id and ship["current"]["affected"]:
-            add(t("routes.statDownstream"), base.speed_at(base.along_factor), stats.speed_at(stats.along_factor))
-            add(t("routes.statUpstream"), base.speed_at(base.against_factor), stats.speed_at(stats.against_factor))
-        add(t("routes.statWindAngle"), base.wind_angle, stats.wind_angle, lambda v: f"{fmt(v, 0)}°")
-        add(t("routes.statCargo"), base.capacity, stats.capacity, lambda v: f"{fmt(v, 0)} t")
-        add(t("routes.statLoading"), base.loading * 100, stats.loading * 100, lambda v: f"{fmt(v, 0)}%")
-        # transfer times between the provinces of the game (each pair once)
-        reference = transfer_reference(data)
-        transfers = data.ships.get("transfers") or {}
-        sessions = data.playable_sessions()
-        for i, a in enumerate(sessions):
-            for b in sessions[i + 1 :]:
-                entry = (transfers.get(str(a["guid"])) or {}).get(str(b["guid"]))
-                if not entry or a.get("regionId") == b.get("regionId"):
-                    continue
-                names = [self.ctx.i18n.loca(data.region_by_id.get(x.get("regionId") or ""), x.get("regionId") or "?") for x in (a, b)]
-                seconds = float(entry["seconds"])
-                add(
-                    t("routes.statTransfer", a=names[0], b=names[1]),
-                    base.transfer_seconds(seconds, reference),
-                    stats.transfer_seconds(seconds, reference),
-                    duration,
-                    higher_better=False,
-                )
-        # running costs: the bare ship against the ship with its modules
-        own, own_costs = template_upkeep(data, ShipTemplate("", ship["guid"]))
-        total, costs = template_upkeep(data, template, self.plan)
-        for product in sorted(set(own) | set(total), key=lambda g: (not data.is_workforce(g), g)):
-            name = self.ctx.i18n.loca(data.asset(product), str(product))
-            add(
-                t("routes.statUpkeep", name=name),
-                own.get(product, 0.0),
-                total.get(product, 0.0),
-                lambda v: fmt(v, 0),
-                higher_better=False,
-            )
+SAVED = "\0saved"  # the compare choice "this template as saved"
 
-        def cost_text(values: dict[int, float]) -> str:
-            return "&nbsp; ".join(f"{icon_html(data.icon_of(g), 16)}&nbsp;{fmt(v, 0)}" for g, v in values.items()) or "–"
 
-        rows.append((t("routes.statCost"), cost_text(own_costs), cost_text(costs), 0.0))
-        header = [label(""), label(f"<b>{t('routes.statBase')}</b>"), label(f"<b>{t('routes.statTemplate')}</b>")]
-        for column, widget in enumerate(header):
-            self.stats_grid.addWidget(widget, 0, column)
-        for row, (name, a, b, diff) in enumerate(rows, start=1):
-            value = label(b)
-            if diff:
-                value.setStyleSheet(f"color: {theme.GREEN if diff > 0 else theme.RED};")
-            name_label = label(name, "dim")
-            name_label.setMinimumWidth(name_label.sizeHint().width())
-            self.stats_grid.addWidget(name_label, row, 0)
-            self.stats_grid.addWidget(label(a), row, 1)
-            self.stats_grid.addWidget(value, row, 2)
-        self.stats_grid.setColumnStretch(3, 1)
+def transfer_pairs(ctx: AppContext) -> list[tuple[str, str, float]]:
+    """The transfers between the provinces of the game, each pair once: names and the game's duration (seconds at the
+    reference speed)."""
+    return [(a, b, seconds) for _, _, a, b, seconds in transfer_regions(ctx)]
+
+
+def transfer_regions(ctx: AppContext) -> list[tuple[str, str, str, str, float]]:
+    """``transfer_pairs`` with the region ids in front: (region a, region b, name a, name b, seconds)."""
+    data = ctx.data
+    transfers = data.ships.get("transfers") or {}
+    sessions = data.playable_sessions()
+    pairs = []
+    for i, a in enumerate(sessions):
+        for b in sessions[i + 1 :]:
+            entry = (transfers.get(str(a["guid"])) or {}).get(str(b["guid"]))
+            if not entry or a.get("regionId") == b.get("regionId"):
+                continue
+            names = [ctx.i18n.loca(data.region_by_id.get(x.get("regionId") or ""), x.get("regionId") or "?") for x in (a, b)]
+            pairs.append((a.get("regionId") or "", b.get("regionId") or "", names[0], names[1], float(entry["seconds"])))
+    return pairs
+
+
+class PictureHeader(QHeaderView):
+    """A horizontal header whose sections can show pictures instead of text: a province transfer column shows the
+    icons of its two regions with a dash between them (the full title is the tooltip)."""
+
+    PICTURE = 22  # icon size
+    GAP = 16  # room for the dash between two icons
+
+    def __init__(self) -> None:
+        super().__init__(Qt.Orientation.Horizontal)
+        self.pictures: dict[int, list[QPixmap]] = {}
+
+    def _width(self, pictures: list[QPixmap]) -> int:
+        return len(pictures) * self.PICTURE + (len(pictures) - 1) * self.GAP
+
+    def sectionSizeFromContents(self, logicalIndex: int) -> QSize:
+        size = super().sectionSizeFromContents(logicalIndex)
+        pictures = self.pictures.get(logicalIndex)
+        if pictures:
+            size.setWidth(max(size.width(), self._width(pictures) + 16))
+        return size
+
+    def paintSection(self, painter: QPainter, rect: QRect, logicalIndex: int) -> None:
+        painter.save()
+        super().paintSection(painter, rect, logicalIndex)
+        painter.restore()
+        pictures = self.pictures.get(logicalIndex)
+        if not pictures:
+            return
+        x = rect.center().x() - self._width(pictures) // 2
+        y = rect.center().y() - self.PICTURE // 2
+        painter.save()
+        painter.setPen(QColor(theme.GOLD_SOFT))
+        for index, picture in enumerate(pictures):
+            painter.drawPixmap(QRect(x, y, self.PICTURE, self.PICTURE), picture)
+            x += self.PICTURE
+            if index < len(pictures) - 1:
+                painter.drawText(QRect(x, y, self.GAP, self.PICTURE), Qt.AlignmentFlag.AlignCenter, "–")
+                x += self.GAP
+        painter.restore()
+
+
+StatRow = tuple[str, str, str, float, str, str]  # name, reference value, value, > 0 better / < 0 worse, their calculations
+
+
+def _plus(value: float, decimals: int) -> str:
+    """A summand of a formula: always with its sign (+0 when there is no buff)."""
+    text = fmt(value, decimals, sign=True)
+    return text if text[:1] in "+-−" else "+" + text
+
+
+# per tooltip the ship buffs that go into its value
+TIP_BUFFS = {
+    "speed": ("speed",),
+    "full": ("speed", "tailwind", "headwind", "windAngle", "cargoImpact"),
+    "cargo": ("slots",),
+    "wind": ("speed", "tailwind", "headwind", "windAngle"),
+    "side": ("speed", "windAngle"),
+    "river": ("speed", "current"),
+    "angle": ("windAngle",),
+    "loading": ("loading",),
+    "transfer": ("transfer",),
+    "transfer:": ("speed", "transfer"),
+}
+
+
+def buff_source_lines(ctx: AppContext, plan: Plan | None, template: ShipTemplate, keys: tuple[str, ...]) -> str:
+    """The buffs among ``keys`` per source - module, captain (★ boosted), discovery, patron, island or empire effect, or
+    one switched on - as tooltip lines; "" without such a buff."""
+    data = ctx.data
+    t = ctx.t
+    table = data.ships.get("buffs") or {}
+    modules = data.ships.get("modules") or {}
+    effects = data.ships.get("effects") or {}
+    lines: list[str] = []
+    for kind, guid, buffs in ship_buff_sources(data, plan or Plan(), template):
+        total: dict[str, float] = {}
+        for buff in buffs:
+            for key, value in (table.get(str(buff)) or {}).items():
+                if key in keys:
+                    total[key] = total.get(key, 0.0) + value
+        if not any(total.values()):
+            continue
+        if kind == "module":
+            name = ctx.i18n.loca(modules.get(str(guid)), str(guid))
+        elif kind == "captain":
+            captain = next((c for c in data.ships.get("captains", []) if c["guid"] == guid), None)
+            name = ctx.i18n.loca(captain, str(guid)) + (" ★" if template.boosted else "")
+        elif kind == "tech":
+            name = f"{ctx.i18n.loca(data.techs.get(guid), str(guid))} ({t('routes.source.tech')})"
+        else:
+            effect = effects.get(str(guid)) or {}
+            effect_name = ctx.i18n.loca(effect["loca"]) if effect.get("loca") else str(effect.get("name") or guid)
+            name = f"{effect_name.replace(chr(10), ' ')} ({t(f'routes.source.{kind}')})"
+        values = ", ".join(buff_text(ctx, key, value) for key, value in total.items() if value)
+        lines.append(f"• {html.escape(name)}: {values}")
+    return (f"<br><i>{t('routes.calcBuffs')}</i><br>" + "<br>".join(lines)) if lines else ""
+
+
+def calculation_tips(ctx: AppContext, stats: ShipStats, template: ShipTemplate, plan: Plan | None = None) -> dict[str, str]:
+    """How each value of a ship template comes about, with its numbers (tooltips): "base", "speed", "full", "cargo",
+    "wind", "side", "river", "angle", "loading", "transfer" and per province transfer "transfer:<a>|<b>". Below the
+    calculation: the buffs in the value and where they come from (``plan``: its discoveries and effects)."""
+    t = ctx.t
+    ship = stats.ship
+    base, bonus = stats.base_speed, stats.bonus
+    speed_buffs = _plus(bonus * 100, 0) + "%"
+    astern, ahead = stats.speed_at(stats.good_factor), stats.speed_at(stats.bad_factor)
+    down, up = base * stats.along_speed, base * stats.against_speed
+    side = stats.wind_factor(90.0)
+    transfer_buffs = stats.buffs.get("transfer", 0.0)
+    loading = float(ship.get("loadingFactor", 1.0))
+    full = stats.average_speed * stats.cargo_full
+    tips = {
+        "base": t("routes.calcBase", ship=ctx.i18n.loca(ship), value=fmt(base, 2)),
+        "speed": t("routes.calcSpeed", base=fmt(base, 2), buffs=speed_buffs, value=fmt(stats.speed, 2)),
+        "full": t("routes.calcFull", average=fmt(stats.average_speed, 2), factor=fmt(stats.cargo_full, 2), value=fmt(full, 2)),
+        "cargo": t(
+            "routes.calcCargo",
+            slots=int(ship["slots"]),
+            extra=f"{int(stats.buffs.get('slots', 0.0)):+d}",
+            modules=len(template.modules),
+            free=stats.slots,
+            stack=fmt(stats.stack, 0),
+            value=fmt(stats.capacity, 0),
+        ),
+        "wind": t(
+            "routes.calcWind",
+            base=fmt(base, 2),
+            good=fmt(stats.good_factor, 2),
+            bad=fmt(stats.bad_factor, 2),
+            buffs=_plus(bonus, 2),
+            astern=fmt(astern, 2),
+            ahead=fmt(ahead, 2),
+            time=fmt(stats.sea_time_factor, 3),
+            average=fmt(stats.average_speed, 2),
+        ),
+        "side": t("routes.calcSide", base=fmt(base, 2), factor=fmt(side, 2), buffs=_plus(bonus, 2), value=fmt(stats.speed_at(side), 2)),
+        "river": t(
+            "routes.calcRiver",
+            base=fmt(base, 2),
+            along=fmt(stats.along_factor, 2),
+            against=fmt(stats.against_factor, 2),
+            buffs=_plus(bonus, 2),
+            down=fmt(down, 2),
+            up=fmt(up, 2),
+        ),
+        "angle": t(
+            "routes.calcWindAngle",
+            ship=fmt(float(ship["wind"].get("angle", 90.0)), 0),
+            buffs=_plus(stats.buffs.get("windAngle", 0.0), 0),
+            value=fmt(stats.wind_angle, 0),
+        ),
+        "loading": t(
+            "routes.calcLoading",
+            factor=fmt(loading * 100, 0),
+            buffs=_plus(stats.buffs.get("loading", 0.0), 0),
+            value=fmt(stats.loading * 100, 0),
+        ),
+        "transfer": t("routes.calcTransfer", buffs=_plus(transfer_buffs, 0), value=fmt(stats.transfer * 100, 0)),
+    }
+    reference = transfer_reference(ctx.data)
+    favourable = float(ship["wind"]["favorable"])
+    for a, b, seconds in transfer_pairs(ctx):
+        tips[f"transfer:{a}|{b}"] = t(
+            "routes.calcTransferTime",
+            a=a,
+            b=b,
+            game=duration(seconds),
+            reference=fmt(reference, 3),
+            base=fmt(base, 2),
+            favourable=fmt(favourable, 2),
+            buffs=_plus(bonus, 2),
+            transfer=_plus(transfer_buffs / 100, 2),
+            world=fmt(stats.world_speed, 3),
+            value=duration(stats.transfer_seconds(seconds, reference)),
+        )
+    for key in tips:
+        buff_keys = TIP_BUFFS.get("transfer:" if key.startswith("transfer:") else key)
+        if buff_keys:
+            tips[key] += buff_source_lines(ctx, plan, template, buff_keys)
+    return tips
+
+
+def stat_rows(
+    ctx: AppContext, reference: ShipTemplate, reference_plan: Plan | None, template: ShipTemplate, plan: Plan
+) -> tuple[list[StatRow], ShipStats, ShipStats] | None:
+    """The values of a ship template against a reference template (the bare ship: ``reference_plan`` None, the game
+    values without any effect): speeds, wind, cargo, loading, transfer times, upkeep and build costs."""
+    t = ctx.t
+    data = ctx.data
+    stats = ship_stats(data, plan, template)
+    base = ship_stats(data, reference_plan or Plan(), reference)
+    ship = next((s for s in data.ships.get("ships", []) if s["guid"] == template.ship), None)
+    other = next((s for s in data.ships.get("ships", []) if s["guid"] == reference.ship), None)
+    if stats is None or base is None or ship is None or other is None:
+        return None
+    rows: list[StatRow] = []
+    base_tips, tips = calculation_tips(ctx, base, reference, reference_plan), calculation_tips(ctx, stats, template, plan)
+
+    def add(name: str, a: float, b: float, text=lambda v: fmt(v, 2), higher_better: bool = True, tip: str = "") -> None:
+        diff = 0.0 if abs(a - b) < 1e-6 else (b - a) * (1 if higher_better else -1)
+        rows.append((name, text(a), text(b), diff, base_tips.get(tip, ""), tips.get(tip, "")))
+
+    add(t("routes.statSpeed"), base.speed, stats.speed, tip="speed")
+    add(t("routes.statTailwind"), base.speed_at(base.good_factor), stats.speed_at(stats.good_factor), tip="wind")
+    add(t("routes.statSidewind"), base.speed_at(base.wind_factor(90.0)), stats.speed_at(stats.wind_factor(90.0)), tip="side")
+    add(t("routes.statHeadwind"), base.speed_at(base.bad_factor), stats.speed_at(stats.bad_factor), tip="wind")
+    add(t("routes.statAverage"), base.average_speed, stats.average_speed, tip="wind")
+    add(t("routes.statFull"), base.average_speed * base.cargo_full, stats.average_speed * stats.cargo_full, tip="full")
+    if "Egyptian" in data.region_by_id and (ship["current"]["affected"] or other["current"]["affected"]):
+        add(t("routes.statDownstream"), base.speed_at(base.along_factor), stats.speed_at(stats.along_factor), tip="river")
+        add(t("routes.statUpstream"), base.speed_at(base.against_factor), stats.speed_at(stats.against_factor), tip="river")
+    add(t("routes.statWindAngle"), base.wind_angle, stats.wind_angle, lambda v: f"{fmt(v, 0)}°", tip="angle")
+    add(t("routes.statCargo"), base.capacity, stats.capacity, lambda v: f"{fmt(v, 0)} t", tip="cargo")
+    add(t("routes.statLoading"), base.loading * 100, stats.loading * 100, lambda v: f"{fmt(v, 0)}%", tip="loading")
+    # transfer times between the provinces of the game (each pair once)
+    reference_speed = transfer_reference(data)
+    for a, b, seconds in transfer_pairs(ctx):
+        add(
+            t("routes.statTransfer", a=a, b=b),
+            base.transfer_seconds(seconds, reference_speed),
+            stats.transfer_seconds(seconds, reference_speed),
+            duration,
+            higher_better=False,
+            tip=f"transfer:{a}|{b}",
+        )
+    # running costs
+    own, own_costs = template_upkeep(data, reference, reference_plan)
+    total, costs = template_upkeep(data, template, plan)
+    for product in sorted(set(own) | set(total), key=lambda g: (not data.is_workforce(g), g)):
+        name = ctx.i18n.loca(data.asset(product), str(product))
+        add(t("routes.statUpkeep", name=name), own.get(product, 0.0), total.get(product, 0.0), lambda v: fmt(v, 0), higher_better=False)
+
+    def cost_text(values: dict[int, float]) -> str:
+        return "&nbsp; ".join(f"{icon_html(data.icon_of(g), 16)}&nbsp;{fmt(v, 0)}" for g, v in values.items()) or "–"
+
+    rows.append((t("routes.statCost"), cost_text(own_costs), cost_text(costs), 0.0, "", ""))
+    return rows, base, stats
+
+
+def show_stat_rows(grid: QGridLayout, rows: list[StatRow], reference: str, current: str) -> None:
+    """The rows of ``stat_rows`` in a grid: name, reference value, value (better green, worse red)."""
+    while grid.count():
+        item = grid.takeAt(0)
+        widget = item.widget() if item else None
+        if widget:
+            widget.setParent(None)
+    for column, title in enumerate(("", reference, current)):
+        grid.addWidget(label(f"<b>{html.escape(title)}</b>" if title else ""), 0, column)
+    for row, (name, a, b, diff, tip_a, tip_b) in enumerate(rows, start=1):
+        value = label(b)
+        if diff:
+            value.setStyleSheet(f"color: {theme.GREEN if diff > 0 else theme.RED};")
+        value.setToolTip(tip_b)  # the calculation behind the value
+        name_label = label(name, "dim")
+        name_label.setMinimumWidth(name_label.sizeHint().width())
+        reference_value = label(a)
+        reference_value.setToolTip(tip_a)
+        grid.addWidget(name_label, row, 0)
+        grid.addWidget(reference_value, row, 1)
+        grid.addWidget(value, row, 2)
+    grid.setColumnStretch(3, 1)
+
+
+class ShipCompareDialog(QDialog):
+    """Two ship templates of the fleet side by side, each with its modules, captain and the plan's effects."""
+
+    def __init__(self, ctx: AppContext, plan: Plan, first: ShipTemplate | None = None, parent: QWidget | None = None):
+        super().__init__(parent)
+        self.ctx = ctx
+        self.plan = plan
+        t = ctx.t
+        self.setWindowTitle(t("routes.compareTitle"))
+        self.setMinimumWidth(720)
+        layout = QVBoxLayout(self)
+        self.grid = QGridLayout()  # before the choices, whose signals fill it
+        self.grid.setHorizontalSpacing(24)
+        self.grid.setVerticalSpacing(3)
+        choose = QHBoxLayout()
+        self.left, self.right = QComboBox(), QComboBox()
+        for combo in (self.left, self.right):
+            for template in plan.ship_templates:
+                combo.addItem(template.name, template.id)
+            combo.currentIndexChanged.connect(self._fill)
+        start = plan.ship_templates.index(first) if first in plan.ship_templates else 0
+        self.left.setCurrentIndex(start)
+        self.right.setCurrentIndex((start + 1) % max(1, len(plan.ship_templates)))
+        choose.addWidget(self.left, 1)
+        choose.addWidget(label("↔"))
+        choose.addWidget(self.right, 1)
+        layout.addLayout(choose)
+        layout.addLayout(self.grid)
+        layout.addWidget(label(t("routes.compareHint"), "dim", wrap=True))
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+        self._fill()
+
+    def _template(self, combo: QComboBox) -> ShipTemplate | None:
+        return next((x for x in self.plan.ship_templates if x.id == combo.currentData()), None)
+
+    def _fill(self) -> None:
+        left, right = self._template(self.left), self._template(self.right)
+        if left is None or right is None:
+            return
+        found = stat_rows(self.ctx, left, self.plan, right, self.plan)
+        if found is not None:
+            show_stat_rows(self.grid, found[0], left.name, right.name)
 
 
 # ---------------------------------------------------------------------- fleet page
@@ -899,10 +1201,17 @@ def upkeep_text(ctx: AppContext, upkeep: dict[int, float]) -> str:
     return ", ".join(f"{fmt(v, 0)} {ctx.i18n.loca(ctx.data.asset(g), str(g))}" for g, v in upkeep.items())
 
 
+NAME_WIDTH = 150  # the widest template name column of the fleet overview; longer names wrap
+
+
 class FleetPage(QWidget):
     """Ship templates (ship, modules, captain) with their values, and the effects reaching all ships. Works on the
     plan ``plan()`` returns and reports changes through ``changed()`` - the trade routes use the plan's fleet, the
-    Workshop a sandbox that does not touch the calculator."""
+    Workshop a sandbox that does not touch the calculator. Every calculated value shows its calculation as tooltip."""
+
+    # name, ship, modules, captain, base speed, speed, fully loaded, cargo, wind, river, transfer speed; then one column
+    # per province transfer and the upkeep last
+    FIXED_COLUMNS = 11
 
     def __init__(self, ctx: AppContext, icons: Icons, plan: Callable[[], Plan], changed: Callable[[], None]):
         super().__init__()
@@ -915,16 +1224,24 @@ class FleetPage(QWidget):
 
         buttons = QHBoxLayout()
         self.new_button, self.edit_button, self.copy_button, self.delete_button = (QPushButton() for _ in range(4))
+        self.compare_button = QPushButton()
         self.new_button.clicked.connect(self._new_template)
         self.edit_button.clicked.connect(self._edit_template)
         self.copy_button.clicked.connect(self._copy_template)
         self.delete_button.clicked.connect(self._delete_template)
-        for button in (self.new_button, self.edit_button, self.copy_button, self.delete_button):
+        self.compare_button.clicked.connect(self._compare_templates)
+        for button in (self.new_button, self.edit_button, self.copy_button, self.delete_button, self.compare_button):
             button.setCursor(Qt.CursorShape.PointingHandCursor)
             buttons.addWidget(button)
         buttons.addStretch(1)
         root.addLayout(buttons)
-        self.fleet = _table(10)
+        self.pairs = transfer_pairs(ctx)  # one column per province transfer
+        self.fleet = _table(self.FIXED_COLUMNS + len(self.pairs) + 1)
+        # the transfer columns show the regions' icons
+        self.header = PictureHeader()
+        self.fleet.setHorizontalHeader(self.header)
+        self.header.setHighlightSections(False)
+        self.header.setDefaultAlignment(Qt.AlignmentFlag.AlignCenter)
         self.fleet.cellDoubleClicked.connect(lambda *_: self._edit_template())
         root.addWidget(self.fleet, 1)
         self.fleet_hint = label("", "dim", wrap=True)
@@ -948,22 +1265,41 @@ class FleetPage(QWidget):
         self.edit_button.setText(t("routes.editTemplate"))
         self.copy_button.setText(t("routes.copyTemplate"))
         self.delete_button.setText(t("routes.deleteTemplate"))
-        self.fleet.setHorizontalHeaderLabels(
-            [
-                t("routes.templateName"),
-                t("routes.ship"),
-                t("routes.modulesShort"),
-                t("routes.captain"),
-                t("routes.speed"),
-                t("routes.capacity"),
-                t("routes.windSpeed"),
-                t("routes.riverSpeed"),
-                t("routes.transferSpeed"),
-                t("routes.upkeep"),
-            ]
-        )
+        self.compare_button.setText(t("routes.compareTemplates"))
+        self.compare_button.setToolTip(t("routes.compareTemplatesTip"))
+        self.pairs = transfer_pairs(self.ctx)
+        labels = [
+            t("routes.templateName"),
+            t("routes.ship"),
+            t("routes.modulesShort"),
+            t("routes.captain"),
+            t("routes.baseSpeed"),
+            t("routes.speed"),
+            t("routes.fullSpeed"),
+            t("routes.capacity"),
+            t("routes.windSpeed"),
+            t("routes.riverSpeed"),
+            t("routes.transferSpeed"),
+            *(t("routes.statTransfer", a=a, b=b) for a, b, _ in self.pairs),
+            t("routes.upkeep"),
+        ]
+        self.fleet.setColumnCount(len(labels))
+        titles = [two_lines(text) for text in labels]  # narrower columns
+        # the river's title: what it is, then "downstream – upstream" on a line of its own
+        titles[9] = re.sub(r"([:：])\s*", r"\1\n", labels[9], count=1)
+        self.header.pictures = {}
+        for index, (region_a, region_b, _, _, _) in enumerate(transfer_regions(self.ctx)):
+            column = self.FIXED_COLUMNS + index
+            titles[column] = ""
+            regions = (self.ctx.data.region_by_id.get(region_a) or {}, self.ctx.data.region_by_id.get(region_b) or {})
+            self.header.pictures[column] = [self.icons.pixmap(r.get("icon"), PictureHeader.PICTURE) for r in regions]
+        self.fleet.setHorizontalHeaderLabels(titles)
+        for column, text in enumerate(labels):
+            header = self.fleet.horizontalHeaderItem(column)
+            if header is not None and not titles[column]:
+                header.setToolTip(text)  # the transfer's regions by name
         self.fleet_hint.setText(t("routes.fleetHint"))
-        river = self.fleet.horizontalHeaderItem(7)
+        river = self.fleet.horizontalHeaderItem(9)
         if river is not None:
             river.setToolTip(t("routes.riverSpeedTip"))
 
@@ -980,40 +1316,84 @@ class FleetPage(QWidget):
             name = _item(template.name)
             name.setData(Qt.ItemDataRole.UserRole, template.id)
             table.setItem(row, 0, name)
-            table.setItem(row, 1, _item(self.ctx.i18n.loca(ship) if ship else "?", self.icons.icon(ship.get("icon") if ship else None, 24)))
-            names: dict[str, int] = {}
+            # the ship as its icon, its name in the tooltip (the template's name usually says it)
+            ship_cell = _item("" if ship else "?", self.icons.icon(ship.get("icon") if ship else None, 28))
+            ship_cell.setToolTip(self.ctx.i18n.loca(ship) if ship else "")
+            table.setItem(row, 1, ship_cell)
+            # modules as their icons with the count (names in the tooltip): narrow enough for the window
+            counts: dict[int, int] = {}
             for guid in template.modules:
-                module = modules.get(str(guid))
-                module_name = self.ctx.i18n.loca(module) if module else str(guid)
-                names[module_name] = names.get(module_name, 0) + 1
-            table.setItem(row, 2, _item(", ".join(f"{n}× {k}" if n > 1 else k for k, n in names.items()) or "–"))
+                counts[guid] = counts.get(guid, 0) + 1
+            parts, names = [], []
+            for guid, count in counts.items():
+                module = modules.get(str(guid)) or {}
+                parts.append(f"{count}×{icon_html(self.ctx.data.icon_path(module.get('icon')), 20)}")
+                names.append(f"{count}× {self.ctx.i18n.loca(module, str(guid))}")
+            cell = label("&nbsp;".join(parts) or "–")
+            cell.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            cell.setToolTip("<br>".join(names))
+            table.setCellWidget(row, 2, cell)
             captain = captains.get(template.captain or -1)
-            captain_text = self.ctx.i18n.loca(captain) if captain else "–"
-            if captain and template.boosted:
-                captain_text += f" ({t('routes.boosted')})"
-            table.setItem(row, 3, _item(captain_text, self.icons.icon(captain.get("icon"), 24) if captain else None))
-            if stats:
-                table.setItem(row, 4, _item(fmt(stats.speed, 2)))
-                table.setItem(row, 5, _item(f"{stats.slots} × {fmt(stats.stack, 0)} t"))
-                wind = f"{fmt(stats.average_speed, 2)} ({fmt(stats.speed_at(stats.good_factor), 2)} – {fmt(stats.speed_at(stats.bad_factor), 2)})"
-                table.setItem(row, 6, _item(wind))
-                # the Nile channels of Aegyptus: the current instead of the wind (Nile ships are fast there)
-                river = f"{fmt(stats.base_speed * stats.along_speed, 2)} – {fmt(stats.base_speed * stats.against_speed, 2)}"
-                table.setItem(row, 7, _item(river))
-                table.setItem(row, 8, _item(fmt(stats.transfer * 100, 0) + "%"))
+            # the captain's name up to its title ("Shuemsaf"), a gold star when boosted; all of it in the tooltip
+            captain_text = self.ctx.i18n.loca(captain).split(",")[0] if captain else "–"
+            # (the game's font has no star; Segoe UI Symbol has)
+            star = f" <span style='color:{theme.GOLD}; font-family: \"Segoe UI Symbol\"'>★</span>" if captain and template.boosted else ""
+            cell = label(
+                f"{icon_html(self.ctx.data.icon_path(captain.get('icon')), 20)}&nbsp;{html.escape(captain_text)}{star}" if captain else "–"
+            )
+            cell.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            if captain:
+                buffs = captain["boostBuffs"] if template.boosted and captain["boostBuffs"] else captain["buffs"]
+                boosted = f" ({t('routes.boosted')})" if template.boosted else ""
+                cell.setToolTip(
+                    f"{html.escape(self.ctx.i18n.loca(captain))}{boosted}<br>{ShipTemplateDialog._format_buffs(self.ctx, buffs)}"
+                )
+            table.setCellWidget(row, 3, cell)
+            if stats and ship:
+                for column, (text, tip) in enumerate(self.values(ship, stats, template), start=4):
+                    cell = _item(text)
+                    cell.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+                    cell.setToolTip(tip)
+                    table.setItem(row, column, cell)
                 upkeep, _ = template_upkeep(self.ctx.data, template, self.plan())
                 data = self.ctx.data
                 cell = label("&nbsp; ".join(f"{icon_html(data.icon_of(g), 18)}&nbsp;{fmt(v, 0)}" for g, v in upkeep.items()) or "–")
                 cell.setToolTip(upkeep_text(self.ctx, upkeep))
-                table.setCellWidget(row, 9, cell)
+                table.setCellWidget(row, table.columnCount() - 1, cell)
         table.resizeColumnsToContents()
-        widths = [w.sizeHint().width() for r in range(table.rowCount()) if (w := table.cellWidget(r, 9)) is not None]
-        if widths:
-            table.setColumnWidth(9, max(table.columnWidth(9), max(widths) + 12))
+        for column in (2, 3, table.columnCount() - 1):  # rich text cells: as wide as their contents
+            widths = [w.sizeHint().width() for r in range(table.rowCount()) if (w := table.cellWidget(r, column)) is not None]
+            if widths:
+                table.setColumnWidth(column, max(table.columnWidth(column), max(widths) + 12))
+        # long template names wrap onto a second line, so the table fits the window without scrolling sideways
+        table.setWordWrap(True)
+        table.setColumnWidth(0, min(table.columnWidth(0), NAME_WIDTH))
+        table.resizeRowsToContents()
         table.horizontalHeader().setStretchLastSection(True)
         for button in (self.edit_button, self.copy_button, self.delete_button):
             button.setEnabled(bool(templates))
         self._fill_effects()
+
+    def values(self, ship: dict[str, Any], stats: ShipStats, template: ShipTemplate) -> list[tuple[str, str]]:
+        """The calculated values of a template, each with its calculation: base speed, speed, fully loaded, cargo,
+        wind, river, transfer speed and the time of every province transfer."""
+        tips = calculation_tips(self.ctx, stats, template, self.plan())
+        base = stats.base_speed
+        astern, ahead = stats.speed_at(stats.good_factor), stats.speed_at(stats.bad_factor)
+        values = [
+            (fmt(base, 2), tips["base"]),
+            (fmt(stats.speed, 2), tips["speed"]),
+            (fmt(stats.average_speed * stats.cargo_full, 2), tips["full"]),
+            (f"{stats.slots} × {fmt(stats.stack, 0)} t", tips["cargo"]),
+            (f"{fmt(stats.average_speed, 2)}\n({fmt(astern, 2)} – {fmt(ahead, 2)})", tips["wind"]),  # two lines: narrower
+            # the Nile channels of Aegyptus: the current instead of the wind (Nile ships are fast there)
+            (f"{fmt(base * stats.along_speed, 2)} – {fmt(base * stats.against_speed, 2)}", tips["river"]),
+            (fmt(stats.transfer * 100, 0) + "%", tips["transfer"]),
+        ]
+        reference = transfer_reference(self.ctx.data)
+        for a, b, seconds in self.pairs:
+            values.append((duration(stats.transfer_seconds(seconds, reference)), tips[f"transfer:{a}|{b}"]))
+        return values
 
     def _effect_text(self, effect: dict[str, Any]) -> str:
         """Name and trade values of a ship effect."""
@@ -1097,6 +1477,13 @@ class FleetPage(QWidget):
         self.plan().ship_templates.append(copy)
         self.changed()
 
+    def _compare_templates(self) -> None:
+        plan = self.plan()
+        if len(plan.ship_templates) < 2:
+            QMessageBox.information(self, self.ctx.t("routes.compareTitle"), self.ctx.t("routes.compareNeedsTwo"))
+            return
+        ShipCompareDialog(self.ctx, plan, self._selected_template(), self).exec()
+
     def _delete_template(self) -> None:
         template = self._selected_template()
         if template is None:
@@ -1109,6 +1496,9 @@ class FleetPage(QWidget):
 
 
 # ---------------------------------------------------------------------- the view
+
+
+LARGE_MAP_SHARE = 0.9  # of the screen
 
 
 class TradeRoutesView(QWidget):
@@ -1149,12 +1539,16 @@ class TradeRoutesView(QWidget):
         controls.addWidget(self.detour_label)
         controls.addWidget(self.detour)
         controls.addStretch(1)
+        self.hopping = QPushButton()
+        self.hopping.clicked.connect(self._island_hopping)
+        controls.addWidget(self.hopping)
         self.detour.valueChanged.connect(self._settings_changed)
         root.addLayout(controls)
         self.summary = label("", "subtitle", wrap=True)
         root.addWidget(self.summary)
         self.routes = _table(_ROUTE_COLUMNS)
         self.routes.setIconSize(QSize(22, 22))
+        self.routes.viewport().installEventFilter(self)
         root.addWidget(self.routes, 1)
         self.notes = label("", "dim", wrap=True)
         root.addWidget(self.notes)
@@ -1174,6 +1568,17 @@ class TradeRoutesView(QWidget):
         root.addWidget(self.costs)
         return page
 
+    def _island_hopping(self) -> None:
+        from paxplanner.ui.island_hopping import IslandHoppingDialog
+
+        dialog = IslandHoppingDialog(self.ctx, self.icons, self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            dialog.apply()
+
+    def _relayed(self, route: Route, product: int) -> list[str]:
+        """The islands the route's start gets this good from: it only passes it on (island hopping)."""
+        return [supplier_name(self.ctx, s) for s in route.source.supplied_by.get(product) or {} if self.ctx.plan.island(s)]
+
     def _harbours_page(self) -> QWidget:
         page = QWidget()
         root = QVBoxLayout(page)
@@ -1188,7 +1593,7 @@ class TradeRoutesView(QWidget):
         root = QVBoxLayout(page)
         controls = QHBoxLayout()
         self.map_template = QComboBox()
-        for name in TEMPLATES:
+        for name in (*TEMPLATES, CAMPAIGN):
             self.map_template.addItem(name, name)
         self.map_size = QComboBox()
         for name in SIZES:
@@ -1204,12 +1609,19 @@ class TradeRoutesView(QWidget):
         for widget in (self.map_template, self.map_size):
             widget.currentIndexChanged.connect(self._map_settings_changed)
         self.map_dlc.toggled.connect(self._map_settings_changed)
+        # the calculator leaves the map little height: the list and the map in a window of the screen's size
+        self.map_large = QPushButton()
+        self.map_large.clicked.connect(self._open_large_map)
+        controls.addWidget(self.map_large)
         root.addLayout(controls)
         self.map_hint = label("", "dim", wrap=True)
         root.addWidget(self.map_hint)
+        self.map_area = QWidget()
+        area = QVBoxLayout(self.map_area)
+        area.setContentsMargins(0, 0, 0, 0)
         self.region_strip = TabStrip(["", "", ""], "subTab", stretch=False)
         self.region_strip.currentChanged.connect(lambda _: self._fill_map())
-        root.addWidget(self.region_strip)
+        area.addWidget(self.region_strip)
         splitter = QSplitter(Qt.Orientation.Horizontal)
         left = QWidget()
         ll = QVBoxLayout(left)
@@ -1231,8 +1643,34 @@ class TradeRoutesView(QWidget):
         splitter.addWidget(map_scroll)
         splitter.setStretchFactor(1, 1)
         splitter.setSizes([260, 900])
-        root.addWidget(splitter, 1)
+        self.map_splitter = splitter
+        area.addWidget(splitter, 1)
+        self.map_root = root
+        root.addWidget(self.map_area, 1)
         return page
+
+    def _open_large_map(self) -> None:
+        """The provinces, the island list and the map in a window almost as large as the screen; they return here when
+        it closes."""
+        t = self.ctx.t
+        dialog = QDialog(self)
+        dialog.setWindowTitle(t("routes.tabMap"))
+        layout = QVBoxLayout(dialog)
+        index = self.map_root.indexOf(self.map_area)
+        layout.addWidget(self.map_area, 1)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.button(QDialogButtonBox.StandardButton.Close).setText(t("research.close"))
+        buttons.rejected.connect(dialog.reject)
+        layout.addWidget(buttons)
+        screen = self.screen().availableGeometry()
+        dialog.resize(int(screen.width() * LARGE_MAP_SHARE), int(screen.height() * LARGE_MAP_SHARE))
+        self.map_splitter.setSizes([260, dialog.width() - 260])
+        self.large_map = dialog
+        try:
+            dialog.exec()
+        finally:
+            self.large_map = None
+            self.map_root.insertWidget(index, self.map_area, 1)
 
     # ------------------------------------------------------------------ helpers
 
@@ -1256,6 +1694,8 @@ class TradeRoutesView(QWidget):
         t = self.ctx.t
         self.strip.set_labels([t("routes.tabRoutes"), t("routes.tabFleet"), t("routes.tabHarbours"), t("routes.tabMap")])
         self.detour_label.setText(t("routes.detour"))
+        self.hopping.setText(t("hopping.button"))
+        self.hopping.setToolTip(t("hopping.tip"))
         self.detour.setToolTip(t("routes.detourTip"))
         self.harbours_hint.setText(t("routes.harbourHint"))
         self.harbours.setHorizontalHeaderLabels(
@@ -1300,9 +1740,11 @@ class TradeRoutesView(QWidget):
             ]
         )
         self.map_labels[0].setText(t("routes.mapTemplate"))
+        self.map_template.setItemText(self.map_template.findData(CAMPAIGN), t("routes.mapCampaign"))
         self.map_labels[1].setText(t("routes.mapSize"))
         self.map_dlc.setText(t("routes.mapDlc01"))
         self.map_hint.setText(t("routes.mapHint"))
+        self.map_large.setText(t("routes.mapLarge"))
         self.clear_slot.setText(t("routes.clearSlot"))
         regions = self.regions()
         self.region_strip.set_labels([self.region_name(r) for r in regions] + [""] * (3 - len(regions)))
@@ -1331,6 +1773,8 @@ class TradeRoutesView(QWidget):
         self.detour.setValue(plan.map.detour)
         self.map_template.setCurrentIndex(max(0, self.map_template.findData(plan.map.template)))
         self.map_size.setCurrentIndex(max(0, self.map_size.findData(plan.map.size)))
+        # the campaign's maps are fixed: no island size option
+        self.map_size.setEnabled(plan.map.template != CAMPAIGN)
         self.map_dlc.setChecked(plan.map.dlc01)
         self.map_dlc.setVisible(1 not in self.ctx.disabled_dlcs)
         self._filling = False
@@ -1391,10 +1835,16 @@ class TradeRoutesView(QWidget):
             table.setItem(row, 0, _item(supplier_name(self.ctx, route.source.id), self.icons.icon(self._region_icon(route.source), 20)))
             table.setItem(row, 1, _item(route.target.name, self.icons.icon(self._region_icon(route.target), 20)))
             goods = "&nbsp; ".join(
-                f"{icon_html(self.ctx.data.icon_of(p), 20)}&nbsp;{fmt(v, 2)}" for p, v in sorted(route.goods.items(), key=lambda kv: -kv[1])
+                f"<span style='white-space:nowrap'>{icon_html(self.ctx.data.icon_of(p), 20)}&nbsp;{'↪' if self._relayed(route, p) else ''}{fmt(v, 2)}</span>"
+                for p, v in sorted(route.goods.items(), key=lambda kv: -kv[1])
             )
             goods_label = QLabel(goods)
-            goods_label.setToolTip("\n".join(f"{self.ctx.name(p)}: {fmt(v, 2)} t/min" for p, v in route.goods.items()))
+            tips = []
+            for p, v in route.goods.items():
+                relayed = self._relayed(route, p)
+                via = f" ({t('routes.relayed', islands=', '.join(relayed))})" if relayed else ""
+                tips.append(f"{self.ctx.name(p)}: {fmt(v, 2)} t/min{via}")
+            goods_label.setToolTip("\n".join(tips))
             table.setCellWidget(row, 2, goods_label)
             table.setItem(row, 3, _item(fmt(route.rate, 2)))
             distance = route.distance
@@ -1414,7 +1864,10 @@ class TradeRoutesView(QWidget):
             table.setCellWidget(row, 9, self._template_combo(route))
             table.setCellWidget(row, 10, self._ships_spin(route))
             if route.stats and route.loads:
-                load = "&nbsp; ".join(f"{icon_html(self.ctx.data.icon_of(p), 20)}&nbsp;{fmt(v, 0)}&nbsp;t" for p, v in route.loads.items())
+                load = "&nbsp; ".join(
+                    f"<span style='white-space:nowrap'>{icon_html(self.ctx.data.icon_of(p), 20)}&nbsp;{fmt(v, 0)}&nbsp;t</span>"
+                    for p, v in route.loads.items()
+                )
                 load += f"&nbsp; ({fmt(route.utilization * 100, 0)}%)"
                 load_label = QLabel(load)
                 fine = route.enough and not route.stock_limited
@@ -1435,9 +1888,14 @@ class TradeRoutesView(QWidget):
             widths = [w.sizeHint().width() for r in range(table.rowCount()) if (w := table.cellWidget(r, column)) is not None]
             if widths:
                 table.setColumnWidth(column, max(table.columnWidth(column), max(widths) + 12))
-        # the loads take the free width, the goods their icons and amounts
-        table.horizontalHeader().setSectionResizeMode(_ROUTE_COLUMNS - 1, QHeaderView.ResizeMode.Stretch)
-        table.resizeRowsToContents()
+        # the goods and the loads share the width the other columns leave: their lines wrap where it is short
+        self._route_natural = {}
+        for column in FLEX_COLUMNS:
+            labels = [w for r in range(table.rowCount()) if isinstance(w := table.cellWidget(r, column), QLabel)]
+            self._route_natural[column] = max((w.sizeHint().width() for w in labels), default=table.columnWidth(column)) + 12
+            for widget in labels:
+                widget.setWordWrap(True)
+        self._fit_route_columns()
         if not routes:
             self.summary.setText(t("routes.none"))
         else:
@@ -1451,6 +1909,44 @@ class TradeRoutesView(QWidget):
             notes.append(t("routes.noTemplates"))
         notes.append(t("routes.estimateNote"))
         self.notes.setText("<br>".join(notes))
+
+    def _fit_route_columns(self) -> None:
+        """Goods and loads in the width the other columns leave, in proportion to what they need; rows grow where their
+        lines wrap. Called after filling and whenever the table's width changes."""
+        table = self.routes
+        if getattr(self, "_fitting", False) or not getattr(self, "_route_natural", None):
+            return
+        self._fitting = True
+        try:
+            header = table.horizontalHeader()
+            for column in FLEX_COLUMNS:
+                header.setSectionResizeMode(column, QHeaderView.ResizeMode.Interactive)
+            fixed = sum(table.columnWidth(c) for c in range(table.columnCount()) if c not in FLEX_COLUMNS)
+            free = max(0, table.viewport().width() - fixed)
+            goods, loads = (self._route_natural[c] for c in FLEX_COLUMNS)
+            if goods + loads <= free:
+                widths = (goods, free - goods)
+            else:
+                share = max(FLEX_MIN, int(free * goods / max(1, goods + loads)))
+                widths = (share, max(FLEX_MIN, free - share))
+            for column, width in zip(FLEX_COLUMNS, widths, strict=True):
+                table.setColumnWidth(column, width)
+            table.resizeRowsToContents()
+            for row in range(table.rowCount()):
+                heights = [
+                    widget.heightForWidth(table.columnWidth(c) - 12) + 8
+                    for c in FLEX_COLUMNS
+                    if isinstance(widget := table.cellWidget(row, c), QLabel)
+                ]
+                if heights and max(heights) > table.rowHeight(row):
+                    table.setRowHeight(row, max(heights))
+        finally:
+            self._fitting = False
+
+    def eventFilter(self, watched: Any, event: Any) -> bool:
+        if watched is self.routes.viewport() and event.type() == QEvent.Type.Resize:
+            QTimer.singleShot(0, self._fit_route_columns)
+        return super().eventFilter(watched, event)
 
     def _costs_toggled(self, on: bool) -> None:
         self.ctx.settings["route_costs_open"] = on

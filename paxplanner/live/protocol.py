@@ -2,7 +2,8 @@
 
 Messages are little endian: ``[int32 size][uint8 type][payload]``. The first message is ``Version``.
 Reference implementation: https://github.com/anno-mods/anno117-game-connector (src/pipe.cpp).
-Strings are length-prefixed with a single byte.
+Strings are length-prefixed with a single byte; the connector passes their bytes on without saying their encoding
+(see ``decode_text``).
 """
 
 from __future__ import annotations
@@ -15,6 +16,14 @@ from typing import Any
 PIPE_NAME = r"\\.\pipe\anno117"
 PROTOCOL_VERSION = 2
 MAX_MESSAGE_SIZE = 1024 * 1024
+
+
+def decode_text(raw: bytes) -> str:
+    """Text from the game: UTF-8, else the Windows code page (an island named "Köln" with ö as a single byte)."""
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", errors="replace")
 
 
 class MessageType(IntEnum):
@@ -122,7 +131,7 @@ class Reader:
             return ""
         raw = self.data[self.pos : self.pos + length]
         self.pos += length
-        return raw.decode("utf-8", errors="replace")
+        return decode_text(raw)
 
 
 def _read_entry(r: Reader) -> ProductionEntry:

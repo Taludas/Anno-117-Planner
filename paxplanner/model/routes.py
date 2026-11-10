@@ -2,7 +2,8 @@
 many ships of a ship template carry the goods.
 
 Travel model (an estimate - the game steers around islands and the wind turns):
-- Positions are the island slots of the map template (``data/maps.json``, from the Anno 117 Seed Finder); a voyage
+- Positions are the island slots of the map template (``data/maps.json``, from the Anno 117 Seed Finder; the
+  campaign's maps of Latium and Albion from the island atlas, read from the game's template files); a voyage
   within a province is the straight line between the two islands times the detour factor (the plan's default
   or the route's own).
 - Between provinces a ship sails to the map edge in the direction of the other province (``Session.TransferData``),
@@ -23,6 +24,7 @@ Travel model (an estimate - the game steers around islands and the wind turns):
 from __future__ import annotations
 
 import math
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import cached_property
@@ -37,6 +39,8 @@ if TYPE_CHECKING:
 
 EPS = 1e-9
 REGION_MAP = {"Roman": "latium", "Celtic": "albion", "Egyptian": "egypt"}
+CAMPAIGN = "Campaign"  # map template of the campaign: fixed maps of Latium and Albion (from the island atlas)
+SETTLED_KINDS = ("normal", "starter", "volcanic", "continental")  # template islands a player can settle
 
 
 # ---------------------------------------------------------------------- map
@@ -45,6 +49,52 @@ REGION_MAP = {"Roman": "latium", "Celtic": "albion", "Egyptian": "egypt"}
 def map_profile(data: GameData, plan: Plan) -> dict[str, Any] | None:
     settings = plan.map
     return (data.maps.get("profiles") or {}).get(f"{settings.template}|{settings.size}|{1 if settings.dlc01 else 0}")
+
+
+def campaign_template(data: GameData, plan: Plan, region: str | None) -> dict[str, Any] | None:
+    """The campaign's map of Latium / Albion when the plan plays the campaign (Latium: the enlarged one with Prophecies
+    of Ash), else None."""
+    if plan.map.template != CAMPAIGN:
+        return None
+    template = data.campaign_maps.get(region or "")
+    if template is not None and plan.map.dlc01 and template.get("dlc01"):
+        return template["dlc01"]
+    return template
+
+
+def campaign_slots(template: dict[str, Any]) -> list[dict[str, Any]]:
+    """The islands a player can settle on a campaign map, as map positions plus the template element's corner and
+    file (for the savegame import). Fixed islands are named by their file (roman_island_large_01 -> large_01,
+    celtic_island_campaign_player_02 -> player_02, the continental island -> Cinis), random slots are numbered
+    (#0 ...) in template order: the enlarged Latium map only appends slots, so the numbers stay the same."""
+    result: list[dict[str, Any]] = []
+    number = 0
+    for element in template.get("elements", []):
+        if element["type"] != "island" or element.get("kind") not in SETTLED_KINDS:
+            continue
+        file = str(element.get("file") or "")
+        if element.get("kind") == "continental":
+            key = label = "Cinis"
+        elif file:
+            key = re.sub(r"^(roman|celtic)_island_(campaign_)?", "", file)
+            label = key.replace("_", " ").title()
+        else:
+            key = label = f"#{number}"
+            number += 1
+        half = float(element.get("w", 256)) / 2.0
+        result.append(
+            {
+                "slot": key,
+                "label": label,
+                "x": element["x"] + half,
+                "y": element["y"] + half,
+                "size": element.get("size", "Small"),
+                "starter": element.get("kind") == "starter",
+                "corner": (element["x"], element["y"]),
+                "file": file,
+            }
+        )
+    return result
 
 
 def map_positions(data: GameData, plan: Plan, region: str | None) -> list[dict[str, Any]]:
@@ -56,6 +106,9 @@ def map_positions(data: GameData, plan: Plan, region: str | None) -> list[dict[s
             {"slot": i["name"], "label": i["name"].replace("_", " ").title(), "x": i["x"], "y": i["y"], "size": i["size"], "starter": False}
             for i in egypt.get("islands", [])
         ]
+    campaign = campaign_template(data, plan, region)
+    if campaign is not None:
+        return campaign_slots(campaign)
     profile = map_profile(data, plan)
     if profile is None or kind is None:
         return []
@@ -73,6 +126,18 @@ def map_specials(data: GameData, plan: Plan, region: str | None) -> list[dict[st
     kind = REGION_MAP.get(region or "")
     if kind == "egypt":
         return list((data.maps.get("egypt") or {}).get("specials", []))
+    campaign = campaign_template(data, plan, region)
+    if campaign is not None:
+        # third parties (Calidus among them) and raiders, at the middle of their island
+        return [
+            {
+                "kind": "Raider" if e["kind"] == "raider" else "Trader",
+                "x": e["x"] + float(e.get("w", 256)) / 2.0,
+                "y": e["y"] + float(e.get("w", 256)) / 2.0,
+            }
+            for e in campaign.get("elements", [])
+            if e["type"] == "island" and e.get("kind") in ("trader", "raider")
+        ]
     profile = map_profile(data, plan)
     return list(profile.get(f"{kind}Specials", [])) if profile and kind else []
 
@@ -83,6 +148,9 @@ def map_bounds(data: GameData, plan: Plan, region: str | None) -> tuple[float, f
     if kind == "egypt":
         egypt = data.maps.get("egypt") or {}
         return float(egypt.get("origin", 20)), float(egypt.get("size", 1890))
+    campaign = campaign_template(data, plan, region)
+    if campaign is not None:
+        return 0.0, float((campaign.get("size") or [2048])[0])
     profile = map_profile(data, plan)
     if profile is None:
         return 0.0, 2048.0
@@ -228,18 +296,35 @@ class ShipStats:
 
 def ship_buffs(data: GameData, plan: Plan, template: ShipTemplate) -> list[int]:
     """Ship buffs of the template: modules, captain and the researched discoveries / empire effects for this ship."""
+    return [buff for _, _, buffs in ship_buff_sources(data, plan, template) for buff in buffs]
+
+
+def ship_buff_sources(data: GameData, plan: Plan, template: ShipTemplate) -> list[tuple[str, int, list[int]]]:
+    """Where the ship buffs come from: (kind, GUID, buffs) per module ("module"), the captain ("captain") and each
+    effect reaching the ship - with its source: "tech" (the discovery's GUID), "patron", "island", "global" or
+    "switched" (switched on by the player; the effect's GUID)."""
     ships = data.ships
-    result: list[int] = []
+    result: list[tuple[str, int, list[int]]] = []
     for module in template.modules:
-        result.extend((ships.get("modules") or {}).get(str(module), {}).get("buffs", []))
+        buffs = (ships.get("modules") or {}).get(str(module), {}).get("buffs", [])
+        if buffs:
+            result.append(("module", module, list(buffs)))
     captain = next((c for c in ships.get("captains", []) if c["guid"] == template.captain), None)
     if captain:
-        result.extend(captain["boostBuffs"] if template.boosted and captain["boostBuffs"] else captain["buffs"])
+        result.append(
+            ("captain", captain["guid"], list(captain["boostBuffs"] if template.boosted and captain["boostBuffs"] else captain["buffs"]))
+        )
     effects = ships.get("effects") or {}
+    automatic = automatic_effects(data, plan)
     for effect in active_effects(data, plan):
         entry = effects.get(str(effect))
-        if entry and template.ship in entry["targets"]:
-            result.extend(entry["buffs"])
+        if not entry or template.ship not in entry["targets"]:
+            continue
+        kind = automatic.get(effect, "switched")
+        guid = effect
+        if kind == "tech":
+            guid = next((t for t in plan.techs if effect in (data.techs.get(t) or {}).get("effects", [])), effect)
+        result.append((kind, guid, list(entry["buffs"])))
     return result
 
 
@@ -254,11 +339,13 @@ def automatic_effects(data: GameData, plan: Plan) -> dict[int, str]:
     patron = data.patrons.get(plan.dominant_patron or -1)
     for entry in (patron or {}).get("dominantEffects", []):
         result.setdefault(entry["effect"], "patron")
-    threshold = data.religion_balancing.get("wonderThreshold", 4000)
-    for island in plan.islands:
-        wonder = (data.patrons.get(island.patron or -1) or {}).get("wonder")
-        if wonder and island.devotion >= threshold:
+    from paxplanner.model.engine import active_wonder_patrons  # (the engine module imports this one's types)
+
+    for patron in active_wonder_patrons(data, plan.islands):
+        wonder = (data.patrons.get(patron) or {}).get("wonder")
+        if wonder:
             result.setdefault(wonder, "patron")
+    for island in plan.islands:
         for effect in island.island_effects:
             result.setdefault(effect, "island")
     for effect in plan.global_effects:

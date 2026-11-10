@@ -25,7 +25,9 @@ from paxplanner.context import AppContext
 from paxplanner.i18n import LANGUAGE_NAMES
 from paxplanner.paths import DATA_DIR
 from paxplanner.ui.calculator_tab import CalculatorTab
+from paxplanner.ui.exchange_report import ExchangeActions
 from paxplanner.ui.hub_tab import ResourceHubTab
+from paxplanner.ui.savegame_import import SavegameImporter
 from paxplanner.ui.statistics_tab import StatisticsTab
 from paxplanner.ui.widgets import Icons, TabStrip
 from paxplanner.ui.wiki_tab import WikiTab
@@ -85,14 +87,20 @@ class MainWindow(QMainWindow):
         for page in (self.statistics, self.calculator, self.hub, self.wiki):
             self.stack.addWidget(page)
         self.tabs.currentChanged.connect(self.stack.setCurrentIndex)
+        # savegame import: menu entries and the automatic merge of autosaves
+        self.savegame = SavegameImporter(ctx, self)
+        self.exchange = ExchangeActions(ctx, self)
+        ctx.savegame = self.savegame
         ctx.openResearch.connect(self._open_research)
         ctx.openResearchTech.connect(self._open_research_tech)
         ctx.openTrader.connect(self._open_trader)
         ctx.openQuest.connect(self._open_quest)
+        ctx.openUnlock.connect(self._open_unlock)
         layout.addWidget(self.stack, 1)
         self.setCentralWidget(central)
 
         ctx.languageChanged.connect(self.retranslate)
+        ctx.planChanged.connect(self._update_title)
         self.retranslate()
         self.tabs.set_current(1 if ctx.plan.islands or not self.statistics.live.connected else 0)
 
@@ -101,7 +109,7 @@ class MainWindow(QMainWindow):
         self.language.blockSignals(True)
         self.language.setCurrentIndex(max(0, self.language.findData(self.ctx.language)))
         self.language.blockSignals(False)
-        self.setWindowTitle(f"{t('app.title')} {__version__}")
+        self._update_title()
         self.tabs.set_labels([t("game.statistics"), t("tab.calculator"), t("tab.hub"), t("tab.wiki")])
         self.menu.clear()
         self.settings_button.setText(t("game.settings"))
@@ -112,6 +120,12 @@ class MainWindow(QMainWindow):
             (t("menu.openPlan"), self._open_plan),
             (t("menu.savePlanAs"), self._save_plan_as),
             None,
+            (t("savegame.importNew"), self.savegame.import_new),
+            (t("savegame.merge"), self.savegame.import_merge),
+            None,
+            (t("exchange.import") + " …", self.exchange.import_file),
+            (t("exchange.export") + " …", self.exchange.export_file),
+            None,
             (t("menu.about"), self._about),
         ]
         for entry in actions:
@@ -121,6 +135,10 @@ class MainWindow(QMainWindow):
             action = QAction(entry[0], self)
             action.triggered.connect(entry[1])
             self.menu.addAction(action)
+
+    def _update_title(self) -> None:
+        """App name, version and the open plan, named like its file (what Open and Save as show)."""
+        self.setWindowTitle(f"{self.ctx.t('app.title')} {__version__} – {self.ctx.plan_path.stem}")
 
     # ------------------------------------------------------------------ plan files
 
@@ -135,6 +153,10 @@ class MainWindow(QMainWindow):
     def _open_trader(self, guid: int) -> None:
         self.tabs.set_current(2)
         self.hub.show_trader(guid)
+
+    def _open_unlock(self, kind: str, guid: int) -> None:
+        self.tabs.set_current(3)
+        self.wiki.open_unlock({"kind": kind, "guid": guid})
 
     def _open_quest(self, guid: int) -> None:
         self.tabs.set_current(3)
@@ -154,13 +176,14 @@ class MainWindow(QMainWindow):
         if file:
             try:
                 self.ctx.open_plan(Path(file))
-            except (OSError, ValueError, KeyError) as e:
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
                 QMessageBox.warning(self, self.ctx.t("menu.openPlan"), str(e))
 
     def _save_plan_as(self) -> None:
         file, _ = QFileDialog.getSaveFileName(self, self.ctx.t("menu.savePlanAs"), str(self.ctx.plan_path), "Anno 117 Planner (*.json)")
         if file:
             self.ctx.save_plan_as(Path(file))
+            self._update_title()
 
     def _about(self) -> None:
         manifest = self.ctx.data.manifest

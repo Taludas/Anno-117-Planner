@@ -9,6 +9,7 @@ Three sources, in this order:
 from __future__ import annotations
 
 import json
+import unicodedata
 from typing import Any
 
 from paxplanner.model.gamedata import GameData
@@ -40,6 +41,11 @@ NUMBER_SEPARATORS = {
     "russian": ("\u00a0", ","),
 }
 _separators = (",", ".")
+
+
+def fold(text: str) -> str:
+    """Search form: lower case without accents, so "e" also finds "é" and "Muhle" finds "Mühle"."""
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).casefold()
 
 
 def number_separators() -> tuple[str, str]:

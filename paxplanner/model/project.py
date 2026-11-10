@@ -8,7 +8,15 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-PLAN_VERSION = 1
+PLAN_VERSION = 2  # 2: game island name, preserved exchange data (ext)
+
+
+class PlanVersionError(ValueError):
+    """A plan file of a newer planner version."""
+
+    def __init__(self, version: int):
+        super().__init__(f"plan file version {version}, this planner reads up to {PLAN_VERSION}")
+        self.version = version
 
 
 @dataclass
@@ -30,6 +38,12 @@ class FactorySettings:
     effects: list[int] = field(default_factory=list)  # any other effect GUIDs (events, quests, ...)
     # radius effects of buildings this factory's buildings are in range of (granaries)
     building_effects: list[int] = field(default_factory=list)
+    # share (%) of the factory's buildings an item / effect reaches (a savegame measures it; missing: all of them):
+    # "item:<guid>", "effect:<guid>", "building:<guid>", "aqueduct", "silo"
+    shares: dict[str, float] = field(default_factory=dict)
+
+    def share(self, key: str) -> float:
+        return max(0.0, min(100.0, self.shares.get(key, 100.0))) / 100.0
 
 
 @dataclass
@@ -172,6 +186,13 @@ class IslandPlan:
     # romanization (%) the game shows for the island; None = estimated from its residences and patron (blends the
     # city status sets: 0 % regional, 50 % mixed, 100 % Roman)
     romanization: float | None = None
+    # the island in the game: the area key of a savegame ((area index << 13) | (island id << 6) | region code), set by
+    # a savegame import, an exchange file or the live link, so that later imports and the live feed find this island
+    game_key: int | None = None
+    game_name: str | None = None  # the game island's name (display text only, never identity)
+    # data of an exchange file the plan does not model: "raw" = the file's island record without the keys the plan
+    # took over (written back on export), "planner" = the planner's own bookkeeping (live link mode, exchange id, ...)
+    ext: dict[str, Any] = field(default_factory=dict)
 
     def remove_supplier(self, island_id: str) -> None:
         for product in list(self.supplied_by):
@@ -210,9 +231,20 @@ class Plan:
     # trader / governor GUID -> minutes between visits at an island, from the game's statistics (else estimated)
     trader_visits: dict[int, float] = field(default_factory=dict)
     governor_sources: dict[int, GovernorSource] = field(default_factory=dict)  # governor GUID -> harbour used by trade routes
+    # document-level data of an exchange file the plan does not model ("raw") and the planner's bookkeeping ("planner")
+    ext: dict[str, Any] = field(default_factory=dict)
 
     def island(self, island_id: str) -> IslandPlan | None:
         return next((i for i in self.islands if i.id == island_id), None)
+
+    def remove_island(self, island: IslandPlan) -> None:
+        """Delete an island with everything that names it: deliveries to others, its route settings (its preserved
+        exchange data goes with it)."""
+        self.islands.remove(island)
+        for other in self.islands:
+            other.remove_supplier(island.id)
+        for key in [k for k in self.routes if island.id in k.split(">")]:
+            del self.routes[key]
 
     def governor_source(self, supplier: str) -> GovernorSource | None:
         """The governor's harbour behind a supplier id of ``supplied_by``."""
@@ -234,6 +266,9 @@ class Plan:
 
     @staticmethod
     def from_json(data: dict[str, Any]) -> Plan:
+        if int(data.get("version") or 1) > PLAN_VERSION:
+            raise PlanVersionError(int(data["version"]))
+
         def ints(d: dict[str, Any]) -> dict[int, Any]:
             return {int(k): v for k, v in (d or {}).items()}
 
@@ -248,6 +283,7 @@ class Plan:
                     effects=v.get("effects", []),
                     # older plans stored a share (%) per effect
                     building_effects=[int(e) for e in (v.get("building_effects") or [])],
+                    shares={str(key): float(share) for key, share in (v.get("shares") or {}).items()},
                 )
                 for k, v in (raw.get("factories") or {}).items()
             }
@@ -291,6 +327,9 @@ class Plan:
                     piers=int(raw.get("piers", 0)),
                     harbour_item=ItemSlot(**raw["harbour_item"]) if raw.get("harbour_item") else None,
                     romanization=None if raw.get("romanization") is None else float(raw["romanization"]),
+                    game_key=None if raw.get("game_key") is None else int(raw["game_key"]),
+                    game_name=None if raw.get("game_name") is None else str(raw["game_name"]),
+                    ext=dict(raw["ext"]) if isinstance(raw.get("ext"), dict) else {},
                 )
             )
         return Plan(
@@ -355,6 +394,7 @@ class Plan:
                 )
                 for k, v in (data.get("governor_sources") or {}).items()
             },
+            ext=dict(data["ext"]) if isinstance(data.get("ext"), dict) else {},
         )
 
     def save(self, path: Path) -> None:

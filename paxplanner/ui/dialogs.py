@@ -35,7 +35,7 @@ from PySide6.QtWidgets import (
 from paxplanner.context import AppContext
 from paxplanner.model.gamedata import DLCS, Factory
 from paxplanner.model.project import FactorySettings, IslandPlan, ItemSlot
-from paxplanner.model.sandbox import is_real_item
+from paxplanner.model.sandbox import BuildingSetups, Setup, is_real_item
 from paxplanner.ui import theme
 from paxplanner.ui.describe import TECH_KEYS, effect_lines, target_summary
 from paxplanner.ui.patron_view import PatronOverview
@@ -244,6 +244,28 @@ def _rarity_color(rarity: str | None) -> QColor:
     return QColor(theme.RARITY_COLORS.get(rarity or "", theme.FG_MAIN))
 
 
+def workshop_setups(ctx: AppContext, factory: int) -> BuildingSetups | None:
+    """The Workshop's building sandbox setups of a production building (stored in the app's settings)."""
+    raw = ((ctx.settings.get("hub_production") or {}).get("factories") or {}).get(str(factory))
+    return BuildingSetups.from_json(raw) if isinstance(raw, dict) else None
+
+
+def workshop_presets(ctx: AppContext, factory: int) -> list[tuple[str, Setup]]:
+    """The building's saved item setups as presets: the favourite first (with a star), then the others; empty ones left out."""
+    setups = workshop_setups(ctx, factory)
+    if setups is None:
+        return []
+    presets: list[tuple[str, Setup]] = []
+    for index, setup in enumerate(setups.setups):
+        if not setup.items:
+            continue
+        names = ", ".join(ctx.name(slot.item) + (" ★" if slot.boosted else "") for slot in setup.items)
+        favourite = index == setups.favourite
+        title = ctx.t("boost.presetFavourite" if favourite else "boost.preset", n=index + 1, items=names)
+        presets.insert(0, (title, setup)) if favourite else presets.append((title, setup))
+    return presets
+
+
 class FactoryBoostDialog(QDialog):
     """Items, aqueduct, silo and manual productivity for one factory on one island (with live preview)."""
 
@@ -260,7 +282,10 @@ class FactoryBoostDialog(QDialog):
             manual_productivity=original.manual_productivity,
             effects=list(original.effects),
             building_effects=list(original.building_effects),
+            shares=dict(original.shares),
         )
+        # share (%) of the factory's buildings each item / effect reaches (a savegame import measures it)
+        self.share_spins: dict[str, QDoubleSpinBox] = {}
         self.setWindowTitle(ctx.t("boost.title", factory=ctx.name(factory.guid)))
         self.resize(900, 700)
         layout = QVBoxLayout(self)
@@ -286,6 +311,8 @@ class FactoryBoostDialog(QDialog):
             buff_icons = [(ctx.data.buffs.get(b) or {}).get("icon") for b in raw["aqueduct"]["buffs"]]
             self.aqueduct.setIcon(icons.icon(_real_icon(ctx, *buff_icons), 24))
         options.addWidget(self.aqueduct)
+        self._share_spin("aqueduct").setVisible(bool(raw.get("aqueduct")))
+        options.addWidget(self.share_spins["aqueduct"])
         engine = ctx.engine()
         silo = engine.silo_for(factory)
         self.silo = QCheckBox(ctx.t("boost.silo", module=ctx.i18n.loca(silo) if silo else ""))
@@ -303,6 +330,8 @@ class FactoryBoostDialog(QDialog):
             self.silo.setIcon(icons.icon(_real_icon(ctx, silo.get("icon"), *buff_icons), 24))
         self.silo.toggled.connect(self._changed)
         options.addWidget(self.silo)
+        self._share_spin("silo").setVisible(silo is not None)
+        options.addWidget(self.share_spins["silo"])
         options.addSpacing(20)
         options.addWidget(label(ctx.t("boost.manual")))
         self.manual = QDoubleSpinBox()
@@ -330,6 +359,7 @@ class FactoryBoostDialog(QDialog):
             box.setToolTip(ctx.t("boost.inRangeTip", source=ctx.i18n.loca(ctx.data.buffs.get(area["grantedBy"]))))
             box.toggled.connect(self._changed)
             area_row.addWidget(box)
+            area_row.addWidget(self._share_spin(f"effect:{guid}"))
             self.area[guid] = box
         if self.area:
             area_row.addStretch(1)
@@ -351,10 +381,26 @@ class FactoryBoostDialog(QDialog):
             check.setToolTip(ctx.t("boost.buildingTip", building=ctx.name(emitter), radius=fmt(radius, 0)))
             check.toggled.connect(self._changed)
             building_row.addWidget(check)
+            building_row.addWidget(self._share_spin(f"building:{guid}"))
             self.buildings[guid] = check
         if self.buildings:
             building_row.addStretch(1)
             layout.addLayout(building_row)
+
+        # the item setups saved in the Workshop's building sandbox for this building, its favourite first
+        self.presets = QComboBox()
+        self.presets.setIconSize(QSize(20, 20))
+        self._preset_setups = workshop_presets(ctx, factory.guid)
+        preset_row = QHBoxLayout()
+        preset_row.addWidget(label(ctx.t("boost.presets")))
+        self.presets.addItem(ctx.t("boost.presetChoose") if self._preset_setups else ctx.t("boost.presetNone"))
+        for title, _setup in self._preset_setups:
+            self.presets.addItem(title)
+        self.presets.setEnabled(bool(self._preset_setups))
+        self.presets.setToolTip(ctx.t("boost.presetsTip"))
+        self.presets.activated.connect(self._apply_preset)
+        preset_row.addWidget(self.presets, 1)
+        layout.addLayout(preset_row)
 
         self.search = QLineEdit()
         self.search.setPlaceholderText(ctx.t("boost.searchItems"))
@@ -362,10 +408,13 @@ class FactoryBoostDialog(QDialog):
         layout.addWidget(self.search)
 
         self.items = QTreeWidget()
-        self.items.setHeaderLabels([ctx.t("game.items"), ctx.t("boost.boosted"), ctx.t("game.effects")])
+        self.items.setHeaderLabels([ctx.t("game.items"), ctx.t("boost.boosted"), ctx.t("boost.share"), ctx.t("game.effects")])
         self.items.setIconSize(QSize(36, 36))
         self.items.setColumnWidth(0, 300)
         self.items.setColumnWidth(1, 90)
+        self.items.setColumnWidth(2, 110)
+        header_item = self.items.headerItem()
+        header_item.setToolTip(2, ctx.t("boost.shareTip"))
         self.items.setRootIsDecorated(False)
         self.items.setWordWrap(True)
         selected = {s.item: s for s in self.settings.items}
@@ -389,7 +438,7 @@ class FactoryBoostDialog(QDialog):
         candidates.sort(key=lambda i: (i["guid"] not in selected, ctx.i18n.loca(i)))
         self._item_rows: dict[int, tuple[QTreeWidgetItem, QCheckBox]] = {}
         for item in candidates:
-            row = QTreeWidgetItem([ctx.i18n.loca(item), "", ""])
+            row = QTreeWidgetItem([ctx.i18n.loca(item), "", "", ""])
             row.setIcon(0, icons.icon(item.get("icon"), 36))
             row.setForeground(0, _rarity_color(item.get("rarity")))
             row.setFlags(row.flags() | Qt.ItemFlag.ItemIsUserCheckable)
@@ -397,13 +446,19 @@ class FactoryBoostDialog(QDialog):
             row.setData(0, Qt.ItemDataRole.UserRole, item["guid"])
             boost = item.get("boost") or {}
             if boost.get("hint"):
-                row.setToolTip(1, ctx.t("boost.hint", hint=ctx.i18n.loca(boost["hint"])))
+                # the game's hint and the condition it checks
+                from paxplanner.ui.wiki_items import boost_condition  # (the Item Inspector imports the Workshop, which imports this)
+
+                checked = boost_condition(ctx, item["guid"])
+                hint = ctx.i18n.loca(boost["hint"])
+                row.setToolTip(1, ctx.t("boost.hint", hint=f"{hint} ({checked})" if checked else hint))
             self.items.addTopLevelItem(row)
             boosted = QCheckBox()
             boosted.setEnabled(bool(boost.get("buffs")))
             boosted.setChecked(bool(selected.get(item["guid"]) and selected[item["guid"]].boosted))
             boosted.toggled.connect(lambda _=False, g=item["guid"]: (self._update_item_text(g), self._changed()))
             self.items.setItemWidget(row, 1, boosted)
+            self.items.setItemWidget(row, 2, self._share_spin(f"item:{item['guid']}"))
             self._item_rows[item["guid"]] = (row, boosted)
             self._update_item_text(item["guid"])
         self.items.itemChanged.connect(lambda *_: self._changed())
@@ -457,6 +512,19 @@ class FactoryBoostDialog(QDialog):
         layout.addWidget(_buttons(self, ctx))
         self._changed()
 
+    def _share_spin(self, key: str) -> QDoubleSpinBox:
+        """The share (%) of the factory's buildings an item / effect reaches."""
+        spin = QDoubleSpinBox()
+        spin.setRange(0, 100)
+        spin.setDecimals(1)
+        spin.setSuffix(" %")
+        spin.setMinimumWidth(96)
+        spin.setValue(self.settings.shares.get(key, 100.0))
+        spin.setToolTip(self.ctx.t("boost.shareTip"))
+        spin.valueChanged.connect(self._changed)
+        self.share_spins[key] = spin
+        return spin
+
     def _placed_heroic_effects(self) -> dict[int, int]:
         """Heroic effect -> building whose item already brings it to the island (items placed for other buildings)."""
         result: dict[int, int] = {}
@@ -479,13 +547,44 @@ class FactoryBoostDialog(QDialog):
         row, boosted = self._item_rows[guid]
         normal, boosted_lines, heroic = self._item_lines.get(guid, ([], [], []))
         lines = (boosted_lines if boosted.isChecked() and boosted_lines else normal) + heroic
-        row.setText(2, "\n".join(lines))
-        row.setToolTip(2, "\n".join(lines))
+        row.setText(3, "\n".join(lines))
+        row.setToolTip(3, "\n".join(lines))
+
+    def _apply_preset(self, index: int) -> None:
+        """A Workshop setup: its items (and nothing else ticked), its aqueduct, module and buildings in range."""
+        if index <= 0 or index > len(self._preset_setups):
+            return
+        setup, setups = self._preset_setups[index - 1][1], workshop_setups(self.ctx, self.factory.guid)
+        wanted = {slot.item: slot.boosted for slot in setup.items}
+        self.items.blockSignals(True)
+        for guid, (row, boosted) in self._item_rows.items():
+            row.setCheckState(0, Qt.CheckState.Checked if guid in wanted else Qt.CheckState.Unchecked)
+            boosted.blockSignals(True)
+            boosted.setChecked(bool(wanted.get(guid)) and boosted.isEnabled())
+            boosted.blockSignals(False)
+            self._update_item_text(guid)
+        self.items.blockSignals(False)
+        if setups is not None:
+            for box, value in ((self.aqueduct, setups.aqueduct), (self.silo, setups.silo)):
+                if not box.isHidden() and box.isEnabled():
+                    box.blockSignals(True)
+                    box.setChecked(value)
+                    box.blockSignals(False)
+            for guid, check in self.buildings.items():
+                check.blockSignals(True)
+                check.setChecked(guid in setups.building_effects)
+                check.blockSignals(False)
+            for guid, box in self.area.items():
+                if box.isEnabled():
+                    box.blockSignals(True)
+                    box.setChecked(guid in setups.effects)
+                    box.blockSignals(False)
+        self._changed()
 
     def _filter(self, text: str) -> None:
         text = text.lower()
         for row, _ in self._item_rows.values():
-            row.setHidden(bool(text) and text not in row.text(0).lower() and text not in row.text(2).lower())
+            row.setHidden(bool(text) and text not in row.text(0).lower() and text not in row.text(3).lower())
 
     def _collect(self) -> None:
         self.settings.aqueduct = self.aqueduct.isChecked()
@@ -499,9 +598,18 @@ class FactoryBoostDialog(QDialog):
             for guid, (row, boosted) in self._item_rows.items()
             if row.checkState(0) == Qt.CheckState.Checked
         ]
+        others = {k: v for k, v in self.settings.shares.items() if k not in self.share_spins}
+        self.settings.shares = others | {k: spin.value() for k, spin in self.share_spins.items() if spin.value() < 100.0}
 
     def _changed(self, *_: Any) -> None:
         self._collect()
+        # a share only matters while its item / effect is ticked
+        ticked = {"aqueduct": self.settings.aqueduct, "silo": self.settings.silo}
+        ticked.update({f"item:{slot.item}": True for slot in self.settings.items})
+        ticked.update({f"effect:{guid}": True for guid in self.settings.effects})
+        ticked.update({f"building:{guid}": True for guid in self.settings.building_effects})
+        for key, spin in self.share_spins.items():
+            spin.setEnabled(bool(ticked.get(key)))
         engine = self.ctx.engine()
         # preview with the heroic effects as ticked here (written to the island only on OK)
         saved = self.island.island_effects
@@ -705,7 +813,7 @@ class IslandEffectsDialog(QDialog):
 
     def _patron_info(self) -> None:
         guid = self.patron.currentData()
-        self.patron_info.show_patron(self.ctx.data.patrons.get(guid) if guid else None, self.devotion.value())
+        self.patron_info.show_patron(self.ctx.data.patrons.get(guid) if guid else None, self.devotion.value(), self.island)
 
     def apply(self) -> None:
         if self.show_patron:
@@ -901,6 +1009,12 @@ class GameSettingsDialog(QDialog):
         dlc_scroll.setWidget(dlc_page)
         tabs.addTab(dlc_scroll, ctx.t("settings.dlcs"))
 
+        # the savegame import: tools, protected mode, autosaves
+        from paxplanner.ui.savegame_import import SavegameSettingsPanel  # (it imports the context's dialogs indirectly)
+
+        self.savegame = SavegameSettingsPanel(ctx)
+        tabs.addTab(self.savegame, ctx.t("savegame.tab"))
+
         layout.addWidget(_buttons(self, ctx))
         self._dominant_info()
 
@@ -954,6 +1068,7 @@ class GameSettingsDialog(QDialog):
         self.dominant_info.setText("<br><br>".join(lines) or self.ctx.t("settings.noProductionEffect"))
 
     def apply(self) -> None:
+        self.savegame.apply()
         plan = self.ctx.plan
         plan.difficulty = {category: combo.currentData() for category, combo in self.difficulty.items()}
         listed: set[int] = set()

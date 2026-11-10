@@ -185,6 +185,25 @@ class IslandResult:
 # ---------------------------------------------------------------------- engine
 
 
+def active_wonder_patrons(
+    data: GameData, islands: list[IslandPlan], override: tuple[IslandPlan, int | None, float] | None = None
+) -> list[int]:
+    """Patrons whose wonder is unlocked: the devotion of all islands worshipping them, summed, reaches the wonder
+    threshold (three islands of 1500 unlock it as one of 4500 does). ``override`` = (island, patron, devotion): values
+    edited for one island and not saved yet."""
+    threshold = data.religion_balancing.get("wonderThreshold", 4000)
+    totals: dict[int, float] = {}
+    for island in islands:
+        patron, devotion = (
+            (override[1], override[2]) if override is not None and override[0] is island else (island.patron, island.devotion)
+        )
+        if patron in data.patrons:
+            totals[patron] = totals.get(patron, 0.0) + devotion
+    if override is not None and override[1] in data.patrons and not any(i is override[0] for i in islands):
+        totals[override[1]] = totals.get(override[1], 0.0) + override[2]  # an island not in the plan yet
+    return [patron for patron, total in totals.items() if total >= threshold]
+
+
 class Engine:
     def __init__(self, data: GameData, plan: Plan, round_buildings: bool = True, foreign_producers: bool = False):
         self.data = data
@@ -413,13 +432,8 @@ class Engine:
         return scale
 
     def active_wonder_patrons(self) -> list[int]:
-        """Patrons whose wonder is unlocked: any island worshipping them reached the wonder threshold."""
-        threshold = self.data.religion_balancing.get("wonderThreshold", 4000)
-        result: list[int] = []
-        for island in self.plan.islands:
-            if island.patron in self.data.patrons and island.devotion >= threshold and island.patron not in result:
-                result.append(island.patron)
-        return result
+        """Patrons whose wonder is unlocked (see ``active_wonder_patrons``)."""
+        return active_wonder_patrons(self.data, self.plan.islands)
 
     def patron_wonder_sources(self) -> list[EffectSource]:
         """Wonders (e.g. Ceres: Vervactor's plough, Cernunnos: Arboreal Rhizome) work on every island of the empire."""
@@ -494,20 +508,24 @@ class Engine:
         sources = [s for s in self.island_sources(island, cycles) if factory.guid in s.targets]
         if settings is None:
             return sources
+        # each scaled with the share of the factory's buildings it reaches (measured by a savegame import)
         for slot in settings.items:
-            sources.extend(s for s in self.item_sources(slot) if s.source != "heroic" and factory.guid in s.targets)
+            share = settings.share(f"item:{slot.item}")
+            sources.extend(
+                replace(s, scale=s.scale * share) for s in self.item_sources(slot) if s.source != "heroic" and factory.guid in s.targets
+            )
         aqueduct = factory.raw.get("aqueduct")
         if settings.aqueduct and aqueduct:
-            sources.append(EffectSource(aqueduct["buffs"], {factory.guid}, 1.0, "aqueduct", None))
+            sources.append(EffectSource(aqueduct["buffs"], {factory.guid}, settings.share("aqueduct"), "aqueduct", None))
         silo = self.silo_for(factory)
         if settings.silo and silo and self.unlocked(silo["guid"]):
-            sources.append(EffectSource(silo["functionalBuffs"], {factory.guid}, 1.0, "silo", silo["guid"]))
+            sources.append(EffectSource(silo["functionalBuffs"], {factory.guid}, settings.share("silo"), "silo", silo["guid"]))
         available = self.available_area_boosts(island) if island is not None else set()
         for effect in settings.effects:
             area = effect in self.data.area_boosts
             if area and effect not in available:
                 continue  # its source (e.g. Hippodrome splendour X) is not active on this island
-            src = self._from_effect(effect, 1.0, "area" if area else "other")
+            src = self._from_effect(effect, settings.share(f"effect:{effect}"), "area" if area else "other")
             if src:
                 src.targets.add(factory.guid)
                 sources.append(src)
@@ -515,7 +533,8 @@ class Engine:
         for effect in settings.building_effects:
             boost = self.data.building_boosts.get(effect)
             if boost and factory.guid in boost["effect"]["targets"]:
-                sources.append(EffectSource(boost["effect"]["buffs"], {factory.guid}, 1.0, "area", boost["emitters"][0]))
+                share = settings.share(f"building:{effect}")
+                sources.append(EffectSource(boost["effect"]["buffs"], {factory.guid}, share, "area", boost["emitters"][0]))
         return sources
 
     def available_area_boosts(self, island: IslandPlan) -> set[int]:
@@ -1445,10 +1464,12 @@ class Engine:
         return credit
 
     def solve(self) -> dict[str, IslandResult]:
-        """Solve all islands; products supplied by other islands become their demand (3 passes)."""
+        """Solve all islands; products supplied by other islands become their demand. A pass moves demand one island
+        further along a chain (island hopping: A gets bread from B, B from C), so it runs until nothing changes, at
+        most once per island and two more."""
         extra: dict[str, dict[int, dict[str, float]]] = defaultdict(lambda: defaultdict(dict))
         results: dict[str, IslandResult] = {}
-        for _ in range(3):
+        for _ in range(len(self.plan.islands) + 2):
             results = {island.id: self.solve_island(island, extra.get(island.id)) for island in self.plan.islands}
             new_extra: dict[str, dict[int, dict[str, float]]] = defaultdict(lambda: defaultdict(dict))
             for island in self.plan.islands:
@@ -1469,6 +1490,8 @@ class Engine:
             source = self.plan.governor_source(supplier)
             if supplier == island.id or remaining <= EPS or (source is None and not self.plan.island(supplier)):
                 continue
+            if source is None and self.feeds_back(island.id, supplier, product):
+                continue  # a loop (A from B, B from A): nobody produces it, so it's bought
             take = remaining if wanted < 0 else min(wanted, remaining)
             if source is not None:  # a governor's harbour gives what the governor produces, the rest comes from traders
                 take = min(take, source.goods.get(product, 0.0))
@@ -1479,6 +1502,22 @@ class Engine:
         if remaining > EPS:
             result["trade"] = remaining
         return result
+
+    def feeds_back(self, island_id: str, supplier: str, product: int) -> bool:
+        """Does the supplier get the product (over any number of islands) from ``island_id`` itself?"""
+        seen: set[str] = set()
+        todo = [supplier]
+        while todo:
+            current = todo.pop()
+            if current in seen:
+                continue
+            seen.add(current)
+            other = self.plan.island(current)
+            for next_supplier in (other.supplied_by.get(product) or {}) if other is not None else ():
+                if next_supplier == island_id:
+                    return True
+                todo.append(next_supplier)
+        return False
 
     def combine(self, results: Iterable[IslandResult]) -> IslandResult:
         """Sum of several islands (the "All" entry)."""

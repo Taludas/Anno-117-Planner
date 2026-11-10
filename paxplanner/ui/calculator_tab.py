@@ -696,6 +696,10 @@ class CalculatorTab(QWidget):
         clone = copy.deepcopy(island)
         clone.id = uuid.uuid4().hex[:10]
         clone.name = island.name + " (2)"
+        # the copy is no game island yet (its preserved exchange data stays: notes and the like)
+        clone.game_key = clone.game_name = None
+        clone.ext.get("planner", {}).pop("liveLink", None)
+        clone.ext.get("planner", {}).pop("exchangeId", None)
         self.ctx.plan.islands.append(clone)
         self.current = clone.id
         self._changed()
@@ -704,9 +708,7 @@ class CalculatorTab(QWidget):
         t = self.ctx.t
         if QMessageBox.question(self, t("game.delete"), t("calc.deleteConfirm", island=island.name)) != QMessageBox.StandardButton.Yes:
             return
-        self.ctx.plan.islands.remove(island)
-        for other in self.ctx.plan.islands:
-            other.remove_supplier(island.id)
+        self.ctx.plan.remove_island(island)
         self.current = ALL
         self._changed()
 
@@ -729,20 +731,9 @@ class CalculatorTab(QWidget):
         elif chosen == rename:
             self.island_tree.editItem(item, 0)
         elif chosen == duplicate:
-            clone = copy.deepcopy(island)
-            clone.id = uuid.uuid4().hex[:10]
-            clone.name = island.name + " (2)"
-            self.ctx.plan.islands.append(clone)
-            self.current = clone.id
-            self._changed()
-        elif chosen == delete and (
-            QMessageBox.question(self, t("game.delete"), t("calc.deleteConfirm", island=island.name)) == QMessageBox.StandardButton.Yes
-        ):
-            self.ctx.plan.islands.remove(island)
-            for other in self.ctx.plan.islands:
-                other.remove_supplier(island.id)
-            self.current = ALL
-            self._changed()
+            self._duplicate_island(island)
+        elif chosen == delete:
+            self._delete_island(island)
 
     def _island_renamed(self, item: QTreeWidgetItem, column: int) -> None:
         island = self.ctx.plan.island(item.data(0, Qt.ItemDataRole.UserRole) or "")
@@ -1369,6 +1360,50 @@ class CalculatorTab(QWidget):
         workforce_label.setText(self._workforce_html(chain if show_chain else own))
         workforce_label.setToolTip(self.ctx.t("calc.workforceChain") if show_chain else self.ctx.t("calc.workforceOwn"))
 
+    def _path(self, item: QTreeWidgetItem) -> tuple[Any, ...]:
+        """A row by the goods from its top row down (the same row after the tree is rebuilt)."""
+        path: list[Any] = []
+        current: QTreeWidgetItem | None = item
+        while current is not None:
+            path.append(current.data(COL_GOOD, ROLE_PRODUCT))
+            current = current.parent()
+        return tuple(reversed(path))
+
+    def _expanded_paths(self) -> tuple[Any, set[tuple[Any, ...]]] | None:
+        """The open rows of the tree as shown now (island, view and the rows' paths)."""
+        if self.tree.topLevelItemCount() == 0:
+            return None
+        found: set[tuple[Any, ...]] = set()
+        stack = [self.tree.topLevelItem(i) for i in range(self.tree.topLevelItemCount())]
+        while stack:
+            item = stack.pop()
+            if item is None:
+                continue
+            if item.isExpanded():
+                found.add(self._path(item))
+            stack.extend(item.child(i) for i in range(item.childCount()))
+        return (self.current, self.view_mode), found
+
+    def _restore_expanded(self, expanded: tuple[Any, set[tuple[Any, ...]]] | None, scroll: int) -> None:
+        """Open the rows that were open before the tree was rebuilt (same island and view), as they were."""
+        if expanded is None or expanded[0] != (self.current, self.view_mode) or not expanded[1]:
+            return
+        self.tree.blockSignals(True)  # expanding a row would otherwise open its whole chain
+        stack = [self.tree.topLevelItem(i) for i in range(self.tree.topLevelItemCount())]
+        changed: list[QTreeWidgetItem] = []
+        while stack:
+            item = stack.pop()
+            if item is None:
+                continue
+            if self._path(item) in expanded[1]:
+                item.setExpanded(True)
+                changed.append(item)
+            stack.extend(item.child(i) for i in range(item.childCount()))
+        self.tree.blockSignals(False)
+        for item in changed:
+            self._update_workforce(item)
+        QTimer.singleShot(0, lambda: self.tree.verticalScrollBar().setValue(scroll))
+
     def _item_expanded(self, item: QTreeWidgetItem) -> None:
         # expanding a good opens its complete chain
         for child in child_items(item):
@@ -1462,9 +1497,11 @@ class CalculatorTab(QWidget):
         if tiles:
             self.need_tiles.fill(self.result())
             return
+        expanded = self._expanded_paths()
+        scroll = self.tree.verticalScrollBar().value()
         self._filling = True
         for column in (COL_EXISTING, COL_MISSING):
-            self.tree.setColumnHidden(column, self.view_mode != 1 or self.island() is None)
+            self.tree.setColumnHidden(column, self.view_mode not in (0, 1) or self.island() is None)
         self.tree.setColumnHidden(COL_ATTRIBUTES, self.view_mode != 0)
         self.tree.clear()
         self._workforce_labels.clear()
@@ -1501,6 +1538,15 @@ class CalculatorTab(QWidget):
             if self._attribute_width:
                 # every attribute visible: the column grows with its widest entry ("Used by" takes the rest)
                 self.tree.setColumnWidth(COL_ATTRIBUTES, max(120, self._attribute_width))
+            if island is not None:
+                # built and missing buildings on every production row (for the whole island, as in "All buildings")
+                pending = list(top_items(self.tree))
+                while pending:
+                    row = pending.pop()
+                    pending.extend(child_items(row))
+                    line = result.lines.get(row.data(COL_GOOD, ROLE_PRODUCT))
+                    if line is not None and line.factory is not None and not line.imported:
+                        self._existing_widgets(row, island, line)
         elif self.view_mode == 1:
             for product, line in sorted(result.lines.items(), key=lambda kv: self.ctx.data.product_order(kv[0])):
                 if not line.imported:
@@ -1530,6 +1576,7 @@ class CalculatorTab(QWidget):
                     item.setText(COL_SOURCE, "→ " + self.ctx.t("calc.export"))
         self._fit_columns()
         self._filling = False
+        self._restore_expanded(expanded, scroll)
 
     def _fit_columns(self) -> None:
         """Producer and workforce columns exactly as wide as their widest entry (combos: their selected text)."""
@@ -1604,6 +1651,7 @@ class CalculatorTab(QWidget):
         needed = math.ceil(line.buildings - 1e-6) if line.buildings > 1e-6 else 0
         missing = needed - island.existing.get(factory, 0)
         item.setText(COL_MISSING, fmt(missing, 0, sign=True) if missing else "✓")
+        item.setToolTip(COL_MISSING, self.ctx.t("calc.missingTip", needed=fmt(needed, 0), built=fmt(island.existing.get(factory, 0), 0)))
         item.setTextAlignment(COL_MISSING, Qt.AlignmentFlag.AlignCenter)
         item.setForeground(COL_MISSING, QColor(theme.RED if missing > 0 else theme.GREEN))
 
