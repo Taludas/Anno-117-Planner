@@ -4,11 +4,26 @@ from __future__ import annotations
 
 import time
 from collections import deque
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
 from paxplanner.live.protocol import AreaStatistics, ProductionEntry
 
 HISTORY_LENGTH = 120  # samples per product and island
+
+
+def restore_name(live: str, known: Iterable[str]) -> str:
+    """The game sends island names with every character outside ASCII replaced by "_" ("K_ln" for "Köln"). Where
+    exactly one known name (from the plan: the savegame import's game name, the island's own name) fits that pattern,
+    it is the real name; otherwise the name stays as sent."""
+    if "_" not in live:
+        return live
+    fits = {
+        name
+        for name in known
+        if len(name) == len(live) and all(a == b or (a == "_" and ord(b) > 127) for a, b in zip(live, name, strict=True))
+    }
+    return fits.pop() if len(fits) == 1 else live
 
 
 @dataclass
@@ -34,16 +49,18 @@ class StatisticsStore:
     def __init__(self) -> None:
         self.areas: dict[tuple[int, int, int], AreaState] = {}
         self.session_name: str | None = None
+        self.known_names: Callable[[], Iterable[str]] = lambda: ()  # names to restore the game's "K_ln" from
 
     def clear(self) -> None:
         self.areas.clear()
 
     def add(self, area: AreaStatistics) -> AreaState:
+        name = restore_name(area.area_name, self.known_names())
         state = self.areas.get(area.key)
         if state is None:
-            state = AreaState(area.key, area.area_name, area.session_guid)
+            state = AreaState(area.key, name, area.session_guid)
             self.areas[area.key] = state
-        state.name = area.area_name or state.name
+        state.name = name or state.name
         now = time.time()
         state.updated = now
         state.latest = {e.product: e for e in area.entries}

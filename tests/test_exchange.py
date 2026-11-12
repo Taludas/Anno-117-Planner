@@ -319,7 +319,7 @@ def test_module_attachments(data: GameData, rules: Rules) -> None:
     assert out["islands"][0]["moduleAttachments"] == record["moduleAttachments"]
     plan.islands[0].factory(farm).silo = True
     out, report = plan_to_document(plan, data)
-    assert out["islands"][0]["moduleAttachments"] == [] and out["islands"][0]["factories"][str(farm)]["modules"] == [module]
+    assert out["islands"][0]["moduleAttachments"] == [] and out["islands"][0]["factories"][str(farm)]["modules"] == {str(module): True}
     assert "moduleEdited" in _codes(report, "approximated")
 
 
@@ -329,7 +329,7 @@ def test_applied_effects_become_shares(data: GameData) -> None:
     effect = next(iter(data.building_boosts))
     target = next(iter(data.building_boosts[effect]["effect"]["targets"]))
     session = next(g for g, s in data.sessions.items() if s.get("regionId") in data.factories[target].regions and not s["isMeta"])
-    applied = [{"building": target, "effect": effect, "share": 0.625, "applied": True, "method": "circle"}]
+    applied = [{"type": target, "effect": effect, "share": 0.625, "applied": True, "method": "circle"}]
     plan, _ = _read(_doc([{"id": "a", "session": session, "buildings": {str(target): {"built": 8}}, "appliedEffects": applied}]), data)
     settings = plan.islands[0].factories[target]
     assert settings.building_effects == [effect] and settings.shares == {f"building:{effect}": 62.5}
@@ -408,6 +408,29 @@ def test_edited_supplier_wins(data: GameData) -> None:
     assert not out.get("trade", {}).get("imports")
 
 
+def test_supplier_amount_cap_and_minimum(data: GameData) -> None:
+    """The planner's supplier amount is a cap, the format's a minimum: the export writes what the supplier delivers
+    and keeps the cap in ext.planner; another tool's minimum above the demand is reported."""
+    roma = IslandPlan("Roma", LATIUM, id="roma", residences={LIBERTI: 100}, supplied_by={SARDINES: {"ostia": 50.0}})
+    plan = Plan(islands=[roma, IslandPlan("Ostia", LATIUM, id="ostia")])
+    need = Engine(data, plan, round_buildings=False).solve()["roma"].imports[SARDINES]
+    assert 0 < need < 50.0
+    out, _ = plan_to_document(plan, data)
+    supplier = out["trade"]["imports"][0]["suppliers"][0]
+    assert supplier == {"island": "ostia", "amount": round(need, 6)}
+    assert out["ext"]["planner"]["supplierCaps"] == {f"roma|{SARDINES}|ostia": {"cap": 50.0, "written": round(need, 6)}}
+    back, report = _read(out, data)
+    assert back.islands[0].supplied_by == {SARDINES: {"ostia": 50.0}} and "supplierMinimum" not in _codes(report, "approximated")
+    # another tool asks for at least 50 t/min: the planner reads it as a cap and says so
+    supplier["amount"] = 50.0
+    back, report = _read(out, data)
+    assert back.islands[0].supplied_by == {SARDINES: {"ostia": 50.0}} and "supplierMinimum" in _codes(report, "approximated")
+    # a cap the island uses in full is written as it is
+    roma.supplied_by = {SARDINES: {"ostia": round(need / 2, 3)}}
+    out, _ = plan_to_document(plan, data)
+    assert out["trade"]["imports"][0]["suppliers"][0]["amount"] == round(need / 2, 3) and not out["ext"]["planner"].get("supplierCaps")
+
+
 def test_routes_without_imports(data: GameData) -> None:
     """R49: routes alone give no deliveries; they are kept and reported."""
     doc = _two_islands([])
@@ -422,10 +445,11 @@ def test_routes_without_imports(data: GameData) -> None:
 
 
 def test_research_basis_and_wonders(data: GameData, rules: Rules) -> None:
-    """R44, CP12: "applied" discoveries are no researched state; wonder effects follow the summed devotion."""
+    """R44, CP12: "applied" discoveries (the calculator's) are taken as researched and reported; wonder effects follow
+    the summed devotion."""
     tech = next(iter(data.techs))
     plan, report = _read(_doc([], research={"researched": [tech], "basis": "applied"}), data)
-    assert plan.techs == [] and "basisApplied" in _codes(report, "not_mapped")
+    assert plan.techs == [tech] and "basisApplied" in _codes(report, "approximated")
     plan, _ = _read(_doc([], research={"researched": [tech], "counts": {str(tech): 5}}), data)
     assert plan.techs == [tech] and plan.tech_counts == {tech: 5}
     wonder, patron = next(iter(rules.wonder_effects.items()))
@@ -456,9 +480,9 @@ def test_computed_values_are_compared(data: GameData) -> None:
     """AE5, R17: a file whose residents differ shows the island in the report and imports anyway."""
     plan = Plan(islands=[IslandPlan("Roma", LATIUM, id="roma", residences={LIBERTI: 100})])
     doc, _ = plan_to_document(plan, data)
-    assert doc["computed"]["roma"]["residents"][str(LIBERTI)] > 0
+    assert doc["computed"]["islands"]["roma"]["residents"][str(LIBERTI)] > 0
     changed = copy.deepcopy(doc)
-    changed["computed"]["roma"]["residents"][str(LIBERTI)] *= 1.05
+    changed["computed"]["islands"]["roma"]["residents"][str(LIBERTI)] *= 1.05
     back, report = _read(changed, data)
     assert back.islands and "computed" in _codes(report, "differences")
     _, report = _read(doc, data)
@@ -473,3 +497,123 @@ def test_game_island_reference(data: GameData) -> None:
     assert plan.islands[0].game_key == (1 << 13) | (5 << 6) | 1 and plan.islands[0].game_name == "Juliana"
     out, _ = plan_to_document(plan, data)
     assert out["islands"][0]["gameIsland"] == {"sessionGuid": LATIUM, "islandId": 5, "areaIndex": 1, "areaKey": 8513, "name": "Juliana"}
+
+
+# ---------------------------------------------------------------------- cross-tool round trip findings (2026-11-12)
+
+
+def test_schema_spellings_and_legacy_files(data: GameData) -> None:
+    """The record keys of the schema; files of planner 1.1.0 (other spellings, hex object ids) read the same way."""
+    farm = next(f for f in data.factories if Rules(data).module_of(f))
+    module = Rules(data).module_of(farm)
+    legacy = {
+        "id": "a",
+        "session": LATIUM,
+        "buildings": {str(farm): {"built": 2}},
+        "factories": {str(farm): {"modules": [module]}},
+        "villaCoverage": 40.0,
+        "harbour": {"warehouse": 3403, "tradingSpots": 2},
+        "itemHolders": [{"building": 1999100100, "instance": "0200000084230000", "items": []}],
+        "appliedEffects": [{"building": farm, "effect": 1, "sourceKind": "item", "share": 0.5}],
+    }
+    plan, _ = _read(_doc([legacy]), data)
+    island = plan.islands[0]
+    assert island.factories[farm].silo and island.villa_coverage == 40.0 and island.piers == 2
+    out, _ = plan_to_document(plan, data)
+    record = out["islands"][0]
+    assert record["factories"][str(farm)]["modules"] == {str(module): True}
+    assert record["villaCoverage"] == {"default": 40.0} and record["harbour"]["spots"] == 2 and "tradingSpots" not in record["harbour"]
+    assert record["itemHolders"] == [{"guid": 1999100100, "instance": (0x2384 << 32) | 2, "items": []}]
+    assert record["appliedEffects"][0]["type"] == farm and record["appliedEffects"][0]["source"] == "item"
+    assert set(out["computed"]) == {"islands"} and "buildingsRequired" in out["computed"]["islands"]["a"]
+
+
+def test_producers_are_pinned(data: GameData) -> None:
+    """Every good the planner produces names its producer ("none" for an imported one): a reader with another default
+    producer computes the same. Read back by the planner, the pinned defaults stay defaults."""
+    plan = Plan(islands=[IslandPlan("Roma", LATIUM, id="roma", residences={LIBERTI: 100}, producers={BREAD: 0})])
+    out, _ = plan_to_document(plan, data)
+    products = out["islands"][0]["products"]
+    assert products[str(BREAD)] == {"producer": "none"} and products[str(SARDINES)]["producer"] in data.factories
+    back, _ = _read(out, data)
+    assert back.islands[0].producers == {BREAD: 0}
+    out["islands"][0]["products"][str(SARDINES)]["producer"] = "none"  # changed by another tool
+    back, _ = _read(out, data)
+    assert back.islands[0].producers == {BREAD: 0, SARDINES: 0}
+
+
+def test_difficulty_is_always_written(data: GameData) -> None:
+    """The effective need consumption goes into the file in the spec's spelling, also where the plan keeps the default;
+    both spellings read."""
+    out, _ = plan_to_document(Plan(islands=[IslandPlan("Roma", LATIUM, id="roma")]), data)
+    assert out["settings"]["difficulty"]["needConsumption"] == Engine(data, Plan()).difficulty_choice("NeedConsumption")
+    back, _ = _read(out, data)
+    assert back.difficulty == {}
+    for key in ("needConsumption", "NeedConsumption"):
+        plan, _ = _read(_doc([], settings={"difficulty": {key: "VeryHigh", "somethingElse": "x"}}), data)
+        assert plan.difficulty == {"NeedConsumption": "VeryHigh"}
+        out, _ = plan_to_document(plan, data)
+        assert out["settings"]["difficulty"]["needConsumption"] == "VeryHigh" and out["settings"]["difficulty"]["somethingElse"] == "x"
+
+
+def test_discovery_effects_in_global_effects_count_once(data: GameData) -> None:
+    """The calculator writes researched discoveries as global effects too (a repeatable one scaled by its count);
+    the researched discovery applies them already."""
+    tech, record = next((t, r) for t, r in data.techs.items() if r.get("repeatable") and r.get("relevantEffects"))
+    effect = record["relevantEffects"][0]
+    doc = _doc([], research={"basis": "applied", "researched": [tech], "counts": {str(tech): 2}}, effects={"global": {str(effect): 2}})
+    plan, report = _read(doc, data)
+    assert plan.techs == [tech] and plan.tech_counts == {tech: 2} and plan.global_effects == []
+    assert "effectScale" not in _codes(report, "approximated")
+
+
+def test_area_effects_and_their_source(data: GameData) -> None:
+    """An area effect on a factory (Chariot and Crew) needs its source on the island (Hippodrome splendour rank X):
+    the export states the granting effect, an area effect without a source is reported and kept in ext.planner."""
+    chariot, hippodrome, granting = 174824, 152714, 155840
+    wheat = 2693
+    island = IslandPlan("Roma", LATIUM, id="roma", existing={wheat: 4}, factories={wheat: FactorySettings(effects=[chariot])})
+    island.wonders = {hippodrome: WonderSettings(rank=10)}
+    out, _ = plan_to_document(Plan(islands=[island]), data)
+    record = out["islands"][0]
+    assert record["effects"] == {str(granting): 1} and record["factories"][str(wheat)]["effects"] == [chariot]
+    back, report = _read(out, data)
+    assert back.islands[0].island_effects == [] and "areaEffectInactive" not in _codes(report, "approximated")
+    island.wonders = {}  # no source: the planner does not apply the effect, the file must not state it as applied
+    out, _ = plan_to_document(Plan(islands=[island]), data)
+    assert "effects" not in out["islands"][0].get("factories", {}).get(str(wheat), {})
+    back, _ = _read(out, data)
+    assert back.islands[0].factories[wheat].effects == [chariot]
+    # another tool's file: the effect without its source
+    doc = _doc([{"id": "a", "session": LATIUM, "buildings": {str(wheat): {"built": 4}}, "factories": {str(wheat): {"effects": [chariot]}}}])
+    _, report = _read(doc, data)
+    assert "areaEffectInactive" in _codes(report, "approximated")
+    doc["islands"][0]["effects"] = {str(granting): 1}
+    _, report = _read(doc, data)
+    assert "areaEffectInactive" not in _codes(report, "approximated")
+
+
+def test_governor_harbour_shape(data: GameData) -> None:
+    """Governor harbours as the schema has them: region GUID, goods list, stock limits; slot and goods without a limit
+    in ext.planner; planner 1.1.0 files read too."""
+    plan = Plan(islands=[IslandPlan("Roma", LATIUM, id="roma")])
+    plan.governor_sources = {
+        7: GovernorSource(session=LATIUM, map_slot="3", goods={2068: 4.0, SARDINES: 1.0}, limits={2068: None, SARDINES: 50.0})
+    }
+    out, _ = plan_to_document(plan, data)
+    harbour = out["trade"]["governorHarbours"][0]
+    assert harbour["region"] == data.region_by_id["Roman"]["guid"] and harbour["goods"][0] == {"product": 2068, "rate": 4.0}
+    assert harbour["stockLimits"] == {str(SARDINES): 50.0} and "position" not in harbour
+    assert harbour["ext"]["planner"] == {"slot": "3", "unlimited": [2068]}
+    back, _ = _read(out, data)
+    assert back.governor_sources == plan.governor_sources
+    legacy = {
+        "governor": 7,
+        "session": LATIUM,
+        "region": "Roman",
+        "goods": {"2068": 4.0},
+        "limits": {"2068": None},
+        "position": {"slot": "3"},
+    }
+    back, _ = _read(_doc([], trade={"governorHarbours": [legacy]}), data)
+    assert back.governor_sources[7].goods == {2068: 4.0} and back.governor_sources[7].map_slot == "3"

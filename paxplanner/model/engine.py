@@ -823,8 +823,11 @@ class Engine:
         return inputs
 
     def fuel_per_building(self, factory: Factory, boost: Boost) -> float:
-        """t/min of fuel one working building burns: one unit lasts the burn time, whatever the building's cycle time
-        (in-game: Tessera Works, 120 s cycle, 180 s burn time -> 0.33 t/min)."""
+        """t/min of fuel one working building burns: one unit lasts the burn time (game data: 120 s, longer with fuel
+        duration buffs), whatever the building's cycle time and productivity. Measured in game (2026-10-12) with Better
+        Bellows +20 % and Gobannus-Model Bellows +30 %: the building shows a 3 min (180 s) burn cycle, a Tessera Works
+        (120 s cycle) burns a little more than 0.3 t/min, a 90 s building also shows 3 min, also at 1000 % productivity
+        -> 60 / (120 x 1.5) = 0.33 t/min for both (cycle time / burn time would give 0.67 and 0.5)."""
         fuel = self.data.fuel
         if not fuel or not fuel.get("duration"):
             return 0.0

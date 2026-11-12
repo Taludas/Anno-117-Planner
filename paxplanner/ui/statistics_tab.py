@@ -224,6 +224,7 @@ class StatisticsTab(QWidget):
         self.ctx = ctx
         self.icons = icons
         self.store = StatisticsStore()
+        self.store.known_names = lambda: [n for i in self.ctx.plan.islands for n in (i.game_name, i.name) if n]
         ctx.live_store = self.store
         self.live = LiveController(ctx)
         self._export_timer = QTimer(self)

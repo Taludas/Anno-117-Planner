@@ -14,8 +14,8 @@ from dataclasses import asdict
 from typing import Any
 
 from paxplanner.model.engine import active_wonder_patrons
-from paxplanner.model.exchange import EXT_ID, GENERATOR, ExchangeReport, Json, as_float, as_int
-from paxplanner.model.exchange_rules import NILE_HARVEST_EFFECT, Rules, deep_copy
+from paxplanner.model.exchange import EXT_ID, GENERATOR, ExchangeReport, Json, as_float, as_int, normalize_island
+from paxplanner.model.exchange_rules import NILE_HARVEST_EFFECT, Rules, deep_copy, difficulty_category
 from paxplanner.model.game_island import ALL_AREAS, key_of, set_link_mode
 from paxplanner.model.gamedata import GameData
 from paxplanner.model.project import (
@@ -81,6 +81,9 @@ class Importer:
         # entries with a supplier the planner cannot hold (CP4): "<file island id>|<product>" -> the suppliers taken over;
         # while the plan keeps exactly these, the export writes the file's entry back with the degraded supplier
         self.degraded: dict[str, dict[str, float]] = {}
+        # (plan island id, product, planner supplier id, amount): a supplier's amount read as the planner's cap, while
+        # the format means a minimum; checked against the demand once the plan is complete
+        self.minimums: list[tuple[str, int, str, float]] = []
 
     # ------------------------------------------------------------------ document
 
@@ -151,6 +154,7 @@ class Importer:
 
     def island(self, record: Json, used: set[str]) -> IslandPlan | None:
         data, rules, report = self.data, self.rules, self.report
+        record = normalize_island(deep_copy(record))
         file_id = str(record["id"])
         name = str(record.get("name") or file_id)
         session = self._session(record)
@@ -193,7 +197,7 @@ class Importer:
         if projection:
             planner["moduleProjection"] = projection
         planner["factoriesImported"] = {str(f): asdict(s) for f, s in island.factories.items()}
-        self._island_effects(island, record)
+        self._island_effects(island, record, ext_planner)
         island.island_items = [s for s in map(_slot, _list(record.get("islandItems"))) if s is not None]
         island.residence_items = [s for s in map(_slot, _list(record.get("residenceItems"))) if s is not None]
         island.residence_effects = {
@@ -206,10 +210,12 @@ class Importer:
             for key, shares in _dict(record.get("publicCoverages")).items()
             if (level := as_int(key)) is not None
         }
-        for attribute, key in (("villa_coverage", "villaCoverage"), ("public_coverage", "publicCoverage")):
-            value = as_float(record.get(key))
-            if value is not None:
-                setattr(island, attribute, value)
+        villa = as_float(_dict(record.get("villaCoverage")).get("default"))
+        if villa is not None:
+            island.villa_coverage = villa
+        public = as_float(record.get("publicCoverage"))
+        if public is not None:
+            island.public_coverage = public
         romanization = as_float(record.get("romanization"))
         island.romanization = romanization
         island.wonders = {
@@ -223,7 +229,7 @@ class Importer:
         harbour = _dict(record.get("harbour"))
         if harbour:
             island.harbour = as_int(harbour.get("warehouse"))
-            island.piers = int(as_int(harbour.get("tradingSpots")) or 0)
+            island.piers = int(as_int(harbour.get("spots")) or 0)
             island.harbour_item = _slot(harbour.get("item"))
         if isinstance(record.get("islandSize"), str):
             island.island_size = record["islandSize"]
@@ -323,9 +329,13 @@ class Importer:
 
     def _products(self, island: IslandPlan, record: Json, region: str | None) -> None:
         data, report = self.data, self.report
+        # producers the planner wrote only to pin its own default choice: unchanged, they stay the default
+        pinned = _dict(_dict(_dict(record.get("ext")).get(EXT_ID)).get("pinnedProducers"))
         for key, entry in _dict(record.get("products")).items():
             product = as_int(key)
             if product is None or "producer" not in _dict(entry):
+                continue
+            if key in pinned and pinned[key] == entry["producer"]:
                 continue
             producer = as_int(entry["producer"])
             if producer is None:
@@ -371,7 +381,7 @@ class Importer:
                     settings.effects.append(effect)
             module = rules.module_of(factory)
             if "modules" in entry:
-                settings.silo = module is not None and module in _ints(entry["modules"])
+                settings.silo = module is not None and _dict(entry["modules"]).get(str(module)) is True
             settings.manual_productivity = float(as_float(entry.get("manualProductivity")) or 0.0)
         # module attachments: the type's flag where the file states none
         projection: dict[str, bool] = {}
@@ -394,7 +404,7 @@ class Importer:
         # applied range effects: shares (R26: the reader applies its own threshold - the planner: any reached share)
         for entry in _list(record.get("appliedEffects")):
             entry = _dict(entry)
-            factory, effect, share = as_int(entry.get("building")), as_int(entry.get("effect")), as_float(entry.get("share"))
+            factory, effect, share = as_int(entry.get("type")), as_int(entry.get("effect")), as_float(entry.get("share"))
             if factory is None or effect is None or share is None or factory not in data.factories:
                 continue
             percent = round(share * 100.0 if share <= 1.0 else share, 1)
@@ -420,6 +430,13 @@ class Importer:
                 continue
             if listed and percent < 100.0:
                 settings.shares[key] = percent
+        # area effects the planner kept but did not apply (their source was not active on the island): not written
+        # into factories[].effects, where a reader would apply them, so they come back from ext.planner
+        for key, effects in _dict(ext_planner.get("inactiveAreaEffects")).items():
+            factory = as_int(key)
+            if factory is not None and factory in data.factories:
+                settings = island.factory(factory)
+                settings.effects += [e for e in _ints(effects) if e in data.effects and e not in settings.effects]
         # the planner's own shares (written by this planner, ext.planner.factoryShares) win
         for key, shares in _dict(ext_planner.get("factoryShares")).items():
             factory = as_int(key)
@@ -429,19 +446,25 @@ class Importer:
             del island.factories[factory]
         return projection
 
-    def _island_effects(self, island: IslandPlan, record: Json) -> None:
+    def _island_effects(self, island: IslandPlan, record: Json, ext_planner: Json) -> None:
         """Island effect GUID -> scale: the effects the planner models on an island. Patron effects come from patron
-        and devotion (conversion rules), not from stored scales."""
+        and devotion (conversion rules), not from stored scales; effects the planner wrote because the island's wonders
+        grant them (``ext.planner.grantedEffects``) come from the wonders again. The planner switches an effect on or
+        off: a scale other than 0 or 1 is applied as on and reported."""
         patron_effects = {e["effect"] for p in self.data.patrons.values() for e in p.get("localEffects", [])}
+        granted = set(_ints(ext_planner.get("grantedEffects")))
         unknown: list[str] = []
         for key, scale in _dict(record.get("effects")).items():
             effect = as_int(key)
-            if effect is None or not (as_float(scale) or 0.0) > 0:
+            value = as_float(scale) or 0.0
+            if effect is None or not value > 0:
                 continue
-            if effect in patron_effects:
+            if effect in patron_effects or effect in granted:
                 continue
             if effect in self.data.effects:
                 island.island_effects.append(effect)
+                if value != 1.0:
+                    self.report.add("approximated", "effectScale", island=island.name, effect=self._name(effect), scale=value)
             else:
                 unknown.append(str(effect))
         if unknown:
@@ -452,20 +475,26 @@ class Importer:
     def settings(self, plan: Plan) -> None:
         data, rules, report, doc = self.data, self.rules, self.report, self.doc
         settings = _dict(doc.get("settings"))
-        plan.difficulty = {str(k): str(v) for k, v in _dict(settings.get("difficulty")).items() if isinstance(v, str)}
+        plan.difficulty = {}
+        defaults = _dict(self.ext_planner.get("difficultyDefaults"))  # written by the planner for a default choice
+        for key, value in _dict(settings.get("difficulty")).items():
+            category = difficulty_category(data, str(key))
+            if defaults.get(key) == value:
+                continue
+            if category is not None and isinstance(value, str) and data.option(category, value) is not None:
+                plan.difficulty[category] = value
         research = _dict(doc.get("research"))
         if research.get("basis") == "applied":
-            report.add("not_mapped", "basisApplied")  # what the calculator applies, not what the player researched (R44)
-        else:
-            plan.techs = [t for t in _ints(research.get("researched")) if t in data.techs]
-            plan.tech_counts = {
-                t: n
-                for k, v in _dict(research.get("counts")).items()
-                if (t := as_int(k)) in data.techs and (n := as_int(v)) is not None and t
-            }
-            unknown = [str(t) for t in _ints(research.get("researched")) if t not in data.techs]
-            if unknown:
-                report.add("carried", "unknownIds", island="", kind="research", ids=", ".join(unknown))
+            # what the calculator applies (a discovery whose effects are all on), not necessarily what the player
+            # researched (R44); the planner computes with its researched discoveries, so it takes them as such
+            report.add("approximated", "basisApplied")
+        plan.techs = [t for t in _ints(research.get("researched")) if t in data.techs]
+        plan.tech_counts = {
+            t: n for k, v in _dict(research.get("counts")).items() if (t := as_int(k)) in data.techs and (n := as_int(v)) is not None and t
+        }
+        unknown = [str(t) for t in _ints(research.get("researched")) if t not in data.techs]
+        if unknown:
+            report.add("carried", "unknownIds", island="", kind="research", ids=", ".join(unknown))
         plan.research_queue = [t for t in _ints(research.get("queue")) if t in data.techs]
         plan.knowledge_per_minute = float(as_float(research.get("knowledgePerMinute")) or 0.0)
         dominant = as_int(doc.get("dominantPatron"))
@@ -473,9 +502,12 @@ class Importer:
         # empire-wide effects; the patron wonders are derived from the summed devotion (CP12) and not stored
         effects = _dict(doc.get("effects"))
         derived = {p for p in active_wonder_patrons(data, plan.islands)}
+        # the calculator keeps a discovery as its effects (a repeatable one scaled by its count) and writes them here
+        # next to research.researched: the researched discovery applies them already, a second time would double them
+        researched = {e for t in plan.techs for e in (data.techs.get(t) or {}).get("relevantEffects", [])}
         for key, scale in _dict(effects.get("global")).items():
             effect = as_int(key)
-            if effect is None:
+            if effect is None or effect in researched:
                 continue
             on = (as_float(scale) or 0.0) > 0
             if effect in rules.wonder_effects:
@@ -483,6 +515,8 @@ class Importer:
                     report.add("approximated", "wonderDiff", effect=self._name(effect), file=on)
             elif on and effect in data.effects:
                 plan.global_effects.append(effect)
+                if as_float(scale) != 1.0:
+                    report.add("approximated", "effectScale", island="", effect=self._name(effect), scale=as_float(scale))
         by_session = {as_int(k): _dict(v) for k, v in _dict(effects.get("bySession")).items()}
         self._volcano(plan, settings, by_session)
         self._seasons(plan, settings, by_session)
@@ -601,19 +635,29 @@ class Importer:
         for entry in _list(trade.get("governorHarbours")):
             entry = _dict(entry)
             governor = as_int(entry.get("governor"))
-            region = entry.get("region")
-            sessions = rules.sessions_of(str(region)) if isinstance(region, str) else []
+            region = entry.get("region")  # the region GUID (planner 1.1.0: its id, "Roman")
+            region_id = (self.data.regions.get(region) or {}).get("id") if isinstance(region, int) else region
+            sessions = rules.sessions_of(str(region_id)) if isinstance(region_id, str) else []
             session = as_int(entry.get("session")) or (sessions[0] if sessions else None)
             if governor is None or session is None:
                 continue
+            own = _dict(_dict(entry.get("ext")).get(EXT_ID))
+            slot = own.get("slot", _dict(entry.get("position")).get("slot"))
+            goods_entry = entry.get("goods")
+            if isinstance(goods_entry, list):
+                pairs = [(_dict(g).get("product"), _dict(g).get("rate")) for g in goods_entry]
+            else:
+                pairs = list(_dict(goods_entry).items())
+            limits: dict[int, float | None] = {
+                p: as_float(v) for k, v in _dict(entry.get("stockLimits") or entry.get("limits")).items() if (p := as_int(k)) is not None
+            }
+            limits.update({p: None for p in _ints(own.get("unlimited"))})
             plan.governor_sources[governor] = GovernorSource(
                 session=session,
                 name=str(names.get(str(governor)) or ""),
-                map_slot=None if _dict(entry.get("position")).get("slot") is None else str(entry["position"]["slot"]),
-                goods={
-                    p: r for k, v in _dict(entry.get("goods")).items() if (p := as_int(k)) is not None and (r := as_float(v)) is not None
-                },
-                limits={p: as_float(v) for k, v in _dict(entry.get("limits")).items() if (p := as_int(k)) is not None},
+                map_slot=None if slot is None else str(slot),
+                goods={p: r for k, v in pairs if (p := as_int(k)) is not None and (r := as_float(v)) is not None},
+                limits=limits,
             )
         imports = _list(trade.get("imports"))
         if trade.get("routes") and not imports:
@@ -672,6 +716,7 @@ class Importer:
                 residual = min(shared, key=lambda p: (-p[0], p[1]))[2]
         delivered: dict[str, float] = {}
         everything = set(_list(self.ext_planner.get("governorResidual")))  # the planner's own: a governor covering the rest
+        caps = _dict(self.ext_planner.get("supplierCaps"))  # the planner's own: its cap behind a delivered amount
         for supplier_id, supplier in suppliers:
             if (
                 supplier_id.startswith(GOVERNOR_PREFIX)
@@ -679,7 +724,14 @@ class Importer:
             ):
                 delivered[supplier_id] = -1.0
             elif supplier_id != residual:
-                delivered[supplier_id] = float(as_float(supplier.get("amount")) or 0.0)
+                amount = float(as_float(supplier.get("amount")) or 0.0)
+                file_key = supplier_id if supplier_id.startswith(GOVERNOR_PREFIX) else str(supplier.get("island"))
+                cap = _dict(caps.get(f"{entry.get('island')}|{product}|{file_key}"))
+                if as_float(cap.get("cap")) and abs(amount - float(as_float(cap.get("written")) or 0.0)) <= 1e-6:
+                    amount = float(as_float(cap["cap"]) or 0.0)  # the amount is as the planner wrote it: its cap again
+                elif amount > 0:
+                    self.minimums.append((receiver.id, product, supplier_id, amount))
+                delivered[supplier_id] = amount
         if residual is not None:
             delivered[residual] = -1.0  # covers the rest
             amount = as_float(next(s for i, s in islands if i == residual).get("amount"))
@@ -700,9 +752,69 @@ class Importer:
 def import_plan(doc: Json, data: GameData, language: str = "english") -> tuple[Plan, ExchangeReport]:
     """The plan of an exchange document (checked by ``parse_exchange``) and the report of what was not taken over;
     names in the report in ``language``."""
-    plan, report = Importer(doc, data, language).run()
+    importer = Importer(doc, data, language)
+    plan, report = importer.run()
+    report_inactive_area_effects(plan, data, report, language)
+    report_supplier_minimums(plan, data, report, importer.minimums, language)
     if isinstance(doc.get("computed"), dict):
         from paxplanner.model.exchange_export import compare_computed  # (the export module imports this one's rules)
 
         compare_computed(doc["computed"], plan, data, report, language)
     return plan, report
+
+
+def report_supplier_minimums(
+    plan: Plan, data: GameData, report: ExchangeReport, minimums: list[tuple[str, int, str, float]], language: str = "english"
+) -> None:
+    """A supplier's amount is a minimum in the format (it ships at least that much); the planner reads it as a cap and
+    delivers only what the island needs. Where that is less, the report names both amounts."""
+    if not minimums:
+        return
+    from paxplanner.model.engine import Engine
+
+    engine = Engine(data, plan, round_buildings=False)
+    results = engine.solve()
+    name = lambda guid: GameData.loca(data.asset(guid), language, str(guid))
+    for island_id, product, supplier_id, amount in minimums:
+        island, result = plan.island(island_id), results.get(island_id)
+        if island is None or result is None:
+            continue
+        delivered = engine.import_split(island, product, result.imports.get(product, 0.0)).get(supplier_id, 0.0)
+        if delivered < amount - 1e-6:
+            source = plan.island(supplier_id)
+            governor = (
+                plan.governor_sources.get(int(supplier_id[len(GOVERNOR_PREFIX) :])) if supplier_id.startswith(GOVERNOR_PREFIX) else None
+            )
+            supplier = source.name if source is not None else (governor.name if governor is not None and governor.name else supplier_id)
+            report.add(
+                "approximated", "supplierMinimum", island=island.name, product=name(product), supplier=supplier,
+                amount=round(amount, 2), delivered=round(delivered, 2),
+            )  # fmt: skip
+
+
+def report_inactive_area_effects(plan: Plan, data: GameData, report: ExchangeReport, language: str = "english") -> None:
+    """An area effect stated on a factory (Chariot and Crew on farms, ...) needs its source on the island: the
+    building that emits it gets it from another effect (Hippodrome splendour, Thoth's wonder). Without that source the
+    planner does not apply it; the report names the effect and its source instead of dropping it silently."""
+    from paxplanner.model.engine import Engine
+
+    engine = Engine(data, plan)
+    name = lambda guid: GameData.loca(data.asset(guid), language, str(guid))
+    for island in plan.islands:
+        kept = _dict(_dict(_dict(_dict(island.ext.get("raw")).get("ext")).get(EXT_ID)).get("inactiveAreaEffects"))
+        stated = [
+            (factory, effect)
+            for factory, settings in island.factories.items()
+            for effect in settings.effects
+            if effect in data.area_boosts and effect not in _ints(kept.get(str(factory)))
+        ]
+        if not stated:
+            continue
+        available = engine.available_area_boosts(island)
+        for factory, effect in stated:
+            if effect not in available:
+                boost = data.area_boosts[effect]
+                report.add(
+                    "approximated", "areaEffectInactive", island=island.name, factory=name(factory), effect=name(effect),
+                    source=name(boost["grantedBy"]), holders=", ".join(dict.fromkeys(name(h) for h in boost["holders"])),
+                )  # fmt: skip

@@ -1,0 +1,868 @@
+{
+ "guid": 157254,
+ "name": "Egypt Goods Overflow Config",
+ "loca": null,
+ "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_2d_granary_storage.png",
+ "goods": [
+  2068,
+  31694,
+  2069,
+  2119,
+  2071,
+  2072,
+  2070,
+  2063,
+  2103,
+  2093,
+  2131,
+  2094,
+  7985,
+  31703,
+  31701,
+  151680,
+  151678
+ ],
+ "states": [
+  {
+   "id": "SlightOverflow",
+   "threshold": 500.0
+  },
+  {
+   "id": "Overflow",
+   "threshold": 800.0
+  },
+  {
+   "id": "CriticalOverflow",
+   "threshold": 1000.0
+  }
+ ],
+ "difficulties": {
+  "Easy": {
+   "interval": 180.0,
+   "duration": 15.0,
+   "levels": [
+    {
+     "threshold": 500.0,
+     "chance": 10.0,
+     "effect": 157276,
+     "loca": {
+      "english": "Rat Problem",
+      "german": "Rattenproblem",
+      "spanish": "Problema de ratas",
+      "french": "Problème de rats",
+      "italian": "Il problema dei ratti",
+      "japanese": "​ネズミ​問題",
+      "korean": "​쥐 ​문제",
+      "polish": "Problemy ze szczurami",
+      "brazilian": "Problema de ratos",
+      "russian": "Проблемы с крысами",
+      "simplified_chinese": "​鼠​患",
+      "traditional_chinese": "​鼠​災"
+     },
+     "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_2d_rat.png",
+     "health": -1.0,
+     "stackable": true,
+     "targets": [
+      151971
+     ]
+    },
+    {
+     "threshold": 800.0,
+     "chance": 25.0,
+     "effect": 157277,
+     "loca": {
+      "english": "Rat Infestation",
+      "german": "Rattenbefall",
+      "spanish": "Infestación de ratas",
+      "french": "Infestation de rats",
+      "italian": "Infestazione di ratti",
+      "japanese": "​ネズミ​の​蔓延",
+      "korean": "​쥐 ​떼 ​창궐",
+      "polish": "Inwazja szczurów",
+      "brazilian": "Infestação de ratos",
+      "russian": "Нашествие крыс",
+      "simplified_chinese": "​鼠​灾",
+      "traditional_chinese": "​鼠​患"
+     },
+     "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_2d_rat.png",
+     "health": -2.0,
+     "stackable": true,
+     "targets": [
+      151971
+     ]
+    },
+    {
+     "threshold": 1000.0,
+     "chance": 50.0,
+     "effect": 157278,
+     "loca": {
+      "english": "Rat Plague",
+      "german": "Rattenplage",
+      "spanish": "Plaga de ratas",
+      "french": "Fléau des rats",
+      "italian": "La peste",
+      "japanese": "​ネズミ​の​疫病",
+      "korean": "​쥐 ​역병",
+      "polish": "Plaga szczurów",
+      "brazilian": "Praga de ratos",
+      "russian": "Крысиная чума",
+      "simplified_chinese": "​鼠疫",
+      "traditional_chinese": "​鼠疫"
+     },
+     "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_2d_rat.png",
+     "health": -4.0,
+     "stackable": true,
+     "targets": [
+      151971
+     ]
+    }
+   ]
+  },
+  "Medium": {
+   "interval": 120.0,
+   "duration": 30.0,
+   "levels": [
+    {
+     "threshold": 500.0,
+     "chance": 20.0,
+     "effect": 185653,
+     "loca": {
+      "english": "Rat Problem",
+      "german": "Rattenproblem",
+      "spanish": "Problema de ratas",
+      "french": "Problème de rats",
+      "italian": "Il problema dei ratti",
+      "japanese": "​ネズミ​問題",
+      "korean": "​쥐 ​문제",
+      "polish": "Problemy ze szczurami",
+      "brazilian": "Problema de ratos",
+      "russian": "Проблемы с крысами",
+      "simplified_chinese": "​鼠​患",
+      "traditional_chinese": "​鼠​災"
+     },
+     "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_2d_rat.png",
+     "health": -1.0,
+     "stackable": true,
+     "targets": [
+      151971
+     ]
+    },
+    {
+     "threshold": 800.0,
+     "chance": 50.0,
+     "effect": 185655,
+     "loca": {
+      "english": "Rat Infestation",
+      "german": "Rattenbefall",
+      "spanish": "Infestación de ratas",
+      "french": "Infestation de rats",
+      "italian": "Infestazione di ratti",
+      "japanese": "​ネズミ​の​蔓延",
+      "korean": "​쥐 ​떼 ​창궐",
+      "polish": "Inwazja szczurów",
+      "brazilian": "Infestação de ratos",
+      "russian": "Нашествие крыс",
+      "simplified_chinese": "​鼠​灾",
+      "traditional_chinese": "​鼠​患"
+     },
+     "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_2d_rat.png",
+     "health": -2.0,
+     "stackable": true,
+     "targets": [
+      151971
+     ]
+    },
+    {
+     "threshold": 1000.0,
+     "chance": 100.0,
+     "effect": 185657,
+     "loca": {
+      "english": "Rat Plague",
+      "german": "Rattenplage",
+      "spanish": "Plaga de ratas",
+      "french": "Fléau des rats",
+      "italian": "La peste",
+      "japanese": "​ネズミ​の​疫病",
+      "korean": "​쥐 ​역병",
+      "polish": "Plaga szczurów",
+      "brazilian": "Praga de ratos",
+      "russian": "Крысиная чума",
+      "simplified_chinese": "​鼠疫",
+      "traditional_chinese": "​鼠疫"
+     },
+     "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_2d_rat.png",
+     "health": -4.0,
+     "stackable": true,
+     "targets": [
+      151971
+     ]
+    }
+   ]
+  },
+  "Hard": {
+   "interval": 120.0,
+   "duration": 45.0,
+   "levels": [
+    {
+     "threshold": 500.0,
+     "chance": 50.0,
+     "effect": 185654,
+     "loca": {
+      "english": "Rat Problem",
+      "german": "Rattenproblem",
+      "spanish": "Problema de ratas",
+      "french": "Problème de rats",
+      "italian": "Il problema dei ratti",
+      "japanese": "​ネズミ​問題",
+      "korean": "​쥐 ​문제",
+      "polish": "Problemy ze szczurami",
+      "brazilian": "Problema de ratos",
+      "russian": "Проблемы с крысами",
+      "simplified_chinese": "​鼠​患",
+      "traditional_chinese": "​鼠​災"
+     },
+     "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_2d_rat.png",
+     "health": -1.0,
+     "stackable": true,
+     "targets": [
+      151971
+     ]
+    },
+    {
+     "threshold": 800.0,
+     "chance": 75.0,
+     "effect": 185656,
+     "loca": {
+      "english": "Rat Infestation",
+      "german": "Rattenbefall",
+      "spanish": "Infestación de ratas",
+      "french": "Infestation de rats",
+      "italian": "Infestazione di ratti",
+      "japanese": "​ネズミ​の​蔓延",
+      "korean": "​쥐 ​떼 ​창궐",
+      "polish": "Inwazja szczurów",
+      "brazilian": "Infestação de ratos",
+      "russian": "Нашествие крыс",
+      "simplified_chinese": "​鼠​灾",
+      "traditional_chinese": "​鼠​患"
+     },
+     "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_2d_rat.png",
+     "health": -2.0,
+     "stackable": true,
+     "targets": [
+      151971
+     ]
+    },
+    {
+     "threshold": 1000.0,
+     "chance": 100.0,
+     "effect": 185658,
+     "loca": {
+      "english": "Rat Plague",
+      "german": "Rattenplage",
+      "spanish": "Plaga de ratas",
+      "french": "Fléau des rats",
+      "italian": "La peste",
+      "japanese": "​ネズミ​の​疫病",
+      "korean": "​쥐 ​역병",
+      "polish": "Plaga szczurów",
+      "brazilian": "Praga de ratos",
+      "russian": "Крысиная чума",
+      "simplified_chinese": "​鼠疫",
+      "traditional_chinese": "​鼠疫"
+     },
+     "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_2d_rat.png",
+     "health": -4.0,
+     "stackable": true,
+     "targets": [
+      151971
+     ]
+    }
+   ]
+  }
+ },
+ "removal": {
+  "Off": {
+   "triggerPoints": [],
+   "bands": []
+  },
+  "Medium": {
+   "triggerPoints": [
+    0.9
+   ],
+   "bands": [
+    {
+     "threshold": 500.0,
+     "min": 50.0,
+     "max": 100.0
+    },
+    {
+     "threshold": 800.0,
+     "min": 100.0,
+     "max": 200.0
+    },
+    {
+     "threshold": 1000.0,
+     "min": 200.0,
+     "max": 300.0
+    }
+   ]
+  },
+  "Hard": {
+   "triggerPoints": [
+    0.5,
+    0.9
+   ],
+   "bands": [
+    {
+     "threshold": 500.0,
+     "min": 50.0,
+     "max": 100.0
+    },
+    {
+     "threshold": 800.0,
+     "min": 100.0,
+     "max": 200.0
+    },
+    {
+     "threshold": 1000.0,
+     "min": 200.0,
+     "max": 300.0
+    }
+   ]
+  }
+ },
+ "storages": [
+  {
+   "guid": 152969,
+   "name": "Granary Egyptian 01",
+   "loca": {
+    "english": "Granary",
+    "german": "Kornspeicher",
+    "spanish": "Granero",
+    "french": "Grenier",
+    "italian": "Granaio",
+    "japanese": "​穀物​庫",
+    "korean": "​곡물 ​창고",
+    "polish": "Spichlerz",
+    "brazilian": "Celeiro",
+    "russian": "Зернохранилище",
+    "simplified_chinese": "​粮仓",
+    "traditional_chinese": "​糧倉"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_3d_public_egypt_granary.png",
+   "storage": 100.0,
+   "riskMultiplier": 1.0,
+   "goodsList": null,
+   "radius": 15.0,
+   "regions": [
+    "Egyptian"
+   ]
+  },
+  {
+   "guid": 153059,
+   "name": "Granary Egyptian 02",
+   "loca": {
+    "english": "Large Granary",
+    "german": "Großer Kornspeicher",
+    "spanish": "Granero grande",
+    "french": "Grand grenier",
+    "italian": "Granaio grande",
+    "japanese": "​大型​穀物​庫",
+    "korean": "​대형 ​곡물 ​창고",
+    "polish": "Duży spichlerz",
+    "brazilian": "Celeiro grande",
+    "russian": "Большое зернохранилище",
+    "simplified_chinese": "​大型​粮仓",
+    "traditional_chinese": "​大型​糧倉"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_3d_public_egypt_granary_specialized.png",
+   "storage": 200.0,
+   "riskMultiplier": 0.75,
+   "goodsList": null,
+   "radius": 25.0,
+   "regions": [
+    "Egyptian"
+   ]
+  },
+  {
+   "guid": 153060,
+   "name": "Granary Egyptian 03",
+   "loca": {
+    "english": "Capacious Granary",
+    "german": "Geräumiger Kornspeicher",
+    "spanish": "Granero espacioso",
+    "french": "Vaste grenier",
+    "italian": "Granaio capiente",
+    "japanese": "​広大​な​穀物​庫",
+    "korean": "​초대형 ​곡물 ​창고",
+    "polish": "Pojemny spichlerz",
+    "brazilian": "Celeiro espaçoso",
+    "russian": "Огромное зернохранилище",
+    "simplified_chinese": "​特大​粮仓",
+    "traditional_chinese": "​寬廣​糧倉"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/granary/icon_3d_public_egypt_granary_advanced.png",
+   "storage": 300.0,
+   "riskMultiplier": 0.2,
+   "goodsList": null,
+   "radius": 35.0,
+   "regions": [
+    "Egyptian"
+   ]
+  },
+  {
+   "guid": 159123,
+   "name": "River Harbor Depot Greco Roman",
+   "loca": {
+    "english": "Depot",
+    "german": "Depot",
+    "spanish": "Depósito",
+    "french": "Dépôt",
+    "italian": "Deposito",
+    "japanese": "​貯蔵​所",
+    "korean": "​저장소",
+    "polish": "Skład",
+    "brazilian": "Depósito",
+    "russian": "Портовая база",
+    "simplified_chinese": "​小​仓库",
+    "traditional_chinese": "​小​倉庫"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_depot.png",
+   "storage": 100.0,
+   "riskMultiplier": 1.0,
+   "goodsList": 152970,
+   "radius": 40.0,
+   "regions": [
+    "Egyptian"
+   ]
+  }
+ ],
+ "kontors": [
+  {
+   "guid": 149683,
+   "name": "River Harbor Warehouse Greco Roman 01",
+   "loca": {
+    "english": "Riverside Trading Post",
+    "german": "Kontor am Fluss",
+    "spanish": "Puesto comercial fluvial",
+    "french": "Comptoir riverain",
+    "italian": "Avamposto commerciale sul lungofiume",
+    "japanese": "​川岸​の​交易所",
+    "korean": "​강변 ​교역소",
+    "polish": "Nadrzeczna faktoria handlowa",
+    "brazilian": "Posto Comercial Ribeirinho",
+    "russian": "Приречный торговый пост",
+    "simplified_chinese": "​河畔​贸易​站",
+    "traditional_chinese": "​河畔​貿易​站"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_kontor.png",
+   "storage": 75.0
+  },
+  {
+   "guid": 150642,
+   "name": "River Harbor Warehouse Greco Roman 02",
+   "loca": {
+    "english": "Improved River Post",
+    "german": "Verbessertes Kontor am Fluss",
+    "spanish": "Puesto fluvial mejorado",
+    "french": "Comptoir riverain amélioré",
+    "italian": "Avamposto migliorato sul fiume",
+    "japanese": "​河川​交易所​（改良​型）",
+    "korean": "​개선된 ​강 ​교역소",
+    "polish": "Rozbudowana faktoria rzeczna",
+    "brazilian": "Posto Fluvial Melhorado",
+    "russian": "Улучшенный приречный пост",
+    "simplified_chinese": "​改良​河​运​站",
+    "traditional_chinese": "​改良​河港"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_kontor.png",
+   "storage": 150.0
+  },
+  {
+   "guid": 150645,
+   "name": "River Harbor Warehouse Greco Roman 03",
+   "loca": {
+    "english": "Grand River Post",
+    "german": "Stattliches Kontor am Fluss",
+    "spanish": "Puesto fluvial enorme",
+    "french": "Grand comptoir riverain",
+    "italian": "Avamposto grande sul fiume",
+    "japanese": "​河川​交易所​（特大）",
+    "korean": "​웅장한 ​강 ​교역소",
+    "polish": "Wielka faktoria rzeczna",
+    "brazilian": "Posto Fluvial Grande",
+    "russian": "Внушительный приречный пост",
+    "simplified_chinese": "​大型​河​运​站",
+    "traditional_chinese": "​大型​河港"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_harbour_kontor.png",
+   "storage": 250.0
+  }
+ ],
+ "reducers": [
+  {
+   "guid": 154477,
+   "name": "Tech DLC03 Roman 11 Paragon",
+   "loca": {
+    "english": "Pest Control",
+    "german": "Schädlingsbekämpfung",
+    "spanish": "Control de plagas",
+    "french": "Lutte contre les nuisibles",
+    "italian": "Disinfestazione",
+    "japanese": "​害​獣​駆除",
+    "korean": "​유해 ​생물 ​방제",
+    "polish": "Zwalczanie szkodników",
+    "brazilian": "Controle de Pragas",
+    "russian": "Борьба с вредителями",
+    "simplified_chinese": "​害虫​防治",
+    "traditional_chinese": "​鼠​患​控制"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/tech_tree/icon_2d_techtree_protected_crops.png",
+   "kind": "tech",
+   "value": -1.0,
+   "repeatable": true,
+   "effectLoca": {
+    "english": "Pest Control",
+    "german": "Schädlingsbekämpfung",
+    "spanish": "Control de plagas",
+    "french": "Lutte contre les nuisibles",
+    "italian": "Disinfestazione",
+    "japanese": "​害​獣​駆除",
+    "korean": "​유해 ​생물 ​방제",
+    "polish": "Zwalczanie szkodników",
+    "brazilian": "Controle de Pragas",
+    "russian": "Борьба с вредителями",
+    "simplified_chinese": "​害虫​防治",
+    "traditional_chinese": "​鼠​患​控制"
+   },
+   "description": {
+    "english": "Reduces the risk of Rat infestations when Granary goods overflow.",
+    "german": "Verringert das Risiko eines Rattenbefalls, wenn Kornspeicher überlaufen.",
+    "spanish": "Reduce el riesgo de infestaciones de ratas cuando los graneros se saturen de productos.",
+    "french": "Réduit le risque d'infestation de rats lorsque les greniers débordent de marchandises.",
+    "italian": "Riduce il rischio di infestazioni di ratti quando le scorte del granaio traboccano.",
+    "japanese": "​穀物​倉​の​品物​が​容量​を​超過​した​際​の、​ネズミ​の​発生​リスク​を​軽減​する。",
+    "korean": "​곡물 ​창고 ​물자가 ​넘칠 ​때, ​쥐 ​떼 ​창궐 ​위험을 ​줄입니다.",
+    "polish": "Zmniejsza ryzyko plagi szczurów przy przepełnieniu spichlerza.",
+    "brazilian": "Reduz o risco de infestações de Ratos quando os estoques do Celeiro transbordam.",
+    "russian": "Снижает риск нашествий крыс, даже когда зернохранилища переполнены.",
+    "simplified_chinese": "​降低​粮仓​满​溢​时​的​鼠​患​风险。",
+    "traditional_chinese": "​當​糧倉​貨物​溢出​時，​降低​鼠​患​發生​的​風險。"
+   },
+   "targets": [
+    152969,
+    153059,
+    153060
+   ]
+  },
+  {
+   "guid": 184805,
+   "name": "DLC03 Specialist C Health CatTrainer",
+   "loca": {
+    "english": "Felinist",
+    "german": "Felinist",
+    "spanish": "Felinista",
+    "french": "Féliniste",
+    "italian": "Felinista",
+    "japanese": "​猫​使い",
+    "korean": "​고양이 ​전문가",
+    "polish": "Felinolog",
+    "brazilian": "Felinista",
+    "russian": "Кошатник",
+    "simplified_chinese": "​爱​猫​人",
+    "traditional_chinese": "​愛​貓​人士"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_52.png",
+   "kind": "item",
+   "value": -20.0,
+   "boosted": null,
+   "boostHint": null,
+   "rarity": "Common",
+   "allocation": "Villa",
+   "scope": "Radius",
+   "targets": [
+    152969,
+    153059,
+    153060
+   ]
+  },
+  {
+   "guid": 181026,
+   "name": "DLC03 Specialist R Health CatTrainer",
+   "loca": {
+    "english": "Catfriend Cattulus",
+    "german": "Katzenfreund Katzullus",
+    "spanish": "Gatulus, el amigo gatuno",
+    "french": "Chatulle, l'ami des chats",
+    "italian": "Amico felino Cattulus",
+    "japanese": "​猫​の​友​キャットゥルス",
+    "korean": "​고양이 ​친구 ​캣툴루스",
+    "polish": "Cattulus Kotus",
+    "brazilian": "Amigo felino Cattulus",
+    "russian": "Коттул Кошедруг",
+    "simplified_chinese": "​爱​猫​者​卡​图​鲁​斯",
+    "traditional_chinese": "​「貓咪​之友」​卡​圖​魯​斯"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_24.png",
+   "kind": "item",
+   "value": -60.0,
+   "boosted": null,
+   "boostHint": null,
+   "rarity": "Rare",
+   "allocation": "Villa",
+   "scope": "Local",
+   "targets": [
+    152969,
+    153059,
+    153060
+   ]
+  },
+  {
+   "guid": 159507,
+   "name": "DLC03 Specialist L Cat",
+   "loca": {
+    "english": "Miut, Terror of Waterfowl",
+    "german": "Miut, Schrecken der Wasservögel",
+    "spanish": "Miut, el terror de las aves acuáticas",
+    "french": "Miut, terreur des oiseaux d'eau",
+    "italian": "Miut, terrore degli uccelli acquatici",
+    "japanese": "​ミウト、​水鳥​の​脅威",
+    "korean": "​미우트, ​물새의 ​공포",
+    "polish": "Miut, postrach ptactwa wodnego",
+    "brazilian": "Miut, Terror das Aves Aquáticas",
+    "russian": "Миут, гроза водяных птиц",
+    "simplified_chinese": "​缪​特，​水鸟​之​灾",
+    "traditional_chinese": "​水鳥​的​噩夢​繆​特​貓"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_51.png",
+   "kind": "item",
+   "value": -80.0,
+   "boosted": -100.0,
+   "boostHint": {
+    "english": "The goddess of all cats protects Miut.",
+    "german": "Die Göttin aller Katzen beschützt Miut.",
+    "spanish": "La diosa de los gatos protege a Miut.",
+    "french": "La déesse de tous les chats protège Miut.",
+    "italian": "La dea dei gatti protegge Miut.",
+    "japanese": "​すべて​の​猫​の​女神​が​ミウト​を​守る。",
+    "korean": "​모든 ​고양이의 ​여신이 ​미우트를 ​지킵니다.",
+    "polish": "Bogini wszystkich kotów chroni Miut.",
+    "brazilian": "A deusa de todos os gatos protege Miut.",
+    "russian": "Богиня-покровительница всех кошек защищает Миута.",
+    "simplified_chinese": "​众​猫​女神​守​护着​缪​特。",
+    "traditional_chinese": "​眾​貓​之​神​守護​米​烏​特。"
+   },
+   "rarity": "Legendary",
+   "allocation": "Villa",
+   "scope": "Local",
+   "targets": [
+    152969,
+    153059,
+    153060
+   ]
+  }
+ ],
+ "texts": {
+  "storageOverflow": {
+   "english": "Storage Overflow",
+   "german": "Überfüllte Speicher",
+   "spanish": "Exceso de almacenaje",
+   "french": "Débordement des stocks",
+   "italian": "Deposito in eccesso",
+   "japanese": "​貯蔵​上限​の​超過",
+   "korean": "​저장 ​공간 ​초과",
+   "polish": "Przepełnienie spichlerza",
+   "brazilian": "Estoque Transbordando",
+   "russian": "Переполнение хранилища",
+   "simplified_chinese": "​存储​满​溢",
+   "traditional_chinese": "​庫存​溢出"
+  },
+  "currentOverflow": {
+   "english": "Current Overflow",
+   "german": "Aktueller Füllstand",
+   "spanish": "Exceso actual",
+   "french": "Excédent actuel",
+   "italian": "Attuale straripamento",
+   "japanese": "​貯蔵​上限​を​超​え​た​量",
+   "korean": "​현재 ​초과 ​규모",
+   "polish": "Aktualne przepełnienie",
+   "brazilian": "Transbordamento Atual",
+   "russian": "Текущее переполнение",
+   "simplified_chinese": "​当前​满​溢",
+   "traditional_chinese": "​目前​溢出"
+  },
+  "riskOfRats": {
+   "english": "Risk of Rats",
+   "german": "Rattengefahr",
+   "spanish": "Riesgo de ratas",
+   "french": "Risque de rats",
+   "italian": "Rischio topi",
+   "japanese": "​ネズミ​の​リスク",
+   "korean": "​쥐 ​출몰 ​위험",
+   "polish": "Ryzyko wystąpienia plagi szczurów",
+   "brazilian": "Risco de Ratos",
+   "russian": "Риск появления крыс",
+   "simplified_chinese": "​鼠​患​风险",
+   "traditional_chinese": "​鼠​患​風險"
+  },
+  "overflowCapacity": {
+   "english": "Overflow Capacity",
+   "german": "Überlaufkapazität",
+   "spanish": "Capacidad de exceso",
+   "french": "Capacité de débordement",
+   "italian": "Capienza superata",
+   "japanese": "​超過​許​容量",
+   "korean": "​초과 ​용량",
+   "polish": "Pojemność przepełnienia",
+   "brazilian": "Capacidade de transbordamento",
+   "russian": "Объем переполнения",
+   "simplified_chinese": "​满​溢​容量",
+   "traditional_chinese": "​溢出​容量"
+  },
+  "threat0": {
+   "english": "No Rat Threat",
+   "german": "Keine Bedrohung durch Ratten",
+   "spanish": "Sin amenaza de ratas",
+   "french": "Aucun risque de rats",
+   "italian": "Ratti - Nessuna minaccia",
+   "japanese": "​ネズミ​の​脅威：​なし",
+   "korean": "​쥐 ​위협 ​없음",
+   "polish": "Brak zagrożenia plagą szczurów",
+   "brazilian": "Sem Ameaça de Ratos",
+   "russian": "Нет угрозы крыс",
+   "simplified_chinese": "​无​老鼠​威胁",
+   "traditional_chinese": "​沒有​鼠​患​威脅"
+  },
+  "threat1": {
+   "english": "Low Rat Threat",
+   "german": "Niedrige Bedrohung durch Ratten",
+   "spanish": "Amenaza baja de ratas",
+   "french": "Risque de rats faible",
+   "italian": "Ratti - Minaccia bassa",
+   "japanese": "​ネズミ​の​脅威：​低",
+   "korean": "​쥐 ​위협 ​낮음",
+   "polish": "Niskie zagrożenie plagą szczurów",
+   "brazilian": "Ameaça Baixa de Ratos",
+   "russian": "Низкая угроза крыс",
+   "simplified_chinese": "​低​度​老鼠​威胁",
+   "traditional_chinese": "​低​度​鼠​患​威脅"
+  },
+  "threat2": {
+   "english": "Mid Rat Threat",
+   "german": "Mittlere Bedrohung durch Ratten",
+   "spanish": "Amenaza intermedia de ratas",
+   "french": "Risque de rats moyen",
+   "italian": "Ratti - Minaccia media",
+   "japanese": "​ネズミ​の​脅威：​中",
+   "korean": "​쥐 ​위협 ​중간",
+   "polish": "Umiarkowane zagrożenie plagą szczurów",
+   "brazilian": "Ameaça Média de Ratos",
+   "russian": "Средняя угроза крыс",
+   "simplified_chinese": "​中​度​老鼠​威胁",
+   "traditional_chinese": "​中​度​鼠​患​威脅"
+  },
+  "threat3": {
+   "english": "High Rat Threat",
+   "german": "Hohe Bedrohung durch Ratten",
+   "spanish": "Amenaza alta de ratas",
+   "french": "Risque de rats élevé",
+   "italian": "Ratti - Minaccia elevata",
+   "japanese": "​ネズミ​の​脅威：​高",
+   "korean": "​쥐 ​위협 ​높음",
+   "polish": "Wysokie zagrożenie plagą szczurów",
+   "brazilian": "Ameaça Alta de Ratos",
+   "russian": "Высокая угроза крыс",
+   "simplified_chinese": "​高度​老鼠​威胁",
+   "traditional_chinese": "​高度​鼠​患​威脅"
+  },
+  "difficulty": {
+   "english": "Rat Infestation Difficulty",
+   "german": "Schwierigkeit des Rattenbefalls",
+   "spanish": "Dificultad de infestaciones de ratas",
+   "french": "Difficulté des infestations de rats",
+   "italian": "Difficoltà Infestazione di ratti",
+   "japanese": "​ネズミ​の​蔓延​の​難易度",
+   "korean": "​쥐 ​떼 ​창궐 ​난이도",
+   "polish": "Poziom trudności - plaga szczurów",
+   "brazilian": "Dificuldade de infestação de ratos",
+   "russian": "Сложность нашествий крыс",
+   "simplified_chinese": "​鼠​灾难​度",
+   "traditional_chinese": "​鼠​患難​度"
+  },
+  "granaryTip": {
+   "english": "Once your granary exceeds its regular storage capacity, it overflows, risking rat infestations.",
+   "german": "Sobald dein Kornspeicher seine reguläre Lagerkapazität überschreitet, läuft er über, was zu einer Rattenplage führen kann.",
+   "spanish": "Cuando tus graneros superen su capacidad de almacenaje habitual, se saturarán, lo que puede provocar una plaga de ratas.",
+   "french": "Lorsque votre grenier dépasse sa capacité de stockage normale, il déborde, au risque d'attirer les rats.",
+   "italian": "Se il tuo granaio supera la sua capacità di deposito normale, il granaio trabocca e rischi un'infestazione di ratti.",
+   "japanese": "​穀物​倉​の​貯蔵​品​が​通常​の​貯蔵​量​上限​を​超える​と​あふれ​て​しま​い、​ネズミ​の​発生​リスク​が​生じる。",
+   "korean": "​곡물 ​창고가 ​일반 ​저장 ​용량을 ​초과하면 ​넘쳐흘러 ​쥐 ​떼가 ​들끓을 ​위험이 ​있습니다.",
+   "polish": "Gdy spichlerz przekroczy swoją normalną pojemność magazynową, staje się przepełniony, a to oznacza ryzyko plagi szczurów.",
+   "brazilian": "Quando seu celeiro excede sua capacidade de armazenamento normal, ele transborda e atrai infestações de ratos.",
+   "russian": "Если объем товаров в зернохранилище превышает стандартную вместимость, оно переполняется и возникает опасность нашествия крыс.",
+   "simplified_chinese": "​粮仓​存储​超出​常规​库存​容量​就​会​满​溢，​并​有​招来​老鼠​的​风险。",
+   "traditional_chinese": "​一旦​你的​糧倉​超過​其​常規​儲藏量，​就會​發生​溢出，​並有​引發​鼠​患​的​風險。"
+  }
+ },
+ "explainer": {
+  "topic": {
+   "english": "Granaries",
+   "german": "Kornspeicher",
+   "spanish": "Graneros",
+   "french": "Greniers",
+   "italian": "Granai",
+   "japanese": "​穀物​倉",
+   "korean": "​곡물 ​창고",
+   "polish": "Spichlerze",
+   "brazilian": "Celeiros",
+   "russian": "Зернохранилища",
+   "simplified_chinese": "​粮仓",
+   "traditional_chinese": "​糧倉"
+  },
+  "paragraphs": [
+   {
+    "english": "Due to <b>inundations</b>, you may have an abundance of produce during harvest season, and shortages during flood season.",
+    "german": "Aufgrund von <b>Überschwemmungen</b> kann es sein, dass du in der Erntezeit einen Überfluss an Waren hast, während es für die Dauer der Nilschwemme zu Engpässen kommt.",
+    "spanish": "Las <b>inundaciones</b> pueden proporcionarte una gran abundancia de productos durante la temporada de cosechas y escasez durante la temporada de crecidas.",
+    "french": "En raison des <b>crues</b>, vous pouvez disposer de produits agricoles en abondance pendant la saison des récoltes et subir des pénuries pendant la saison des crues.",
+    "italian": "A causa delle <b>inondazioni</b>, potresti avere un'abbondanza di raccolti durante la stagione del raccolto e carenze durante la stagione delle piogge.",
+    "japanese": "<b>​洪水</b>​により、​収穫​期​に​は​豊富​な​作物​を​収穫​できる​一方で、​氾濫​期​に​は​作物​が​不足​する​可能性​が​ある。",
+    "korean": "<b>​범람</b>​으로 ​인해 ​수확기에는 ​농산물이 ​풍부하고, ​범람기에는 ​부족해질 ​수 ​있습니다.",
+    "polish": "Ze względu na <b>wylewy</b> możesz mieć nadmiar plonów w porze zbiorów i niedobory w porze wezbrań.",
+    "brazilian": "Devido às <b>inundações</b>, você pode ter uma abundância de produtos na época da colheita e escassez na época das cheias.",
+    "russian": "Из-за <b>колебаний уровня воды</b> в Ниле в сезон сбора урожая может появиться избыток продуктов, а в сезон разлива – нехватка.",
+    "simplified_chinese": "​受到<b>​大​洪水</b>​影响，​你​可能​在​收获​季​产​出​过剩，​又在​泛滥​季​面临​短缺。",
+    "traditional_chinese": "​由於<b>​洪水​氾濫</b>，​你​可能會​在​收穫​季​擁有​大量​農產品，​但在​洪水​期​面臨​短缺。"
+   },
+   {
+    "english": "Granaries provide extra <b>storage</b> for agricultural produce. They can help mitigate <b>fluctuations</b> in supply.",
+    "german": "Kornspeicher bieten zusätzlichen <b>Lagerraum</b> für landwirtschaftliche Waren. Sie können dazu beitragen, <b>Schwankungen</b> bei der Versorgung auszugleichen.",
+    "spanish": "Los graneros proporcionan <b>almacenaje</b> adicional para los productos agrícolas. Pueden ayudar a mitigar las <b>fluctuaciones</b> en los suministros.",
+    "french": "Les greniers offrent une capacité de <b>stockage</b> supplémentaire pour les produits agricoles. Ils permettent d'atténuer les <b>fluctuations</b> de l'approvisionnement.",
+    "italian": "I granai forniscono <b>spazio di stoccaggio</b> aggiuntivo per i prodotti agricoli e possono aiutare a mitigare le <b>fluttuazioni</b>  dell'offerta.",
+    "japanese": "​穀物​倉​は​農産物​の<b>​貯蔵​量</b>​を​増​や​し、​供給​の<b>​変動</b>​を​緩和​する​効果​が​ある。",
+    "korean": "​곡물 ​창고는 ​농산물을 ​위한 ​추가 <b>​저장 ​공간</b>​을 ​제공합니다. ​공급량의 <b>​변동</b>​을 ​완화하는 ​데 ​도움이 ​됩니다.",
+    "polish": "Spichlerze dają dodatkową <b>przestrzeń magazynową</b> na plony. Mogą pomóc w zniwelowaniu <b>fluktuacji</b> dostaw.",
+    "brazilian": "Celeiros fornecem <b>armazenamento</b> extra para produtos agrícolas. Eles podem ajudar a mitigar <b>flutuações</b>  no fornecimento.",
+    "russian": "Зернохранилища предоставляют дополнительное <b>место для хранения</b> сельскохозяйственной продукции. Это помогает избежать <b>перебоев</b> в снабжении.",
+    "simplified_chinese": "​粮仓​可以​提供​额外​的​农​产品<b>​库存​容量</b>，​有助​于​缓解​供应<b>​波动</b>。",
+    "traditional_chinese": "​糧倉​能為​農產品​提供​額外​的<b>​儲存​空間</b>，​有助於​緩和​供應​上​的<b>​波動</b>。"
+   },
+   {
+    "english": "Once agricultural produce <b>exceeds the storage</b> of a granary or depot, it attracts rats, lowering the <b>Health</b> of your entire city.",
+    "german": "Sobald landwirtschaftliche Waren <b>die Lagerkapazität eines Kornspeichers oder Depots übersteigen</b>, locken sie Ratten an und senken so die <b>Gesundheit</b> der gesamten Stadt.",
+    "spanish": "Cuando los productos agrícolas <b>exceden el almacenaje</b> de un granero o depósito, atraerán a las ratas y reducirán la <b>salud</b> de toda la ciudad.",
+    "french": "Lorsque les produits agricoles <b>dépassent la capacité de stockage</b> d'un grenier ou d'un dépôt, ils attirent les rats, ce qui réduit la <b>Santé</b> de toute votre cité.",
+    "italian": "Una volta che le derrate agricole <b>superano la capacità di stoccaggio</b> di un granaio o di un deposito, attirano i topi, riducendo la <b>salute</b>  della tua intera città.",
+    "japanese": "​農産物​が​穀物​倉​や​貯蔵​所​の<b>​貯蔵​容量​を​超える</b>​と、​ネズミ​の​発生​を​招き、​都市​全体​の<b>​健康​度</b>​を​低下​させる。",
+    "korean": "​농산물이 ​곡물 ​창고나 ​창고의 <b>​저장 ​용량을 ​초과하면</b> ​쥐를 ​끌어들이게 ​되어 ​도시 ​전체의 <b>​보건</b>​이 ​하락합니다.",
+    "polish": "Gdy zapasy produktów rolnych <b>przekroczą pojemność</b> spichlerza lub magazynu, przyciągają szczury, obniżając <b>Zdrowie</b> w całym mieście.",
+    "brazilian": "Quando produtos agrícolas <b>excedem a capacidade de armazenamento</b> de um celeiro ou depósito, eles começam a atrair ratos, piorando a <b>Saúde</b>  de toda a sua cidade.",
+    "russian": "Когда объем сельскохозяйственной продукции <b>превышает вместимость</b> зернохранилища или портовой базы, туда стекаются крысы. Это снижает <b>здоровье</b> во всем городе.",
+    "simplified_chinese": "​农​产品​一旦<b>​超出​粮仓​或​仓库​的​存储​容量</b>​就​会​招来​老鼠，​降低​全城​的<b>​健康​度</b>。",
+    "traditional_chinese": "​一旦​農作物​產量<b>​超過</b>​糧倉​或​小​倉庫​的​庫存，​就會​吸引​老鼠，​從而​降低​你​整座​城市​的<b>​健康​度</b>。"
+   }
+  ]
+ }
+}

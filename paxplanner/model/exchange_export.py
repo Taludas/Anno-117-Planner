@@ -14,8 +14,26 @@ from typing import Any
 
 from paxplanner import __version__
 from paxplanner.model.engine import Engine, active_wonder_patrons
-from paxplanner.model.exchange import EXT_ID, FORMAT, FORMAT_VERSION, GENERATOR, ExchangeReport, Json, as_float, as_int
-from paxplanner.model.exchange_rules import NILE_HARVEST_EFFECT, VOLCANO_REGION, Rules, deep_copy
+from paxplanner.model.exchange import (
+    EXT_ID,
+    FORMAT,
+    FORMAT_VERSION,
+    GENERATOR,
+    ExchangeReport,
+    Json,
+    as_float,
+    as_int,
+    normalize_island,
+)
+from paxplanner.model.exchange_rules import (
+    DIFFICULTY_WRITTEN,
+    NILE_HARVEST_EFFECT,
+    VOLCANO_REGION,
+    Rules,
+    deep_copy,
+    difficulty_category,
+    difficulty_key,
+)
 from paxplanner.model.game_island import link_mode, reference
 from paxplanner.model.gamedata import DLCS, GameData
 from paxplanner.model.project import GOVERNOR_PREFIX, PLAN_VERSION, FactorySettings, IslandPlan, ItemSlot, Plan
@@ -53,6 +71,11 @@ class Exporter:
         self.orphans: list[Json] = [deep_copy(o) for o in planner.get("orphans") or [] if isinstance(o, dict)]
         self.file_ids = set(self.ids.values()) | {str(o.get("id")) for o in self.orphans}
         self.governor_residual: list[str] = []  # "<island>|<product>|<governor>": a governor covering the rest
+        self.engine = Engine(data, plan, round_buildings=False)
+        self.results = self.engine.solve()
+        self.difficulty_defaults: dict[str, str] = {}  # file key -> choice written only because the plan uses the default
+        # "<island>|<product>|<supplier>" -> the planner's cap and the delivered amount written as the file's minimum
+        self.supplier_caps: dict[str, dict[str, float]] = {}
 
     def run(self) -> tuple[Json, ExchangeReport]:
         plan = self.plan
@@ -66,7 +89,7 @@ class Exporter:
         self.trade(doc)
         self.prune_deleted(doc)
         self.planner_ext(doc)
-        doc["computed"] = computed(plan, self.data, self.ids)
+        doc["computed"] = computed(plan, self.data, self.ids, self.results)
         order = ["format", "formatVersion", "generator", "source", "name", "settings", "fleet", "effects", "research", "dominantPatron"]
         return {k: doc[k] for k in order if k in doc} | {k: v for k, v in doc.items() if k not in order}, self.report
 
@@ -75,7 +98,16 @@ class Exporter:
     def settings(self, doc: Json) -> None:
         plan, data, rules = self.plan, self.data, self.rules
         settings = _dict(doc.get("settings"))
-        _set(settings, "difficulty", dict(plan.difficulty))
+        # every category the planner computes with, also where the plan keeps the default: a reader with another default
+        # (the calculator: need consumption Low) would compute something else; keys the planner does not know stay
+        difficulty = {k: v for k, v in _dict(settings.get("difficulty")).items() if difficulty_category(data, k) is None}
+        for category in [*DIFFICULTY_WRITTEN, *(c for c in plan.difficulty if c not in DIFFICULTY_WRITTEN)]:
+            choice = self.engine.difficulty_choice(category)
+            if choice:
+                difficulty[difficulty_key(category)] = choice
+                if category not in plan.difficulty:
+                    self.difficulty_defaults[difficulty_key(category)] = choice
+        _set(settings, "difficulty", difficulty)
         volcano = asdict(plan.volcano)
         volcano["durations"] = {str(k): v for k, v in plan.volcano.durations.items()}
         settings["volcano"] = volcano
@@ -140,6 +172,8 @@ class Exporter:
         own["map"] = {"detour": plan.map.detour}
         own["liveLinks"] = {self.ids[i.id]: link_mode(i) for i in plan.islands if link_mode(i)}
         own["governorResidual"] = self.governor_residual
+        own["difficultyDefaults"] = self.difficulty_defaults
+        own["supplierCaps"] = self.supplier_caps
         full = asdict(plan)
         own["passiveTrade"] = {
             "passive_trade": full["passive_trade"],
@@ -158,8 +192,9 @@ class Exporter:
 
     def island(self, island: IslandPlan) -> Json:
         data, rules = self.data, self.rules
-        record: Json = deep_copy(_dict(island.ext.get("raw")))
+        record: Json = normalize_island(deep_copy(_dict(island.ext.get("raw"))))
         planner = _dict(island.ext.get("planner"))
+        result = self.results.get(island.id)
         region = rules.region(island.session)
         record["id"] = self.ids[island.id]
         record["name"] = island.name
@@ -176,33 +211,41 @@ class Exporter:
         self._fertilities(island, record, region)
         _set(record, "patron", island.patron)
         record["devotion"] = island.devotion
+        # producers: the plan's choices, and the producer the planner chose itself for every other good it produces
+        # (pinned: a reader picking another default producer would compute something else; marked in ext.planner so
+        # that reading the file back keeps the planner's default)
+        producers: dict[int, int | str] = {p: choice or "none" for p, choice in island.producers.items()}
+        pinned: dict[str, int] = {}
+        for product, line in (result.lines if result is not None else {}).items():
+            if product not in producers and line.factory is not None and not line.imported and not line.deposit:
+                producers[product] = pinned[str(product)] = line.factory.guid
         products = {k: dict(_dict(v)) for k, v in _dict(record.get("products")).items()}
         for key, entry in list(products.items()):
-            product = as_int(key)
-            if product in island.producers:
-                choice = island.producers[product]
-                entry["producer"] = choice or None
-            else:
+            if as_int(key) not in producers:
                 entry.pop("producer", None)
             if not entry:
                 del products[key]
-        for product, choice in island.producers.items():
-            products.setdefault(str(product), {"producer": choice or None})
+        for product, choice in producers.items():
+            products.setdefault(str(product), {})["producer"] = choice
         _set(record, "products", products)
-        self._factories(island, record, planner)
+        inactive = self._factories(island, record, planner)
         effects = {k: v for k, v in _dict(record.get("effects")).items() if as_int(k) not in data.effects}
         effects.update({str(e): 1 for e in island.island_effects})
+        # effects the island's wonders grant to buildings so that they emit an area effect (Hippodrome splendour:
+        # Chariot and Crew for the Horse Breeders): stated, so a reader knows the factories' area effect has its source
+        granted = [e for e in self._granting_effects(island) if str(e) not in effects]
+        effects.update({str(e): 1 for e in granted})
         _set(record, "effects", effects)
         _set(record, "islandItems", [_slot(s) for s in island.island_items])
         _set(record, "residenceItems", [_slot(s) for s in island.residence_items])
         _set(record, "residenceEffects", {str(lv): {str(e): v for e, v in s.items()} for lv, s in island.residence_effects.items() if s})
         _set(record, "publicCoverages", {str(lv): {str(b): v for b, v in s.items()} for lv, s in island.public_coverages.items() if s})
-        record["villaCoverage"] = island.villa_coverage
+        record["villaCoverage"] = {**_dict(record.get("villaCoverage")), "default": island.villa_coverage}
         record["publicCoverage"] = island.public_coverage
         _set(record, "romanization", island.romanization)
         _set(record, "wonders", {str(g): {"rank": w.rank, "coverage": w.coverage} for g, w in island.wonders.items()})
         _set(record, "extraDemand", {str(p): t for p, t in island.extra_demand.items()})
-        harbour = {**_dict(record.get("harbour")), "warehouse": island.harbour, "tradingSpots": island.piers}
+        harbour = {**_dict(record.get("harbour")), "warehouse": island.harbour, "spots": island.piers}
         _set(harbour, "item", _slot(island.harbour_item) if island.harbour_item else None)
         record["harbour"] = {k: v for k, v in harbour.items() if v is not None}
         record["islandSize"] = island.island_size
@@ -211,7 +254,11 @@ class Exporter:
             position["slot"] = island.map_slot
         _set(record, "position", position)
         ext = _dict(record.get("ext"))
-        own = {k: v for k, v in _dict(ext.get(EXT_ID)).items() if k not in ("materialsExisting", "factoryShares")}
+        own = {
+            k: v
+            for k, v in _dict(ext.get(EXT_ID)).items()
+            if k not in ("materialsExisting", "factoryShares", "pinnedProducers", "grantedEffects", "inactiveAreaEffects")
+        }
         materials_existing = {
             str(f.guid): island.existing[f.guid]
             for m in island.materials
@@ -219,6 +266,9 @@ class Exporter:
         }
         _set(own, "materialsExisting", materials_existing)
         _set(own, "factoryShares", {str(f): dict(s.shares) for f, s in island.factories.items() if s.shares})
+        _set(own, "pinnedProducers", pinned)
+        _set(own, "grantedEffects", granted)
+        _set(own, "inactiveAreaEffects", inactive)
         _set(ext, EXT_ID, own)
         _set(record, "ext", ext)
         return record
@@ -277,8 +327,27 @@ class Exporter:
         if not complete:
             record.pop("fertilitiesComplete", None)
 
-    def _factories(self, island: IslandPlan, record: Json, planner: Json) -> None:
+    def _granting_effects(self, island: IslandPlan) -> list[int]:
+        """Effects of the island's wonder ranks that give buildings an area effect for production."""
+        granting = {a["grantedBy"] for a in self.data.area_boosts.values()}
+        result: list[int] = []
+        for guid, settings in island.wonders.items():
+            wonder = self.data.wonders.get(guid)
+            if not wonder or settings.rank <= 0:
+                continue
+            reached = wonder["ranks"][: min(settings.rank, len(wonder["ranks"]))]
+            for effect in [*reached[-1]["effects"], *(r.get("additionalEffect") for r in reached)]:
+                record = self.data.effects.get(effect or -1)
+                if record and granting & set(record["buffs"]) and effect not in result:
+                    result.append(effect)
+        return result
+
+    def _factories(self, island: IslandPlan, record: Json, planner: Json) -> Json:
+        """The factory settings; returns the area effects the plan keeps on a factory but does not apply (their source
+        is not active on the island), which go to ext.planner instead of ``effects``."""
         data, rules, report = self.data, self.rules, self.report
+        available = self.engine.available_area_boosts(island)
+        inactive: Json = {}
         factories = {k: dict(_dict(v)) for k, v in _dict(record.get("factories")).items()}
         modelled = ("items", "aqueduct", "effects", "modules", "manualProductivity")
         for key in list(factories):
@@ -288,11 +357,14 @@ class Exporter:
         for factory, settings in island.factories.items():
             entry = factories.setdefault(str(factory), {})
             module = rules.module_of(factory)
+            effects = [e for e in settings.effects if e not in data.area_boosts or e in available]
+            if len(effects) < len(settings.effects):
+                inactive[str(factory)] = [e for e in settings.effects if e not in effects]
             values = {
                 "items": [_slot(s) for s in settings.items],
                 "aqueduct": settings.aqueduct or None,
-                "effects": list(settings.effects) + list(settings.building_effects),
-                "modules": [module] if settings.silo and module is not None else None,
+                "effects": effects + list(settings.building_effects),
+                "modules": {str(module): True} if settings.silo and module is not None else None,
                 "manualProductivity": settings.manual_productivity or None,
             }
             for name, value in values.items():
@@ -317,17 +389,24 @@ class Exporter:
         if isinstance(applied, list):
             edited = {
                 f
-                for f in {as_int(_dict(a).get("building")) for a in applied}
+                for f in {as_int(_dict(a).get("type")) for a in applied}
                 if f is not None
                 and f in data.factories
                 and asdict(island.factories.get(f) or FactorySettings()) != imported.get(str(f), asdict(FactorySettings()))
             }
             if edited:
-                record["appliedEffects"] = [a for a in applied if as_int(_dict(a).get("building")) not in edited]
+                record["appliedEffects"] = [a for a in applied if as_int(_dict(a).get("type")) not in edited]
                 for factory in sorted(edited):
                     report.add("approximated", "appliedEdited", island=island.name, factory=self._name(factory))
+        return inactive
 
     # ------------------------------------------------------------------ trade
+
+    def delivered(self, island: IslandPlan, product: int, supplier: str) -> float:
+        """What the supplier delivers of the island's import of the product, as the engine splits it."""
+        result = self.results.get(island.id)
+        imported = result.imports.get(product, 0.0) if result is not None else 0.0
+        return self.engine.import_split(island, product, imported).get(supplier, 0.0)
 
     def trade(self, doc: Json) -> None:
         """``supplied_by`` -> ``trade.imports`` (R54: the "everything" supplier is the default one; entered amounts
@@ -377,7 +456,17 @@ class Exporter:
                         item["default"] = True
                         flagged = True
                     elif amount > 0:
-                        item["amount"] = amount  # an amount of 0 is no minimum and is not written (CP3)
+                        # the planner's amount is a cap, the format's a minimum: write what the supplier delivers (the
+                        # cap or less, trimmed to the demand) and keep the cap for the planner
+                        delivered = self.delivered(island, product, supplier)
+                        written = amount
+                        if delivered < amount - 1e-9:
+                            written = round(delivered, 6)
+                            self.supplier_caps[f"{receiver}|{product}|{key}"] = {"cap": amount, "written": written}
+                        if written > 0:
+                            item["amount"] = written  # an amount of 0 is no minimum and is not written (CP3)
+                        else:
+                            item.pop("amount", None)
                     entry["suppliers"].append(item)
                 imports.append(entry)
         for key, entry in preserved.items():
@@ -388,11 +477,22 @@ class Exporter:
         written: list[Json] = []
         for governor, source in self.plan.governor_sources.items():
             entry = {**_dict(harbours.pop(governor, {})), "governor": governor, "session": source.session}
-            entry["region"] = rules.region(source.session)
-            entry["goods"] = {str(p): r for p, r in source.goods.items()}
-            entry["limits"] = {str(p): r for p, r in source.limits.items()}
-            if source.map_slot is not None:
-                entry["position"] = {**_dict(entry.get("position")), "slot": source.map_slot}
+            region = rules.region(source.session)
+            _set(entry, "region", (self.data.region_by_id.get(region or "") or {}).get("guid"))
+            # goods as the schema's list; unknown keys of a good the file had stay with it
+            before = {as_int(_dict(g).get("product")): _dict(g) for g in entry.get("goods") or [] if isinstance(entry.get("goods"), list)}
+            entry["goods"] = [{**before.get(p, {}), "product": p, "rate": r} for p, r in source.goods.items()]
+            entry.pop("limits", None)  # planner 1.1.0
+            _set(entry, "stockLimits", {str(p): r for p, r in source.limits.items() if r is not None})
+            # the map slot and the goods without a limit are planner data (position is a coordinate in the schema)
+            position = {k: v for k, v in _dict(entry.get("position")).items() if k != "slot"}
+            _set(entry, "position", position if "x" in position and "z" in position else None)
+            ext = _dict(entry.get("ext"))
+            own = {k: v for k, v in _dict(ext.get(EXT_ID)).items() if k not in ("slot", "unlimited")}
+            _set(own, "slot", source.map_slot)
+            _set(own, "unlimited", [p for p, r in source.limits.items() if r is None])
+            _set(ext, EXT_ID, own)
+            _set(entry, "ext", ext)
             written.append(entry)
         _set(trade, "governorHarbours", written)
         _set(doc, "trade", trade)
@@ -456,10 +556,12 @@ def plan_to_document(
 # ---------------------------------------------------------------------- computed values (R17)
 
 
-def computed(plan: Plan, data: GameData, ids: dict[str, str] | None = None) -> Json:
+def computed(plan: Plan, data: GameData, ids: dict[str, str] | None = None, results: dict[str, Any] | None = None) -> Json:
     """Per island: residents per population level, buildings required per factory type (unrounded) and the import
-    per good in t/min - informational, compared by a reader with its own results."""
-    results = Engine(data, plan, round_buildings=False).solve()
+    per good in t/min - informational, compared by a reader with its own results. Residents include the inhabitants
+    of production and public buildings (they count in the island's population in the game)."""
+    if results is None:
+        results = Engine(data, plan, round_buildings=False).solve()
     out: Json = {}
     for island in plan.islands:
         result = results.get(island.id)
@@ -467,32 +569,43 @@ def computed(plan: Plan, data: GameData, ids: dict[str, str] | None = None) -> J
             continue
         out[(ids or {}).get(island.id, island.id)] = {
             "residents": {str(lvl.level): round(lvl.residents, 3) for lvl in result.levels},
-            "buildings": {
+            "buildingsRequired": {
                 str(line.factory.guid): round(line.buildings, 4)
                 for line in result.lines.values()
                 if line.factory is not None and line.buildings > 1e-9
             },
             "imports": {str(p): round(t, 4) for p, t in result.imports.items() if t > 1e-9},
         }
-    return out
+    return {"islands": out}
 
 
 def compare_computed(file_values: Json, plan: Plan, data: GameData, report: ExchangeReport, language: str = "english") -> None:
     """The file's computed values against the planner's own for the imported plan; differences above the tolerance go
     into the report, the import goes on (R17, AE5)."""
+    # the schema's shape {"islands": {id: ...}}; planner 1.1.0 wrote the island map directly
+    file_values = _dict(file_values.get("islands")) if "islands" in file_values else file_values
     if not file_values:
         return
     ids = {str(_dict(i.ext.get("planner")).get("exchangeId") or i.id): i for i in plan.islands}
-    own = computed(plan, data, {i.id: key for key, i in ids.items()})
+    own = computed(plan, data, {i.id: key for key, i in ids.items()})["islands"]
     for key, values in file_values.items():
         island = ids.get(key)
         if island is None or not isinstance(values, dict):
             continue
         mine = own.get(key) or {}
-        for kind in ("residents", "buildings", "imports"):
-            theirs, ours = _dict(values.get(kind)), _dict(mine.get(kind))
+        for kind in ("residents", "buildingsRequired", "imports"):
+            theirs = _dict(values.get(kind)) or (_dict(values.get("buildings")) if kind == "buildingsRequired" else {})
+            ours = _dict(mine.get(kind))
             for guid in sorted(set(theirs) | set(ours)):
                 a, b = as_float(theirs.get(guid)) or 0.0, as_float(ours.get(guid)) or 0.0
                 if abs(a - b) > max(TOLERANCE * max(abs(a), abs(b)), 0.1):
                     name = GameData.loca(data.asset(as_int(guid)), language, guid)
-                    report.add("differences", "computed", island=island.name, kind=kind, name=name, file=round(a, 2), planner=round(b, 2))
+                    report.add(
+                        "differences",
+                        "computed",
+                        island=island.name,
+                        kind=kind.removesuffix("Required"),
+                        name=name,
+                        file=round(a, 2),
+                        planner=round(b, 2),
+                    )

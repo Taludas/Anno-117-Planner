@@ -15,5 +15,16 @@
  "fertility": "data/ui/4k/base/icon_content/generic/icon_2d_fertility.png",
  "replaceGoods": "data/ui/4k/base/icon_content/generic/icon_2d_generic_rotation.png",
  "needs": "data/ui/4k/base/icon_content/generic/icon_2d_consumption.png",
- "fame": "data/ui/4k/base/icon_content/currency/icon_3d_currency_fame.png"
+ "fame": "data/ui/4k/base/icon_content/currency/icon_3d_currency_fame.png",
+ "sourceFestival": "data/ui/4k/base/icon_content/city_incident/icon_2d_festival.png",
+ "sourceTrader": "data/ui/4k/base/icon_content/generic/icon_2d_buy_sell.png",
+ "sourceContract": "data/ui/4k/base/icon_content/quest_tracker/icon_2d_questlog_writting.png",
+ "sourceShipDrop": "data/ui/4k/base/icon_content/generic/icon_2d_loading_ramp_ship.png",
+ "sourceVisitors": "data/ui/4k/base/icon_content/generic/icon_2d_visitor_prestigious.png",
+ "sourceResearch": "data/ui/4k/base/icon_content/tech_tree/icon_2d_research_progress.png",
+ "sourceRival": "data/ui/4k/base/icon_content/diplomacy/icon_2d_subjugation_consul.png",
+ "sourceQuest": "data/ui/4k/base/icon_content/quest_tracker/icon_2d_quest_tracker.png",
+ "sourceHallOfFame": "data/ui/4k/base/icon_content/tech_tree/icon_2d_anno_account.png",
+ "terrainLand": "data/ui/4k/dlc03/icon_content/generic/icon_2d_harvest.png",
+ "terrainFloodplain": "data/ui/4k/dlc03/icon_content/generic/icon_2d_flooded.png"
 }

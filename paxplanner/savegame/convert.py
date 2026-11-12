@@ -20,6 +20,8 @@ from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
 
+from paxplanner.model.exchange import object_id
+
 # Region of a session -> prefix of the placeholder island name
 REGION_NAME = {"Roman": "Latium", "Celtic": "Albion", "Egyptian": "Aegyptus"}
 SIZE_WORD = {"small": "Small", "medium": "Medium", "large": "Large", "extralarge": "XL", "continental": "Continental"}
@@ -853,7 +855,7 @@ def exchange_record(area: dict[str, Any], data: Any, decisions: list[dict], stem
             if mapped is not None:
                 item["boosted"] = bool(mapped.get("boosted"))
             items.append(item)
-        holder: dict[str, Any] = {"building": socket["building"], "instance": socket.get("id"), "items": items}
+        holder: dict[str, Any] = {"guid": socket["building"], "instance": object_id(socket.get("id")), "items": items}
         if obj is not None:
             holder["position"] = {"x": obj["x"], "z": obj["z"]}
             if obj.get("angle"):
@@ -862,7 +864,12 @@ def exchange_record(area: dict[str, Any], data: Any, decisions: list[dict], stem
     if holders:
         record["itemHolders"] = holders
     attachments = [
-        {"building": d["factory"], "instance": a["instance"], "module": a["module"], "moduleInstance": a["module_instance"]}
+        {
+            "building": d["factory"],
+            "instance": object_id(a["instance"]),
+            "module": a["module"],
+            "moduleInstance": object_id(a["module_instance"]),
+        }
         for d in decisions
         if d["kind"] == "module"
         for a in d.get("attachments") or []
@@ -878,9 +885,9 @@ def exchange_record(area: dict[str, Any], data: Any, decisions: list[dict], stem
             effect = ((data.items.get(d["id"]) or {}).get("effect") or {}).get("guid") or d["id"]
         applied.append(
             {
-                "building": d["factory"],
+                "type": d["factory"],
                 "effect": effect,
-                "sourceKind": {"item": "item", "effect": "area", "building_effect": "building"}[d["kind"]],
+                "source": {"item": "item", "effect": "area", "building_effect": "building"}[d["kind"]],
                 "share": round(d["affected"] / d["total"], 4),
                 "applied": d["applied"],
                 "method": d.get("method") or "circle",

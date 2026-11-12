@@ -72,6 +72,10 @@ class WikiData:
     def island_atlas(self) -> Json:
         return self._get("island_atlas")
 
+    @property
+    def overflow(self) -> Json:
+        return self._get("overflow")
+
 
 # ---------------------------------------------------------------------- condition description
 

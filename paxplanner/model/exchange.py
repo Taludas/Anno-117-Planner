@@ -122,3 +122,45 @@ def as_float(value: Any) -> float | None:
     if isinstance(value, (int, float)):
         return float(value)
     return None
+
+
+def object_id(value: Any) -> Any:
+    """An object id of the game as the schema's integer. Savegame ids are 8 bytes; the planner's savegame import kept
+    them as FileDB hex text ("0200000084230000"), which is the little-endian 64-bit number (39049...: below 2^53 for
+    every id seen so far, so a JSON number holds it exactly). Anything else stays as it is."""
+    if isinstance(value, str) and len(value) == 16 and all(c in "0123456789abcdefABCDEF" for c in value):
+        return int.from_bytes(bytes.fromhex(value), "little")
+    return value
+
+
+def normalize_island(record: Json) -> Json:
+    """An island record in the schema's spellings. Files of planner 1.1.0 and plans imported with it used other keys
+    for the savegame measurements, the harbour and the factory modules; reading and writing both go through here."""
+    for holder in record.get("itemHolders") or []:
+        if isinstance(holder, dict):
+            if "building" in holder and "guid" not in holder:
+                holder["guid"] = holder.pop("building")
+            if "instance" in holder:
+                holder["instance"] = object_id(holder["instance"])
+    for entry in record.get("moduleAttachments") or []:
+        if isinstance(entry, dict):
+            for key in ("instance", "moduleInstance"):
+                if key in entry:
+                    entry[key] = object_id(entry[key])
+    for entry in record.get("appliedEffects") or []:
+        if isinstance(entry, dict):
+            if "building" in entry and "type" not in entry:
+                entry["type"] = entry.pop("building")
+            if "sourceKind" in entry and "source" not in entry:
+                entry["source"] = entry.pop("sourceKind")
+    harbour = record.get("harbour")
+    if isinstance(harbour, dict) and "tradingSpots" in harbour:
+        spots = harbour.pop("tradingSpots")
+        harbour.setdefault("spots", spots)
+    for entry in (record.get("factories") or {}).values() if isinstance(record.get("factories"), dict) else []:
+        if isinstance(entry, dict) and isinstance(entry.get("modules"), list):
+            entry["modules"] = {str(m): True for m in entry["modules"] if as_int(m) is not None}
+    villa = record.get("villaCoverage")
+    if isinstance(villa, (int, float)) and not isinstance(villa, bool):
+        record["villaCoverage"] = {"default": villa}
+    return record

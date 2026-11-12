@@ -488,42 +488,78 @@
     {
      "need": 2665,
      "consumptionRate": 0.01785,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 0.0
+     }
     },
     {
      "need": 2668,
      "consumptionRate": 0.01388,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 0.0
+     }
     },
     {
      "need": 2689,
      "consumptionRate": 0.016185,
-     "onlyThroughBuff": true
+     "onlyThroughBuff": true,
+     "unlock": {
+      "level": 1496,
+      "amount": 1.0,
+      "addedBy": {
+       "buildings": [
+        3621
+       ]
+      }
+     }
     },
     {
      "need": 2750,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 20.0
+     }
     },
     {
      "need": 2751,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 20.0
+     }
     },
     {
      "need": 2768,
      "consumptionRate": 0.01785,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 50.0
+     }
     },
     {
      "need": 2769,
      "consumptionRate": 0.01666,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 50.0
+     }
     },
     {
      "need": 71188,
      "consumptionRate": 0.01428,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 38682
+     }
     }
    ],
    "upgrades": [
@@ -568,87 +604,163 @@
     {
      "need": 2665,
      "consumptionRate": 0.01376,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 0.0
+     }
     },
     {
      "need": 2668,
      "consumptionRate": 0.01136,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 0.0
+     }
     },
     {
      "need": 2750,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 20.0
+     }
     },
     {
      "need": 2751,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 20.0
+     }
     },
     {
      "need": 2768,
      "consumptionRate": 0.01376,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 50.0
+     }
     },
     {
      "need": 2769,
      "consumptionRate": 0.01303,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 50.0
+     }
     },
     {
      "need": 71188,
      "consumptionRate": 0.01154,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 38682
+     }
     },
     {
      "need": 2689,
      "consumptionRate": 0.016185,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 1.0
+     }
     },
     {
      "need": 2746,
      "consumptionRate": 0.0087,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 1.0
+     }
     },
     {
      "need": 2690,
      "consumptionRate": 0.015385,
-     "onlyThroughBuff": true
+     "onlyThroughBuff": true,
+     "unlock": {
+      "level": 1497,
+      "amount": 1.0,
+      "addedBy": {
+       "items": [
+        160519
+       ]
+      }
+     }
     },
     {
      "need": 2753,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 100.0
+     }
     },
     {
      "need": 2754,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 100.0
+     }
     },
     {
      "need": 2771,
      "consumptionRate": 0.006504,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 200.0
+     }
     },
     {
      "need": 2770,
      "consumptionRate": 0.01425,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 200.0
+     }
     },
     {
      "need": 2777,
      "consumptionRate": 0.012,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 300.0
+     }
     },
     {
      "need": 2778,
      "consumptionRate": 0.007353,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 300.0
+     }
     },
     {
      "need": 173173,
      "consumptionRate": 0.004285,
-     "onlyThroughBuff": true
+     "onlyThroughBuff": true,
+     "unlock": {
+      "tech": 145069,
+      "addedBy": {
+       "items": [
+        160531
+       ]
+      }
+     }
     }
    ],
    "upgrades": [
@@ -693,162 +805,299 @@
     {
      "need": 2665,
      "consumptionRate": 0.0112,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 0.0
+     }
     },
     {
      "need": 2668,
      "consumptionRate": 0.00962,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 0.0
+     }
     },
     {
      "need": 2750,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 20.0
+     }
     },
     {
      "need": 2751,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 20.0
+     }
     },
     {
      "need": 2768,
      "consumptionRate": 0.01119,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 50.0
+     }
     },
     {
      "need": 2769,
      "consumptionRate": 0.01072,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 50.0
+     }
     },
     {
      "need": 71188,
      "consumptionRate": 0.00968,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 38682
+     }
     },
     {
      "need": 2689,
      "consumptionRate": 0.013725,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 1.0
+     }
     },
     {
      "need": 2746,
      "consumptionRate": 0.00714,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 1.0
+     }
     },
     {
      "need": 2753,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 100.0
+     }
     },
     {
      "need": 2754,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 100.0
+     }
     },
     {
      "need": 2771,
      "consumptionRate": 0.005343,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 200.0
+     }
     },
     {
      "need": 2770,
      "consumptionRate": 0.01151,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 200.0
+     }
     },
     {
      "need": 2777,
      "consumptionRate": 0.00994,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 300.0
+     }
     },
     {
      "need": 2778,
      "consumptionRate": 0.006215,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 300.0
+     }
     },
     {
      "need": 2690,
      "consumptionRate": 0.012902,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 1.0
+     }
     },
     {
      "need": 2747,
      "consumptionRate": 0.005725,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 1.0
+     }
     },
     {
      "need": 157040,
      "consumptionRate": 0.0112,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 1.0
+     }
     },
     {
      "need": 173172,
      "consumptionRate": 0.00519,
-     "onlyThroughBuff": true
+     "onlyThroughBuff": true,
+     "unlock": {
+      "items": [
+       51845,
+       160534
+      ],
+      "addedBy": {
+       "items": [
+        160534
+       ]
+      }
+     }
     },
     {
      "need": 68747,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 150.0
+     }
     },
     {
      "need": 2756,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 150.0
+     }
     },
     {
      "need": 31758,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 81191
+     }
     },
     {
      "need": 2772,
      "consumptionRate": 0.01,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 300.0
+     }
     },
     {
      "need": 2773,
      "consumptionRate": 0.005669,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 300.0
+     }
     },
     {
      "need": 157041,
      "consumptionRate": 0.0061,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 300.0
+     }
     },
     {
      "need": 2779,
      "consumptionRate": 0.005001,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 500.0
+     }
     },
     {
      "need": 2780,
      "consumptionRate": 0.004922,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 500.0
+     }
     },
     {
      "need": 174983,
      "consumptionRate": 0.00515,
-     "onlyThroughBuff": true
+     "onlyThroughBuff": true,
+     "unlock": {
+      "level": 1497,
+      "amount": 800.0,
+      "addedBy": {
+       "buildings": [
+        152714
+       ]
+      }
+     }
     },
     {
      "need": 145223,
      "consumptionRate": 0.003529,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 145069
+     }
     },
     {
      "need": 157042,
      "consumptionRate": 0.004023,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 500.0
+     }
     },
     {
      "need": 2755,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 800.0
+     }
     },
     {
      "need": 2782,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 800.0
+     }
     }
    ],
    "upgrades": [
@@ -893,252 +1142,467 @@
     {
      "need": 2665,
      "consumptionRate": 0.00943,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 0.0
+     }
     },
     {
      "need": 2668,
      "consumptionRate": 0.00833,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 0.0
+     }
     },
     {
      "need": 2750,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 20.0
+     }
     },
     {
      "need": 2751,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 20.0
+     }
     },
     {
      "need": 2768,
      "consumptionRate": 0.009433,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 50.0
+     }
     },
     {
      "need": 2769,
      "consumptionRate": 0.00909,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1499,
+      "amount": 50.0
+     }
     },
     {
      "need": 71188,
      "consumptionRate": 0.00833,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 38682
+     }
     },
     {
      "need": 2689,
      "consumptionRate": 0.011907,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 1.0
+     }
     },
     {
      "need": 2746,
      "consumptionRate": 0.00606,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 1.0
+     }
     },
     {
      "need": 2753,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 100.0
+     }
     },
     {
      "need": 2754,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 100.0
+     }
     },
     {
      "need": 2771,
      "consumptionRate": 0.004535,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 200.0
+     }
     },
     {
      "need": 2770,
      "consumptionRate": 0.00966,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 200.0
+     }
     },
     {
      "need": 2777,
      "consumptionRate": 0.00848,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 300.0
+     }
     },
     {
      "need": 2778,
      "consumptionRate": 0.005375,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1496,
+      "amount": 300.0
+     }
     },
     {
      "need": 2690,
      "consumptionRate": 0.01111,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 1.0
+     }
     },
     {
      "need": 2747,
      "consumptionRate": 0.004808,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 1.0
+     }
     },
     {
      "need": 157040,
      "consumptionRate": 0.00944,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 1.0
+     }
     },
     {
      "need": 173172,
      "consumptionRate": 0.004425,
-     "onlyThroughBuff": true
+     "onlyThroughBuff": true,
+     "unlock": {
+      "items": [
+       51845,
+       160534
+      ],
+      "addedBy": {
+       "items": [
+        160534
+       ]
+      }
+     }
     },
     {
      "need": 68747,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 150.0
+     }
     },
     {
      "need": 2756,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 150.0
+     }
     },
     {
      "need": 31758,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 81191
+     }
     },
     {
      "need": 2772,
      "consumptionRate": 0.0085,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 300.0
+     }
     },
     {
      "need": 2773,
      "consumptionRate": 0.004768,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 300.0
+     }
     },
     {
      "need": 157041,
      "consumptionRate": 0.00529,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 300.0
+     }
     },
     {
      "need": 2779,
      "consumptionRate": 0.004288,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 500.0
+     }
     },
     {
      "need": 2780,
      "consumptionRate": 0.004228,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 500.0
+     }
     },
     {
      "need": 174983,
      "consumptionRate": 0.004395,
-     "onlyThroughBuff": true
+     "onlyThroughBuff": true,
+     "unlock": {
+      "level": 1497,
+      "amount": 800.0,
+      "addedBy": {
+       "buildings": [
+        152714
+       ]
+      }
+     }
     },
     {
      "need": 145223,
      "consumptionRate": 0.003,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 145069
+     }
     },
     {
      "need": 157042,
      "consumptionRate": 0.003545,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 500.0
+     }
     },
     {
      "need": 2755,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 800.0
+     }
     },
     {
      "need": 2782,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1497,
+      "amount": 800.0
+     }
     },
     {
      "need": 2748,
      "consumptionRate": 0.007528,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 1.0
+     }
     },
     {
      "need": 2749,
      "consumptionRate": 0.006012,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 1.0
+     }
     },
     {
      "need": 157043,
      "consumptionRate": 0.005594,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 1.0
+     }
     },
     {
      "need": 2759,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 250.0
+     }
     },
     {
      "need": 2752,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 250.0
+     }
     },
     {
      "need": 2774,
      "consumptionRate": 0.0054645,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 750.0
+     }
     },
     {
      "need": 2775,
      "consumptionRate": 0.008658,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 750.0
+     }
     },
     {
      "need": 157044,
      "consumptionRate": 0.004162,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 750.0
+     }
     },
     {
      "need": 173169,
      "consumptionRate": 0.005495,
-     "onlyThroughBuff": true
+     "onlyThroughBuff": true,
+     "unlock": {
+      "items": [
+       51869,
+       160516
+      ],
+      "addedBy": {
+       "items": [
+        160516
+       ]
+      }
+     }
     },
     {
      "need": 2776,
      "consumptionRate": 0.0043745,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 1250.0
+     }
     },
     {
      "need": 2784,
      "consumptionRate": 0.004474,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 1250.0
+     }
     },
     {
      "need": 157045,
      "consumptionRate": 0.005102,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 1250.0
+     }
     },
     {
      "need": 2785,
      "consumptionRate": 0.006814,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 1750.0
+     }
     },
     {
      "need": 2781,
      "consumptionRate": 0.004596,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 1750.0
+     }
     },
     {
      "need": 145225,
      "consumptionRate": 0.005333,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 145105
+     }
     },
     {
      "need": 157046,
      "consumptionRate": 0.00373,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 1750.0
+     }
     },
     {
      "need": 2783,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 2250.0
+     }
     },
     {
      "need": 152717,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1498,
+      "amount": 3500.0
+     }
     }
    ],
    "upgrades": [],
@@ -1181,87 +1645,153 @@
     {
      "need": 6429,
      "consumptionRate": 0.0158,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 0.0
+     }
     },
     {
      "need": 6424,
      "consumptionRate": 0.013756,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 0.0
+     }
     },
     {
      "need": 6716,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 20.0
+     }
     },
     {
      "need": 6720,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 20.0
+     }
     },
     {
      "need": 6437,
      "consumptionRate": 0.006601,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 50.0
+     }
     },
     {
      "need": 6438,
      "consumptionRate": 0.01376,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 50.0
+     }
     },
     {
      "need": 71187,
      "consumptionRate": 0.0087,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 37905
+     }
     },
     {
      "need": 6434,
      "consumptionRate": 0.016185,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 1.0
+     }
     },
     {
      "need": 6435,
      "consumptionRate": 0.0105,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 1.0
+     }
     },
     {
      "need": 6723,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 100.0
+     }
     },
     {
      "need": 6721,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 100.0
+     }
     },
     {
      "need": 6443,
      "consumptionRate": 0.006543,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 200.0
+     }
     },
     {
      "need": 6444,
      "consumptionRate": 0.01425,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 200.0
+     }
     },
     {
      "need": 55960,
      "consumptionRate": 0.012,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 300.0
+     }
     },
     {
      "need": 55961,
      "consumptionRate": 0.00893,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 300.0
+     }
     },
     {
      "need": 145224,
      "consumptionRate": 0.003529,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 145380
+     }
     },
     {
      "need": 157050,
      "consumptionRate": 0.004641,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 300.0
+     }
     }
    ],
    "upgrades": [
@@ -1306,157 +1836,286 @@
     {
      "need": 6429,
      "consumptionRate": 0.0132,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 0.0
+     }
     },
     {
      "need": 6424,
      "consumptionRate": 0.0112,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 0.0
+     }
     },
     {
      "need": 6716,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 20.0
+     }
     },
     {
      "need": 6720,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 20.0
+     }
     },
     {
      "need": 6437,
      "consumptionRate": 0.00542,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 50.0
+     }
     },
     {
      "need": 6438,
      "consumptionRate": 0.01119,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 50.0
+     }
     },
     {
      "need": 71187,
      "consumptionRate": 0.00606,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 37905
+     }
     },
     {
      "need": 6434,
      "consumptionRate": 0.013725,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 1.0
+     }
     },
     {
      "need": 6435,
      "consumptionRate": 0.0089,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 1.0
+     }
     },
     {
      "need": 6723,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 100.0
+     }
     },
     {
      "need": 6721,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 100.0
+     }
     },
     {
      "need": 6443,
      "consumptionRate": 0.00537,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 200.0
+     }
     },
     {
      "need": 6444,
      "consumptionRate": 0.01151,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 200.0
+     }
     },
     {
      "need": 55960,
      "consumptionRate": 0.00994,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 300.0
+     }
     },
     {
      "need": 55961,
      "consumptionRate": 0.0073,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 300.0
+     }
     },
     {
      "need": 145224,
      "consumptionRate": 0.003,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 145380
+     }
     },
     {
      "need": 157050,
      "consumptionRate": 0.004022,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1503,
+      "amount": 300.0
+     }
     },
     {
      "need": 6436,
      "consumptionRate": 0.00669,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1504,
+      "amount": 1.0
+     }
     },
     {
      "need": 8423,
      "consumptionRate": 0.012902,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1504,
+      "amount": 1.0
+     }
     },
     {
      "need": 157053,
      "consumptionRate": 0.005083,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1504,
+      "amount": 1.0
+     }
     },
     {
      "need": 68748,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1504,
+      "amount": 350.0
+     }
     },
     {
      "need": 37175,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1504,
+      "amount": 350.0
+     }
     },
     {
      "need": 37176,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 81191
+     }
     },
     {
      "need": 6449,
      "consumptionRate": 0.00637,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1504,
+      "amount": 700.0
+     }
     },
     {
      "need": 6446,
      "consumptionRate": 0.01,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1504,
+      "amount": 700.0
+     }
     },
     {
      "need": 157052,
      "consumptionRate": 0.00643,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1504,
+      "amount": 700.0
+     }
     },
     {
      "need": 6445,
      "consumptionRate": 0.00468,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1504,
+      "amount": 1050.0
+     }
     },
     {
      "need": 6452,
      "consumptionRate": 0.005303,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1504,
+      "amount": 1050.0
+     }
     },
     {
      "need": 173168,
      "consumptionRate": 0.0043745,
-     "onlyThroughBuff": true
+     "onlyThroughBuff": true,
+     "unlock": {
+      "items": [
+       51887,
+       160066,
+       160507
+      ],
+      "addedBy": {
+       "items": [
+        160507
+       ]
+      }
+     }
     },
     {
      "need": 6722,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1504,
+      "amount": 1400.0
+     }
     },
     {
      "need": 6458,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1504,
+      "amount": 1400.0
+     }
     }
    ],
    "upgrades": [],
@@ -1499,37 +2158,64 @@
     {
      "need": 6429,
      "consumptionRate": 0.02,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 0.0
+     }
     },
     {
      "need": 6424,
      "consumptionRate": 0.01785,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 0.0
+     }
     },
     {
      "need": 6716,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 20.0
+     }
     },
     {
      "need": 6720,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 20.0
+     }
     },
     {
      "need": 6437,
      "consumptionRate": 0.00847,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 50.0
+     }
     },
     {
      "need": 6438,
      "consumptionRate": 0.01785,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 50.0
+     }
     },
     {
      "need": 71187,
      "consumptionRate": 0.01111,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 37905
+     }
     }
    ],
    "upgrades": [
@@ -1575,87 +2261,154 @@
     {
      "need": 6429,
      "consumptionRate": 0.0158,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 0.0
+     }
     },
     {
      "need": 6424,
      "consumptionRate": 0.013756,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 0.0
+     }
     },
     {
      "need": 6716,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 20.0
+     }
     },
     {
      "need": 6720,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 20.0
+     }
     },
     {
      "need": 6437,
      "consumptionRate": 0.006601,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 50.0
+     }
     },
     {
      "need": 6438,
      "consumptionRate": 0.01376,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 50.0
+     }
     },
     {
      "need": 71187,
      "consumptionRate": 0.0087,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 37905
+     }
     },
     {
      "need": 6430,
      "consumptionRate": 0.00635,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 1.0
+     }
     },
     {
      "need": 6431,
      "consumptionRate": 0.01153,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 1.0
+     }
     },
     {
      "need": 6718,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 75.0
+     }
     },
     {
      "need": 6721,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 75.0
+     }
     },
     {
      "need": 6439,
      "consumptionRate": 0.00905,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 125.0
+     }
     },
     {
      "need": 6442,
      "consumptionRate": 0.00909,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 125.0
+     }
     },
     {
      "need": 157047,
      "consumptionRate": 0.00719,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 125.0
+     }
     },
     {
      "need": 55946,
      "consumptionRate": 0.006,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 200.0
+     }
     },
     {
      "need": 6453,
      "consumptionRate": 0.00695,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 200.0
+     }
     },
     {
      "need": 157048,
      "consumptionRate": 0.00615,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 200.0
+     }
     }
    ],
    "upgrades": [
@@ -1700,157 +2453,285 @@
     {
      "need": 6429,
      "consumptionRate": 0.0132,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 0.0
+     }
     },
     {
      "need": 6424,
      "consumptionRate": 0.0112,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 0.0
+     }
     },
     {
      "need": 6716,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 20.0
+     }
     },
     {
      "need": 6720,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 20.0
+     }
     },
     {
      "need": 6437,
      "consumptionRate": 0.00542,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 50.0
+     }
     },
     {
      "need": 6438,
      "consumptionRate": 0.01119,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1500,
+      "amount": 50.0
+     }
     },
     {
      "need": 71187,
      "consumptionRate": 0.00606,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 37905
+     }
     },
     {
      "need": 6430,
      "consumptionRate": 0.005245,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 1.0
+     }
     },
     {
      "need": 6431,
      "consumptionRate": 0.00968,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 1.0
+     }
     },
     {
      "need": 6718,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 75.0
+     }
     },
     {
      "need": 6721,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 75.0
+     }
     },
     {
      "need": 6439,
      "consumptionRate": 0.00738,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 125.0
+     }
     },
     {
      "need": 6442,
      "consumptionRate": 0.007405,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 125.0
+     }
     },
     {
      "need": 157047,
      "consumptionRate": 0.0061,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 125.0
+     }
     },
     {
      "need": 55946,
      "consumptionRate": 0.005,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 200.0
+     }
     },
     {
      "need": 6453,
      "consumptionRate": 0.0059,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 200.0
+     }
     },
     {
      "need": 157048,
      "consumptionRate": 0.005333,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1501,
+      "amount": 200.0
+     }
     },
     {
      "need": 6432,
      "consumptionRate": 0.00519,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1502,
+      "amount": 1.0
+     }
     },
     {
      "need": 8423,
      "consumptionRate": 0.012902,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1502,
+      "amount": 1.0
+     }
     },
     {
      "need": 157049,
      "consumptionRate": 0.007033,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1502,
+      "amount": 1.0
+     }
     },
     {
      "need": 6719,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1502,
+      "amount": 250.0
+     }
     },
     {
      "need": 37175,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1502,
+      "amount": 250.0
+     }
     },
     {
      "need": 37176,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 81191
+     }
     },
     {
      "need": 6441,
      "consumptionRate": 0.008745,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1502,
+      "amount": 500.0
+     }
     },
     {
      "need": 6440,
      "consumptionRate": 0.00532,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1502,
+      "amount": 500.0
+     }
     },
     {
      "need": 174425,
      "consumptionRate": 0.0054645,
-     "onlyThroughBuff": true
+     "onlyThroughBuff": true,
+     "unlock": {
+      "items": [
+       51875,
+       160497
+      ],
+      "addedBy": {
+       "items": [
+        160497
+       ]
+      }
+     }
     },
     {
      "need": 6454,
      "consumptionRate": 0.005102,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1502,
+      "amount": 750.0
+     }
     },
     {
      "need": 6452,
      "consumptionRate": 0.005303,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1502,
+      "amount": 750.0
+     }
     },
     {
      "need": 145226,
      "consumptionRate": 0.005333,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 145381
+     }
     },
     {
      "need": 55950,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1502,
+      "amount": 1000.0
+     }
     },
     {
      "need": 55951,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 1502,
+      "amount": 1000.0
+     }
     }
    ],
    "upgrades": [],
@@ -1893,32 +2774,56 @@
     {
      "need": 149798,
      "consumptionRate": 0.01785,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 0.0
+     }
     },
     {
      "need": 151715,
      "consumptionRate": 0.01388,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 0.0
+     }
     },
     {
      "need": 149797,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 20.0
+     }
     },
     {
      "need": 151720,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 20.0
+     }
     },
     {
      "need": 151725,
      "consumptionRate": 0.00925333,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 50.0
+     }
     },
     {
      "need": 151726,
      "consumptionRate": 0.01785,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 50.0
+     }
     }
    ],
    "upgrades": [
@@ -1964,82 +2869,145 @@
     {
      "need": 149798,
      "consumptionRate": 0.01376,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 0.0
+     }
     },
     {
      "need": 151715,
      "consumptionRate": 0.01136,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 0.0
+     }
     },
     {
      "need": 149797,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 20.0
+     }
     },
     {
      "need": 151720,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 20.0
+     }
     },
     {
      "need": 151725,
      "consumptionRate": 0.00757333,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 50.0
+     }
     },
     {
      "need": 151726,
      "consumptionRate": 0.01376,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 50.0
+     }
     },
     {
      "need": 151716,
      "consumptionRate": 0.00644,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 1.0
+     }
     },
     {
      "need": 151717,
      "consumptionRate": 0.01154,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 1.0
+     }
     },
     {
      "need": 151722,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 75.0
+     }
     },
     {
      "need": 151721,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 75.0
+     }
     },
     {
      "need": 151728,
      "consumptionRate": 0.00662,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 125.0
+     }
     },
     {
      "need": 151727,
      "consumptionRate": 0.00719,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 125.0
+     }
     },
     {
      "need": 151731,
      "consumptionRate": 0.00615,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 200.0
+     }
     },
     {
      "need": 151732,
      "consumptionRate": 0.0065,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 200.0
+     }
     },
     {
      "need": 157054,
      "consumptionRate": 0.006,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 200.0
+     }
     },
     {
      "need": 151753,
      "consumptionRate": 0.003529,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 145380
+     }
     }
    ],
    "upgrades": [
@@ -2084,152 +3052,284 @@
     {
      "need": 149798,
      "consumptionRate": 0.0112,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 0.0
+     }
     },
     {
      "need": 151715,
      "consumptionRate": 0.00962,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 0.0
+     }
     },
     {
      "need": 149797,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 20.0
+     }
     },
     {
      "need": 151720,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 20.0
+     }
     },
     {
      "need": 151725,
      "consumptionRate": 0.00641333,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 50.0
+     }
     },
     {
      "need": 151726,
      "consumptionRate": 0.01119,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 50.0
+     }
     },
     {
      "need": 151716,
      "consumptionRate": 0.0053,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 1.0
+     }
     },
     {
      "need": 151717,
      "consumptionRate": 0.00968,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 1.0
+     }
     },
     {
      "need": 151722,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 75.0
+     }
     },
     {
      "need": 151721,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 75.0
+     }
     },
     {
      "need": 151728,
      "consumptionRate": 0.005685,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 125.0
+     }
     },
     {
      "need": 151727,
      "consumptionRate": 0.0061,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 125.0
+     }
     },
     {
      "need": 151731,
      "consumptionRate": 0.005333,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 200.0
+     }
     },
     {
      "need": 151732,
      "consumptionRate": 0.0056,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 200.0
+     }
     },
     {
      "need": 157054,
      "consumptionRate": 0.006,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150510,
+      "amount": 200.0
+     }
     },
     {
      "need": 151753,
      "consumptionRate": 0.003529,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 145380
+     }
     },
     {
      "need": 151719,
      "consumptionRate": 0.006503,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150511,
+      "amount": 1.0
+     }
     },
     {
      "need": 151718,
      "consumptionRate": 0.007035,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150511,
+      "amount": 1.0
+     }
     },
     {
      "need": 151723,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150511,
+      "amount": 250.0
+     }
     },
     {
      "need": 179639,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150511,
+      "amount": 250.0
+     }
     },
     {
      "need": 185597,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 81191
+     }
     },
     {
      "need": 151729,
      "consumptionRate": 0.006166,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150511,
+      "amount": 500.0
+     }
     },
     {
      "need": 151730,
      "consumptionRate": 0.00643,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150511,
+      "amount": 500.0
+     }
     },
     {
      "need": 157055,
      "consumptionRate": 0.008745,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150511,
+      "amount": 500.0
+     }
     },
     {
      "need": 151733,
      "consumptionRate": 0.004261,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150511,
+      "amount": 750.0
+     }
     },
     {
      "need": 151735,
      "consumptionRate": 0.005303,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150511,
+      "amount": 750.0
+     }
     },
     {
      "need": 151736,
      "consumptionRate": 0.005259,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150511,
+      "amount": 750.0
+     }
     },
     {
      "need": 151754,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150511,
+      "amount": 1000.0
+     }
     },
     {
      "need": 151724,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150511,
+      "amount": 1000.0
+     }
     },
     {
      "need": 155858,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "sectorProject": 152976,
+      "loca": {
+       "english": "Pyramid Restorations",
+       "german": "Restauration der Pyramiden",
+       "spanish": "Restauraciones de pirámides",
+       "french": "Restauration des Pyramides",
+       "italian": "Restauro della piramide",
+       "japanese": "​ピラミッド​の​改修",
+       "korean": "​피라미드 ​복원",
+       "polish": "Renowacja piramidy",
+       "brazilian": "Restaurações de Pirâmide",
+       "russian": "Восстановление пирамид",
+       "simplified_chinese": "​金字塔​修复",
+       "traditional_chinese": "​金字塔​修復"
+      },
+      "quest": 154921
+     }
     }
    ],
    "upgrades": [],
@@ -2272,77 +3372,137 @@
     {
      "need": 149798,
      "consumptionRate": 0.01376,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 0.0
+     }
     },
     {
      "need": 151715,
      "consumptionRate": 0.01136,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 0.0
+     }
     },
     {
      "need": 149797,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 20.0
+     }
     },
     {
      "need": 151720,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 20.0
+     }
     },
     {
      "need": 151725,
      "consumptionRate": 0.00757333,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 50.0
+     }
     },
     {
      "need": 151726,
      "consumptionRate": 0.01376,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 50.0
+     }
     },
     {
      "need": 151739,
      "consumptionRate": 0.016185,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 1.0
+     }
     },
     {
      "need": 151738,
      "consumptionRate": 0.00679,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 1.0
+     }
     },
     {
      "need": 151742,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 100.0
+     }
     },
     {
      "need": 151721,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 100.0
+     }
     },
     {
      "need": 151744,
      "consumptionRate": 0.00644,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 200.0
+     }
     },
     {
      "need": 151745,
      "consumptionRate": 0.01425,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 200.0
+     }
     },
     {
      "need": 151746,
      "consumptionRate": 0.006545,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 200.0
+     }
     },
     {
      "need": 151749,
      "consumptionRate": 0.004642,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 300.0
+     }
     },
     {
      "need": 151750,
      "consumptionRate": 0.008475,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 300.0
+     }
     }
    ],
    "upgrades": [
@@ -2387,147 +3547,276 @@
     {
      "need": 149798,
      "consumptionRate": 0.0112,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 0.0
+     }
     },
     {
      "need": 151715,
      "consumptionRate": 0.00962,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 0.0
+     }
     },
     {
      "need": 149797,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 20.0
+     }
     },
     {
      "need": 151720,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 20.0
+     }
     },
     {
      "need": 151725,
      "consumptionRate": 0.00641333,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 50.0
+     }
     },
     {
      "need": 151726,
      "consumptionRate": 0.01119,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 149681,
+      "amount": 50.0
+     }
     },
     {
      "need": 151739,
      "consumptionRate": 0.013725,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 1.0
+     }
     },
     {
      "need": 151738,
      "consumptionRate": 0.005535,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 1.0
+     }
     },
     {
      "need": 151742,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 100.0
+     }
     },
     {
      "need": 151721,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 100.0
+     }
     },
     {
      "need": 151744,
      "consumptionRate": 0.0053,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 200.0
+     }
     },
     {
      "need": 151745,
      "consumptionRate": 0.01151,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 200.0
+     }
     },
     {
      "need": 151746,
      "consumptionRate": 0.00537,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 200.0
+     }
     },
     {
      "need": 151749,
      "consumptionRate": 0.004022,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 300.0
+     }
     },
     {
      "need": 151750,
      "consumptionRate": 0.00699,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150534,
+      "amount": 300.0
+     }
     },
     {
      "need": 151740,
      "consumptionRate": 0.005083,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150542,
+      "amount": 1.0
+     }
     },
     {
      "need": 151741,
      "consumptionRate": 0.01356,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150542,
+      "amount": 1.0
+     }
     },
     {
      "need": 157056,
      "consumptionRate": 0.00669,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150542,
+      "amount": 1.0
+     }
     },
     {
      "need": 151743,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150542,
+      "amount": 350.0
+     }
     },
     {
      "need": 179639,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150542,
+      "amount": 350.0
+     }
     },
     {
      "need": 185597,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 81191
+     }
     },
     {
      "need": 151747,
      "consumptionRate": 0.006536,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150542,
+      "amount": 700.0
+     }
     },
     {
      "need": 151748,
      "consumptionRate": 0.004833,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150542,
+      "amount": 700.0
+     }
     },
     {
      "need": 157057,
      "consumptionRate": 0.00637,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150542,
+      "amount": 700.0
+     }
     },
     {
      "need": 151751,
      "consumptionRate": 0.005848,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150542,
+      "amount": 1050.0
+     }
     },
     {
      "need": 151752,
      "consumptionRate": 0.005121,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150542,
+      "amount": 1050.0
+     }
     },
     {
      "need": 151756,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150542,
+      "amount": 1400.0
+     }
     },
     {
      "need": 151755,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "level": 150542,
+      "amount": 1400.0
+     }
     },
     {
      "need": 155858,
      "consumptionRate": null,
-     "onlyThroughBuff": false
+     "onlyThroughBuff": false,
+     "unlock": {
+      "sectorProject": 152976,
+      "loca": {
+       "english": "Pyramid Restorations",
+       "german": "Restauration der Pyramiden",
+       "spanish": "Restauraciones de pirámides",
+       "french": "Restauration des Pyramides",
+       "italian": "Restauro della piramide",
+       "japanese": "​ピラミッド​の​改修",
+       "korean": "​피라미드 ​복원",
+       "polish": "Renowacja piramidy",
+       "brazilian": "Restaurações de Pirâmide",
+       "russian": "Восстановление пирамид",
+       "simplified_chinese": "​金字塔​修复",
+       "traditional_chinese": "​金字塔​修復"
+      },
+      "quest": 154921
+     }
     }
    ],
    "upgrades": [],

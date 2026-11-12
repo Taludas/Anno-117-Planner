@@ -12,6 +12,22 @@ from paxplanner.model.gamedata import Factory, GameData
 
 VOLCANO_REGION = "Roman"
 NILE_HARVEST_EFFECT = 155616  # Aegyptus harvest season: on = seasons in average mode (conversion table)
+# difficulty categories the planner computes with: always written (their effective choice), so a reader with another
+# default computes the same (``settings.difficulty``; keys in lower camel case, the spec's ``needConsumption``)
+DIFFICULTY_WRITTEN = (
+    "NeedConsumption", "ResearchSpeed", "Maintenance", "Taxes", "TraderRefillRate", "TraderPassiveTradeStock",
+    "TraderPassiveTradeBudget", "TraderTradePrices", "Fertilities", "RawMaterials", "NegativeCityStatusAttributes",
+)  # fmt: skip
+
+
+def difficulty_key(category: str) -> str:
+    """The file's key of a difficulty category: NeedConsumption -> needConsumption."""
+    return category[:1].lower() + category[1:]
+
+
+def difficulty_category(data: GameData, key: str) -> str | None:
+    """The planner's category of a file key (needConsumption or NeedConsumption)."""
+    return next((c["id"] for c in data.difficulty["categories"] if c["id"].lower() == key.lower()), None)
 
 
 class Rules:

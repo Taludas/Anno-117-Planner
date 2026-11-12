@@ -869,6 +869,7 @@ def test_wiki_tab_order() -> None:
         "festivals",
         "rivals",
         "seasons",
+        "overflow",
         "quests",
         "achievements",
         "hallOfFame",
@@ -1021,19 +1022,18 @@ def test_consumption_page() -> None:
     assert page.unlock_text(sardines)[0] == ctx.t("consumption.fromStart")
     assert page.unlock_text(market)[0].startswith("20 ")
     assert next(row for row in tiers[1496] if row.need["guid"] == 2750).unlock == market.unlock
-    # through what provides the need: the Cistern with the aqueduct (150 Equites), item needs and the Pyramid project
-    # (the Aegyptus main story's reward) link their items, the latter also its quest
+    # through what provides the need: the Cistern with the aqueduct (150 Equites), item needs link their items and the
+    # Pyramid project its quest
     assert next(row for row in tiers[1497] if row.need["guid"] == 68747).unlock == {"level": 1497, "amount": 150.0}
     roast_beef = next(row for row in tiers[1497] if row.need["guid"] == 173172)
     links = page.unlock_links(roast_beef)
     assert links and all(kind == "item" for kind, _ in links)
     priests = {level["guid"]: needs for level, needs in page.rows("Egyptian")}[150511]
     pyramid = next(row for row in priests if row.need["guid"] == 155858)
-    # finishing the Egypt Sector Project (its storyline in the Quests page); the main story reward item provides it too
-    assert page.unlock_links(pyramid) == [("project", 152976), ("item", 175090)]
+    # finishing the Egypt Sector Project (its storyline in the Quests page); the story's reward item is not repeated
+    assert page.unlock_links(pyramid) == [("project", 152976)]
     assert "quest:154921" in page.unlock_html(pyramid) and "Pyramid Restorations" in page.unlock_html(pyramid)
-    if wiki.quest_data() is not None:
-        assert "quest:173096" in page.unlock_html(pyramid)
+    assert "item:175090" not in page.unlock_html(pyramid)
 
     def choose(guid: int) -> None:
         page.tiers.setCurrentRow(next(i for i in range(page.tiers.count()) if page.tiers.item(i).data(Qt.ItemDataRole.UserRole) == guid))

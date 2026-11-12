@@ -5315,7 +5315,7 @@
   }
  },
  "layout": {
-  "_source": "Transcribed from the game's Hall of Fame menu (2026-10-30, game version 1.4) and the user's notes: the tiers, prices and grid places come from Ubisoft's servers and are not in the game files. Grid: 5 columns x 3 rows per tier. free: owned from the beginning (no cost). unlocks[i]: fame spent in the region in total (tiers I to i+1) that opens tier i+2.",
+  "_source": "Transcribed from the game's Hall of Fame menu (2026-10-30, game version 1.4) and the user's notes (Aegyptus: tier III at 200, music and ship skin of tier I checked in the game on 2026-11-06; Latium and Albion re-checked from screenshots on 2026-11-12: Latium IV has Shadow of Syrah as the 2x2 tile, Market of Syrah at the bottom and Woodland Rebirth instead of Sylvan Mausoleum; Albion IV has the Painted building skin as the 2x2 tile and the Painted residence skin as the 2x1 tile): the tiers, prices and grid places come from Ubisoft's servers and are not in the game files. Grid: 5 columns x 3 rows per tier. free: owned from the beginning (no cost). unlocks[i]: fame spent in the region in total (tiers I to i+1) that opens tier i+2.",
   "regions": [
    {
     "id": "Roman",
@@ -5611,7 +5611,7 @@
         "h": 1
        },
        {
-        "card": 69416,
+        "card": 69424,
         "cost": 70,
         "col": 0,
         "row": 1,
@@ -5635,7 +5635,7 @@
         "h": 1
        },
        {
-        "card": 69424,
+        "card": 69416,
         "cost": 35,
         "col": 2,
         "row": 2,
@@ -5643,7 +5643,7 @@
         "h": 1
        },
        {
-        "card": 149923,
+        "card": 69450,
         "cost": 45,
         "col": 4,
         "row": 2,
@@ -6071,7 +6071,7 @@
         "h": 1
        },
        {
-        "card": 149936,
+        "card": 149935,
         "cost": 50,
         "col": 1,
         "row": 0,
@@ -6079,7 +6079,7 @@
         "h": 1
        },
        {
-        "card": 149935,
+        "card": 149936,
         "cost": 85,
         "col": 3,
         "row": 0,
@@ -6146,7 +6146,8 @@
    {
     "id": "Egyptian",
     "unlocks": [
-     75
+     75,
+     200
     ],
     "tiers": [
      {

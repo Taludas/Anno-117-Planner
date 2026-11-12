@@ -15153,6 +15153,911 @@
     "image": "islands/egypt_overview.png",
     "cell": 4
    }
+  },
+  {
+   "guid": 35677,
+   "name": "Campaign Map Template Roman 01 Archipel 01 1",
+   "region": "Roman",
+   "type": 43182,
+   "typeLoca": {
+    "english": "Archipelago",
+    "german": "Archipel",
+    "spanish": "Archipiélago",
+    "french": "Archipel",
+    "italian": "Arcipelago",
+    "japanese": "​群島",
+    "korean": "​군도",
+    "polish": "Archipelag",
+    "brazilian": "Arquipélago",
+    "russian": "Архипелаг",
+    "simplified_chinese": "​群岛",
+    "traditional_chinese": "​群島"
+   },
+   "islandSize": "Large",
+   "size": [
+    2048,
+    2048
+   ],
+   "playable": [
+    20,
+    20,
+    2020,
+    2020
+   ],
+   "elements": [
+    {
+     "type": "island",
+     "x": 1672,
+     "y": 992,
+     "size": "Small",
+     "kind": "trader",
+     "file": "roman_island_3rdparty_trader_01",
+     "rotation": 0,
+     "w": 256,
+     "box": [
+      32,
+      32,
+      256,
+      208
+     ]
+    },
+    {
+     "type": "start",
+     "x": 1424,
+     "y": 664
+    },
+    {
+     "type": "island",
+     "x": 856,
+     "y": 320,
+     "size": "Small",
+     "kind": "trader",
+     "file": "roman_island_3rdparty_trader_02",
+     "rotation": 2,
+     "w": 256,
+     "box": [
+      0,
+      0,
+      256,
+      248
+     ]
+    },
+    {
+     "type": "island",
+     "x": 496,
+     "y": 1688,
+     "size": "Medium",
+     "kind": "raider",
+     "file": "roman_island_3rdparty_pirate_01",
+     "rotation": 0,
+     "w": 320,
+     "box": [
+      48,
+      48,
+      288,
+      272
+     ]
+    },
+    {
+     "type": "island",
+     "x": 1512,
+     "y": 1672,
+     "size": "Small",
+     "kind": "normal",
+     "w": 256
+    },
+    {
+     "type": "island",
+     "x": 616,
+     "y": 1112,
+     "size": "Large",
+     "kind": "normal",
+     "w": 432
+    },
+    {
+     "type": "island",
+     "x": 32,
+     "y": 1480,
+     "size": "Large",
+     "kind": "normal",
+     "w": 432
+    },
+    {
+     "type": "island",
+     "x": 1472,
+     "y": 40,
+     "size": "Large",
+     "kind": "normal",
+     "w": 432
+    },
+    {
+     "type": "island",
+     "x": 856,
+     "y": 1552,
+     "size": "Small",
+     "kind": "normal",
+     "w": 256
+    },
+    {
+     "type": "island",
+     "x": 1184,
+     "y": 1696,
+     "size": "Medium",
+     "kind": "normal",
+     "w": 320
+    },
+    {
+     "type": "island",
+     "x": 1720,
+     "y": 1280,
+     "size": "Small",
+     "kind": "normal",
+     "w": 256
+    },
+    {
+     "type": "island",
+     "x": 1704,
+     "y": 648,
+     "size": "Medium",
+     "kind": "normal",
+     "w": 320
+    },
+    {
+     "type": "island",
+     "x": 136,
+     "y": 1128,
+     "size": "Small",
+     "kind": "normal",
+     "w": 256
+    },
+    {
+     "type": "island",
+     "x": 176,
+     "y": 792,
+     "size": "Medium",
+     "kind": "normal",
+     "w": 320
+    },
+    {
+     "type": "island",
+     "x": 208,
+     "y": 368,
+     "size": "Small",
+     "kind": "normal",
+     "w": 256
+    },
+    {
+     "type": "island",
+     "x": 480,
+     "y": 96,
+     "size": "Medium",
+     "kind": "normal",
+     "w": 320
+    },
+    {
+     "type": "island",
+     "x": 1104,
+     "y": 584,
+     "size": "Large",
+     "kind": "starter",
+     "file": "roman_island_campaign_player_01",
+     "rotation": 1,
+     "w": 512,
+     "box": [
+      48,
+      32,
+      464,
+      432
+     ]
+    },
+    {
+     "type": "island",
+     "x": 544,
+     "y": 584,
+     "size": "Large",
+     "kind": "starter",
+     "file": "roman_island_large_01",
+     "rotation": 1,
+     "w": 512,
+     "box": [
+      32,
+      48,
+      448,
+      464
+     ]
+    },
+    {
+     "type": "island",
+     "x": 1136,
+     "y": 1104,
+     "size": "Large",
+     "kind": "starter",
+     "file": "roman_island_large_02",
+     "rotation": 3,
+     "w": 512,
+     "box": [
+      80,
+      64,
+      416,
+      480
+     ]
+    },
+    {
+     "type": "island",
+     "x": 1328,
+     "y": 272,
+     "size": "Small",
+     "kind": "trader",
+     "file": "roman_island_campaign_calidus_01",
+     "rotation": 0,
+     "w": 128,
+     "box": [
+      0,
+      0,
+      128,
+      128
+     ]
+    }
+   ],
+   "campaign": true,
+   "dlc01": {
+    "size": [
+     2688,
+     2688
+    ],
+    "playable": [
+     20,
+     20,
+     2440,
+     2440
+    ],
+    "elements": [
+     {
+      "type": "island",
+      "x": 1672,
+      "y": 992,
+      "size": "Small",
+      "kind": "trader",
+      "file": "roman_island_3rdparty_trader_01",
+      "rotation": 0,
+      "w": 256,
+      "box": [
+       32,
+       32,
+       256,
+       208
+      ]
+     },
+     {
+      "type": "start",
+      "x": 1424,
+      "y": 664
+     },
+     {
+      "type": "island",
+      "x": 856,
+      "y": 320,
+      "size": "Small",
+      "kind": "trader",
+      "file": "roman_island_3rdparty_trader_02",
+      "rotation": 2,
+      "w": 256,
+      "box": [
+       0,
+       0,
+       256,
+       248
+      ]
+     },
+     {
+      "type": "island",
+      "x": 496,
+      "y": 1688,
+      "size": "Medium",
+      "kind": "raider",
+      "file": "roman_island_3rdparty_pirate_01",
+      "rotation": 0,
+      "w": 320,
+      "box": [
+       48,
+       48,
+       288,
+       272
+      ]
+     },
+     {
+      "type": "island",
+      "x": 1512,
+      "y": 1672,
+      "size": "Small",
+      "kind": "normal",
+      "w": 256
+     },
+     {
+      "type": "island",
+      "x": 616,
+      "y": 1112,
+      "size": "Large",
+      "kind": "normal",
+      "w": 432
+     },
+     {
+      "type": "island",
+      "x": 32,
+      "y": 1480,
+      "size": "Large",
+      "kind": "normal",
+      "w": 432
+     },
+     {
+      "type": "island",
+      "x": 1472,
+      "y": 40,
+      "size": "Large",
+      "kind": "normal",
+      "w": 432
+     },
+     {
+      "type": "island",
+      "x": 856,
+      "y": 1552,
+      "size": "Small",
+      "kind": "normal",
+      "w": 256
+     },
+     {
+      "type": "island",
+      "x": 1184,
+      "y": 1696,
+      "size": "Medium",
+      "kind": "normal",
+      "w": 320
+     },
+     {
+      "type": "island",
+      "x": 1720,
+      "y": 1280,
+      "size": "Small",
+      "kind": "normal",
+      "w": 256
+     },
+     {
+      "type": "island",
+      "x": 1704,
+      "y": 648,
+      "size": "Medium",
+      "kind": "normal",
+      "w": 320
+     },
+     {
+      "type": "island",
+      "x": 136,
+      "y": 1128,
+      "size": "Small",
+      "kind": "normal",
+      "w": 256
+     },
+     {
+      "type": "island",
+      "x": 176,
+      "y": 792,
+      "size": "Medium",
+      "kind": "normal",
+      "w": 320
+     },
+     {
+      "type": "island",
+      "x": 208,
+      "y": 368,
+      "size": "Small",
+      "kind": "normal",
+      "w": 256
+     },
+     {
+      "type": "island",
+      "x": 480,
+      "y": 96,
+      "size": "Medium",
+      "kind": "normal",
+      "w": 320
+     },
+     {
+      "type": "island",
+      "x": 1104,
+      "y": 584,
+      "size": "Large",
+      "kind": "starter",
+      "file": "roman_island_campaign_player_01",
+      "rotation": 1,
+      "w": 512,
+      "box": [
+       48,
+       32,
+       464,
+       432
+      ]
+     },
+     {
+      "type": "island",
+      "x": 544,
+      "y": 584,
+      "size": "Large",
+      "kind": "starter",
+      "file": "roman_island_large_01",
+      "rotation": 1,
+      "w": 512,
+      "box": [
+       32,
+       48,
+       448,
+       464
+      ]
+     },
+     {
+      "type": "island",
+      "x": 1136,
+      "y": 1104,
+      "size": "Large",
+      "kind": "starter",
+      "file": "roman_island_large_02",
+      "rotation": 3,
+      "w": 512,
+      "box": [
+       80,
+       64,
+       416,
+       480
+      ]
+     },
+     {
+      "type": "island",
+      "x": 1328,
+      "y": 272,
+      "size": "Small",
+      "kind": "trader",
+      "file": "roman_island_campaign_calidus_01",
+      "rotation": 0,
+      "w": 128,
+      "box": [
+       0,
+       0,
+       128,
+       128
+      ]
+     },
+     {
+      "type": "island",
+      "x": 1920,
+      "y": 1920,
+      "size": "Continental",
+      "kind": "continental",
+      "file": "roman_dlc01_island_continental_01",
+      "rotation": 0,
+      "w": 768,
+      "box": [
+       0,
+       0,
+       768,
+       768
+      ]
+     },
+     {
+      "type": "island",
+      "x": 1536,
+      "y": 2080,
+      "size": "Medium",
+      "kind": "volcanic",
+      "w": 320
+     },
+     {
+      "type": "island",
+      "x": 2064,
+      "y": 1504,
+      "size": "Medium",
+      "kind": "volcanic",
+      "w": 320
+     },
+     {
+      "type": "island",
+      "x": 1208,
+      "y": 2120,
+      "size": "Small",
+      "kind": "volcanic",
+      "w": 256
+     },
+     {
+      "type": "island",
+      "x": 2096,
+      "y": 1168,
+      "size": "Small",
+      "kind": "volcanic",
+      "w": 256
+     },
+     {
+      "type": "island",
+      "x": 760,
+      "y": 2144,
+      "size": "Small",
+      "kind": "normal",
+      "w": 256
+     },
+     {
+      "type": "island",
+      "x": 2064,
+      "y": 552,
+      "size": "Medium",
+      "kind": "normal",
+      "w": 320
+     }
+    ]
+   }
+  },
+  {
+   "guid": 38598,
+   "name": "Campaign Map Template Celtic 01 Archipel 01",
+   "region": "Celtic",
+   "type": 43182,
+   "typeLoca": {
+    "english": "Archipelago",
+    "german": "Archipel",
+    "spanish": "Archipiélago",
+    "french": "Archipel",
+    "italian": "Arcipelago",
+    "japanese": "​群島",
+    "korean": "​군도",
+    "polish": "Archipelag",
+    "brazilian": "Arquipélago",
+    "russian": "Архипелаг",
+    "simplified_chinese": "​群岛",
+    "traditional_chinese": "​群島"
+   },
+   "islandSize": "Large",
+   "size": [
+    2048,
+    2048
+   ],
+   "playable": [
+    10,
+    10,
+    2038,
+    2038
+   ],
+   "elements": [
+    {
+     "type": "start",
+     "x": 952,
+     "y": 952
+    },
+    {
+     "type": "island",
+     "x": 1288,
+     "y": 440,
+     "size": "Small",
+     "kind": "decoration",
+     "file": "celtic_island_campaign_deco_03",
+     "rotation": 0,
+     "w": 128,
+     "box": [
+      0,
+      8,
+      112,
+      128
+     ]
+    },
+    {
+     "type": "island",
+     "x": 1520,
+     "y": 1568,
+     "size": "Medium",
+     "kind": "raider",
+     "file": "celtic_island_3rdparty_pirate_01",
+     "rotation": 0,
+     "w": 320,
+     "box": [
+      24,
+      0,
+      312,
+      320
+     ]
+    },
+    {
+     "type": "island",
+     "x": 200,
+     "y": 496,
+     "size": "Medium",
+     "kind": "normal",
+     "file": "celtic_island_campaign_player_01",
+     "rotation": 0,
+     "w": 320,
+     "box": [
+      0,
+      0,
+      304,
+      320
+     ]
+    },
+    {
+     "type": "island",
+     "x": 608,
+     "y": 112,
+     "size": "Large",
+     "kind": "normal",
+     "file": "celtic_island_campaign_player_02",
+     "rotation": 2,
+     "w": 512,
+     "box": [
+      80,
+      80,
+      440,
+      488
+     ]
+    },
+    {
+     "type": "island",
+     "x": 800,
+     "y": 1704,
+     "size": "Small",
+     "kind": "decoration",
+     "file": "celtic_island_campaign_deco_01",
+     "rotation": 0,
+     "w": 128,
+     "box": [
+      0,
+      0,
+      128,
+      128
+     ]
+    },
+    {
+     "type": "island",
+     "x": 440,
+     "y": 928,
+     "size": "Small",
+     "kind": "trader",
+     "file": "celtic_island_3rdparty_trader_02",
+     "rotation": 3,
+     "w": 192,
+     "box": [
+      0,
+      0,
+      192,
+      192
+     ]
+    },
+    {
+     "type": "island",
+     "x": 136,
+     "y": 136,
+     "size": "Small",
+     "kind": "trader",
+     "file": "celtic_island_3rdparty_trader_01",
+     "rotation": 0,
+     "w": 192,
+     "box": [
+      0,
+      0,
+      192,
+      192
+     ]
+    },
+    {
+     "type": "island",
+     "x": 272,
+     "y": 1120,
+     "size": "Small",
+     "kind": "decoration",
+     "file": "celtic_island_campaign_deco_02",
+     "rotation": 0,
+     "w": 128,
+     "box": [
+      8,
+      0,
+      128,
+      128
+     ]
+    },
+    {
+     "type": "island",
+     "x": 1728,
+     "y": 504,
+     "size": "Small",
+     "kind": "decoration",
+     "file": "celtic_island_campaign_legioneagle_01",
+     "rotation": 0,
+     "w": 128,
+     "box": [
+      0,
+      0,
+      128,
+      128
+     ]
+    },
+    {
+     "type": "island",
+     "x": 656,
+     "y": 680,
+     "size": "Medium",
+     "kind": "normal",
+     "file": "celtic_island_campaign_player_03",
+     "rotation": 0,
+     "w": 320,
+     "box": [
+      0,
+      0,
+      320,
+      320
+     ]
+    },
+    {
+     "type": "island",
+     "x": 992,
+     "y": 1000,
+     "size": "Small",
+     "kind": "decoration",
+     "file": "celtic_island_campaign_stonehenge_01",
+     "rotation": 0,
+     "w": 128,
+     "box": [
+      8,
+      8,
+      128,
+      120
+     ]
+    },
+    {
+     "type": "island",
+     "x": 1696,
+     "y": 976,
+     "size": "Small",
+     "kind": "raider",
+     "file": "celtic_island_campaign_pirateoutpost_01",
+     "rotation": 0,
+     "w": 128,
+     "box": [
+      0,
+      0,
+      128,
+      128
+     ]
+    },
+    {
+     "type": "island",
+     "x": 1144,
+     "y": 1472,
+     "size": "Small",
+     "kind": "raider",
+     "file": "celtic_island_campaign_pirateoutpost_02",
+     "rotation": 0,
+     "w": 128,
+     "box": [
+      24,
+      0,
+      128,
+      128
+     ]
+    },
+    {
+     "type": "island",
+     "x": 112,
+     "y": 1608,
+     "size": "Small",
+     "kind": "raider",
+     "file": "celtic_island_campaign_pirateoutpost_03",
+     "rotation": 0,
+     "w": 128,
+     "box": [
+      0,
+      0,
+      128,
+      128
+     ]
+    },
+    {
+     "type": "island",
+     "x": 576,
+     "y": 1136,
+     "size": "Large",
+     "kind": "starter",
+     "w": 432
+    },
+    {
+     "type": "island",
+     "x": 1160,
+     "y": 688,
+     "size": "Large",
+     "kind": "starter",
+     "w": 432
+    },
+    {
+     "type": "island",
+     "x": 1416,
+     "y": 1160,
+     "size": "Medium",
+     "kind": "normal",
+     "w": 320
+    },
+    {
+     "type": "island",
+     "x": 112,
+     "y": 1264,
+     "size": "Medium",
+     "kind": "normal",
+     "w": 320
+    },
+    {
+     "type": "island",
+     "x": 1184,
+     "y": 56,
+     "size": "Medium",
+     "kind": "normal",
+     "w": 320
+    },
+    {
+     "type": "island",
+     "x": 104,
+     "y": 832,
+     "size": "Small",
+     "kind": "normal",
+     "w": 256
+    },
+    {
+     "type": "island",
+     "x": 352,
+     "y": 1592,
+     "size": "Large",
+     "kind": "normal",
+     "w": 432
+    },
+    {
+     "type": "island",
+     "x": 1560,
+     "y": 48,
+     "size": "Large",
+     "kind": "normal",
+     "w": 432
+    },
+    {
+     "type": "island",
+     "x": 1056,
+     "y": 1688,
+     "size": "Medium",
+     "kind": "normal",
+     "w": 320
+    },
+    {
+     "type": "island",
+     "x": 1760,
+     "y": 1176,
+     "size": "Small",
+     "kind": "normal",
+     "w": 256
+    },
+    {
+     "type": "island",
+     "x": 1088,
+     "y": 1192,
+     "size": "Small",
+     "kind": "normal",
+     "w": 256
+    },
+    {
+     "type": "island",
+     "x": 56,
+     "y": 1752,
+     "size": "Small",
+     "kind": "normal",
+     "w": 256
+    },
+    {
+     "type": "island",
+     "x": 1656,
+     "y": 640,
+     "size": "Medium",
+     "kind": "normal",
+     "w": 320
+    }
+   ],
+   "campaign": true
   }
  ],
  "slotSizes": {

@@ -1,5 +1,5 @@
 """Wiki tab: reference pages without links to the plan (city status, religion, items, fertilities, island atlas and
-map templates, achievements, Hall of Fame, quests, festivals, rivals and emperors). Pages are built when they are first
+map templates, achievements, Hall of Fame, quests, festivals, rivals and emperors, goods overflow and rats). Pages are built when they are first
 opened (the item catalogue and the quests are large); until then a loading note shows that the click was noticed."""
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ class WikiTab(QWidget):
         "festivals",
         "rivals",
         "seasons",
+        "overflow",
         "quests",
         "achievements",
         "hallOfFame",
@@ -74,6 +75,7 @@ class WikiTab(QWidget):
         from paxplanner.ui.wiki_festivals import FestivalsView
         from paxplanner.ui.wiki_hall_of_fame import HallOfFameView
         from paxplanner.ui.wiki_items import ItemInspector
+        from paxplanner.ui.wiki_overflow import OverflowView
         from paxplanner.ui.wiki_religion import ReligionView
         from paxplanner.ui.wiki_rivals import RivalsView
         from paxplanner.ui.wiki_seasons import SeasonsView
@@ -91,6 +93,7 @@ class WikiTab(QWidget):
             "quests": lambda: QuestExplorer(ctx, icons),
             "festivals": lambda: FestivalsView(ctx, icons, self.data, lambda guid: self.open_unlock({"kind": "item", "guid": guid})),
             "seasons": lambda: SeasonsView(ctx, icons, self.data, self.quest_data, self.open_quest),
+            "overflow": lambda: OverflowView(ctx, icons, self.data.overflow),
             "rivals": lambda: RivalsView(ctx, icons, self.data, self.quest_data, self.open_quest, self.open_unlock),
         }
 
