@@ -16,7 +16,8 @@ import heapq
 import math
 import re
 import struct
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Collection, Iterator
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -154,6 +155,19 @@ def read_empire(outer_xml: Path) -> dict[str, Any]:
             if target is not None and guid is not None and u32(target.text) == HUMAN_PROFILE:
                 empire["meta_effects"].add(u32(guid.text))
         break
+    # boost conditions of the player's items: "ItemBoost_<item GUID>_<item instance id>", IsResolved only when met;
+    # keyed by the instance id as the ItemMap writes it (FileDB hex, 8 bytes little endian)
+    empire["boost_conditions"] = {}
+    for _path, node in stream(outer_xml, lambda p: p[-1] == "ConditionManager"):
+        for rec in node.find("Conditions").kids if node.find("Conditions") is not None else []:
+            key = rec.get("conditionKey")
+            text = bytes.fromhex(key.text).decode("ascii", errors="replace") if key is not None and key.text else ""
+            parts = text.split("_")
+            if len(parts) == 3 and parts[0] == "ItemBoost" and parts[2].isdigit():
+                resolved = rec.get("IsResolved")
+                ref = int(parts[2]).to_bytes(8, "little").hex().upper()
+                empire["boost_conditions"][ref] = resolved is not None and resolved.text == "01"
+        break
     # the player's trade routes: stations in file (circuit) order with their cargo slots, and the ship count
     empire["routes"] = {}
     for _path, node in stream(outer_xml, lambda p: p[-1] == "RouteMap"):
@@ -184,9 +198,74 @@ def read_empire(outer_xml: Path) -> dict[str, Any]:
     return empire
 
 
-def read_session(xml_path: Path) -> list[dict[str, Any]]:
-    """Player areas of one session: fertilities, name hash/text, patron, devotion, building counts, residents, sockets."""
+def read_history(outer_xml: Path) -> dict[int, list[dict[str, Any]]]:
+    """The economy statistics' period snapshots per area key (outer XML,
+    ``MetaGameManager/EconomyStatisticManager/History/areaHistory``), oldest first: game time in ms (``time``), stock
+    per product (``storage``, tons) and generation and consumption per product (``production``, ``consumption``)."""
+    history: dict[int, list[dict[str, Any]]] = {}
+    for _path, node in stream(outer_xml, lambda p: p[-1] == "History" and len(p) >= 2 and p[-2] == "EconomyStatisticManager"):
+        areas = node.get("areaHistory")
+        for key, value in pairs(areas) if areas is not None else []:
+            snapshots = value.get("Snapshots")
+            result = []
+            for snapshot in snapshots.kids if snapshots is not None else []:
+                created = snapshot.get("CreationTime")
+                if created is None or not created.text:
+                    continue
+                record: dict[str, Any] = {"time": u32(created.text)}
+                for kind, tag, convert in (
+                    ("storage", "AmountPerProduct", u32),
+                    ("production", "GenerationPerProduct", f32),
+                    ("consumption", "ConsumptionPerProduct", f32),
+                ):
+                    values = snapshot.get(tag)
+                    record[kind] = {u32(k.text): convert(v.text) for k, v in pairs(values)} if values is not None else {}
+                result.append(record)
+            if result:
+                history[u32(key.text)] = sorted(result, key=lambda r: r["time"])
+        break
+    return history
+
+
+# units of the snapshot values (exchange format R28); generation and consumption match the statistics menu's tons per
+# minute (checked against the built factories of the sample saves)
+HISTORY_UNITS = {"storage": "t", "production": "t/min", "consumption": "t/min"}
+
+
+def history_series(history: dict[int, list[dict[str, Any]]], islands: dict[int, str]) -> list[dict[str, Any]]:
+    """The exchange format's ``history[]`` series of the plan's islands (area key -> island id): one series per island,
+    product and kind (storage, production, consumption) over the save's snapshots, game clock, times in ms. A series
+    whose values are all zero is left out (nothing stored, made or used in the recorded period); the values are the
+    save's, nothing is derived from the plan."""
+    series: list[dict[str, Any]] = []
+    for key, island in islands.items():
+        snapshots = history.get(key) or []
+        if not snapshots:
+            continue
+        times = [s["time"] for s in snapshots]
+        steps = {b - a for a, b in pairwise(times)}
+        for kind, unit in HISTORY_UNITS.items():
+            products = sorted({p for s in snapshots for p in s[kind]})
+            for product in products:
+                values = [s[kind].get(product, 0) for s in snapshots]
+                if not any(values):
+                    continue
+                if kind != "storage":
+                    values = [round(v, 4) for v in values]
+                entry: dict[str, Any] = {"island": island, "product": product, "kind": kind, "clock": "game", "unit": unit}
+                if len(steps) <= 1:
+                    entry |= {"start": times[0], "step": next(iter(steps), 0), "values": values}
+                else:
+                    entry["points"] = [{"t": t, "v": v} for t, v in zip(times, values, strict=True)]
+                series.append(entry)
+    return series
+
+
+def read_session(xml_path: Path, others: Collection[int] = ()) -> list[dict[str, Any]]:
+    """Player areas of one session: fertilities, name hash/text, patron, devotion, building counts, residents, sockets.
+    Areas of the participants in ``others`` (governors) follow with their owner and building counts only."""
     human: dict[int, dict[str, Any]] = {}
+    foreign: dict[int, dict[str, Any]] = {}
     items: dict[str, dict[str, Any]] = {}
 
     def want(path: list[str]) -> bool:
@@ -200,13 +279,16 @@ def read_session(xml_path: Path) -> list[dict[str, Any]]:
             and path[-1]
             in ("AreaObjectManager", "AreaReligionManager", "AreaEffectManager", "AreaStreetManager", "AreaResidenceConsumptionManager")
         ):
-            return int(path[-2].split("_")[1]) in human
+            key = int(path[-2].split("_")[1])
+            return key in human or (key in foreign and path[-1] == "AreaObjectManager")
         return False
 
     for path, node in stream(xml_path, want):
         if node.tag == "AreaInfo":
             for key, value in pairs(node):
                 owner = value.get("OwnerProfile")
+                if owner is not None and u32(owner.text) in others:
+                    foreign[u32(key.text)] = {"key": u32(key.text), "owner": u32(owner.text), "counts": {}}
                 if owner is None or u32(owner.text) != HUMAN_PROFILE:
                     continue
                 fert = value.get("Fertility")
@@ -215,12 +297,36 @@ def read_session(xml_path: Path) -> list[dict[str, Any]]:
                 custom = value.get("CityName")  # a name typed by the player (Anno 1800 style), if the save has one
                 history = value.find("PassiveTrade/History/TradeRouteEntries")
                 visits: dict[int, list[int]] = {}  # route id -> game times of the ships' visits at this island
+                recorded: list[dict[str, Any]] = []  # every visit: trader, ship type, time, net goods (+ unloaded)
                 for route_key, entries in pairs(history) if history is not None else []:
                     visits[u32(route_key.text)] = sorted(
                         {u32(e.get("ExecutionTime").text) for e in entries.kids if e.get("ExecutionTime") is not None}
                     )
+                    for entry in entries.kids:
+                        time, trader, ship = entry.get("ExecutionTime"), entry.get("Trader"), entry.get("TraderShip")
+                        traded = entry.get("TradedGoods")
+                        goods: dict[int, int] = {}
+                        for good in traded.kids if traded is not None else []:
+                            product, amount = good.get("GoodGuid"), good.get("GoodAmount")
+                            if product is not None and amount is not None and amount.text and i32(amount.text[:8]):
+                                goods[u32(product.text)] = goods.get(u32(product.text), 0) + i32(amount.text[:8])
+                        recorded.append(
+                            {
+                                "route": u32(route_key.text),
+                                "trader": u32(trader.text) if trader is not None and trader.text else None,
+                                "ship": u32(ship.text) if ship is not None and ship.text else None,
+                                "time": u32(time.text) if time is not None and time.text else None,
+                                "goods": goods,
+                            }
+                        )
+                # the stock an island keeps of a good: loading stops take only what is above it (shared by all routes)
+                minimum = value.find("PassiveTrade/MinimumStock")
+                minimum_stock = {u32(p.text): u32(v.text) for p, v in pairs(minimum) if u32(v.text)} if minimum is not None else {}
                 human[u32(key.text)] = {
+                    "owner": HUMAN_PROFILE,
                     "visits": visits,
+                    "recorded": recorded,
+                    "minimum_stock": minimum_stock,
                     "key": u32(key.text),
                     "fertilities": sorted(u32(c.text) for c in fert.kids) if fert is not None else [],
                     "lode": sorted(u32(c.text) for c in lode.kids) if lode is not None else [],
@@ -263,6 +369,13 @@ def read_session(xml_path: Path) -> list[dict[str, Any]]:
             area = human[int(path[-1].split("_")[1])]
             effects = node.get("Effects")
             area["effects"] = []
+            # range bonus per building type, in percent (the pair holds 0 and the percent)
+            buffs = node.get("RadiusEffectRangeBuffs")
+            area["range_buffs"] = {
+                u32(building.text): u32(value.kids[-1].text)
+                for building, value in (pairs(buffs) if buffs is not None else [])
+                if value.kids and u32(value.kids[-1].text)
+            }
             for rec in effects.kids if effects is not None else []:
                 scope, source, distance, owner = (
                     rec.find("Scope/value/id"),
@@ -280,9 +393,17 @@ def read_session(xml_path: Path) -> list[dict[str, Any]]:
                     }
                 )
         elif node.tag == "AreaObjectManager":
-            area = human[int(path[-1].split("_")[1])]
+            key = int(path[-1].split("_")[1])
             objects = node.find("GameObject/objects")
             counts: dict[int, int] = {}
+            if key in foreign:
+                for obj in objects.kids if objects is not None else []:
+                    guid, owner = obj.get("guid"), obj.get("OwnerProfile")
+                    if guid is not None and (owner is None or u32(owner.text) == foreign[key]["owner"]):
+                        counts[u32(guid.text)] = counts.get(u32(guid.text), 0) + 1
+                foreign[key]["counts"] = counts
+                continue
+            area = human[key]
             sockets: list[dict[str, Any]] = []
             placed: list[dict[str, Any]] = []
             for obj in objects.kids if objects is not None else []:
@@ -310,10 +431,12 @@ def read_session(xml_path: Path) -> list[dict[str, Any]]:
                     if residents is not None and residents.text:
                         placed[-1]["residents"] = f32(residents.text)
                 socket_items = obj.find("ItemContainer/SocketContainer/SocketItems")
+                enabled = obj.find("ItemContainer/SocketContainer/CurrentlyEnabledItemSocketCount")
                 if socket_items is not None and socket_items.kids:
                     sockets.append(
                         {
                             "building": building,
+                            "enabled": u32(enabled.text) if enabled is not None and enabled.text else None,
                             "id": ident.text if ident is not None else None,
                             "items": [
                                 {
@@ -331,15 +454,20 @@ def read_session(xml_path: Path) -> list[dict[str, Any]]:
     result = list(human.values())
     for area in result:
         area["itemMap"] = items
-    return result
+    return result + list(foreign.values())
 
 
 def read_session_extra(xml_path: Path) -> dict[str, Any]:
-    """Session-wide data: the map template (file, elements) and the ships on trade routes."""
-    result: dict[str, Any] = {"map_file": "", "elements": [], "ships": []}
+    """Session-wide data: the map template (file, elements), the ships on trade routes and the session's effects per
+    participant (the volcano's eruption effects, whose scaling factor is the Volcanic Soil level)."""
+    result: dict[str, Any] = {"map_file": "", "elements": [], "ships": [], "session_effects": [], "file_version": None}
+    with open(xml_path, encoding="utf-8", errors="replace") as handle:
+        head = "".join(handle.readline() for _ in range(3))
+    version = re.search(r"<SessionFileVersion>([0-9A-Fa-f]+)</SessionFileVersion>", head)
+    result["file_version"] = u32(version.group(1)) if version else None
 
     def want(path: list[str]) -> bool:
-        if path[-1] == "MapTemplate" and len(path) == 3:
+        if path[-1] in ("MapTemplate", "SessionEffectManager") and len(path) == 3:
             return True
         return len(path) == 8 and path[-5].startswith("AreaManager_") and path[-3] == "GameObject" and path[-1] == "None"
 
@@ -359,6 +487,19 @@ def read_session_extra(xml_path: Path) -> dict[str, Any]:
                     else ""
                 )
                 result["elements"].append({"x": i32(position.text[:8]), "z": i32(position.text[8:]), "stem": stem})
+            continue
+        if node.tag == "SessionEffectManager":
+            effects = node.get("Effects")
+            for rec in effects.kids if effects is not None else []:
+                guid, scale, target = rec.get("Guid"), rec.get("ScalingFactor"), rec.get("TargetParticipant")
+                if guid is not None and target is not None:
+                    result["session_effects"].append(
+                        {
+                            "guid": u32(guid.text),
+                            "scale": f32(scale.text) if scale is not None and scale.text else 1.0,
+                            "participant": u32(target.text),
+                        }
+                    )
             continue
         vehicle = node.get("PropertyTradeRouteVehicle")
         if vehicle is None or vehicle.get("TradeRouteID") is None:
@@ -667,7 +808,9 @@ def derive_production(
         if expected_module != source["building"]:
             notes.append(f"module {source['building']} owner {owner['id']}: does not match factory additionalModule {expected_module}")
             continue
-        if module_data is None or rec["guid"] not in module_data.get("functionalBuffs", []):
+        # the record names the module's effect (Effect Silo Roman 77958), the module data its buffs (77960)
+        buffs = set((data.effects.get(rec["guid"]) or {}).get("buffs") or []) | {rec["guid"]}
+        if module_data is None or not buffs & set(module_data.get("functionalBuffs", [])):
             notes.append(f"module {source['building']} owner {owner['id']}: effect {rec['guid']} is not a configured functional buff")
             continue
         owners.setdefault(owner["building"], set()).add(owner["id"])
@@ -845,24 +988,42 @@ def exchange_record(area: dict[str, Any], data: Any, decisions: list[dict], stem
     if population:
         record["population"] = population
     by_id = {p["id"]: p for p in area.get("placed", [])}
-    holders = []
-    for socket in area.get("sockets", []):
-        obj = by_id.get(socket.get("id"))
+    conditions = area.get("boost_conditions") or {}
+
+    def item_records(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        # no instance ids: item instances exceed 2^53 (a JSON number of a JavaScript reader would round them)
         items = []
-        for slot, entry in enumerate(socket["items"]):
+        for slot, entry in enumerate(entries):
             item: dict[str, Any] = {"item": entry["item"], "slot": slot}
             mapped = area.get("itemMap", {}).get(entry["ref"])
             if mapped is not None:
                 item["boosted"] = bool(mapped.get("boosted"))
+            if entry.get("ref") in conditions:
+                item["boostConditionMet"] = conditions[entry["ref"]]
             items.append(item)
-        holder: dict[str, Any] = {"guid": socket["building"], "instance": object_id(socket.get("id")), "items": items}
+        return items
+
+    holders = []
+    for socket in area.get("sockets", []):
+        obj = by_id.get(socket.get("id"))
+        holder: dict[str, Any] = {
+            "guid": socket["building"],
+            "instance": object_id(socket.get("id")),
+            "items": item_records(socket["items"]),
+        }
         if obj is not None:
             holder["position"] = {"x": obj["x"], "z": obj["z"]}
             if obj.get("angle"):
                 holder["rotation"] = obj["angle"]
+        if socket.get("enabled") is not None:
+            holder["enabledSockets"] = socket["enabled"]
         holders.append(holder)
     if holders:
         record["itemHolders"] = holders
+    if area.get("minimum_stock"):
+        record["minimumStock"] = {str(p): v for p, v in sorted(area["minimum_stock"].items())}
+    if area.get("range_buffs"):
+        record["rangeBuffs"] = {str(b): v for b, v in sorted(area["range_buffs"].items())}
     attachments = [
         {
             "building": d["factory"],
@@ -897,6 +1058,10 @@ def exchange_record(area: dict[str, Any], data: Any, decisions: list[dict], stem
         record["appliedEffects"] = applied
     if stem:
         record["islandFile"] = stem
+    # the save lists every fertility the island has: a complete set, so a reader knows that an absent one is missing
+    present = sorted({f for f in [*area.get("fertilities", []), *area.get("lode", [])] if f in data.fertilities})
+    record["fertilities"] = {str(f): True for f in present}
+    record["fertilitiesComplete"] = True
     planner = {
         # the setups as the save gave them: the export keeps the measurements above while they still describe them
         "factoriesImported": {str(f): asdict(s) for f, s in factories.items()},
@@ -958,6 +1123,62 @@ def derive_disabled_needs(area: dict[str, Any], data: Any) -> dict[int, list[int
     return {level: sorted(needs) for level, needs in result.items()}
 
 
+def derive_fixed(island: Any, engine: Any, region: str | None) -> tuple[dict[int, int], list[str]]:
+    """The buildings as the save has them: the island's producer of a good is the most productive type it can build
+    (the planner's default); every other type built for the good keeps its built count as fixed buildings (Gold
+    Washers next to Gold Mines, field farms next to riverbank farms). Returns the fixed counts and notes."""
+    by_product: dict[int, dict[int, int]] = {}
+    for guid, count in island.existing.items():
+        factory = engine.data.factories.get(guid)
+        if factory is not None and factory.output and count > 0:
+            by_product.setdefault(factory.output, {})[guid] = count
+    fixed: dict[int, int] = {}
+    notes: list[str] = []
+    for product, built in sorted(by_product.items()):
+        main = engine.chosen_factory(island, product, region)
+        others = {g: c for g, c in built.items() if main is None or g != main.guid}
+        fixed.update(others)
+        if others:
+            notes.append(f"product {product}: producer {main.guid if main else None}, fixed {others}")
+    return fixed, notes
+
+
+def derive_wonders(area: dict[str, Any], data: Any) -> dict[int, Any]:
+    """Splendour rank of the wonders on an island (Amphitheatre, Hippodrome): the highest rank whose splendour effect
+    or rank reward is among the island's effect records (scope 4, island-wide). Each rank has its own splendour
+    effects ("Hippodrome Splendour X"); a built wonder without any is at rank 1."""
+    from paxplanner.model.project import WonderSettings
+
+    present = {rec["guid"] for rec in area.get("effects", [])}
+    result: dict[int, Any] = {}
+    for guid, wonder in data.wonders.items():
+        rank = 0
+        for index, entry in enumerate(wonder.get("ranks") or []):
+            if present & set(entry.get("effects") or []) or entry.get("additionalEffect") in present:
+                rank = index + 1
+        if not rank and area.get("counts", {}).get(guid):
+            rank = 1
+        if rank:
+            result[guid] = WonderSettings(rank=rank)
+    return result
+
+
+def derive_volcano(extras: list[dict[str, Any]], guids: list[int], data: Any) -> tuple[int, list[int]] | None:
+    """(level, unlocked effects) of the volcano: the session's effect records of the human participant for the
+    eruption effects. All of them carry the same scaling factor, the Volcanic Soil level (1 + overdrive factor); an
+    effect is unlocked when the player has a record of it. None: no record (the save has no volcano)."""
+    level, effects = 0, set()
+    for index, extra in enumerate(extras):
+        region = data.session_region(guids[index]) if index < len(guids) else None
+        for rec in extra.get("session_effects", []):
+            config = data.volcano_effects.get(rec["guid"])
+            if config is None or rec["participant"] != HUMAN_PROFILE or config.get("region") != region:
+                continue
+            effects.add(rec["guid"])
+            level = max(level, round(rec["scale"]))
+    return (max(level, 1), sorted(effects)) if effects else None
+
+
 def is_campaign_map(map_file: str) -> bool:
     return "/campaign/" in map_file.replace("\\", "/").lower()
 
@@ -1011,23 +1232,78 @@ def derive_position(extra: dict[str, Any], key: int, data: Any, region: str | No
 # --------------------------------------------------------------------------- trade routes and fleet
 
 
+def governor_rate(data: Any, governor: int, sessions: list[int], product: int, others: dict[int, dict[str, Any]]) -> tuple[float, str]:
+    """t/min a governor produces of a good in the given sessions: its production buildings there at 100 % (measured),
+    else the game's end-game offer of that governor (its producers, or the fixed rate) in the first session. Returns
+    (rate, "measured" | "offer")."""
+    measured = 0.0
+    for area in others.values():
+        if area["owner"] != governor or area.get("session") not in sessions:
+            continue
+        for guid, count in area.get("counts", {}).items():
+            factory = data.factories.get(guid)
+            if factory is not None and factory.output == product:
+                measured += count * factory.per_minute
+    if measured > 0:
+        return measured, "measured"
+    record = next((g for g in data.governors if g["guid"] == governor), {})
+    phases = record.get("passiveTrades") or {}
+    offers = (phases[list(phases)[-1]].get("offers") or []) if phases else []
+    offer = next((o for o in offers if o.get("product") == product), None)
+    if offer is None:
+        return 0.0, "offer"
+    if offer.get("balancing") == "ByDelta" and offer.get("deltaPerMinute"):
+        return float(offer["deltaPerMinute"]), "offer"
+    region = data.session_region(sessions[0]) if sessions else None
+    producers = data.producers.get(product, [])
+    factory = next((f for f in producers if region in (f.raw.get("regions") or [])), next(iter(producers), None))
+    return (float(offer.get("producers") or 0.0) * factory.per_minute if factory else 0.0), "offer"
+
+
 def derive_trade(
-    plan: Any, data: Any, empire: dict[str, Any], areas: dict[int, dict[str, Any]], ships: list[dict[str, Any]]
+    plan: Any,
+    data: Any,
+    empire: dict[str, Any],
+    areas: dict[int, dict[str, Any]],
+    ships: list[dict[str, Any]],
+    others: dict[int, dict[str, Any]] | None = None,
+    language: str = "english",
 ) -> dict[str, Any]:
-    """Ship templates, supplied_by and route settings from the game's trade routes (requirement R37).
+    """Ship templates, supplied_by, governor harbours and route settings from the game's trade routes (requirement R37),
+    and the routes themselves as the exchange format's ``trade.routes``.
 
     Roles per product follow from the slot modes: a station with only load slots is a source, a station with unload
     slots receives (a relay passes nothing on). Each receiver is served by the nearest source before it in the circuit
     (cyclic). An island served by several sources splits by weight = visits at the island x configured unload amount.
     The largest weight is listed last with -1, every other supplier gets its share of the island's demand in t/min.
+    A station on an island of a governor (``others``: the governors' areas with their session) is that governor's
+    harbour: the plan gets the governor as a source with the rate its production buildings in that session give.
     """
-    from paxplanner.model.engine import Engine
-    from paxplanner.model.project import RouteSettings, ShipTemplate
+    from collections import Counter
 
+    from paxplanner.model.engine import Engine
+    from paxplanner.model.exchange import EXT_ID
+    from paxplanner.model.exchange_rules import Rules
+    from paxplanner.model.gamedata import GameData
+
+    material_rules = Rules(data)
+    from paxplanner.model.project import GOVERNOR_PREFIX, GovernorSource, RouteSettings, ShipTemplate
+
+    others = others or {}
     ids = {i.id: i for i in plan.islands}
+    governors = {g["guid"]: g for g in data.governors}
     ship_names = {s["guid"]: str((s.get("loca") or {}).get("english") or s["guid"]) for s in data.ships.get("ships", [])}
+    ship_slots = {s["guid"]: s.get("slots") for s in data.ships.get("ships", [])}
     captains = {c["guid"] for c in data.ships.get("captains", [])}
-    report: dict[str, Any] = {"templates": [], "imports": [], "pairs": [], "notes": []}
+    report: dict[str, Any] = {"templates": [], "imports": [], "pairs": [], "notes": [], "governors": []}
+
+    def node(station: dict[str, Any]) -> str | None:
+        """The plan's id of a station: a plan island, a governor's harbour, else None (another participant)."""
+        if f"a{station['area']}" in ids:
+            return f"a{station['area']}"
+        if station["owner"] in governors and station["area"] in others:
+            return f"{GOVERNOR_PREFIX}{station['owner']}"
+        return None
 
     # ship configurations in use, and the template of every route
     templates: dict[tuple, ShipTemplate] = {}
@@ -1058,8 +1334,27 @@ def derive_trade(
     demand_engine = Engine(data, plan, True)
     weights: dict[tuple[str, int], dict[str, float]] = {}
     per_route: dict[int, dict[tuple[str, str], float]] = {}
+    harbours: dict[int, dict[str, Any]] = {}  # governor -> its loading stations' areas and the goods loaded there
+    # net tons the player's ships moved per route, island and good (recorded visits; negative: the island gave)
+    nets: dict[int, dict[int, dict[int, int]]] = {}
+    for key, area in areas.items():
+        for visit in area.get("recorded", []):
+            if visit["trader"] == HUMAN_PROFILE:
+                for product, amount in visit["goods"].items():
+                    per_area = nets.setdefault(visit["route"], {}).setdefault(key, {})
+                    per_area[product] = per_area.get(product, 0) + amount
+
+    def add(rid: int, supplier: str, receiver: str, product: int, weight: float) -> None:
+        weights.setdefault((receiver, product), {}).setdefault(supplier, 0.0)
+        weights[(receiver, product)][supplier] += weight
+        per_route.setdefault(rid, {}).setdefault((supplier, receiver), 0.0)
+        per_route[rid][(supplier, receiver)] += weight
+
     for rid, route in empire["routes"].items():
         stations = route["stations"]
+        if not route["ships"]:
+            report["notes"].append(f"route {rid} {route['name']}: no ships, no flow")  # R37: a route without ships moves nothing
+            continue
         roles: list[dict[int, dict[str, float]]] = []
         for station in stations:
             products: dict[int, dict[str, float]] = {}
@@ -1071,6 +1366,7 @@ def derive_trade(
                     entry["unload"] += 1
                     entry["amount"] += slot["amount"] or 0
             roles.append(products)
+        player_stops = {st["area"] for st in stations if f"a{st['area']}" in ids}
         for product in {p for products in roles for p in products}:
             sources = [
                 i
@@ -1078,46 +1374,95 @@ def derive_trade(
                 if product in products and products[product]["load"] and not products[product]["unload"]
             ]
             if not sources:
-                report["notes"].append(f"route {rid} {route['name']}: no source for product {product}")
+                # every stop loads and unloads the good: the roles follow the signs of the recorded net amounts (R37);
+                # the weight is the net received, split among the givers by what they gave
+                moved = {k: v.get(product, 0) for k, v in nets.get(rid, {}).items() if k in player_stops}
+                givers = {k: -v for k, v in moved.items() if v < 0}
+                takers = {k: v for k, v in moved.items() if v > 0}
+                if not givers or not takers:
+                    report["notes"].append(f"route {rid} {route['name']}: no source for product {product}")
+                    continue
+                given = sum(givers.values())
+                for taker, received in takers.items():
+                    for giver, gave in givers.items():
+                        add(rid, f"a{giver}", f"a{taker}", product, received * gave / given)
+                report["notes"].append(f"route {rid} {route['name']}: roles of product {product} from the recorded net amounts")
                 continue
             for r, products in enumerate(roles):
                 if product not in products or not products[product]["unload"]:
                     continue
-                supplier = stations[max((s for s in sources if s < r), default=sources[-1])]["area"]
-                receiver = stations[r]["area"]
+                source_station = stations[max((s for s in sources if s < r), default=sources[-1])]
+                supplier, receiver = node(source_station), node(stations[r])
+                if supplier is None or receiver is None or receiver.startswith(GOVERNOR_PREFIX):
+                    area = source_station["area"] if supplier is None else stations[r]["area"]
+                    report["notes"].append(f"route {rid}: station of a non-player area {area} skipped")
+                    continue
                 if supplier == receiver:
                     continue
-                if f"a{supplier}" not in ids or f"a{receiver}" not in ids:
-                    report["notes"].append(
-                        f"route {rid}: station of a non-player area {supplier if f'a{supplier}' not in ids else receiver} skipped"
-                    )
-                    continue
-                visits = max(1, len((areas.get(receiver) or {}).get("visits", {}).get(rid, [])))
-                weight = visits * products[product]["amount"]
-                weights.setdefault((f"a{receiver}", product), {}).setdefault(f"a{supplier}", 0.0)
-                weights[(f"a{receiver}", product)][f"a{supplier}"] += weight
-                per_route.setdefault(rid, {}).setdefault((f"a{supplier}", f"a{receiver}"), 0.0)
-                per_route[rid][(f"a{supplier}", f"a{receiver}")] += weight
+                if supplier.startswith(GOVERNOR_PREFIX):
+                    harbour = harbours.setdefault(source_station["owner"], {"areas": [], "goods": set()})
+                    harbour["areas"].append(source_station["area"])
+                    harbour["goods"].add(product)
+                visits = max(1, len((areas.get(stations[r]["area"]) or {}).get("visits", {}).get(rid, [])))
+                add(rid, supplier, receiver, product, visits * products[product]["amount"])
 
+    # the governors' harbours: what the governor produces of the goods the routes load there, over every region
+    # they load in (the planner holds one harbour per governor: it lies where most loading stops are)
+    for governor, harbour in sorted(harbours.items()):
+        sessions = [others[a]["session"] for a in harbour["areas"]]
+        session = max(sorted(set(sessions)), key=sessions.count)
+        area = others[next(a for a in harbour["areas"] if others[a]["session"] == session)]
+        goods: dict[int, float] = {}
+        for product in sorted(harbour["goods"]):
+            rate, basis = governor_rate(data, governor, sorted(set(sessions)), product, others)
+            if rate > 0:
+                goods[product] = round(rate, 4)
+            report["governors"].append({"governor": governor, "product": product, "rate": round(rate, 4), "basis": basis})
+        before = plan.governor_sources.get(governor)
+        plan.governor_sources[governor] = GovernorSource(
+            session=session,
+            name=GameData.loca(governors[governor], language, str(governor)),
+            map_slot=area.get("slot") or (before.map_slot if before is not None else None),
+            goods=goods,
+        )
+
+    # an island producing a good it also receives: its producers run at full output, the suppliers bring the rest (R51)
+    for receiver, product in sorted(weights):
+        island = ids[receiver]
+        if island.materials.get(product):
+            # a construction material the island makes itself: deliveries serve construction, which the plan does
+            # not model (its material count is its own end buildings)
+            del weights[(receiver, product)]
+            report["notes"].append(f"{receiver} product {product}: own construction material, deliveries not written")
+            continue
+        local = {
+            g: c
+            for g, c in island.existing.items()
+            if g in data.factories and data.factories[g].output == product and g not in material_rules.material_of_factory
+        }
+        if local:
+            island.fixed_producers.update(local)
+            report["notes"].append(f"{receiver} product {product}: local production {local} fixed, the suppliers bring the rest")
     results = {i.id: demand_engine.solve_island(i) for i in plan.islands}
+    measured: dict[str, dict[str, float]] = {}
     for (receiver, product), suppliers in sorted(weights.items()):
         island = ids[receiver]
-        if any(data.factories[g].output == product for g in island.existing if g in data.factories):
-            # the planner imports the whole demand of a listed good and builds no producers for it; an island that
-            # also produces the good in the save keeps its producers, the partial import is not expressible
-            report["notes"].append(f"{receiver} product {product}: local production, import not written")
-            report["skipped"] = report.get("skipped", 0) + 1
-            continue
         line = results[receiver].lines.get(product)
-        demand = float(line.amount) if line is not None else 0.0
+        demand = max(0.0, float(line.amount) - line.fixed_output) if line is not None else 0.0
         order = sorted(suppliers.items(), key=lambda kv: (kv[1], kv[0]))
+        # a governor gives at most what it produces (the engine caps it): the residual supplier is an island if any
+        islands_only = [kv for kv in order if not kv[0].startswith(GOVERNOR_PREFIX)]
+        last = islands_only[-1] if islands_only else order[-1]
         total = sum(w for _, w in order) or 1.0
         entry: dict[str, float] = {}
-        for supplier, weight in order[:-1]:
+        for supplier, weight in order:
+            if (supplier, weight) == last:
+                continue
             if demand > 0:
                 entry[supplier] = round(demand * weight / total, 4)
-        entry[order[-1][0]] = -1.0
+        entry[last[0]] = -1.0
         island.supplied_by[product] = entry
+        measured[f"{receiver}|{product}"] = dict(entry)
         report["imports"].append(
             {"island": receiver, "product": product, "demand": round(demand, 4), "weights": {s: w for s, w in order}, "supplied_by": entry}
         )
@@ -1135,18 +1480,72 @@ def derive_trade(
                 pair_templates.setdefault(key, {})
                 pair_templates[key][template.id] = pair_templates[key].get(template.id, 0.0) + share
     used = {
-        f"{s}>{r}"
+        f"{s}>{island.id}"
         for island in plan.islands
         for suppliers in island.supplied_by.values()
         for s in suppliers
-        for r in [island.id]
-        if s in ids
+        if s in ids or s.startswith(GOVERNOR_PREFIX)
     }
     for key in sorted(used):
         best = max(pair_templates.get(key, {}).items(), key=lambda kv: kv[1], default=(None, 0))[0]
         count = max(1, round(pair_ships.get(key, 0.0)))
         plan.routes[key] = RouteSettings(template=best, ships=count)
         report["pairs"].append({"pair": key, "ships": count, "template": best, "exact_share": round(pair_ships.get(key, 0.0), 2)})
+
+    # the routes as the save has them (trade.routes): stations in circuit order, slots, and the ships sailing them
+    exchange_routes: list[dict[str, Any]] = []
+    for rid, route in empire["routes"].items():
+        stations_out = []
+        for station in route["stations"]:
+            target = node(station)
+            entry_out: dict[str, Any] = {}
+            if target is not None and not target.startswith(GOVERNOR_PREFIX):
+                entry_out["island"] = target
+            entry_out["slots"] = [
+                {"product": slot["product"], "mode": "load" if slot["load"] else "unload", "slot": slot["index"]}
+                | ({"amount": slot["amount"]} if slot["amount"] is not None else {})
+                for slot in station["slots"]
+            ]
+            own: dict[str, Any] = {"area": station["area"], "owner": station["owner"]}
+            if target is not None and target.startswith(GOVERNOR_PREFIX):
+                own["governor"] = station["owner"]
+            entry_out["ext"] = {EXT_ID: own}
+            stations_out.append(entry_out)
+        fleet = Counter((s["type"], tuple(s["modules"])) for s in ships if s["route"] == rid and s["owner"] == HUMAN_PROFILE)
+        exchange_routes.append(
+            {
+                "id": rid,
+                "name": route["name"],
+                "stations": stations_out,
+                "ships": [
+                    {"type": t, **({"slots": ship_slots[t]} if ship_slots.get(t) is not None else {}), "count": n, "modules": list(m)}
+                    for (t, m), n in sorted(fleet.items())
+                ],
+            }
+        )
+    # the visits the islands recorded (trade.visits): every trader's, game time in milliseconds, net tons per good
+    exchange_visits: list[dict[str, Any]] = []
+    for key, area in sorted(areas.items()):
+        for visit in area.get("recorded", []):
+            visit_out = {
+                "route": visit["route"],
+                "island": f"a{key}",
+                "trader": visit["trader"],
+                "time": visit["time"],
+                "clock": "game",
+                "shipType": visit["ship"],
+                "goods": {str(p): n for p, n in sorted(visit["goods"].items())},
+            }
+            exchange_visits.append({k: v for k, v in visit_out.items() if v is not None})
+    exchange_visits.sort(key=lambda v: (v.get("time") or 0, v["island"]))
+    raw = plan.ext.setdefault("raw", {})
+    if exchange_routes:
+        raw.setdefault("trade", {})["routes"] = exchange_routes
+    if exchange_visits:
+        raw.setdefault("trade", {})["visits"] = exchange_visits
+    own_ext = plan.ext.setdefault("planner", {})
+    own_ext["measuredImports"] = measured  # supplied_by as derived from the routes: exported with basis "measured"
+    own_ext["fileIslands"] = sorted(ids)  # stations of an island the plan later deletes go with it (R14)
     return report
 
 
@@ -1162,6 +1561,7 @@ def build_plan(
     guids: list[int],
     texts: dict[int, str],
     street_mode: str = "euclid",
+    language: str = "english",
 ) -> tuple[Any, dict[str, Any]]:
     from paxplanner.model.project import IslandPlan, ItemSlot, Plan
     from paxplanner.model.routes import CAMPAIGN, optional_ship_effects
@@ -1174,19 +1574,34 @@ def build_plan(
     # effects on all ships the plan cannot derive itself (decisions, quests): the optional ship effects the meta layer applies to the player
     plan.ship_effects = sorted(e["guid"] for e in optional_ship_effects(data) if e["guid"] in empire["meta_effects"])
     plan.map.dlc01 = any("dlc01" in extra["map_file"].lower() for extra in extras)
+    volcano = derive_volcano(extras, guids, data)
+    if volcano is not None:
+        plan.volcano.enabled = True
+        plan.volcano.level, plan.volcano.effects = volcano
     if any(is_campaign_map(extra["map_file"]) for extra in extras):
         plan.map.template = CAMPAIGN
 
+    from paxplanner.model.engine import Engine
+    from paxplanner.model.exchange_rules import Rules
+
+    producer_engine = Engine(data, plan, True)  # the default producer of a good: the most productive type
+    material_rules = Rules(data)
     resolved = 0
     report: list[dict] = []
     positions: dict[str, Any] = {}
     all_areas: dict[int, dict[str, Any]] = {}
+    others: dict[int, dict[str, Any]] = {}  # the governors' areas, with their session and map slot
     for index, areas in enumerate(sessions):
         session = guids[index]
         region = data.session_region(session)
-        for area in sorted(areas, key=lambda a: a["key"]):
+        for area in areas:
+            if area.get("owner", HUMAN_PROFILE) != HUMAN_PROFILE:
+                slot = derive_position(extras[index], area["key"], data, region)[0]
+                others[area["key"]] = {**area, "session": session, "slot": slot}
+        for area in sorted((a for a in areas if a.get("owner", HUMAN_PROFILE) == HUMAN_PROFILE), key=lambda a: a["key"]):
             all_areas[area["key"]] = area
             key = area["key"]
+            area["boost_conditions"] = empire.get("boost_conditions") or {}
             island_id, area_index = (key >> 6) & 127, key >> 13
             counts = area["counts"]
             residences: dict[int, int] = {}
@@ -1211,10 +1626,12 @@ def build_plan(
                         residence_items.append(ItemSlot(entry["item"], boosted))
             boosted_of = lambda ref, m=area["itemMap"]: bool((m.get(ref) or {}).get("boosted"))
             factories, decisions, notes = derive_production(area, data, boosted_of, street_mode)
+            existing = {g: c for g, c in counts.items() if g in data.factories}
             harbour, piers, harbour_item = derive_harbour(area, data, region, boosted_of)
             residence_effects, public_coverages, villa_coverage = derive_residences(area, data, street_mode)
             island_effects = derive_heroic_effects(area, data, residence_items, factories)
             disabled = derive_disabled_needs(area, data)
+            wonders = derive_wonders(area, data)
             slot, size, stem = derive_position(extras[index], key, data, region)
             placeholder = f"{REGION_NAME.get(region, str(region))} {island_id}" + (f".{area_index}" if area_index != 1 else "")
             island_name = area.get("cityName") or texts.get(area.get("cityNameGuid") or 0) or placeholder
@@ -1225,7 +1642,7 @@ def build_plan(
                 id=f"a{key}",
                 residences=residences,
                 disabled_needs=disabled,
-                existing={g: c for g, c in counts.items() if g in data.factories},
+                existing=existing,
                 patron=patron if patron in data.patrons else None,
                 devotion=float(area.get("devotion") or 0),
                 factories=factories,
@@ -1240,7 +1657,17 @@ def build_plan(
                 harbour=harbour,
                 piers=piers,
                 harbour_item=harbour_item,
+                wonders=wonders,
             )
+            island.fixed_producers, fixed_notes = derive_fixed(island, producer_engine, region)
+            notes += fixed_notes
+            # construction materials (R50): the built end factories of a material are its count of end buildings
+            for guid, count in island.existing.items():
+                material = material_rules.material_of_factory.get(guid)
+                if material is not None and count > 0:
+                    island.materials[material] = island.materials.get(material, 0) + count
+                    island.fixed_producers.pop(guid, None)
+            island.materials_on = bool(island.materials)
             island.ext = exchange_record(area, data, decisions, stem, factories)
             plan.islands.append(island)
             positions[island.id] = {"stem": stem, "slot": slot, "size": size}
@@ -1259,11 +1686,11 @@ def build_plan(
                 }
             )
     ships = [
-        dict(ship, itemMap=sessions[index][0]["itemMap"] if sessions[index] else {})
+        dict(ship, itemMap=next((a["itemMap"] for a in sessions[index] if "itemMap" in a), {}))
         for index, extra in enumerate(extras)
         for ship in extra["ships"]
     ]
-    trade = derive_trade(plan, data, empire, all_areas, ships)
+    trade = derive_trade(plan, data, empire, all_areas, ships, others, language)
     applied = sum(d["applied"] for entry in report for d in entry["decisions"])
     return plan, {
         "islands": report,
@@ -1272,4 +1699,5 @@ def build_plan(
         "ship_effects": plan.ship_effects,
         "resolved": resolved,
         "applied": applied,
+        "savegame_format_version": next((e["file_version"] for e in extras if e.get("file_version") is not None), None),
     }

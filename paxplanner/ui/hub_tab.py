@@ -7,9 +7,10 @@ import html
 import math
 import re
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass, field, replace
-from typing import Any
+from itertools import combinations, pairwise
+from typing import Any, ClassVar
 
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QColor
@@ -27,6 +28,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QListWidget,
     QListWidgetItem,
+    QMenu,
     QPushButton,
     QScrollArea,
     QSpinBox,
@@ -41,22 +43,41 @@ from PySide6.QtWidgets import (
 )
 
 from paxplanner.context import AppContext
+from paxplanner.model.best_boosts import BestContext
 from paxplanner.model.engine import Boost, ChainNode, Engine
 from paxplanner.model.gamedata import MONEY, Factory
+from paxplanner.model.land_value import (
+    Balanced,
+    CheapestChain,
+    LandValue,
+    Reference,
+    ResidentItems,
+    break_even,
+    default_disabled,
+    house_residents,
+    input_swaps,
+    on_slot,
+    reference,
+    resident_items,
+)
+from paxplanner.model.land_value import balanced as balanced_of
 from paxplanner.model.passive_trade import GoodEstimate, estimate, round_minutes, visit_minutes
 from paxplanner.model.project import GOVERNOR_PREFIX, GovernorSource, IslandPlan, PassiveTrade, Plan, ShipTemplate
+from paxplanner.model.wiki import WikiData
 from paxplanner.ui import theme
 from paxplanner.ui.chain_diagram import ChainDiagram
 from paxplanner.ui.describe import effect_lines
 from paxplanner.ui.dialogs import FactoryBoostDialog, run_dialog
 from paxplanner.ui.public_view import PublicBuildingsView
 from paxplanner.ui.research_view import ResearchView
+from paxplanner.ui.residence_options import NeedsPickDialog
 from paxplanner.ui.routes_view import FleetPage
 from paxplanner.ui.sandbox_view import ProductionSandbox
 from paxplanner.ui.widgets import (
     Icons,
     Panel,
     RefreshWhenShown,
+    StickyToolTips,
     TabStrip,
     clear_layout,
     fmt,
@@ -65,6 +86,7 @@ from paxplanner.ui.widgets import (
     remember_splitter,
     research_button,
 )
+from paxplanner.ui.wiki_common import PoolHover, Section, effect_block, rich
 
 
 class SortableItem(QTableWidgetItem):
@@ -156,14 +178,18 @@ def residence_tiles(ctx: AppContext, level: int) -> float:
     return (block * w + 1) * (2 * h + 1) / (2 * block)
 
 
-def chain_tiles(ctx: AppContext, engine: Engine, node: ChainNode, rounded: bool = False) -> TileStats:
-    """Tiles of the whole chain; ``rounded``: whole buildings (as built) instead of the exact ratio."""
+def _tile_settings(ctx: AppContext) -> tuple[int, float, float]:
+    """Production buildings per warehouse, the street factor and the tiles of one warehouse."""
     fpw = max(1, int(ctx.settings.get("factories_per_warehouse", 6)))
     overhead = 1.0 + float(ctx.settings.get("street_overhead", 15)) / 100.0
     warehouse = next((w for w in ctx.data.infrastructure["warehouses"] if w.get("width")), None)
-    warehouse_tiles = (warehouse["width"] * warehouse["height"]) if warehouse else 36
+    return fpw, overhead, float(warehouse["width"] * warehouse["height"]) if warehouse else 36.0
+
+
+def _sum_tiles(ctx: AppContext, engine: Engine, nodes: Iterable[ChainNode], rounded: bool = False) -> TileStats:
+    fpw, overhead, warehouse_tiles = _tile_settings(ctx)
     stats = TileStats(0, 0, 0, 0, 0, 0, {}, 0)
-    for n in node.walk():
+    for n in nodes:
         if n.factory is None or n.buildings <= 0:
             continue
         count = math.ceil(n.buildings - 1e-6) if rounded else n.buildings
@@ -179,6 +205,30 @@ def chain_tiles(ctx: AppContext, engine: Engine, node: ChainNode, rounded: bool 
     stats.warehouse = stats.production_buildings * warehouse_tiles / fpw
     stats.tiles = (stats.building + stats.warehouse) * overhead + stats.modules + stats.area
     return stats
+
+
+def chain_tiles(ctx: AppContext, engine: Engine, node: ChainNode, rounded: bool = False) -> TileStats:
+    """Tiles of the whole chain; ``rounded``: whole buildings (as built) instead of the exact ratio."""
+    return _sum_tiles(ctx, engine, node.walk(), rounded)
+
+
+def tiles_by_region(
+    ctx: AppContext, engine: Engine, node: ChainNode, region: str, rounded: bool = False, houses_land: bool = False
+) -> dict[str, float]:
+    """Tiles of the chain per region its buildings stand in (``region``: of buildings without their own);
+    ``houses_land``: only buildings on land where houses could stand (no mines, no river slots)."""
+    groups: dict[str, list[ChainNode]] = {}
+    for n in node.walk():
+        if n.factory is not None and n.buildings > 0 and not (houses_land and on_slot(ctx.data, n.factory.guid)):
+            groups.setdefault(n.region or region, []).append(n)
+    return {where: _sum_tiles(ctx, engine, nodes, rounded).tiles for where, nodes in groups.items()}
+
+
+def building_tiles(ctx: AppContext, engine: Engine, factory: Factory, boost: Boost) -> float:
+    """Tiles of one production building with its warehouse share and streets (as ``chain_tiles`` counts them)."""
+    fpw, overhead, warehouse_tiles = _tile_settings(ctx)
+    parts = engine.factory_tiles(factory, boost)
+    return (parts["building"] + warehouse_tiles / fpw) * overhead + parts["modules"] + parts["area"]
 
 
 # ---------------------------------------------------------------------- chain view
@@ -816,7 +866,8 @@ class ChainView(QWidget):
 
 
 class TilesView(QWidget):
-    COLUMNS = 9
+    COLUMNS = 13
+    NET, BREAK_EVEN, BALANCED, BEST = 7, 8, 9, 10  # the comparison with houses on the chain's tiles
 
     def __init__(self, ctx: AppContext, icons: Icons, sandbox: ProductionSandbox):
         super().__init__()
@@ -824,6 +875,9 @@ class TilesView(QWidget):
         self.icons = icons
         self.sandbox = sandbox
         self._dirty = True
+        self._rows: list[dict[str, Any]] = []
+        self._best: BestContext | None = None  # best possible boosts, worked out once per plan
+        self._resident_items: ResidentItems | None = None
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         self.mode = TabStrip(["", ""], "subTab", stretch=False)
@@ -849,7 +903,7 @@ class TilesView(QWidget):
         # which boosts the chains use: none, the plan's discoveries, the sandbox favourites or one island of the plan
         self.boosts = QComboBox()
         self.boosts.currentIndexChanged.connect(self._boosts_changed)
-        self.labels = [label(""), label(""), label("")]
+        self.labels = [label(""), label(""), label(""), label("")]
         controls.addWidget(self.region)
         controls.addWidget(self.labels[0])
         controls.addWidget(self.fpw)
@@ -860,16 +914,49 @@ class TilesView(QWidget):
         controls.addWidget(research_button(ctx))
         controls.addStretch(1)
         root.addLayout(controls)
+        # where the chains stand and what houses would hold on their tiles instead
+        land = QHBoxLayout()
+        self.placement = QComboBox()
+        self.placement.currentIndexChanged.connect(self._placement_changed)
+        self.houses = QPushButton()
+        self.houses.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.houses_menu = QMenu(self.houses)
+        self.houses.setMenu(self.houses_menu)
+        # items swapping a building's inputs (Tiranna: Tyrian Purple -> Pigments in the Loom Weavery)
+        self.swaps = QCheckBox()
+        self.swaps.setChecked(bool(ctx.settings.get("tiles_swaps")))
+        self.swaps.toggled.connect(self._swaps_changed)
+        self.houses_summary = label("", "dim")
+        self.houses_summary.setTextFormat(Qt.TextFormat.RichText)
+        land.addWidget(self.labels[3])
+        land.addWidget(self.placement)
+        land.addWidget(self.swaps)
+        land.addWidget(self.houses)
+        # the items that add residents the player actually uses (best possible)
+        self.items_button = QPushButton()
+        self.items_button.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.items_button.clicked.connect(self.edit_items)
+        land.addWidget(self.items_button)
+        land.addWidget(self.houses_summary)
+        land.addStretch(1)
+        root.addLayout(land)
         self.explain = label("", "dim", wrap=True)
         root.addWidget(self.explain)
         self.table = QTableWidget(0, self.COLUMNS)
         self.table.setIconSize(QSize(28, 28))
         setup_table(self.table)
+        self.table.cellDoubleClicked.connect(self._double_clicked)
+        # a click on a value keeps its tooltip open; the good and the tier open their dialogs by double-click
+        self.tips = StickyToolTips(self.table, pin_columns=lambda column: column >= 2)
+        # the sorted column gets room for its arrow
+        self.table.horizontalHeader().sortIndicatorChanged.connect(lambda *_: self.fit_columns())
         root.addWidget(self.table, 1)
         self.stack.addWidget(goods)
         self.public = PublicBuildingsView(ctx, icons, lambda: region_combo(ctx, icons))
         self.stack.addWidget(self.public)
         self.mode.currentChanged.connect(self.stack.setCurrentIndex)
+        # splendour ranks and the block length are set on the public buildings page: back here, they count
+        self.mode.currentChanged.connect(lambda index: self.refresh() if index == 0 else None)
         ctx.languageChanged.connect(self.retranslate)
         ctx.planChanged.connect(RefreshWhenShown(self, self._plan_changed).changed)
         sandbox.changed_signal.connect(self._sandbox_changed)
@@ -883,18 +970,53 @@ class TilesView(QWidget):
         self.boosts.addItem(t("hub.tilesBoostsNone"), "none")
         self.boosts.addItem(t("hub.tilesBoostsPlan"), "plan")
         self.boosts.addItem(t("hub.tilesBoostsSandbox"), "sandbox")
+        self.boosts.addItem(t("hub.tilesBoostsBest"), "best")
         for island in self.ctx.plan.islands:
             self.boosts.addItem(t("hub.tilesBoostsIsland", island=island.name), f"island:{island.id}")
         self.boosts.setCurrentIndex(max(0, self.boosts.findData(current)))
-        self.boosts.setToolTip(t("hub.tilesBoostsTip"))
+        self.boosts.setToolTip(
+            t("hub.tilesBoostsTip") + "\n" + t("hub.bestPossibleTip", chariot=self._chariot_name()) + " " + t("hub.bestResidentItems")
+        )
         self.boosts.blockSignals(False)
+
+    def _fill_placement(self) -> None:
+        t = self.ctx.t
+        current = self.placement.currentData() or self.ctx.settings.get("tiles_placement", "local")
+        self.placement.blockSignals(True)
+        self.placement.clear()
+        self.placement.addItem(t("hub.placementLocal"), "local")
+        self.placement.addItem(t("hub.placementCheapest"), "cheapest")
+        self.placement.setCurrentIndex(max(0, self.placement.findData(current)))
+        self.placement.setToolTip(t("hub.placementTip"))
+        self.placement.blockSignals(False)
 
     def _boosts_changed(self) -> None:
         self.ctx.settings["tiles_boosts"] = self.boosts.currentData()
         self.ctx.save_settings()
         self.refresh()
 
+    def _swap_example(self) -> str:
+        """One swap of the game data in the current language: "item: old → new (building)"."""
+        name = self.ctx.name
+        for building, swaps in input_swaps(self.ctx.data).items():
+            for item, replaced in swaps:
+                for old, new in replaced.items():
+                    if new:
+                        return f"{name(item)}: {name(old)} → {name(new)} ({name(building)})"
+        return "…"
+
+    def _swaps_changed(self) -> None:
+        self.ctx.settings["tiles_swaps"] = self.swaps.isChecked()
+        self.ctx.save_settings()
+        self.refresh()
+
+    def _placement_changed(self) -> None:
+        self.ctx.settings["tiles_placement"] = self.placement.currentData()
+        self.ctx.save_settings()
+        self.refresh()
+
     def _plan_changed(self) -> None:
+        self._best = None
         self._fill_boosts()
         self._refresh_later()
 
@@ -911,11 +1033,13 @@ class TilesView(QWidget):
         super().showEvent(event)
         if self._dirty:
             self.refresh()
+        self.fit_columns()
 
     def _settings_changed(self) -> None:
         self.ctx.settings["factories_per_warehouse"] = self.fpw.value()
         self.ctx.settings["street_overhead"] = self.overhead.value()
         self.ctx.save_settings()
+        self._best = None  # the best setups weigh tiles
         self.refresh()
 
     def retranslate(self) -> None:
@@ -928,21 +1052,33 @@ class TilesView(QWidget):
         self.labels[0].setText(t("hub.factoriesPerWarehouse"))
         self.labels[1].setText(t("hub.streetOverhead"))
         self.labels[2].setText(t("hub.tilesBoosts"))
+        self.labels[3].setText(t("hub.placement"))
+        self.swaps.setText(t("hub.inputSwaps"))
+        self.swaps.setToolTip(t("hub.inputSwapsTip", example=self._swap_example()))
         self._fill_boosts()
-        self.explain.setText(t("hub.tilesExplain"))
-        self.table.setHorizontalHeaderLabels(
-            [
-                t("game.goods"),
-                t("hub.tier"),
-                t("hub.residentsPerTon"),
-                t("hub.residencesPerTon"),
-                t("hub.tilesPerTon"),
-                t("hub.areaRatio"),
-                t("hub.residentsPerTile"),
-                t("hub.workforcePerTon"),
-                t("hub.incomePerTon"),
-            ]
-        )
+        self._fill_placement()
+        self.houses.setText(t("hub.housesInstead"))
+        self.items_button.setText(t("hub.residentItems"))
+        self.items_button.setToolTip(t("hub.residentItemsTip"))
+        self.tips.hint = t("hub.tipPin")
+        self.houses.setToolTip(t("hub.housesInsteadTip"))
+        self.explain.setText(" ".join((t("hub.tilesExplain"), t("hub.landExplain"), t("hub.landProducers"), t("hub.balancedExplain"))))
+        self._titles = [
+            t("game.goods"),
+            t("hub.tier"),
+            t("hub.residentsPerTon"),
+            t("hub.residencesPerTon"),
+            t("hub.tilesPerTon"),
+            t("hub.areaRatio"),
+            t("hub.residentsPerTile"),
+            t("hub.netGain"),
+            t("public.breakEven"),
+            t("hub.balanced"),
+            t("hub.bestPossible"),
+            t("hub.workforcePerTon"),
+            t("hub.incomePerTon"),
+        ]
+        self.table.setHorizontalHeaderLabels(self._titles)
         self.refresh()
 
     def _header_tips(self) -> None:
@@ -958,15 +1094,128 @@ class TilesView(QWidget):
                 factories=self.fpw.value(),
             ),
             5: t("hub.areaRatioTip"),
+            6: t("hub.residentsPerTileTip"),
+            self.NET: t("hub.netGainHeaderTip"),
+            self.BREAK_EVEN: t("hub.breakEvenHeaderTip"),
+            self.BALANCED: t("hub.balancedHeaderTip"),
+            self.BEST: t("hub.bestPossibleTip", chariot=self._chariot_name()) + " " + t("hub.bestResidentItems"),
         }
         for column, tip in tips.items():
             header = self.table.horizontalHeaderItem(column)
             if header is not None:
                 header.setToolTip(tip)
 
+    # ------------------------------------------------------------------ houses instead
+
+    def land_regions(self) -> list[str]:
+        """Regions with residences (without those of switched-off DLCs)."""
+        data = self.ctx.data
+        return [r["id"] for r in data.regions.values() if r.get("id") and data.levels_for_region(r["id"])]
+
+    def region_name(self, region: str) -> str:
+        entry = self.ctx.data.region_by_id.get(region)
+        return self.ctx.i18n.loca(entry) if entry else region
+
+    def references(self, best: bool | None = None) -> dict[str, Reference]:
+        """Per region what one tile of houses holds instead of a chain; ``best`` (default: the Boosts choice): with
+        the chosen items that add residents to every residence in range (as if the houses stood in range)."""
+        if best is None:
+            best = self.boosts.currentData() == "best"
+        ranks = {int(k): int(v) for k, v in (self.ctx.settings.get("public_splendour") or {}).items()}
+        stored = self.ctx.settings.get("land_reference") or {}
+        chosen = self.chosen_items()
+        result = {}
+        for region in self.land_regions():
+            found = reference(self.ctx.data, region, stored.get(region), ranks, lambda level: residence_tiles(self.ctx, level))
+            if found is not None and best and chosen:
+                house = (self.ctx.data.residence_by_level.get(found.level) or {}).get("guid", -1)
+                flat = self.items_index().flat_bonus(house, chosen)
+                percent = self.items_index().percent_bonus(house, chosen)
+                residents = (found.residents + sum(flat.values())) * (1.0 + sum(percent.values()) / 100.0)
+                found = replace(found, residents=residents, items=residents - found.residents, item_flat=flat, item_percent=percent)
+            if found is not None:
+                result[region] = found
+        return result
+
+    def chosen_items(self) -> dict[int, tuple[bool, bool]]:
+        """The items adding residents the player uses: item -> (its boost condition met, its heroic effect active)."""
+        stored = self.ctx.settings.get("tiles_items") or {}
+        result: dict[int, tuple[bool, bool]] = {}
+        for key, use in stored.items() if isinstance(stored, dict) else []:
+            try:
+                guid = int(key)
+            except (TypeError, ValueError):
+                continue
+            if isinstance(use, dict):
+                result[guid] = (bool(use.get("boosted")), bool(use.get("heroic")))
+            else:
+                result[guid] = (bool(use), False)
+        return result
+
+    def edit_items(self) -> None:
+        dialog = ResidentItemsDialog(self, self.chosen_items())
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self.ctx.settings["tiles_items"] = {str(k): {"boosted": b, "heroic": h} for k, (b, h) in dialog.chosen().items()}
+            self.ctx.save_settings()
+            self.refresh()
+
+    def items_index(self) -> ResidentItems:
+        if self._resident_items is None:
+            self._resident_items = resident_items(self.ctx.data)
+        return self._resident_items
+
+    def gain_items(self, level: int, product: int, mode: str | None) -> tuple[dict[int, float], dict[int, float]]:
+        """Items adding residents to a supplied residence of the tier: (item -> residents for the good, item -> %
+        more residents). Best possible: the chosen items (they stack); sandbox favourites: the items of the tier's
+        favourite residence setup; else none."""
+        residence = (self.ctx.data.residence_by_level.get(level) or {}).get("guid", -1)
+        chosen: dict[int, tuple[bool, bool]] = {}
+        if mode == "best":
+            chosen = self.chosen_items()
+        elif mode == "sandbox":
+            setups = self.sandbox.state.residences.get(level)
+            if setups is not None and setups.favourite is not None:
+                chosen = {slot.item: (slot.boosted, False) for slot in setups.setups[setups.favourite].items}
+        if not chosen:
+            return {}, {}
+        index = self.items_index()
+        return index.supplied_bonus(residence, product, chosen), index.percent_bonus(residence, chosen)
+
+    def _fill_houses(self, references: dict[str, Reference]) -> None:
+        t = self.ctx.t
+        self.houses_menu.clear()
+        parts = []
+        for region, ref in references.items():
+            text = t("hub.housesInsteadEntry", region=self.region_name(region), tier=self.ctx.name(ref.level), value=fmt(ref.per_tile, 2))
+            action = self.houses_menu.addAction(self.icons.icon(ref.level, 22), text)
+            action.triggered.connect(lambda _=False, r=region: self.edit_reference(r))
+            parts.append(f"{html.escape(self.region_name(region))} {fmt(ref.per_tile, 2)}")
+        self.houses_summary.setText(t("hub.housesInsteadSummary", values=" · ".join(parts)))
+
+    def edit_reference(self, region: str) -> None:
+        current = self.references().get(region)
+        if current is None:
+            return
+        dialog = ReferenceDialog(self.ctx, self.icons, region, current, self.region_name(region), self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            stored = dict(self.ctx.settings.get("land_reference") or {})
+            chosen = dialog.chosen()
+            if chosen is None:
+                stored.pop(region, None)
+            else:
+                stored[region] = chosen
+            self.ctx.settings["land_reference"] = stored
+            self.ctx.save_settings()
+            self.refresh()
+
+    # ------------------------------------------------------------------ chains
+
     def chain_context(self) -> tuple[Engine, Callable[[str], tuple[IslandPlan, dict[int, Boost] | None]]]:
         """Engine and, per region, the island the chains are built on and the boosts that replace its own."""
         mode = self.boosts.currentData() or "plan"
+        if mode == "best":
+            best = self.best_context()
+            return best.engine, best
         if mode == "sandbox":
             state = self.sandbox.state
             engine = state.engine(self.ctx.plan)
@@ -983,12 +1232,175 @@ class TilesView(QWidget):
 
         return engine, context
 
+    def _chariot_name(self) -> str:
+        """The Hippodrome's rank X reward for Horse Breeders' neighbours ("Chariot and Crew") in the current language."""
+        data = self.ctx.data
+        for area in data.area_boosts.values():
+            if "Hippodrome" in (area["effect"].get("name") or ""):
+                return self.ctx.i18n.loca(data.buffs.get(area["grantedBy"]))
+        return "–"
+
+    def best_context(self) -> BestContext:
+        """Every building with the best possible boosts (``model.best_boosts``)."""
+        if self._best is None:
+            best = BestContext(self.ctx.data, self.ctx.plan, lambda factory, boost: building_tiles(self.ctx, best.engine, factory, boost))
+            self._best = best
+        return self._best
+
+    def best_tip(self, chain: ChainNode, region: str) -> str:
+        """The best setup of every building of the chain."""
+        best = self.best_context()
+        t = self.ctx.t
+        lines = []
+        for node in chain.walk():
+            if node.factory is None or node.buildings <= 0:
+                continue
+            where = node.region or region
+            setup = best(where)[1].setup(node.factory.guid)
+            if setup is None:
+                continue
+            details = []
+            if setup.patron:
+                details.append(self.ctx.name(setup.patron))
+            if setup.settings.aqueduct:
+                details.append(t("hub.bestAqueduct"))
+            module = best.engine.silo_for(node.factory)
+            if setup.settings.silo and module:
+                details.append(self.ctx.i18n.loca(module))
+            active = best.engine.available_area_boosts(best(where)[0])
+            for effect in setup.settings.effects:
+                if effect in active:  # its source is there: the Hippodrome at rank X, Thoth's wonder
+                    granted = self.ctx.i18n.loca(self.ctx.data.buffs.get(self.ctx.data.area_boosts[effect]["grantedBy"]))
+                    details.append(" ".join(granted.split()))  # the game's name has a line break (Boon of Thoth)
+            for granary in setup.settings.building_effects:
+                details.append(self.ctx.name(self.ctx.data.building_boosts[granary]["emitters"][0]))
+            if setup.settings.items:
+                details.append(t("hub.bestItems", n=len(setup.settings.items)))
+            lines.append(
+                t(
+                    "hub.bestSetupLine",
+                    building=self.ctx.name(node.factory.guid),
+                    region=self.region_name(where),
+                    factor=fmt(setup.boost.factor, 2),
+                    details=", ".join(details) or "–",
+                )
+            )
+        return "\n".join(dict.fromkeys(lines))
+
+    def best_rows(self, placement: str | None, references: dict[str, Reference]) -> dict[tuple[int, int], dict[str, Any]]:
+        """The rows with the best possible boosts, by (product, tier)."""
+        best = self.best_context()
+        rows = self.rows(best.engine, self.region.currentData(), best, references, placement, items="best")
+        return {(row["product"], row["level"]): row for row in rows}
+
+    def best_item(self, row: dict[str, Any] | None) -> SortableItem:
+        if row is None:
+            item = _text_item("–", sort_key=float("-inf"))
+            item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            return item
+        land: LandValue = row["land"]
+        item = _sortable(land.net, 0, theme.GREEN if land.net >= 0 else theme.RED)
+        item.setText(fmt(land.net, 0, sign=True))
+        tip = [self.net_tip(row)]
+        if land.needed is not None:
+            tip.append(self.ctx.t("hub.breakEvenTip", needed=fmt(land.needed, 0), tons=fmt(land.tons, 2)))
+        houses = self.references(best=True)
+        if any(ref.items for ref in houses.values()):
+            values = ", ".join(f"{self.region_name(r)} {fmt(ref.per_tile, 2)} (+{fmt(ref.items, 1)})" for r, ref in houses.items())
+            tip.append(self.ctx.t("hub.bestHousesItems", values=values))
+        tip.append(self.best_tip(row["chain"], row["region"]))
+        item.setToolTip("\n\n".join(tip))
+        return item
+
+    def cheapest(
+        self,
+        engine: Engine,
+        context: Callable[[str], tuple[IslandPlan, dict[int, Boost] | None]],
+        references: dict[str, Reference],
+        regions: list[str] | None = None,
+    ) -> CheapestChain:
+        """Chains built where their tiles cost the fewest residents (only in ``regions``, if given), with the items
+        that swap inputs if that option is on."""
+        return CheapestChain(
+            engine,
+            regions or list(references),
+            context,
+            {r: ref.per_tile for r, ref in references.items()},
+            lambda factory, boost: building_tiles(self.ctx, engine, factory, boost),
+            input_swaps(self.ctx.data) if self.swaps.isChecked() else None,
+        )
+
+    def local_chain(
+        self,
+        engine: Engine,
+        context: Callable[[str], tuple[IslandPlan, dict[int, Boost] | None]],
+        references: dict[str, Reference],
+        product: int,
+        region: str,
+    ) -> ChainNode:
+        """The chain in one region: where several building types make a good (Coal Mine or Charcoal Burner, fuel
+        included), the one whose tiles cost the fewest residents."""
+        return self.cheapest(engine, context, references, [region]).chain(product, 1.0)
+
+    def land_value(
+        self,
+        engine: Engine,
+        chain: ChainNode,
+        region: str,
+        references: dict[str, Reference],
+        need_residents: float,
+        residences_per_ton: float,
+    ) -> LandValue:
+        """The chain (1 t/min) against houses on its tiles in the regions its buildings stand in (``region``: of
+        buildings without their own); buildings on fixed slots (mines, river) cost no residents."""
+
+        def per_tile(where: str | None) -> float:
+            found = references.get(where or region)
+            return found.per_tile if found is not None else 0.0
+
+        tiles = tiles_by_region(self.ctx, engine, chain, region, houses_land=True)
+        every = tiles_by_region(self.ctx, engine, chain, region)
+        lost = sum(n * per_tile(r) for r, n in tiles.items())
+        detail = [
+            (
+                n.factory.guid,
+                n.region or region,
+                n.buildings,
+                building_tiles(self.ctx, engine, n.factory, n.boost or Boost()) * per_tile(n.region),
+            )
+            for n in chain.walk()
+            if n.factory is not None and n.buildings > 0 and not on_slot(self.ctx.data, n.factory.guid)
+        ]
+        needed = break_even([(b, c) for _, _, b, c in detail], residences_per_ton, need_residents)
+        return LandValue(
+            residences_per_ton * need_residents,
+            tiles,
+            lost,
+            needed,
+            residences_per_ton,
+            per_tile={r: per_tile(r) for r in every},
+            free_tiles=max(0.0, sum(every.values()) - sum(tiles.values())),
+            steps=detail,
+        )
+
     def rows(
-        self, engine: Engine, region_filter: str | None, context: Callable[[str], tuple[IslandPlan, dict[int, Boost] | None]]
+        self,
+        engine: Engine,
+        region_filter: str | None,
+        context: Callable[[str], tuple[IslandPlan, dict[int, Boost] | None]],
+        references: dict[str, Reference] | None = None,
+        placement: str | None = None,
+        items: str | None = "",
     ) -> list[dict[str, Any]]:
-        """One row per (population level, consumed need)."""
+        """One row per (population level, consumed need). ``items``: which items add residents to supplied
+        residences ("best", "sandbox", None: none; default: as the Boosts choice)."""
+        if items == "":
+            items = self.boosts.currentData() if self.boosts.currentData() in ("best", "sandbox") else None
         data = self.ctx.data
         cf = engine.consumption_factor
+        references = self.references() if references is None else references
+        placement = placement or self.placement.currentData() or "local"
+        cheapest = self.cheapest(engine, context, references) if placement == "cheapest" else None
         rows: list[dict[str, Any]] = []
         chain_cache: dict[tuple[int, str], tuple[ChainNode, TileStats]] = {}
         for level in sorted(data.levels.values(), key=lambda lvl: (lvl.get("group") or 0, lvl.get("tier", 0))):
@@ -998,7 +1410,6 @@ class TilesView(QWidget):
             region = (level.get("regions") or [None])[0]
             if region_filter and region != region_filter:
                 continue
-            island, boosts = context(region or "Roman")
             for entry in residence["needs"]:
                 need = data.needs.get(entry["need"])
                 if not need or need["isPublicService"] or not entry["consumptionRate"] or entry["onlyThroughBuff"]:
@@ -1006,31 +1417,47 @@ class TilesView(QWidget):
                 product = need["product"]
                 key = (product, region or "")
                 if key not in chain_cache:
-                    chain = engine.chain(island, product, 1.0, region, boosts)
+                    if cheapest is not None:
+                        chain = cheapest.chain(product, 1.0)
+                    else:
+                        chain = self.local_chain(engine, context, references, product, region or "Roman")
                     chain_cache[key] = (chain, chain_tiles(self.ctx, engine, chain))
                 chain, stats = chain_cache[key]
                 if not any(n.factory for n in chain.walk()):
                     continue
-                residents_per_ton = need.get("residents", 0.0) / (entry["consumptionRate"] * cf)
+                bonus, percent = self.gain_items(level["guid"], product, items)
+                per_house = (need.get("residents", 0.0) + sum(bonus.values())) * (1.0 + sum(percent.values()) / 100.0)
+                residents_per_ton = per_house / (entry["consumptionRate"] * cf)
                 money_per_ton = need.get("attributes", {}).get("Money", 0.0) / (entry["consumptionRate"] * cf)
                 imported = any(n.factory is None and n.product not in self.ctx.data.deposit_products for n in chain.walk())
                 # balancing sheet metric: houses one t/min supplies and the ratio of their area to the chain's tiles
                 residences_per_ton = 1.0 / (entry["consumptionRate"] * cf)
                 house = data.buildings.get(residence["guid"]) or {}
                 house_tiles = (house.get("width") or 3) * (house.get("height") or 3)
+                land = self.land_value(engine, chain, region or "Roman", references, per_house, residences_per_ton)
                 rows.append(
                     {
                         "product": product,
                         "level": level["guid"],
+                        "region": region or "Roman",
                         "residentsPerTon": residents_per_ton,
                         "residencesPerTon": residences_per_ton,
                         "areaRatio": residences_per_ton * house_tiles / stats.tiles if stats.tiles else 0.0,
                         "tilesPerTon": stats.tiles,
                         "residentsPerTile": residents_per_ton / stats.tiles if stats.tiles else 0.0,
+                        "land": land,
+                        "balanced": self.balanced_value(engine, chain, region or "Roman", references, per_house, residences_per_ton),
                         "workforce": stats.workforce,
                         "incomePerTon": money_per_ton - stats.money,  # residents' taxes minus the chain's maintenance
                         "chain": chain,
                         "imported": imported,
+                        "needResidents": per_house,
+                        "needOwn": need.get("residents", 0.0),
+                        "itemResidents": bonus,
+                        "itemPercent": percent,
+                        "perHouseRate": entry["consumptionRate"] * cf,  # t/min one residence consumes
+                        "engine": engine,
+                        "providers": self.items_index().providers.get((residence["guid"], product), []),
                     }
                 )
         return rows
@@ -1038,29 +1465,703 @@ class TilesView(QWidget):
     def refresh(self) -> None:
         self._dirty = False
         engine, context = self.chain_context()
-        rows = self.rows(engine, self.region.currentData(), context)
+        references = self.references()
+        self._fill_houses(references)
+        rows = self.rows(engine, self.region.currentData(), context, references)
+        self._rows = rows
+        best = rows_by_key(rows) if self.boosts.currentData() == "best" else self.best_rows(None, self.references(best=True))
+        t = self.ctx.t
         self.table.setSortingEnabled(False)
         self.table.setRowCount(len(rows))
         for r, row in enumerate(rows):
-            steps = [self.ctx.name(n.factory.guid) for n in row["chain"].walk() if n.factory]
-            name = _text_item(self.ctx.name(row["product"]) + (" ⇄" if row["imported"] else ""), self.icons.icon(row["product"], 28))
-            name.setToolTip(" ← ".join(dict.fromkeys(steps)) + ("\n" + self.ctx.t("hub.importedInputs") if row["imported"] else ""))
+            steps = [
+                self.ctx.name(n.factory.guid) + (f" ({self.ctx.name(n.item)})" if n.item else "") for n in row["chain"].walk() if n.factory
+            ]
+            marks = (" ⇄" if row["imported"] else "") + (" ✦" if row["providers"] else "")
+            name = _text_item(self.ctx.name(row["product"]) + marks, self.icons.icon(row["product"], 28))
+            tip = " ← ".join(dict.fromkeys(steps)) + ("\n" + self.ctx.t("hub.importedInputs") if row["imported"] else "")
+            if row["providers"]:
+                tip += "\n" + t("hub.needProviders", items=", ".join(self.ctx.name(i) for i in row["providers"]))
+            name.setToolTip(tip)
+            name.setData(ROW_ROLE, r)
             self.table.setItem(r, 0, name)
-            self.table.setItem(r, 1, _text_item(self.ctx.name(row["level"]), self.icons.icon(row["level"], 24)))
-            self.table.setItem(r, 2, _sortable(row["residentsPerTon"], 0))
-            self.table.setItem(r, 3, _sortable(row["residencesPerTon"], 1))
-            self.table.setItem(r, 4, _sortable(row["tilesPerTon"], 0))
+            tier = _text_item(self.ctx.name(row["level"]), self.icons.icon(row["level"], 24))
+            tier.setToolTip(t("hub.tierReferenceTip", region=self.region_name(row["region"])))
+            self.table.setItem(r, 1, tier)
+            gained = _sortable(row["residentsPerTon"], 0)
+            gained.setToolTip(self.gain_tip(row))
+            self.table.setItem(r, 2, gained)
+            residences = _sortable(row["residencesPerTon"], 1)
+            residences.setToolTip(self.gain_tip(row).split("\n")[0])
+            self.table.setItem(r, 3, residences)
+            tiles = _sortable(row["tilesPerTon"], 0)
+            tiles.setToolTip(self.tiles_tip(row))
+            self.table.setItem(r, 4, tiles)
             self.table.setItem(r, 5, _sortable(row["areaRatio"], 2, theme.GOLD))
             self.table.setItem(r, 6, _sortable(row["residentsPerTile"], 2, theme.GOLD))
+            land: LandValue = row["land"]
+            net = _sortable(land.net, 0, theme.GREEN if land.net >= 0 else theme.RED)
+            net.setText(fmt(land.net, 0, sign=True))
+            net.setToolTip(self.net_tip(row))
+            self.table.setItem(r, self.NET, net)
+            self.table.setItem(r, self.BREAK_EVEN, self.break_even_item(row))
             wf = _sortable(sum(row["workforce"].values()), 1)
             wf.setToolTip(", ".join(f"{fmt(v, 1)} {self.ctx.name(k)}" for k, v in row["workforce"].items()))
-            self.table.setItem(r, 7, wf)
-            self.table.setItem(r, 8, _sortable(row["incomePerTon"], 0))
+            self.table.setItem(r, self.BALANCED, self.balanced_item(row["balanced"], row))
+            self.table.setItem(r, self.BEST, self.best_item(best.get((row["product"], row["level"]))))
+            self.table.setItem(r, 11, wf)
+            self.table.setItem(r, 12, _sortable(row["incomePerTon"], 0))
         self.table.setSortingEnabled(True)
         self.table.sortItems(6, Qt.SortOrder.DescendingOrder)
         self._header_tips()
-        self.table.resizeColumnsToContents()
-        self.table.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        self.fit_columns()
+
+    def fit_columns(self) -> None:
+        """No horizontal scrolling and no cut titles: the titles in as few lines as fit (one, two or three), every
+        column as wide as its title and its values, the space left shared by all columns; only the sorted column keeps
+        room for its arrow. Too narrow even with three lines: the columns shrink alike."""
+        table = self.table
+        header = table.horizontalHeader()
+        table.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        titles = getattr(self, "_titles", [])
+        available = table.viewport().width()
+        count = table.columnCount()
+        if available <= 0 or len(titles) != count:
+            return
+        values = [table.sizeHintForColumn(c) for c in range(count)]
+        widths: list[int] = []
+        for lines in (1, 2, 3):
+            for column, title in enumerate(titles):
+                item = table.horizontalHeaderItem(column)
+                if item is not None:
+                    item.setText(wrap_title(title, lines))
+            widths = [max(w, v) for w, v in zip(self._title_widths(), values, strict=True)]
+            if sum(widths) <= available:
+                break
+        if sum(widths) > available:
+            scale = available / sum(widths)
+            widths = [max(24, int(w * scale)) for w in widths]
+        spare = max(0, available - sum(widths))
+        widths = [w + spare // count for w in widths]
+        widths[0] += available - sum(widths) if available > sum(widths) else 0
+        for column, width in enumerate(widths):
+            table.setColumnWidth(column, width)
+
+    def _title_widths(self) -> list[int]:
+        """Width of every column title as the header draws it; the sort arrow only for the sorted column."""
+        header = self.table.horizontalHeader()
+        count = self.table.columnCount()
+        header.setSortIndicatorShown(False)
+        widths = [header.sectionSizeFromContents(c).width() for c in range(count)]
+        header.setSortIndicatorShown(True)
+        sorted_column = header.sortIndicatorSection()
+        if 0 <= sorted_column < count:
+            widths[sorted_column] = header.sectionSizeFromContents(sorted_column).width()
+        return widths
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self.fit_columns()
+
+    def gain_tip(self, row: dict[str, Any]) -> str:
+        """How 1 t/min turns into residents: residences supplied, residents per residence (need, items), total."""
+        t = self.ctx.t
+        extra = "".join(t("hub.tipItem", value=fmt(value, 0), item=self.ctx.name(item)) for item, value in row["itemResidents"].items())
+        percent = row.get("itemPercent") or {}
+        if percent:
+            factor = 1.0 + sum(percent.values()) / 100.0
+            names = ", ".join(f"{self.ctx.name(item)} +{fmt(value, 0)} %" for item, value in percent.items())
+            extra += t("hub.tipPercent", factor=fmt(factor, 2), items=names)
+        return "\n".join(
+            (
+                t("hub.tipResidences", rate=fmt(row["perHouseRate"], 5), residences=fmt(row["residencesPerTon"], 1)),
+                t("hub.tipPerHouse", need=fmt(row["needOwn"], 0), extra=extra, total=fmt(row["needResidents"], 2)),
+                t(
+                    "hub.tipGain",
+                    residences=fmt(row["residencesPerTon"], 1),
+                    per_house=fmt(row["needResidents"], 2),
+                    gained=fmt(row["residentsPerTon"], 0),
+                ),
+            )
+        )
+
+    def tiles_tip(self, row: dict[str, Any]) -> str:
+        """The chain's buildings for 1 t/min and their tiles."""
+        t = self.ctx.t
+        engine = row["engine"]
+        lines = []
+        for node in row["chain"].walk():
+            if node.factory is None or node.buildings <= 0:
+                continue
+            each = building_tiles(self.ctx, engine, node.factory, node.boost or Boost())
+            lines.append(
+                t(
+                    "hub.tipTilesLine",
+                    count=fmt(node.buildings, 2),
+                    building=self.ctx.name(node.factory.guid),
+                    region=self.region_name(node.region or row["region"]),
+                    each=fmt(each, 1),
+                    tiles=fmt(each * node.buildings, 1),
+                )
+            )
+        lines.append(t("hub.tipTilesTotal", tiles=fmt(row["tilesPerTon"], 0)))
+        return "\n".join(lines)
+
+    def tiles_text(self, tiles: dict[str, float]) -> str:
+        return ", ".join(f"{fmt(n, 0)} {self.region_name(r)}" for r, n in sorted(tiles.items(), key=lambda i: -i[1]))
+
+    def balanced_value(
+        self,
+        engine: Engine,
+        chain: ChainNode,
+        region: str,
+        references: dict[str, Reference],
+        need_residents: float,
+        residences_per_ton: float,
+    ) -> Balanced | None:
+        """The smallest chain of whole buildings with at least 90 % of its land in use."""
+
+        def per_tile(where: str) -> float:
+            found = references.get(where)
+            return found.per_tile if found is not None else 0.0
+
+        return balanced_of(
+            chain,
+            region,
+            lambda factory, boost: building_tiles(self.ctx, engine, factory, boost),
+            per_tile,
+            self.ctx.data,
+            residences_per_ton,
+            need_residents,
+        )
+
+    def balanced_summary(self, chain: Balanced) -> str:
+        end = chain.counts[0][0].factory
+        return self.ctx.t(
+            "hub.balancedSummary",
+            finals=chain.finals,
+            building=self.ctx.name(end),
+            residences=fmt(chain.residences, 0),
+            tiles=fmt(sum(chain.tiles.values()), 0),
+        )
+
+    def balanced_tip(self, chain: Balanced, row: dict[str, Any] | None = None) -> str:
+        """The balanced chain building by building: how full each runs, what its tiles cost, gain and net."""
+        t = self.ctx.t
+        lines = [
+            t(
+                "hub.balancedTip",
+                finals=chain.finals,
+                building=self.ctx.name(chain.counts[0][0].factory),
+                tons=fmt(chain.tons, 2),
+                residences=fmt(chain.residences, 0),
+                gained=fmt(chain.gained, 0),
+                tiles=self.tiles_text(chain.tiles),
+                lost=fmt(chain.lost, 0),
+                usage=fmt(chain.usage * 100, 0),
+            ),
+            "",
+        ]
+        for step, count in chain.counts:
+            share = step.per_final * chain.finals / count if count else 0.0
+            line = t(
+                "hub.tipChainLine",
+                count=count,
+                building=self.ctx.name(step.factory),
+                region=self.region_name(step.region),
+                each=fmt(step.cost, 1),
+                lost=fmt(step.cost * count, 0),
+            )
+            line += f" ({fmt(share * 100, 0)} %)"
+            if step.item:
+                line += " – " + t("hub.swappedBy", item=self.ctx.name(step.item))
+            lines.append(line if step.on_land else line + " – " + t("hub.balancedSlot"))
+        per_house = row["needResidents"] if row else (chain.gained / chain.residences if chain.residences else 0.0)
+        lines += [
+            "",
+            t("hub.tipGain", residences=fmt(chain.residences, 1), per_house=fmt(per_house, 2), gained=fmt(chain.gained, 0)),
+            t("hub.tipNet", gained=fmt(chain.gained, 0), lost=fmt(chain.lost, 0), net=fmt(chain.net, 0, sign=True)),
+        ]
+        return "\n".join(lines)
+
+    def balanced_item(self, chain: Balanced | None, row: dict[str, Any] | None = None) -> SortableItem:
+        if chain is None:
+            item = _text_item("–", sort_key=float("-inf"))
+        else:
+            item = _sortable(chain.net, 0, theme.GREEN if chain.net >= 0 else theme.RED)
+            item.setText(fmt(chain.net, 0, sign=True))
+            item.setToolTip(self.balanced_tip(chain, row))
+        item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+        return item
+
+    def houses_lines(self, land: LandValue) -> list[str]:
+        """Residents houses would hold on the chain's tiles, region by region."""
+        t = self.ctx.t
+        lines = [t("hub.tipHouses")]
+        for region, tiles in sorted(land.tiles.items(), key=lambda i: -i[1]):
+            per_tile = land.per_tile.get(region, 0.0)
+            lines.append(
+                t(
+                    "hub.tipHousesLine",
+                    tiles=fmt(tiles, 0),
+                    region=self.region_name(region),
+                    per_tile=fmt(per_tile, 2),
+                    lost=fmt(tiles * per_tile, 0),
+                )
+            )
+        if land.free_tiles > 0.5:
+            lines.append(t("hub.tipFree", tiles=fmt(land.free_tiles, 0)))
+        return lines
+
+    def net_tip(self, row: dict[str, Any]) -> str:
+        """Gain, houses instead and net gain, with every number."""
+        land: LandValue = row["land"]
+        net = self.ctx.t("hub.tipNet", gained=fmt(land.gained, 0), lost=fmt(land.lost, 0), net=fmt(land.net, 0, sign=True))
+        return "\n".join([self.gain_tip(row), "", *self.houses_lines(land), "", net])
+
+    def chain_lines(self, counts: list[tuple[int, str, int, float]]) -> list[str]:
+        """(factory, region, buildings, residents one building's tiles cost) as lines, in whole buildings."""
+        t = self.ctx.t
+        return [
+            t(
+                "hub.tipChainLine",
+                count=count,
+                building=self.ctx.name(factory),
+                region=self.region_name(region),
+                each=fmt(cost, 1),
+                lost=fmt(cost * count, 0),
+            )
+            for factory, region, count, cost in counts
+        ]
+
+    def break_even_tip(self, row: dict[str, Any]) -> str:
+        land: LandValue = row["land"]
+        t = self.ctx.t
+        if land.needed is None:
+            return t("hub.breakEvenNever") + "\n\n" + self.net_tip(row)
+        tons = land.tons
+        counts = [(f, r, math.ceil(b * tons - 1e-9), c) for f, r, b, c in land.steps]
+        lost = sum(count * cost for _, _, count, cost in counts)
+        gained = land.needed * row["needResidents"]
+        lines = [t("hub.breakEvenTip", needed=fmt(land.needed, 0), tons=fmt(tons, 2)), "", t("hub.tipChainAt", tons=fmt(tons, 2))]
+        lines += self.chain_lines(counts)
+        lines.append(
+            t(
+                "hub.tipChainTotal",
+                needed=fmt(land.needed, 0),
+                per_house=fmt(row["needResidents"], 2),
+                gained=fmt(gained, 0),
+                lost=fmt(lost, 0),
+            )
+        )
+        return "\n".join(lines)
+
+    def break_even_item(self, row: dict[str, Any]) -> SortableItem:
+        land: LandValue = row["land"]
+        t = self.ctx.t
+        if land.gained <= 0:
+            item = _text_item("–", sort_key=float("inf"))
+            item.setToolTip(t("hub.breakEvenNoResidents"))
+        elif land.needed is None:
+            item = _text_item(t("hub.breakEvenNeverShort"), sort_key=1e12)
+            item.setForeground(QColor(theme.RED))
+            item.setToolTip(self.break_even_tip(row))
+        else:
+            item = _text_item(fmt(land.needed, 0), sort_key=land.needed)
+            item.setForeground(QColor(theme.GREEN))
+            item.setToolTip(self.break_even_tip(row))
+        item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+        return item
+
+    def _double_clicked(self, table_row: int, column: int) -> None:
+        item = self.table.item(table_row, 0)
+        index = item.data(ROW_ROLE) if item is not None else None
+        if not isinstance(index, int) or not 0 <= index < len(self._rows):
+            return
+        row = self._rows[index]
+        if column == 1:
+            self.edit_reference(row["region"])
+        elif column == 0:
+            CompareRegionsDialog(self, row, self).exec()
+
+    def variants(self, row: dict[str, Any]) -> list[tuple[str, ChainNode, LandValue, Balanced | None]]:
+        """The row's chain built in the tier's region, and with the final building in each region that can make the
+        good (its inputs from the cheapest regions)."""
+        engine, context = self.chain_context()
+        references = self.references()  # with the items in range when the Boosts choice is "best possible"
+        product, region = row["product"], row["region"]
+        t = self.ctx.t
+
+        def land(chain: ChainNode) -> LandValue:
+            return self.land_value(engine, chain, region, references, row["needResidents"], row["residencesPerTon"])
+
+        def whole(chain: ChainNode) -> Balanced | None:
+            return self.balanced_value(engine, chain, region, references, row["needResidents"], row["residencesPerTon"])
+
+        result = []
+        chain = self.local_chain(engine, context, references, product, region)
+        if chain.factory is not None:  # a good of another region: nothing to build here
+            result.append((t("hub.variantLocal", region=self.region_name(region)), chain, land(chain), whole(chain)))
+        cheapest = self.cheapest(engine, context, references)
+        for where in references:
+            if not cheapest.options(product, where):
+                continue
+            chain = cheapest.chain(product, 1.0, where)
+            if chain.factory is None:
+                continue
+            text = t("hub.variantFinal", building=self.ctx.name(chain.factory.guid), region=self.region_name(where))
+            result.append((text, chain, land(chain), whole(chain)))
+        return result
+
+
+def wrap_title(text: str, lines: int) -> str:
+    """A column title in up to ``lines`` lines, broken at spaces so that the longest line is as short as possible."""
+    words = text.split()
+    lines = min(lines, len(words))
+    if lines <= 1:
+        return text
+    best: tuple[int, list[str]] | None = None
+    for cuts in combinations(range(1, len(words)), lines - 1):
+        bounds = (0, *cuts, len(words))
+        parts = [" ".join(words[a:b]) for a, b in pairwise(bounds)]
+        longest = max(len(p) for p in parts)
+        if best is None or longest < best[0]:
+            best = (longest, parts)
+    return "\n".join(best[1]) if best else text
+
+
+def rows_by_key(rows: list[dict[str, Any]]) -> dict[tuple[int, int], dict[str, Any]]:
+    return {(row["product"], row["level"]): row for row in rows}
+
+
+ROW_ROLE = Qt.ItemDataRole.UserRole + 1  # the row's index in ``TilesView._rows`` (the sort key is UserRole)
+
+
+class ReferenceDialog(QDialog):
+    """Houses instead of a chain in one region: the tier and the needs its houses get (the needs dialog of the
+    building sandbox's residences); the splendour ranks come from the public buildings page."""
+
+    def __init__(self, ctx: AppContext, icons: Icons, region: str, current: Reference, region_name: str, parent: QWidget | None = None):
+        super().__init__(parent)
+        self.ctx = ctx
+        self.icons = icons
+        self.region = region
+        self.disabled = list(current.disabled)
+        self._reset = False
+        t = ctx.t
+        self.setWindowTitle(t("hub.referenceTitle", region=region_name))
+        layout = QVBoxLayout(self)
+        intro = label(t("hub.referenceIntro"), "dim", wrap=True)
+        intro.setMinimumWidth(460)
+        layout.addWidget(intro)
+        form = QFormLayout()
+        self.tier = QComboBox()
+        self.tier.setIconSize(QSize(22, 22))
+        for level in sorted(ctx.data.levels_for_region(region), key=lambda lvl: (lvl.get("group") or 0, lvl.get("tier", 0))):
+            if level["guid"] in ctx.data.residence_by_level:
+                self.tier.addItem(icons.icon(level.get("icon"), 22), ctx.i18n.loca(level), level["guid"])
+        self.tier.setCurrentIndex(max(0, self.tier.findData(current.level)))
+        self.tier.currentIndexChanged.connect(self._tier_changed)
+        form.addRow(t("hub.tier"), self.tier)
+        self.needs = QPushButton()
+        self.needs.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.needs.clicked.connect(self._edit_needs)
+        form.addRow(t("game.needs"), self.needs)
+        layout.addLayout(form)
+        self.info = label("", wrap=True)
+        self.info.setTextFormat(Qt.TextFormat.RichText)
+        layout.addWidget(self.info)
+        buttons = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel | QDialogButtonBox.StandardButton.RestoreDefaults
+        )
+        buttons.button(QDialogButtonBox.StandardButton.Ok).setText(t("game.apply"))
+        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(t("game.cancel"))
+        buttons.button(QDialogButtonBox.StandardButton.RestoreDefaults).setText(t("hub.referenceDefault"))
+        buttons.button(QDialogButtonBox.StandardButton.RestoreDefaults).clicked.connect(self._default)
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+        self._update()
+
+    def level(self) -> int:
+        return int(self.tier.currentData())
+
+    def _tier_changed(self) -> None:
+        self.disabled = default_disabled(self.ctx.data, self.level())
+        self._reset = False
+        self._update()
+
+    def _default(self) -> None:
+        """The tier holding the most residents per tile with public buildings and wonders only."""
+        ranks = {int(k): int(v) for k, v in (self.ctx.settings.get("public_splendour") or {}).items()}
+        found = reference(self.ctx.data, self.region, None, ranks, lambda level: residence_tiles(self.ctx, level))
+        if found is None:
+            return
+        self.tier.blockSignals(True)
+        self.tier.setCurrentIndex(max(0, self.tier.findData(found.level)))
+        self.tier.blockSignals(False)
+        self.disabled = list(found.disabled)
+        self._reset = True
+        self._update()
+
+    def _edit_needs(self) -> None:
+        residence = self.ctx.data.residence_by_level[self.level()]
+        dialog = NeedsPickDialog(self.ctx, self.icons, self.ctx.name(self.level()), residence, set(self.disabled), self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self.disabled = dialog.disabled()
+            self._reset = False
+            self._update()
+
+    def _update(self) -> None:
+        t = self.ctx.t
+        data = self.ctx.data
+        residence = data.residence_by_level[self.level()]
+        total = len(residence["needs"])
+        self.needs.setText(t("sandbox.needs", n=total - len(set(self.disabled)), total=total))
+        ranks = {int(k): int(v) for k, v in (self.ctx.settings.get("public_splendour") or {}).items()}
+        residents, splendour = house_residents(data, self.level(), self.disabled, ranks)
+        tiles = residence_tiles(self.ctx, self.level())
+        lines = [
+            t("hub.referenceResidents", residents=fmt(residents, 1), tiles=fmt(tiles, 1), value=fmt(residents / tiles if tiles else 0.0, 2))
+        ]
+        if splendour:
+            lines.append(t("hub.referenceSplendour", residents=fmt(splendour, 1)))
+        elif any(self.region in (w.get("regions") or []) for w in data.wonders.values()):
+            lines.append(t("hub.referenceNoSplendour"))
+        self.info.setText("<br>".join(lines))
+
+    def chosen(self) -> dict[str, Any] | None:
+        """What to store for the region (None: the default)."""
+        if self._reset:
+            return None
+        return {"level": self.level(), "disabled": sorted(set(self.disabled))}
+
+
+class ResidentItemsDialog(QDialog):
+    """The items adding residents that the player actually uses (most are unique or heroic: one per game, often only
+    a small radius): one card per item with its effect as in the Item Inspector; tick it to count it in "Best
+    possible", and whether its boost condition is met."""
+
+    def __init__(self, view: TilesView, chosen: dict[int, tuple[bool, bool]]):
+        super().__init__(view)
+        ctx = view.ctx
+        t = ctx.t
+        self.setWindowTitle(t("hub.residentItemsTitle"))
+        self.resize(900, 760)
+        layout = QVBoxLayout(self)
+        layout.addWidget(label(t("hub.residentItemsIntro") + " " + t("hub.residentItemsHeroic"), "dim", wrap=True))
+        catalog = WikiData(ctx.data.directory).items
+        entries = {i["guid"]: i for i in catalog.get("items", [])}
+        ui_texts: dict[str, Any] = catalog.get("uiTexts", {})
+        pools = PoolHover(ctx, catalog.get("assets", {}), self)
+        body = QWidget()
+        body.setObjectName("clear")
+        cards = QVBoxLayout(body)
+        cards.setContentsMargins(0, 0, 0, 0)
+        cards.setSpacing(8)
+        self.use: dict[int, QCheckBox] = {}
+        self.boosted: dict[int, QCheckBox] = {}
+        self.heroic: dict[int, QCheckBox] = {}
+        heroic_items = view.items_index().heroic_items()
+        for item in sorted(view.items_index().all_items(), key=lambda g: ctx.name(g)):
+            entry = entries.get(item) or {}
+            raw = ctx.data.items.get(item) or {}
+            details = " · ".join(str(x) for x in (entry.get("rarity") or raw.get("rarity"), raw.get("allocation")) if x)
+            icon = icon_html(ctx.data.icon_path(raw.get("icon")), 32)
+            section = Section(f"{icon} {html.escape(ctx.name(item))} <span style='color:{theme.FG_DIM}'>{html.escape(details)}</span>")
+            ticks = QHBoxLayout()
+            use = QCheckBox(t("hub.itemUse"))
+            use.setChecked(item in chosen)
+            boosted = QCheckBox(t("hub.itemBoostMet"))
+            boosted.setChecked(chosen.get(item, (False, False))[0])
+            ticks.addWidget(use)
+            ticks.addWidget(boosted)
+            if item in heroic_items:
+                # its residents come (also) from the heroic effect, which the player activates
+                heroic = QCheckBox(t("hub.itemHeroicActive"))
+                heroic.setChecked(chosen.get(item, (False, False))[1])
+                ticks.addWidget(heroic)
+                self.heroic[item] = heroic
+            ticks.addStretch(1)
+            section.box.addLayout(ticks)
+            if entry.get("heroic"):
+                heroic_effect = entry["heroic"]
+                name = ctx.i18n.loca(heroic_effect.get("loca"), "") if heroic_effect.get("loca") else ""
+                section.add(rich(f"<b>{html.escape(t('wiki.heroicEffect'))}</b>" + (f": {html.escape(name)}" if name else "")))
+                effect_block(ctx, section, heroic_effect, pools, ui_texts, depth=1)
+            effect = entry.get("effect")
+            if effect:
+                effect_block(ctx, section, effect, pools, ui_texts)
+            boost = entry.get("boost") or {}
+            if boost.get("buffs"):
+                hint = ctx.i18n.loca(boost.get("hint"), "") if boost.get("hint") else ""
+                title = f"<b>{html.escape(t('wiki.boost'))}</b>" + (f" <i>{html.escape(hint)}</i>" if hint else "")
+                section.add(rich(title))
+                boosted_effect = {
+                    "buffs": boost["buffs"],
+                    "targets": (effect or {}).get("targets") or [],
+                    "scope": (effect or {}).get("scope"),
+                }
+                effect_block(ctx, section, boosted_effect, pools, ui_texts, depth=1)
+            cards.addWidget(section)
+            self.use[item] = use
+            self.boosted[item] = boosted
+        cards.addStretch(1)
+        area = QScrollArea()
+        area.setWidgetResizable(True)
+        area.setWidget(body)
+        layout.addWidget(area, 1)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.button(QDialogButtonBox.StandardButton.Ok).setText(t("game.apply"))
+        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(t("game.cancel"))
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+
+    def chosen(self) -> dict[int, tuple[bool, bool]]:
+        """Ticked items -> (boost condition met, heroic effect active)."""
+        return {
+            item: (self.boosted[item].isChecked(), item in self.heroic and self.heroic[item].isChecked())
+            for item, use in self.use.items()
+            if use.isChecked()
+        }
+
+
+class CompareRegionsDialog(QDialog):
+    """One good for one tier: the chain built in the tier's region against the chain with its final building in each
+    region (the inputs from where their tiles cost the fewest residents)."""
+
+    def __init__(self, view: TilesView, row: dict[str, Any], parent: QWidget | None = None):
+        super().__init__(parent)
+        ctx = view.ctx
+        t = ctx.t
+        self.setWindowTitle(t("hub.compareTitle", good=ctx.name(row["product"]), tier=ctx.name(row["level"])))
+        self.resize(980, 420)
+        layout = QVBoxLayout(self)
+        references = view.references()
+        values = " · ".join(f"{html.escape(view.region_name(r))} {fmt(ref.per_tile, 2)}" for r, ref in references.items())
+        head = label(
+            t(
+                "hub.compareIntro",
+                gained=fmt(row["residentsPerTon"], 0),
+                residences=fmt(row["residencesPerTon"], 1),
+                residents=fmt(row["needResidents"], 0),
+                values=values,
+            ),
+            wrap=True,
+        )
+        head.setTextFormat(Qt.TextFormat.RichText)
+        layout.addWidget(head)
+        variants = view.variants(row)
+        table = QTableWidget(len(variants), 7)
+        setup_table(table, sortable=False)
+        self.tips = StickyToolTips(table, t("hub.tipPin"))
+        table.setHorizontalHeaderLabels(
+            [
+                t("hub.variant"),
+                t("hub.variantTiles"),
+                t("hub.variantLost"),
+                t("hub.netGain"),
+                t("public.breakEven"),
+                t("hub.balanced"),
+                t("hub.balancedNet"),
+            ]
+        )
+        for column, tip in (
+            (3, "hub.netGainHeaderTip"),
+            (4, "hub.breakEvenHeaderTip"),
+            (5, "hub.balancedHeaderTip"),
+            (6, "hub.balancedHeaderTip"),
+        ):
+            header = table.horizontalHeaderItem(column)
+            if header is not None:
+                header.setToolTip(t(tip))
+        best = max((v[2].net for v in variants), default=0.0)
+        for r, (text, chain, land, whole) in enumerate(variants):
+            name = QTableWidgetItem(text)
+            name.setToolTip(self.steps(view, chain, row["region"]))
+            if abs(land.net - best) < 1e-6:
+                name.setForeground(QColor(theme.GOLD))
+            table.setItem(r, 0, name)
+            tiles = QTableWidgetItem(view.tiles_text(land.tiles).replace(", ", "\n"))  # a region per line
+            tiles.setToolTip(self.steps(view, chain, row["region"]))
+            table.setItem(r, 1, tiles)
+            table.setItem(r, 2, _sortable(land.lost, 0))
+            net = _sortable(land.net, 0, theme.GREEN if land.net >= 0 else theme.RED)
+            net.setText(fmt(land.net, 0, sign=True))
+            net.setToolTip(view.net_tip({**row, "land": land}))
+            table.setItem(r, 3, net)
+            table.setItem(r, 4, view.break_even_item({**row, "land": land}))
+            summary = QTableWidgetItem(view.balanced_summary(whole).replace(" · ", "\n") if whole is not None else "–")
+            if whole is not None:
+                summary.setToolTip(view.balanced_tip(whole))
+            table.setItem(r, 5, summary)
+            table.setItem(r, 6, view.balanced_item(whole, row))
+        layout.addWidget(table, 1)
+        layout.addWidget(label(t("hub.compareNote") + " " + t("hub.landProducers"), "dim", wrap=True))
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+        self.table = table
+        self._fit()
+
+    WRAPPED: ClassVar[dict[int, int]] = {0: 300, 1: 140, 5: 220}  # text columns: the most they get before wrapping
+
+    def _fit(self) -> None:
+        """No horizontal scrolling: titles in two lines, the text columns wrapped, the window as wide as the table
+        (at most 95 % of the screen; beyond, the chain names wrap more)."""
+        table = self.table
+        header = table.horizontalHeader()
+        table.setWordWrap(True)
+        table.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        for column in range(table.columnCount()):
+            item = table.horizontalHeaderItem(column)
+            if item is not None:
+                item.setText(wrap_title(item.text(), 2))
+        header.setSectionResizeMode(QHeaderView.ResizeMode.Interactive)
+        table.resizeColumnsToContents()
+        for column, most in self.WRAPPED.items():
+            table.setColumnWidth(column, min(table.columnWidth(column), most))
+        layout = self.layout()
+        margins = layout.contentsMargins() if layout is not None else None
+        sides = margins.left() + margins.right() if margins is not None else 24
+        chrome = 2 * table.frameWidth() + table.verticalScrollBar().sizeHint().width() + sides
+        needed = sum(table.columnWidth(c) for c in range(table.columnCount())) + chrome
+        screen = self.screen().availableGeometry() if self.screen() else None
+        widest = int(screen.width() * 0.95) if screen is not None else needed
+        if needed > widest:
+            table.setColumnWidth(0, max(140, table.columnWidth(0) - (needed - widest)))
+            needed = widest
+        table.resizeRowsToContents()
+        header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)  # a wider window widens the chain names
+        rows = header.height() + sum(table.rowHeight(r) for r in range(table.rowCount())) + 2 * table.frameWidth()
+        tallest = int(screen.height() * 0.9) if screen is not None else 900
+        height = min(tallest, self.sizeHint().height() - table.sizeHint().height() + rows + 8)
+        self.resize(needed, max(height, 320))
+
+    @staticmethod
+    def steps(view: TilesView, chain: ChainNode, region: str | None = None) -> str:
+        """The chain's buildings, indented, with their count and region."""
+        lines = []
+
+        def walk(node: ChainNode, depth: int) -> None:
+            if node.factory is not None and node.buildings > 0:
+                stands = node.region or region
+                where = view.region_name(stands) if stands else ""
+                lines.append(
+                    "    " * depth
+                    + f"{fmt(node.buildings, 2)} × {view.ctx.name(node.factory.guid)}"
+                    + (f" – {where}" if where else "")
+                    + (" – " + view.ctx.t("hub.swappedBy", item=view.ctx.name(node.item)) if node.item else "")
+                )
+            elif node.factory is None:
+                lines.append("    " * depth + f"{view.ctx.name(node.product)} ⇄")
+            for child in node.children:
+                walk(child, depth + 1)
+
+        walk(chain, 0)
+        return "\n".join(lines)
 
 
 # ---------------------------------------------------------------------- trade
@@ -1070,6 +2171,9 @@ _PHASE_RE = re.compile(r"^(Early|Mid|Late|End|Post) Game Phase")
 _PHASE_RANKS = {"Early": 1, "Mid": 2, "Late": 3, "End": 4, "Post": 5}
 _EGYPT_PHASE_RE = re.compile(r"^Egyptian (Early Mid|Late Mid|Early|Mid|Late) Game")
 _EGYPT_PHASE_RANKS = {"Early": 1, "Early Mid": 2, "Mid": 3, "Late Mid": 4, "Late": 5}
+# the global progress levels (a pirate's fleet in Aegyptus): on the Aegyptus scale above
+_PROGRESS_RE = re.compile(r"^(EarlyMid|LateMid|Early|Mid|Late|End)Game$")
+_PROGRESS_RANKS = {"Early": 1, "EarlyMid": 2, "Mid": 3, "LateMid": 4, "Late": 5, "End": 6}
 _COMPARISON = {"AtLeast": "≥", "MoreThan": ">", "AtMost": "≤", "LessThan": "<", "Equal": "="}
 GOVERNOR_PHASES = ["EarlyGame", "EarlyMidGame", "MidGame", "LateMidGame", "LateGame", "EndGame"]
 
@@ -1240,6 +2344,7 @@ class TradeView(QWidget):
         self.icons = icons
         self.tiles = tiles
         self.trader: dict[str, Any] | None = None
+        self._unlock_requirements: dict[int, dict[str, Any]] | None = None
         root = QHBoxLayout(self)
         splitter = QSplitter(Qt.Orientation.Horizontal)
         root.addWidget(splitter)
@@ -1342,7 +2447,7 @@ class TradeView(QWidget):
         self.budgets.cellDoubleClicked.connect(lambda row, _column: self._edit_bundle(row))
         budget_box.addWidget(self.budgets)
         self.bundle_button = QPushButton()
-        self.bundle_button.clicked.connect(lambda: self._edit_bundle(self._default_budget_row()))
+        self.bundle_button.clicked.connect(lambda: self._edit_bundle(self._bundle_row()))
         budget_box.addWidget(self.bundle_button)
         self.bundle_label = label("", "dim", wrap=True)
         budget_box.addWidget(self.bundle_label)
@@ -1508,13 +2613,18 @@ class TradeView(QWidget):
             return _PHASE_RANKS[match.group(1)]
         if match := _EGYPT_PHASE_RE.match(name):
             return _EGYPT_PHASE_RANKS[match.group(1)]
+        if match := _PROGRESS_RE.match(name):
+            return _PROGRESS_RANKS[match.group(1)]
         return 0
 
     def _budget_rank(self, row: int) -> int:
-        """Game phase of a budget row (rows without unlocks - Aegyptus - count in order)."""
+        """Game phase of a budget row. Rows without unlocks (Aegyptus) go with the trade ship slots in order: Heron's
+        row i with his i-th ship (early, early mid, ...), Kandis' second row with his second ship (mid game) - an
+        assumption, the files name no phase there; without slots they count in order."""
         budgets = self._budget_rows()
         if budgets and all(not b.get("unlock") for b in budgets):
-            return row
+            slots = (self.trader or {}).get("tradeShips") or []
+            return self._phase_rank(slots[row].get("unlock")) if 0 <= row < len(slots) else row
         return self._phase_rank(budgets[row].get("unlock")) if 0 <= row < len(budgets) else 0
 
     def trader_phases(self) -> list[dict[str, Any]]:
@@ -1591,6 +2701,13 @@ class TradeView(QWidget):
         reached = [r for r in range(len(budgets)) if self._budget_rank(r) <= rank]
         return reached[-1] if reached else 0
 
+    def _bundle_row(self) -> int:
+        """The entry of ``_bundle_phases`` for the phase chosen above: a governor's budget row, a trader's game phase."""
+        if self.is_governor:
+            return self._default_budget_row()
+        index = self.phase.currentData()
+        return index if isinstance(index, int) and 0 <= index < len(self.trader_phases()) else 0
+
     def _current_budget(self) -> float:
         budgets = self._budget_rows()
         return budgets[self._default_budget_row()]["sell"] if budgets else 0.0
@@ -1613,8 +2730,10 @@ class TradeView(QWidget):
         ]
 
     def _bundle_phases(self) -> list[BundlePhase]:
-        """Per budget phase: the sell budget and the goods the trader sells then. With the "Normal" passive trade
-        stock only the goods of his stock, at most what it holds and refills; "Unlimited": every good."""
+        """Per game phase (a governor: per budget phase): the sell budget and the goods the trader sells then. With the
+        "Normal" passive trade stock only the goods of his stock, at most what it holds and refills; "Unlimited": every
+        good. A trader's phases come from his stock, fleet and budgets together (the pirates' budgets change only once,
+        their stock and fleet in later phases too)."""
         trader = self.trader or {}
         unsellable = set(self.ctx.data.trade.get("unsellableGoods", []))
         phases: list[BundlePhase] = []
@@ -1630,8 +2749,11 @@ class TradeView(QWidget):
         every = self.ctx.engine().difficulty_choice("TraderPassiveTradeStock") == "AllGoods"
         refill_option = self.ctx.data.option("TraderRefillRate", self.refill.currentData() or "")
         refill = (refill_option or {}).get("values", {}).get("RefillRatePercent", 100.0) / 100.0
-        for row, budget in enumerate(self._budget_rows()):
-            rank = self._budget_rank(row)
+        budgets = self._budget_rows()
+        for entry in self.trader_phases():
+            rank = entry["rank"]
+            reached = [r for r in range(len(budgets)) if self._budget_rank(r) <= rank]
+            budget = budgets[reached[-1] if reached else 0] if budgets else {"sell": 0.0}
             if every:
                 goods = {p: None for p, d in self.ctx.data.products.items() if d.get("basePrice") and not d["isAbstract"]}
                 rates = dict(goods)
@@ -1642,7 +2764,7 @@ class TradeView(QWidget):
             goods = {p: v for p, v in goods.items() if p and p not in unsellable}
             rates = {p: v for p, v in rates.items() if p in goods}
             # the start budget also covers the early game, when the first ship sails
-            phases.append(BundlePhase(self.phase_name(budget.get("unlock")), budget["sell"], goods, self._ships(max(rank, 1)), rates))
+            phases.append(BundlePhase(self.phase_name(entry["unlock"]), budget["sell"], goods, self._ships(max(rank, 1)), rates))
         return phases
 
     def allowed_regions(self) -> list[str]:
@@ -1668,7 +2790,7 @@ class TradeView(QWidget):
     def _current_trade(self) -> PassiveTrade:
         """The chosen game phase's fleet, stock and the goods of the budget screen."""
         phases = self._bundle_phases()
-        row = self._default_budget_row()
+        row = self._bundle_row()
         phase = phases[row] if 0 <= row < len(phases) else BundlePhase("", 0.0, {})
         return PassiveTrade(
             regions=self.allowed_regions(),
@@ -1716,7 +2838,7 @@ class TradeView(QWidget):
     def _harbour_source(self) -> GovernorSource:
         """The chosen game phase's production at this governor's main harbour; the map position stays within a region."""
         phases = self._bundle_phases()
-        row = self._default_budget_row()
+        row = self._bundle_row()
         phase = phases[row] if 0 <= row < len(phases) else BundlePhase("", 0.0, {})
         guid = (self.trader or {})["guid"]
         session = session_for_region(self.ctx, self.governor_region.currentData() or "Roman")
@@ -1974,7 +3096,15 @@ class TradeView(QWidget):
         selected = self.trader["guid"] if self.trader else None
         self.list.blockSignals(True)
         self.list.clear()
-        for heading, entries in ((t("trade.traders"), self.ctx.data.trade["traders"]), (t("trade.governors"), self.ctx.data.governors)):
+        traders = self.ctx.data.trade["traders"]
+        groups = (
+            (t("trade.traders"), [x for x in traders if not x.get("pirate")]),
+            (t("trade.pirates"), [x for x in traders if x.get("pirate")]),
+            (t("trade.governors"), self.ctx.data.governors),
+        )
+        for heading, entries in groups:
+            if not entries:
+                continue
             header = QListWidgetItem(heading)
             header.setFlags(Qt.ItemFlag.NoItemFlags)
             header.setForeground(QColor(theme.GOLD_SOFT))
@@ -1995,6 +3125,33 @@ class TradeView(QWidget):
             self._selected(self.list.currentItem())
             self.phase.setCurrentIndex(max(0, phase))
 
+    def _known_unlocks(self) -> dict[int, dict[str, Any]]:
+        """Requirement of every unlock the traders name (stock, budgets, preferred goods, fleet), by its GUID."""
+        if self._unlock_requirements is None:
+            found: dict[int, dict[str, Any]] = {}
+            for trader in self.ctx.data.trade.get("traders", []):
+                unlocks = [p.get("unlock") for p in trader.get("offeredGoods", [])]
+                unlocks += [g.get("unlock") for g in trader.get("preferredGoods", [])]
+                unlocks += [b.get("unlock") for rows in (trader.get("budgets") or {}).values() for b in rows]
+                unlocks += [s.get("unlock") for s in trader.get("tradeShips") or []]
+                for unlock in unlocks:
+                    if unlock and unlock.get("guid") and unlock.get("requirement"):
+                        found.setdefault(int(unlock["guid"]), unlock["requirement"])
+            self._unlock_requirements = found
+        return self._unlock_requirements
+
+    def treaty_text(self) -> str:
+        """Pirates trade only under a trade treaty: they start at war, the treaty can be asked for in peace or a
+        defensive pact (the game's names of the treaty, the action and the states)."""
+        t = self.ctx.t
+        treaty = self.ctx.data.trade.get("tradeTreaty") or {}
+        loca = self.ctx.i18n.loca
+        name = loca(treaty["loca"]) if treaty.get("loca") else t("trade.treatyFallback")
+        action = loca(treaty["action"]) if treaty.get("action") else name
+        states = f" {t('trade.or')} ".join(loca(s["loca"]) if s.get("loca") else s["state"] for s in treaty.get("fromStates", []))
+        icon = icon_html(self.ctx.data.icon_path(treaty.get("icon")), 20)
+        return f"{icon} <b>{html.escape(name)}:</b> " + html.escape(t("trade.pirateTreaty", action=action, states=states or "?"))
+
     def requirement_text(self, requirement: dict[str, Any] | None) -> str:
         """What unlocks a game phase, e.g. "≥ 1 Plebeians", "> 1 × Plebeian Residence", "Population ≥ 7,500"."""
         t = self.ctx.t
@@ -2004,10 +3161,18 @@ class TradeView(QWidget):
             return t("trade.reqQuest")
         parts: list[str] = []
         for condition in requirement.get("conditions", []):
+            counter = condition.get("counter")
+            if counter == "Unlocked" and not condition.get("loca"):
+                # another unlock: a game phase reads as its own requirement; feature switches without a name (the
+                # trader fleets, on in every non-campaign game) are left out
+                inner = self._known_unlocks().get(condition.get("context") or -1)
+                text = self.requirement_text(inner) if inner and inner is not requirement else ""
+                if text:
+                    parts.append(text)
+                continue
             name = self.ctx.i18n.loca(condition["loca"]) if condition.get("loca") else self.ctx.name(condition.get("context"))
             op = _COMPARISON.get(condition.get("op") or "AtLeast", "≥")
             amount = fmt(condition.get("amount") or 0, 0)
-            counter = condition.get("counter")
             if counter == "Unlocked":
                 parts.append(t("trade.reqUnlocked", name=name))
             elif counter == "PopulationTotal":
@@ -2055,6 +3220,8 @@ class TradeView(QWidget):
         match = _PHASE_RE.match(name)
         if match:
             return self.ctx.t(f"trade.phase{match.group(1)}")
+        if _PROGRESS_RE.match(name):
+            return self.ctx.t(f"trade.governorPhase.{name}")
         if unlock.get("loca"):
             return self.ctx.i18n.loca(unlock["loca"])
         return name
@@ -2129,9 +3296,11 @@ class TradeView(QWidget):
         alliance = self.ctx.data.effects.get(trader.get("allianceEffect") or -1)
         if alliance:
             self.alliance.setText(f"<b>{t('trade.alliance')}:</b> " + "; ".join(effect_lines(self.ctx, alliance["buffs"])))
+        elif trader.get("pirate"):
+            self.alliance.setText(self.treaty_text())
         else:
             self.alliance.setText("")
-        self.alliance.setVisible(bool(alliance))
+        self.alliance.setVisible(bool(alliance) or bool(trader.get("pirate")))
         self.offered_title.setText(t("trade.aiProduction") if self.is_governor else t("trade.offered"))
 
         engine, region = self._trade_engine()

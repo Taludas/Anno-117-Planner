@@ -366,19 +366,24 @@ def test_residual_supplier(data: GameData) -> None:
 
 
 def test_supplier_cases_the_planner_cannot_hold(data: GameData) -> None:
-    """R54, R52: two defaults, local production next to deliveries and suppliers outside the plan are reported; the
-    entries the planner did not take over go back unchanged."""
+    """R54, R52: two defaults and suppliers outside the plan are reported; the entries the planner did not take over
+    go back unchanged. Local production next to deliveries (R51): the built producers run at full output (fixed),
+    the suppliers bring the rest; the export states them fully utilized."""
     two = {"island": "a", "product": BREAD, "suppliers": [{"island": "b", "default": True}, {"island": "c", "default": True}]}
     oats = {"island": "b", "product": 2068, "suppliers": [{"island": "c", "default": True}]}
     foreign = {"island": "c", "product": SARDINES, "suppliers": [{"island": "npc"}, {"island": "a", "default": True}]}
     doc = _two_islands([two, oats, foreign], b={"buildings": {str(OAT_FARM): {"built": 2}}})
     plan, report = _read(doc, data)
-    assert BREAD not in plan.islands[0].supplied_by and 2068 not in plan.islands[1].supplied_by
+    assert BREAD not in plan.islands[0].supplied_by
+    assert plan.islands[1].supplied_by[2068] == {"c": -1.0} and plan.islands[1].fixed_producers == {OAT_FARM: 2}
     assert plan.islands[2].supplied_by[SARDINES] == {"a": -1.0}
-    assert {"multipleDefaults", "localProduction"} <= set(_codes(report, "not_mapped"))
-    assert "supplierToTrade" in _codes(report, "approximated")
+    assert "multipleDefaults" in _codes(report, "not_mapped")
+    assert {"supplierToTrade", "localFixed"} <= set(_codes(report, "approximated"))
     out, _ = plan_to_document(plan, data)
-    assert two in out["trade"]["imports"] and oats in out["trade"]["imports"]
+    assert two in out["trade"]["imports"]
+    assert out["islands"][1]["buildings"][str(OAT_FARM)] == {"built": 2, "fullyUtilize": True}
+    back, _ = _read(out, data)
+    assert back.islands[1].fixed_producers == {OAT_FARM: 2} and back.islands[1].existing == {OAT_FARM: 2}
     # CP4: the degraded supplier (a non-player island) comes back while the planner's suppliers are as imported
     assert foreign in out["trade"]["imports"]
     plan.islands[2].supplied_by[SARDINES] = {"b": -1.0}  # edited: the planner's suppliers win
@@ -429,6 +434,54 @@ def test_supplier_amount_cap_and_minimum(data: GameData) -> None:
     roma.supplied_by = {SARDINES: {"ostia": round(need / 2, 3)}}
     out, _ = plan_to_document(plan, data)
     assert out["trade"]["imports"][0]["suppliers"][0]["amount"] == round(need / 2, 3) and not out["ext"]["planner"].get("supplierCaps")
+
+
+def test_measured_imports_from_savegame_routes(data: GameData) -> None:
+    """Suppliers a savegame's routes gave (ext.planner.measuredImports) are written with basis "measured" and without
+    minimums: their amounts are the planner's split of the demand. They come back on import; an edit makes the entry
+    "planned" with its amount."""
+    roma = IslandPlan("Roma", LATIUM, id="roma", residences={LIBERTI: 100}, supplied_by={SARDINES: {"ostia": 0.05, "capua": -1.0}})
+    plan = Plan(islands=[roma, IslandPlan("Ostia", LATIUM, id="ostia"), IslandPlan("Capua", LATIUM, id="capua")])
+    plan.ext = {"planner": {"measuredImports": {f"roma|{SARDINES}": {"ostia": 0.05, "capua": -1.0}}}}
+    out, _ = plan_to_document(plan, data)
+    entry = out["trade"]["imports"][0]
+    assert entry["basis"] == "measured" and entry["suppliers"] == [{"island": "ostia"}, {"island": "capua", "default": True}]
+    back, report = _read(out, data)
+    assert back.islands[0].supplied_by == {SARDINES: {"ostia": 0.05, "capua": -1.0}} and "supplierMinimum" not in _codes(
+        report, "approximated"
+    )
+    again, _ = plan_to_document(back, data)
+    assert again["trade"]["imports"][0]["basis"] == "measured"
+    roma.supplied_by[SARDINES]["ostia"] = 0.02
+    out, _ = plan_to_document(plan, data)
+    entry = out["trade"]["imports"][0]
+    assert entry["basis"] == "planned" and entry["suppliers"][0] == {"island": "ostia", "amount": 0.02}
+    # a reader that drops the basis (the calculator) keeps ext.planner: the entry stays measured while unchanged
+    roma.supplied_by[SARDINES]["ostia"] = 0.05
+    out, _ = plan_to_document(plan, data)
+    assert out["ext"]["planner"]["measuredImports"] == [f"roma|{SARDINES}"]
+    del out["trade"]["imports"][0]["basis"]
+    back, _ = _read(out, data)
+    again, _ = plan_to_document(back, data)
+    assert again["trade"]["imports"][0]["basis"] == "measured"
+    out["trade"]["imports"][0]["suppliers"][0]["amount"] = 1.0  # edited there: an entered amount
+    back, _ = _read(out, data)
+    again, _ = plan_to_document(back, data)
+    assert again["trade"]["imports"][0]["basis"] == "planned"
+
+
+def test_planner_shares_as_applied_effects(data: GameData) -> None:
+    """An item the plan applies to part of a factory type is stated with its share in appliedEffects (method
+    "planner"; an item's effect is part of the item, so the record names the item), where no measurement of the save states it; it reads back as the same share."""
+    item, farm = next((i, f) for i in data.items.values() for f in (i.get("effect") or {}).get("targets") or [] if f in data.factories)
+    roma = IslandPlan("Roma", LATIUM, id="roma", existing={farm: 5})
+    roma.factories[farm] = FactorySettings(items=[ItemSlot(item["guid"], False)], shares={f"item:{item['guid']}": 40.0})
+    out, _ = plan_to_document(Plan(islands=[roma]), data)
+    assert out["islands"][0]["appliedEffects"] == [
+        {"type": farm, "effect": item["guid"], "source": "item", "share": 0.4, "applied": True, "method": "planner"}
+    ]
+    back, _ = _read(out, data)
+    assert back.islands[0].factories[farm].shares == {f"item:{item['guid']}": 40.0}
 
 
 def test_routes_without_imports(data: GameData) -> None:

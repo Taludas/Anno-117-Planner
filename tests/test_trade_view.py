@@ -42,7 +42,10 @@ def test_budget_follows_the_game_phase() -> None:
         trade.phase.setCurrentIndex(index)
         seen.append(trade._current_budget())
     assert seen == sorted(seen) and seen[-1] > seen[0]  # rises with the offered goods' phases
-    assert [p.budget for p in trade._bundle_phases()] == budgets  # the planner offers every budget phase
+    # the planner offers every game phase, each with the budget reached then
+    offered = [p.budget for p in trade._bundle_phases()]
+    assert offered == sorted(offered) and set(offered) == set(budgets)
+    assert len(offered) == len(trade.trader_phases())
 
 
 def test_normal_stock_sells_only_the_traders_goods() -> None:
@@ -127,8 +130,8 @@ def test_a_docking_cannot_spend_more_than_the_budget() -> None:
     ctx, _hub, trade = _trade("Normal")
     trade.phase.setCurrentIndex(trade.phase.count() - 1)
     phases = trade._bundle_phases()
-    budget = phases[trade._default_budget_row()].budget
-    product = next(iter(phases[trade._default_budget_row()].goods))
+    budget = phases[trade._bundle_row()].budget
+    product = next(iter(phases[trade._bundle_row()].goods))
     price = product_price(ctx, product, "ThirdParty")
     trade._bundles()[str(trade.trader["guid"])] = {str(product): budget / price * 2.0}
     assert trade._current_trade().tons[product] == pytest.approx(budget / price)
@@ -143,7 +146,7 @@ def test_every_budget_phase_can_be_chosen_and_unlimited_stock_has_no_limit() -> 
     ctx.plan.islands[:] = [IslandPlan(name=str(n), session=session) for n in range(23)]
     trade.refresh()
     trade.phase.setCurrentIndex(trade.phase.count() - 1)
-    phase = trade._bundle_phases()[trade._default_budget_row()]
+    phase = trade._bundle_phases()[trade._bundle_row()]
     assert phase.budget == 2000 and phase.ships == 6
     sturgeon = 2087
     tons = phase.budget / product_price(ctx, sturgeon, "ThirdParty")
@@ -159,7 +162,8 @@ def test_every_trader_names_his_phases() -> None:
     for trader in ctx.data.trade["traders"]:
         trade.select_trader(trader["guid"])
         names = [trade.phase.itemText(i) for i in range(trade.phase.count())]
-        assert len(names) >= 5 and len(set(names)) == len(names), trader["name"]
+        # the pirates' files name fewer phases (Kandis: start, his second and third ship)
+        assert len(names) >= (3 if trader.get("pirate") else 5) and len(set(names)) == len(names), trader["name"]
         assert not any(n.startswith("Campaign") for n in names), trader["name"]
         assert not any(re.search(r"\d{4,}", text) for text in trade._phase_texts()), trader["name"]  # no raw GUIDs
         budgets = [trade._budget_rank(r) for r in range(len(trade._budget_rows()))]
@@ -185,7 +189,7 @@ def test_quest_goods_are_no_phase_and_lead_to_their_quest() -> None:
     assert not any("Ending" in n for n in names)
     handmirrors = 2162
     trade.phase.setCurrentIndex(trade.phase.count() - 1)
-    goods = trade._bundle_phases()[trade._default_budget_row()].goods
+    goods = trade._bundle_phases()[trade._bundle_row()].goods
     assert handmirrors in goods and len(goods) > 3  # the regular stock is still there
     assert trade.quest_rows.count() >= 2
     opened: list[int] = []
@@ -226,3 +230,28 @@ def test_governor_fleet_grows_and_the_harbour_reaches_the_plan() -> None:
     assert island.supplied_by[product] == {"governor:31100": -1.0}
     trade.harbour_button.click()
     assert 31100 not in ctx.plan.governor_sources and product not in island.supplied_by
+
+
+def test_pirates_trade_under_a_treaty() -> None:
+    """Caeso, Voada and Kandis: one pirate per region, listed under their own heading, with goods, budgets and a fleet
+    like the other traders and the game's Trade Treaty they need."""
+    ctx, _hub, trade = _trade("Normal")
+    pirates = [x for x in ctx.data.trade["traders"] if x.get("pirate")]
+    assert {(p["guid"], tuple(p["regions"])) for p in pirates} == {
+        (37495, ("Roman",)),
+        (37494, ("Celtic",)),
+        (153069, ("Egyptian",)),
+    }
+    texts = [trade.list.item(i).text() for i in range(trade.list.count())]
+    heading = texts.index(ctx.t("trade.pirates"))
+    assert texts[heading + 1].startswith("Caeso") and heading > texts.index(ctx.t("trade.traders"))
+    trade.select_trader(37495)
+    assert trade.alliance.isVisible() or not trade.isVisible()
+    assert "Trade Treaty" in trade.alliance.text() and "Peace" in trade.alliance.text()
+    assert trade._budget_rows() and trade._bundle_phases()
+    trade.phase.setCurrentIndex(trade.phase.count() - 1)
+    assert trade._current_trade().ships == 3  # three trade ships once the fleet is complete
+    togas = 2145
+    assert any(togas in phase.goods for phase in trade._bundle_phases())
+    trade.select_trader(32777)  # Diana: no treaty note
+    assert "Trade Treaty" not in trade.alliance.text()

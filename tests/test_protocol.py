@@ -47,6 +47,22 @@ def test_umlauts_in_both_encodings() -> None:
     assert decode_text('data: {"name": "Würzburg"}'.encode("cp1252")).endswith('"Würzburg"}')
 
 
+def test_names_the_game_sends_without_umlauts() -> None:
+    """The game sends every character outside ASCII as "_" ("K_ln"): a known name that fits restores it, an unclear
+    one stays as sent."""
+    from paxplanner.live.store import StatisticsStore, restore_name
+
+    assert restore_name("K_ln", ["Köln", "Rom"]) == "Köln"
+    assert restore_name("K_ln", ["Köln", "Käln"]) == "K_ln"  # two fit: not clear
+    assert restore_name("K_ln", ["Kaln"]) == "K_ln"  # "_" stands only for a non-ASCII character
+    assert restore_name("Gro_gr_n", ["Großgrün"]) == "Großgrün"
+    assert restore_name("Rom", ["Köln"]) == "Rom"
+    store = StatisticsStore()
+    store.known_names = lambda: ["Köln"]
+    state = store.add(_area("K_ln"))
+    assert state.name == "Köln"
+
+
 def test_truncated_payload_does_not_raise() -> None:
     raw = encode_area(_area())[4:]
     message = parse_message(raw[:20])

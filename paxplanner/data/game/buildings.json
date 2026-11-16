@@ -67,7 +67,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast",
+   "NormalLand"
+  ]
  },
  "153389": {
   "guid": 153389,
@@ -129,7 +133,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153396": {
   "guid": 153396,
@@ -195,7 +202,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "19723": {
   "guid": 19723,
@@ -265,7 +275,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "27888": {
   "guid": 27888,
@@ -351,7 +364,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "27889": {
   "guid": 27889,
@@ -417,7 +433,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "27890": {
   "guid": 27890,
@@ -499,7 +518,12 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast",
+   "NormalLand"
+  ]
  },
  "29525": {
   "guid": 29525,
@@ -569,7 +593,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31032": {
   "guid": 31032,
@@ -645,7 +672,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3402": {
   "guid": 3402,
@@ -698,7 +728,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "3403": {
   "guid": 3403,
@@ -773,7 +806,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "3406": {
   "guid": 3406,
@@ -852,7 +888,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "50972": {
   "guid": 50972,
@@ -938,7 +977,12 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast",
+   "NormalLand"
+  ]
  },
  "54989": {
   "guid": 54989,
@@ -1016,7 +1060,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "54990": {
   "guid": 54990,
@@ -1094,7 +1141,12 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast",
+   "NormalLand"
+  ]
  },
  "71446": {
   "guid": 71446,
@@ -1160,7 +1212,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "71448": {
   "guid": 71448,
@@ -1222,7 +1277,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "71452": {
   "guid": 71452,
@@ -1284,7 +1342,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "71453": {
   "guid": 71453,
@@ -1350,7 +1411,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80820": {
   "guid": 80820,
@@ -1410,7 +1474,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80576": {
   "guid": 80576,
@@ -1470,7 +1537,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "88285": {
   "guid": 88285,
@@ -1530,7 +1600,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80628": {
   "guid": 80628,
@@ -1590,7 +1663,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80633": {
   "guid": 80633,
@@ -1650,7 +1726,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "90960": {
   "guid": 90960,
@@ -1710,7 +1789,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "93613": {
   "guid": 93613,
@@ -1770,7 +1852,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80620": {
   "guid": 80620,
@@ -1830,7 +1915,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "135321": {
   "guid": 135321,
@@ -1890,7 +1978,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "88249": {
   "guid": 88249,
@@ -1950,7 +2041,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149829": {
   "guid": 149829,
@@ -2010,7 +2104,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149836": {
   "guid": 149836,
@@ -2070,7 +2167,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149837": {
   "guid": 149837,
@@ -2130,7 +2230,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149859": {
   "guid": 149859,
@@ -2190,7 +2293,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149860": {
   "guid": 149860,
@@ -2250,7 +2356,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149861": {
   "guid": 149861,
@@ -2310,7 +2419,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "88305": {
   "guid": 88305,
@@ -2370,7 +2482,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "88307": {
   "guid": 88307,
@@ -2430,7 +2545,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "88308": {
   "guid": 88308,
@@ -2490,7 +2608,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "88309": {
   "guid": 88309,
@@ -2550,7 +2671,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "91234": {
   "guid": 91234,
@@ -2610,7 +2734,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92827": {
   "guid": 92827,
@@ -2665,7 +2792,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149869": {
   "guid": 149869,
@@ -2725,7 +2855,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149870": {
   "guid": 149870,
@@ -2785,7 +2918,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "175178": {
   "guid": 175178,
@@ -2845,7 +2981,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "175179": {
   "guid": 175179,
@@ -2905,7 +3044,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "182468": {
   "guid": 182468,
@@ -2965,7 +3107,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "182469": {
   "guid": 182469,
@@ -3025,7 +3170,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "184727": {
   "guid": 184727,
@@ -3085,7 +3233,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "182486": {
   "guid": 182486,
@@ -3145,7 +3296,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "182470": {
   "guid": 182470,
@@ -3205,7 +3359,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "182471": {
   "guid": 182471,
@@ -3265,7 +3422,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "182472": {
   "guid": 182472,
@@ -3325,7 +3485,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "182485": {
   "guid": 182485,
@@ -3385,7 +3548,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "182473": {
   "guid": 182473,
@@ -3445,7 +3611,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "184191": {
   "guid": 184191,
@@ -3505,7 +3674,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "184192": {
   "guid": 184192,
@@ -3565,7 +3737,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "184193": {
   "guid": 184193,
@@ -3625,7 +3800,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "110126": {
   "guid": 110126,
@@ -3685,7 +3863,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "110125": {
   "guid": 110125,
@@ -3745,7 +3926,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "110127": {
   "guid": 110127,
@@ -3805,7 +3989,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "151958": {
   "guid": 151958,
@@ -3865,7 +4052,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "174502": {
   "guid": 174502,
@@ -3925,7 +4115,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "42198": {
   "guid": 42198,
@@ -3985,7 +4178,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "42197": {
   "guid": 42197,
@@ -4045,7 +4241,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "95153": {
   "guid": 95153,
@@ -4105,7 +4304,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "172255": {
   "guid": 172255,
@@ -4165,7 +4367,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "172256": {
   "guid": 172256,
@@ -4225,7 +4430,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "172257": {
   "guid": 172257,
@@ -4285,7 +4493,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "95645": {
   "guid": 95645,
@@ -4345,7 +4556,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "87384": {
   "guid": 87384,
@@ -4405,7 +4619,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "93358": {
   "guid": 93358,
@@ -4465,7 +4682,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "93381": {
   "guid": 93381,
@@ -4525,7 +4745,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "4115": {
   "guid": 4115,
@@ -4596,7 +4819,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "6054": {
   "guid": 6054,
@@ -4674,7 +4901,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "31608": {
   "guid": 31608,
@@ -4749,7 +4980,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "38383": {
   "guid": 38383,
@@ -4824,7 +5059,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "3310": {
   "guid": 3310,
@@ -4895,7 +5134,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3311": {
   "guid": 3311,
@@ -4970,7 +5212,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3312": {
   "guid": 3312,
@@ -5049,7 +5294,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3313": {
   "guid": 3313,
@@ -5132,7 +5380,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80610": {
   "guid": 80610,
@@ -5192,7 +5443,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80602": {
   "guid": 80602,
@@ -5252,7 +5506,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80603": {
   "guid": 80603,
@@ -5312,7 +5569,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80604": {
   "guid": 80604,
@@ -5372,7 +5632,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80605": {
   "guid": 80605,
@@ -5432,7 +5695,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80573": {
   "guid": 80573,
@@ -5492,7 +5758,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80575": {
   "guid": 80575,
@@ -5552,7 +5821,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80614": {
   "guid": 80614,
@@ -5612,7 +5884,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80574": {
   "guid": 80574,
@@ -5672,7 +5947,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80579": {
   "guid": 80579,
@@ -5732,7 +6010,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81330": {
   "guid": 81330,
@@ -5792,7 +6073,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81331": {
   "guid": 81331,
@@ -5852,7 +6136,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81332": {
   "guid": 81332,
@@ -5912,7 +6199,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81333": {
   "guid": 81333,
@@ -5972,7 +6262,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81334": {
   "guid": 81334,
@@ -6032,7 +6325,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81337": {
   "guid": 81337,
@@ -6092,7 +6388,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80619": {
   "guid": 80619,
@@ -6152,7 +6451,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80629": {
   "guid": 80629,
@@ -6212,7 +6514,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80630": {
   "guid": 80630,
@@ -6272,7 +6577,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80631": {
   "guid": 80631,
@@ -6332,7 +6640,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80632": {
   "guid": 80632,
@@ -6392,7 +6703,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80819": {
   "guid": 80819,
@@ -6452,7 +6766,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80621": {
   "guid": 80621,
@@ -6512,7 +6829,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80830": {
   "guid": 80830,
@@ -6572,7 +6892,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "93614": {
   "guid": 93614,
@@ -6632,7 +6955,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92805": {
   "guid": 92805,
@@ -6692,7 +7018,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92813": {
   "guid": 92813,
@@ -6752,7 +7081,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92804": {
   "guid": 92804,
@@ -6799,7 +7131,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92815": {
   "guid": 92815,
@@ -6859,7 +7194,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92817": {
   "guid": 92817,
@@ -6919,7 +7257,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80625": {
   "guid": 80625,
@@ -6979,7 +7320,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80826": {
   "guid": 80826,
@@ -7039,7 +7383,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80827": {
   "guid": 80827,
@@ -7099,7 +7446,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80828": {
   "guid": 80828,
@@ -7159,7 +7509,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2955": {
   "guid": 2955,
@@ -7229,7 +7582,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "2956": {
   "guid": 2956,
@@ -7303,7 +7660,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "2957": {
   "guid": 2957,
@@ -7377,7 +7738,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "8580": {
   "guid": 8580,
@@ -7452,7 +7817,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "2958": {
   "guid": 2958,
@@ -7526,7 +7895,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "8586": {
   "guid": 8586,
@@ -7604,7 +7977,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "2200": {
   "guid": 2200,
@@ -7674,7 +8051,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31750": {
   "guid": 31750,
@@ -7744,7 +8124,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2693": {
   "guid": 2693,
@@ -7818,7 +8201,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2694": {
   "guid": 2694,
@@ -7896,7 +8282,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2698": {
   "guid": 2698,
@@ -7972,7 +8361,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2699": {
   "guid": 2699,
@@ -8046,7 +8438,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2669": {
   "guid": 2669,
@@ -8124,7 +8519,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "8579": {
   "guid": 8579,
@@ -8202,7 +8600,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2878": {
   "guid": 2878,
@@ -8275,7 +8676,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2880": {
   "guid": 2880,
@@ -8350,7 +8754,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31752": {
   "guid": 31752,
@@ -8427,7 +8834,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2795": {
   "guid": 2795,
@@ -8508,7 +8918,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2918": {
   "guid": 2918,
@@ -8584,7 +8997,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2916": {
   "guid": 2916,
@@ -8660,7 +9076,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2954": {
   "guid": 2954,
@@ -8740,7 +9159,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2920": {
   "guid": 2920,
@@ -8820,7 +9242,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "50280": {
   "guid": 50280,
@@ -8900,7 +9325,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2787": {
   "guid": 2787,
@@ -8958,7 +9386,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2788": {
   "guid": 2788,
@@ -9016,7 +9447,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2789": {
   "guid": 2789,
@@ -9074,7 +9508,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2786": {
   "guid": 2786,
@@ -9144,7 +9581,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2793": {
   "guid": 2793,
@@ -9220,7 +9660,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2794": {
   "guid": 2794,
@@ -9301,7 +9744,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2970": {
   "guid": 2970,
@@ -9368,7 +9814,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": true,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2971": {
   "guid": 2971,
@@ -9446,7 +9895,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": true,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31753": {
   "guid": 31753,
@@ -9524,7 +9976,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": true,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2994": {
   "guid": 2994,
@@ -9600,7 +10055,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2999": {
   "guid": 2999,
@@ -9680,7 +10138,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31756": {
   "guid": 31756,
@@ -9756,7 +10217,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3079": {
   "guid": 3079,
@@ -9831,7 +10295,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3081": {
   "guid": 3081,
@@ -9914,7 +10381,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "8887": {
   "guid": 8887,
@@ -9997,7 +10467,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5481": {
   "guid": 5481,
@@ -10081,7 +10554,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3074": {
   "guid": 3074,
@@ -10161,7 +10637,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": true,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3070": {
   "guid": 3070,
@@ -10237,7 +10716,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3082": {
   "guid": 3082,
@@ -10321,7 +10803,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31755": {
   "guid": 31755,
@@ -10405,7 +10890,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3075": {
   "guid": 3075,
@@ -10481,7 +10969,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": true,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "8893": {
   "guid": 8893,
@@ -10560,7 +11051,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3171": {
   "guid": 3171,
@@ -10630,7 +11124,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3174": {
   "guid": 3174,
@@ -10707,7 +11204,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3185": {
   "guid": 3185,
@@ -10784,7 +11284,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3177": {
   "guid": 3177,
@@ -10864,7 +11367,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3186": {
   "guid": 3186,
@@ -10952,7 +11458,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3187": {
   "guid": 3187,
@@ -11024,7 +11533,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3188": {
   "guid": 3188,
@@ -11096,7 +11608,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3189": {
   "guid": 3189,
@@ -11173,7 +11688,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3190": {
   "guid": 3190,
@@ -11249,7 +11767,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3191": {
   "guid": 3191,
@@ -11329,7 +11850,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3192": {
   "guid": 3192,
@@ -11414,7 +11938,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3199": {
   "guid": 3199,
@@ -11491,7 +12018,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "4831": {
   "guid": 4831,
@@ -11567,7 +12097,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3201": {
   "guid": 3201,
@@ -11651,7 +12184,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3202": {
   "guid": 3202,
@@ -11736,7 +12272,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3198": {
   "guid": 3198,
@@ -11825,7 +12364,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "4832": {
   "guid": 4832,
@@ -11913,7 +12455,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3089": {
   "guid": 3089,
@@ -11983,7 +12528,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3091": {
   "guid": 3091,
@@ -12055,7 +12603,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3129": {
   "guid": 3129,
@@ -12129,7 +12680,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3138": {
   "guid": 3138,
@@ -12210,7 +12764,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3203": {
   "guid": 3203,
@@ -12295,7 +12852,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3168": {
   "guid": 3168,
@@ -12369,7 +12929,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3169": {
   "guid": 3169,
@@ -12443,7 +13006,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3170": {
   "guid": 3170,
@@ -12520,7 +13086,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "13808": {
   "guid": 13808,
@@ -12597,7 +13166,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "77954": {
   "guid": 77954,
@@ -12667,7 +13239,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "30754": {
   "guid": 30754,
@@ -12747,7 +13322,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "30762": {
   "guid": 30762,
@@ -12827,7 +13405,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "30765": {
   "guid": 30765,
@@ -12907,7 +13488,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "71264": {
   "guid": 71264,
@@ -12987,7 +13571,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "71265": {
   "guid": 71265,
@@ -13067,7 +13654,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "71266": {
   "guid": 71266,
@@ -13147,7 +13737,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80710": {
   "guid": 80710,
@@ -13221,7 +13814,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81021": {
   "guid": 81021,
@@ -13295,7 +13891,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81068": {
   "guid": 81068,
@@ -13369,7 +13968,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81070": {
   "guid": 81070,
@@ -13443,7 +14045,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81071": {
   "guid": 81071,
@@ -13517,7 +14122,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81072": {
   "guid": 81072,
@@ -13591,7 +14199,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81069": {
   "guid": 81069,
@@ -13665,7 +14276,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3527": {
   "guid": 3527,
@@ -13737,7 +14351,10 @@
   "publicServiceEffect": 99314,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3528": {
   "guid": 3528,
@@ -13809,7 +14426,10 @@
   "publicServiceEffect": 99315,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3615": {
   "guid": 3615,
@@ -13885,7 +14505,10 @@
   "publicServiceEffect": 99316,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3616": {
   "guid": 3616,
@@ -13961,7 +14584,10 @@
   "publicServiceEffect": 99317,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3618": {
   "guid": 3618,
@@ -14041,7 +14667,10 @@
   "publicServiceEffect": 99318,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31367": {
   "guid": 31367,
@@ -14116,7 +14745,10 @@
   "publicServiceEffect": 99319,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3619": {
   "guid": 3619,
@@ -14204,7 +14836,10 @@
   "publicServiceEffect": 99321,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31368": {
   "guid": 31368,
@@ -14292,7 +14927,10 @@
   "publicServiceEffect": 99320,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3087": {
   "guid": 3087,
@@ -14350,7 +14988,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3141": {
   "guid": 3141,
@@ -14408,7 +15049,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3142": {
   "guid": 3142,
@@ -14470,7 +15114,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3145": {
   "guid": 3145,
@@ -14540,7 +15187,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "36908": {
   "guid": 36908,
@@ -14613,7 +15263,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "36911": {
   "guid": 36911,
@@ -14698,7 +15351,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "36912": {
   "guid": 36912,
@@ -14783,7 +15439,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3617": {
   "guid": 3617,
@@ -14867,7 +15526,10 @@
   "publicServiceEffect": 99333,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3621": {
   "guid": 3621,
@@ -14953,7 +15615,10 @@
   "publicServiceEffect": 175050,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "3620": {
   "guid": 3620,
@@ -15037,7 +15702,10 @@
   "publicServiceEffect": 99332,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "87351": {
   "guid": 87351,
@@ -15111,7 +15779,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "54986": {
   "guid": 54986,
@@ -15173,7 +15844,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "54988": {
   "guid": 54988,
@@ -15235,7 +15909,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "114713": {
   "guid": 114713,
@@ -15297,7 +15974,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "184548": {
   "guid": 184548,
@@ -15359,7 +16039,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "42550": {
   "guid": 42550,
@@ -15425,7 +16108,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "114714": {
   "guid": 114714,
@@ -15491,7 +16177,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "184549": {
   "guid": 184549,
@@ -15557,7 +16246,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "15519": {
   "guid": 15519,
@@ -15635,7 +16327,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "15833": {
   "guid": 15833,
@@ -15717,7 +16412,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "15834": {
   "guid": 15834,
@@ -15799,7 +16497,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "19691": {
   "guid": 19691,
@@ -15874,7 +16575,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "19753": {
   "guid": 19753,
@@ -15954,7 +16658,10 @@
   "publicServiceEffect": 99330,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "7037": {
   "guid": 7037,
@@ -16007,7 +16714,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "7038": {
   "guid": 7038,
@@ -16082,7 +16792,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "7039": {
   "guid": 7039,
@@ -16161,7 +16874,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "29663": {
   "guid": 29663,
@@ -16232,7 +16948,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "29340": {
   "guid": 29340,
@@ -16310,7 +17030,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "31611": {
   "guid": 31611,
@@ -16385,7 +17109,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "41581": {
   "guid": 41581,
@@ -16460,7 +17188,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "7055": {
   "guid": 7055,
@@ -16531,7 +17263,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "7056": {
   "guid": 7056,
@@ -16606,7 +17341,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "7057": {
   "guid": 7057,
@@ -16681,7 +17419,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "8431": {
   "guid": 8431,
@@ -16759,7 +17500,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "10929": {
   "guid": 10929,
@@ -16833,7 +17578,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "23723": {
   "guid": 23723,
@@ -16911,7 +17660,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5971": {
   "guid": 5971,
@@ -16989,7 +17741,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5972": {
   "guid": 5972,
@@ -17063,7 +17818,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31762": {
   "guid": 31762,
@@ -17133,7 +17891,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31764": {
   "guid": 31764,
@@ -17209,7 +17970,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5976": {
   "guid": 5976,
@@ -17282,7 +18046,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5977": {
   "guid": 5977,
@@ -17357,7 +18124,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31761": {
   "guid": 31761,
@@ -17434,7 +18204,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5299": {
   "guid": 5299,
@@ -17507,7 +18280,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "5851": {
   "guid": 5851,
@@ -17588,7 +18364,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "8427": {
   "guid": 8427,
@@ -17669,7 +18448,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5978": {
   "guid": 5978,
@@ -17745,7 +18527,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5980": {
   "guid": 5980,
@@ -17821,7 +18606,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5982": {
   "guid": 5982,
@@ -17897,7 +18685,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "8426": {
   "guid": 8426,
@@ -17955,7 +18746,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "15515": {
   "guid": 15515,
@@ -18013,7 +18807,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5974": {
   "guid": 5974,
@@ -18089,7 +18886,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "15514": {
   "guid": 15514,
@@ -18170,7 +18970,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5475": {
   "guid": 5475,
@@ -18246,7 +19049,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80612": {
   "guid": 80612,
@@ -18322,7 +19128,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31766": {
   "guid": 31766,
@@ -18397,7 +19206,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5969": {
   "guid": 5969,
@@ -18473,7 +19285,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5472": {
   "guid": 5472,
@@ -18549,7 +19364,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5967": {
   "guid": 5967,
@@ -18625,7 +19443,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5477": {
   "guid": 5477,
@@ -18705,7 +19526,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "5960": {
   "guid": 5960,
@@ -18782,7 +19606,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5959": {
   "guid": 5959,
@@ -18859,7 +19686,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5604": {
   "guid": 5604,
@@ -18940,7 +19770,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "23753": {
   "guid": 23753,
@@ -19020,7 +19853,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5958": {
   "guid": 5958,
@@ -19092,7 +19928,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5605": {
   "guid": 5605,
@@ -19169,7 +20008,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31769": {
   "guid": 31769,
@@ -19250,7 +20092,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "55962": {
   "guid": 55962,
@@ -19327,7 +20172,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5615": {
   "guid": 5615,
@@ -19408,7 +20256,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5945": {
   "guid": 5945,
@@ -19478,7 +20329,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5947": {
   "guid": 5947,
@@ -19550,7 +20404,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5946": {
   "guid": 5946,
@@ -19624,7 +20481,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5955": {
   "guid": 5955,
@@ -19698,7 +20558,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5956": {
   "guid": 5956,
@@ -19772,7 +20635,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5954": {
   "guid": 5954,
@@ -19849,7 +20715,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "55945": {
   "guid": 55945,
@@ -19926,7 +20795,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "77955": {
   "guid": 77955,
@@ -19996,7 +20868,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "30769": {
   "guid": 30769,
@@ -20076,7 +20951,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "30770": {
   "guid": 30770,
@@ -20156,7 +21034,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "30771": {
   "guid": 30771,
@@ -20236,7 +21117,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "71267": {
   "guid": 71267,
@@ -20316,7 +21200,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "71268": {
   "guid": 71268,
@@ -20396,7 +21283,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "71269": {
   "guid": 71269,
@@ -20476,7 +21366,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "82486": {
   "guid": 82486,
@@ -20548,7 +21441,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "82487": {
   "guid": 82487,
@@ -20620,7 +21516,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "82488": {
   "guid": 82488,
@@ -20692,7 +21591,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "82490": {
   "guid": 82490,
@@ -20764,7 +21666,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "82491": {
   "guid": 82491,
@@ -20836,7 +21741,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "82492": {
   "guid": 82492,
@@ -20908,7 +21816,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "82489": {
   "guid": 82489,
@@ -20980,7 +21891,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6724": {
   "guid": 6724,
@@ -21052,7 +21966,10 @@
   "publicServiceEffect": 99322,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6730": {
   "guid": 6730,
@@ -21128,7 +22045,10 @@
   "publicServiceEffect": 99323,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6728": {
   "guid": 6728,
@@ -21204,7 +22124,10 @@
   "publicServiceEffect": 99326,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "37177": {
   "guid": 37177,
@@ -21279,7 +22202,10 @@
   "publicServiceEffect": 99325,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "37178": {
   "guid": 37178,
@@ -21359,7 +22285,10 @@
   "publicServiceEffect": 99324,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6475": {
   "guid": 6475,
@@ -21417,7 +22346,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6514": {
   "guid": 6514,
@@ -21479,7 +22411,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6729": {
   "guid": 6729,
@@ -21559,7 +22494,10 @@
   "publicServiceEffect": 99338,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "8062": {
   "guid": 8062,
@@ -21639,7 +22577,10 @@
   "publicServiceEffect": 99337,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31050": {
   "guid": 31050,
@@ -21715,7 +22656,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "87350": {
   "guid": 87350,
@@ -21789,7 +22733,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "54997": {
   "guid": 54997,
@@ -21851,7 +22798,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "55000": {
   "guid": 55000,
@@ -21929,7 +22879,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "54999": {
   "guid": 54999,
@@ -21991,7 +22944,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "113960": {
   "guid": 113960,
@@ -22053,7 +23009,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "184550": {
   "guid": 184550,
@@ -22115,7 +23074,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "29543": {
   "guid": 29543,
@@ -22181,7 +23143,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "29545": {
   "guid": 29545,
@@ -22267,7 +23232,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "42551": {
   "guid": 42551,
@@ -22333,7 +23301,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "114712": {
   "guid": 114712,
@@ -22399,7 +23370,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "184552": {
   "guid": 184552,
@@ -22465,7 +23439,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "55002": {
   "guid": 55002,
@@ -22543,7 +23520,12 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast",
+   "NormalLand"
+  ]
  },
  "29546": {
   "guid": 29546,
@@ -22625,7 +23607,12 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast",
+   "NormalLand"
+  ]
  },
  "50974": {
   "guid": 50974,
@@ -22711,7 +23698,12 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast",
+   "NormalLand"
+  ]
  },
  "15946": {
   "guid": 15946,
@@ -22789,7 +23781,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "15947": {
   "guid": 15947,
@@ -22867,7 +23862,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "15948": {
   "guid": 15948,
@@ -22949,7 +23947,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "9035": {
   "guid": 9035,
@@ -23020,7 +24021,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "29524": {
   "guid": 29524,
@@ -23095,7 +24099,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "29526": {
   "guid": 29526,
@@ -23175,7 +24182,10 @@
   "publicServiceEffect": 99331,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2796": {
   "guid": 2796,
@@ -23253,7 +24263,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "5278": {
   "guid": 5278,
@@ -23323,7 +24337,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "2799": {
   "guid": 2799,
@@ -23397,7 +24415,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2800": {
   "guid": 2800,
@@ -23471,7 +24492,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5861": {
   "guid": 5861,
@@ -23529,7 +24553,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "5849": {
   "guid": 5849,
@@ -23596,7 +24623,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "5848": {
   "guid": 5848,
@@ -23663,7 +24693,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "5847": {
   "guid": 5847,
@@ -23739,7 +24772,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "31759": {
   "guid": 31759,
@@ -23816,7 +24852,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "5975": {
   "guid": 5975,
@@ -23894,7 +24933,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5291": {
   "guid": 5291,
@@ -23970,7 +25012,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5290": {
   "guid": 5290,
@@ -24046,7 +25091,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5295": {
   "guid": 5295,
@@ -24122,7 +25170,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "8168": {
   "guid": 8168,
@@ -24180,7 +25231,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5973": {
   "guid": 5973,
@@ -24250,7 +25304,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5469": {
   "guid": 5469,
@@ -24325,7 +25382,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31772": {
   "guid": 31772,
@@ -24405,7 +25465,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5611": {
   "guid": 5611,
@@ -24480,7 +25543,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5470": {
   "guid": 5470,
@@ -24556,7 +25622,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5474": {
   "guid": 5474,
@@ -24627,7 +25696,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6586": {
   "guid": 6586,
@@ -24703,7 +25775,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "5570": {
   "guid": 5570,
@@ -24780,7 +25855,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31767": {
   "guid": 31767,
@@ -24861,7 +25939,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5609": {
   "guid": 5609,
@@ -24933,7 +26014,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "5608": {
   "guid": 5608,
@@ -25009,7 +26093,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5606": {
   "guid": 5606,
@@ -25086,7 +26173,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5614": {
   "guid": 5614,
@@ -25166,7 +26256,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31770": {
   "guid": 31770,
@@ -25247,7 +26340,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "55963": {
   "guid": 55963,
@@ -25323,7 +26419,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31773": {
   "guid": 31773,
@@ -25399,7 +26498,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5616": {
   "guid": 5616,
@@ -25479,7 +26581,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5935": {
   "guid": 5935,
@@ -25546,7 +26651,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "41811": {
   "guid": 41811,
@@ -25623,7 +26731,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92734": {
   "guid": 92734,
@@ -25683,7 +26794,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92735": {
   "guid": 92735,
@@ -25743,7 +26857,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92744": {
   "guid": 92744,
@@ -25803,7 +26920,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92746": {
   "guid": 92746,
@@ -25863,7 +26983,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92747": {
   "guid": 92747,
@@ -25923,7 +27046,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92748": {
   "guid": 92748,
@@ -25983,7 +27109,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "88303": {
   "guid": 88303,
@@ -26043,7 +27172,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "88306": {
   "guid": 88306,
@@ -26103,7 +27235,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "92829": {
   "guid": 92829,
@@ -26158,7 +27293,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6727": {
   "guid": 6727,
@@ -26230,7 +27368,10 @@
   "publicServiceEffect": 99327,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6725": {
   "guid": 6725,
@@ -26306,7 +27447,10 @@
   "publicServiceEffect": 99328,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6726": {
   "guid": 6726,
@@ -26386,7 +27530,10 @@
   "publicServiceEffect": 99329,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6414": {
   "guid": 6414,
@@ -26444,7 +27591,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6471": {
   "guid": 6471,
@@ -26502,7 +27652,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "6472": {
   "guid": 6472,
@@ -26564,7 +27717,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "55980": {
   "guid": 55980,
@@ -26644,7 +27800,10 @@
   "publicServiceEffect": 99335,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "55981": {
   "guid": 55981,
@@ -26724,7 +27883,10 @@
   "publicServiceEffect": 99336,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "33047": {
   "guid": 33047,
@@ -26782,7 +27944,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "33048": {
   "guid": 33048,
@@ -26840,7 +28005,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "37204": {
   "guid": 37204,
@@ -26898,7 +28066,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "37203": {
   "guid": 37203,
@@ -26956,7 +28127,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "54954": {
   "guid": 54954,
@@ -27009,7 +28183,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "54955": {
   "guid": 54955,
@@ -27084,7 +28261,12 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast",
+   "NormalLand"
+  ]
  },
  "54959": {
   "guid": 54959,
@@ -27137,7 +28319,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "87581": {
   "guid": 87581,
@@ -27190,7 +28375,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "87582": {
   "guid": 87582,
@@ -27243,7 +28431,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "87583": {
   "guid": 87583,
@@ -27296,7 +28487,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81261": {
   "guid": 81261,
@@ -27362,7 +28556,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81262": {
   "guid": 81262,
@@ -27428,7 +28625,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81263": {
   "guid": 81263,
@@ -27494,7 +28694,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "97847": {
   "guid": 97847,
@@ -27552,7 +28755,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "97848": {
   "guid": 97848,
@@ -27637,7 +28843,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "97850": {
   "guid": 97850,
@@ -27709,7 +28918,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "97849": {
   "guid": 97849,
@@ -27794,7 +29006,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144810": {
   "guid": 144810,
@@ -27870,7 +29085,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "145229": {
   "guid": 145229,
@@ -27955,7 +29173,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "145230": {
   "guid": 145230,
@@ -28043,7 +29264,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144812": {
   "guid": 144812,
@@ -28117,7 +29341,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144811": {
   "guid": 144811,
@@ -28193,7 +29420,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144813": {
   "guid": 144813,
@@ -28265,7 +29495,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "145104": {
   "guid": 145104,
@@ -28323,7 +29556,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "153790": {
   "guid": 153790,
@@ -28394,7 +29630,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153791": {
   "guid": 153791,
@@ -28477,7 +29716,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153792": {
   "guid": 153792,
@@ -28568,7 +29810,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153793": {
   "guid": 153793,
@@ -28667,7 +29912,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152714": {
   "guid": 152714,
@@ -28781,7 +30029,10 @@
   "publicServiceEffect": 175105,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "154720": {
   "guid": 154720,
@@ -28859,7 +30110,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "152969": {
   "guid": 152969,
@@ -28936,7 +30190,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153059": {
   "guid": 153059,
@@ -29017,7 +30274,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153060": {
   "guid": 153060,
@@ -29098,7 +30358,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "151993": {
   "guid": 151993,
@@ -29172,7 +30435,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152142": {
   "guid": 152142,
@@ -29246,7 +30512,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "151994": {
   "guid": 151994,
@@ -29320,7 +30589,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "151997": {
   "guid": 151997,
@@ -29390,7 +30662,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Embankment"
+  ]
  },
  "151998": {
   "guid": 151998,
@@ -29457,7 +30732,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Embankment"
+  ]
  },
  "152064": {
   "guid": 152064,
@@ -29527,7 +30805,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Embankment"
+  ]
  },
  "151999": {
   "guid": 151999,
@@ -29597,7 +30878,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Embankment"
+  ]
  },
  "152005": {
   "guid": 152005,
@@ -29673,7 +30957,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152006": {
   "guid": 152006,
@@ -29749,7 +31036,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152007": {
   "guid": 152007,
@@ -29825,7 +31115,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152210": {
   "guid": 152210,
@@ -29897,7 +31190,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152013": {
   "guid": 152013,
@@ -29955,7 +31251,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152108": {
   "guid": 152108,
@@ -30013,7 +31312,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152012": {
   "guid": 152012,
@@ -30089,7 +31391,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152107": {
   "guid": 152107,
@@ -30169,7 +31474,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152272": {
   "guid": 152272,
@@ -30242,7 +31550,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152332": {
   "guid": 152332,
@@ -30318,7 +31629,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152361": {
   "guid": 152361,
@@ -30389,7 +31703,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152370": {
   "guid": 152370,
@@ -30465,7 +31782,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152359": {
   "guid": 152359,
@@ -30545,7 +31865,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152352": {
   "guid": 152352,
@@ -30616,7 +31939,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152389": {
   "guid": 152389,
@@ -30692,7 +32018,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152390": {
   "guid": 152390,
@@ -30769,7 +32098,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152400": {
   "guid": 152400,
@@ -30849,7 +32181,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152437": {
   "guid": 152437,
@@ -30929,7 +32264,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152647": {
   "guid": 152647,
@@ -31001,7 +32339,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152648": {
   "guid": 152648,
@@ -31077,7 +32418,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152649": {
   "guid": 152649,
@@ -31153,7 +32497,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152650": {
   "guid": 152650,
@@ -31233,7 +32580,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152651": {
   "guid": 152651,
@@ -31313,7 +32663,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152730": {
   "guid": 152730,
@@ -31390,7 +32743,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152731": {
   "guid": 152731,
@@ -31467,7 +32823,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152732": {
   "guid": 152732,
@@ -31547,7 +32906,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152788": {
   "guid": 152788,
@@ -31614,7 +32976,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152789": {
   "guid": 152789,
@@ -31686,7 +33051,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152790": {
   "guid": 152790,
@@ -31763,7 +33131,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "150573": {
   "guid": 150573,
@@ -31835,7 +33206,10 @@
   "publicServiceEffect": 152054,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "151967": {
   "guid": 151967,
@@ -31907,7 +33281,10 @@
   "publicServiceEffect": 152062,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152065": {
   "guid": 152065,
@@ -31983,7 +33360,10 @@
   "publicServiceEffect": 152159,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152068": {
   "guid": 152068,
@@ -32063,7 +33443,10 @@
   "publicServiceEffect": 152160,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152069": {
   "guid": 152069,
@@ -32143,7 +33526,10 @@
   "publicServiceEffect": 152161,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149684": {
   "guid": 149684,
@@ -32201,7 +33587,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "150584": {
   "guid": 150584,
@@ -32259,7 +33648,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "150585": {
   "guid": 150585,
@@ -32321,7 +33713,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153010": {
   "guid": 153010,
@@ -32392,7 +33787,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "182854": {
   "guid": 182854,
@@ -32472,7 +33870,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149683": {
   "guid": 149683,
@@ -32525,7 +33926,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "150642": {
   "guid": 150642,
@@ -32600,7 +34004,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "150645": {
   "guid": 150645,
@@ -32679,7 +34086,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "153332": {
   "guid": 153332,
@@ -32757,7 +34167,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "159123": {
   "guid": 159123,
@@ -32831,7 +34244,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "179570": {
   "guid": 179570,
@@ -32906,7 +34322,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "179571": {
   "guid": 179571,
@@ -32981,7 +34400,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "152990": {
   "guid": 152990,
@@ -33061,7 +34483,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152991": {
   "guid": 152991,
@@ -33141,7 +34566,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152992": {
   "guid": 152992,
@@ -33221,7 +34649,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152993": {
   "guid": 152993,
@@ -33301,7 +34732,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152994": {
   "guid": 152994,
@@ -33381,7 +34815,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152995": {
   "guid": 152995,
@@ -33461,7 +34898,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149842": {
   "guid": 149842,
@@ -33532,7 +34972,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149848": {
   "guid": 149848,
@@ -33607,7 +35050,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149849": {
   "guid": 149849,
@@ -33682,7 +35128,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "182646": {
   "guid": 182646,
@@ -33753,7 +35202,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Embankment"
+  ]
  },
  "182647": {
   "guid": 182647,
@@ -33828,7 +35280,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Embankment"
+  ]
  },
  "182648": {
   "guid": 182648,
@@ -33903,7 +35358,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Embankment"
+  ]
  },
  "152070": {
   "guid": 152070,
@@ -33983,7 +35441,10 @@
   "publicServiceEffect": 152170,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152072": {
   "guid": 152072,
@@ -34067,7 +35528,10 @@
   "publicServiceEffect": 152176,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152071": {
   "guid": 152071,
@@ -34151,7 +35615,10 @@
   "publicServiceEffect": 152172,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153383": {
   "guid": 153383,
@@ -34213,7 +35680,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153386": {
   "guid": 153386,
@@ -34287,7 +35757,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153387": {
   "guid": 153387,
@@ -34349,7 +35822,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153388": {
   "guid": 153388,
@@ -34411,7 +35887,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "184553": {
   "guid": 184553,
@@ -34473,7 +35952,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153390": {
   "guid": 153390,
@@ -34539,7 +36021,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153393": {
   "guid": 153393,
@@ -34625,7 +36110,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153394": {
   "guid": 153394,
@@ -34691,7 +36179,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153395": {
   "guid": 153395,
@@ -34757,7 +36248,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "184554": {
   "guid": 184554,
@@ -34823,7 +36317,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153397": {
   "guid": 153397,
@@ -34901,7 +36398,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast",
+   "NormalLand"
+  ]
  },
  "153398": {
   "guid": 153398,
@@ -34983,7 +36484,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast",
+   "NormalLand"
+  ]
  },
  "153399": {
   "guid": 153399,
@@ -35069,7 +36574,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast",
+   "NormalLand"
+  ]
  },
  "153380": {
   "guid": 153380,
@@ -35147,7 +36656,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153381": {
   "guid": 153381,
@@ -35225,7 +36737,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153382": {
   "guid": 153382,
@@ -35307,7 +36822,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152141": {
   "guid": 152141,
@@ -35385,7 +36903,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152143": {
   "guid": 152143,
@@ -35455,7 +36976,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152144": {
   "guid": 152144,
@@ -35525,7 +37049,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152151": {
   "guid": 152151,
@@ -35595,7 +37122,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152152": {
   "guid": 152152,
@@ -35671,7 +37201,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152153": {
   "guid": 152153,
@@ -35745,7 +37278,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152145": {
   "guid": 152145,
@@ -35825,7 +37361,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152000": {
   "guid": 152000,
@@ -35908,7 +37447,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Embankment"
+  ]
  },
  "152203": {
   "guid": 152203,
@@ -35982,7 +37524,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152204": {
   "guid": 152204,
@@ -36060,7 +37605,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "152260": {
   "guid": 152260,
@@ -36118,7 +37666,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152261": {
   "guid": 152261,
@@ -36176,7 +37727,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152262": {
   "guid": 152262,
@@ -36234,7 +37788,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152256": {
   "guid": 152256,
@@ -36304,7 +37861,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152257": {
   "guid": 152257,
@@ -36380,7 +37940,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152259": {
   "guid": 152259,
@@ -36461,7 +38024,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152243": {
   "guid": 152243,
@@ -36537,7 +38103,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152245": {
   "guid": 152245,
@@ -36613,7 +38182,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152247": {
   "guid": 152247,
@@ -36689,7 +38261,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152270": {
   "guid": 152270,
@@ -36762,7 +38337,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152271": {
   "guid": 152271,
@@ -36837,7 +38415,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152279": {
   "guid": 152279,
@@ -36914,7 +38495,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152333": {
   "guid": 152333,
@@ -36990,7 +38574,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152334": {
   "guid": 152334,
@@ -37066,7 +38653,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152338": {
   "guid": 152338,
@@ -37146,7 +38736,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152351": {
   "guid": 152351,
@@ -37222,7 +38815,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152353": {
   "guid": 152353,
@@ -37298,7 +38894,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152356": {
   "guid": 152356,
@@ -37374,7 +38973,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152358": {
   "guid": 152358,
@@ -37458,7 +39060,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152371": {
   "guid": 152371,
@@ -37529,7 +39134,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152375": {
   "guid": 152375,
@@ -37599,7 +39207,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152383": {
   "guid": 152383,
@@ -37676,7 +39287,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152388": {
   "guid": 152388,
@@ -37752,7 +39366,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152391": {
   "guid": 152391,
@@ -37836,7 +39453,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152387": {
   "guid": 152387,
@@ -37920,7 +39540,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152671": {
   "guid": 152671,
@@ -37992,7 +39615,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152685": {
   "guid": 152685,
@@ -38068,7 +39694,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152683": {
   "guid": 152683,
@@ -38145,7 +39774,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152686": {
   "guid": 152686,
@@ -38226,7 +39858,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152688": {
   "guid": 152688,
@@ -38310,7 +39945,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152733": {
   "guid": 152733,
@@ -38387,7 +40025,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152729": {
   "guid": 152729,
@@ -38463,7 +40104,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152734": {
   "guid": 152734,
@@ -38547,7 +40191,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152803": {
   "guid": 152803,
@@ -38617,7 +40264,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152795": {
   "guid": 152795,
@@ -38689,7 +40339,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152796": {
   "guid": 152796,
@@ -38763,7 +40416,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152797": {
   "guid": 152797,
@@ -38844,7 +40500,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152791": {
   "guid": 152791,
@@ -38918,7 +40577,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152792": {
   "guid": 152792,
@@ -38992,7 +40654,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152793": {
   "guid": 152793,
@@ -39069,7 +40734,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152794": {
   "guid": 152794,
@@ -39146,7 +40814,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152268": {
   "guid": 152268,
@@ -39214,7 +40885,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153816": {
   "guid": 153816,
@@ -39282,7 +40956,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153591": {
   "guid": 153591,
@@ -39356,7 +41033,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153776": {
   "guid": 153776,
@@ -39430,7 +41110,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153777": {
   "guid": 153777,
@@ -39504,7 +41187,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153592": {
   "guid": 153592,
@@ -39582,7 +41268,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152067": {
   "guid": 152067,
@@ -39658,7 +41347,10 @@
   "publicServiceEffect": 152162,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152066": {
   "guid": 152066,
@@ -39734,7 +41426,10 @@
   "publicServiceEffect": 152164,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "179636": {
   "guid": 179636,
@@ -39814,7 +41509,10 @@
   "publicServiceEffect": 179637,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "185598": {
   "guid": 185598,
@@ -39889,7 +41587,10 @@
   "publicServiceEffect": 185599,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "150586": {
   "guid": 150586,
@@ -39947,7 +41648,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "150587": {
   "guid": 150587,
@@ -40009,7 +41713,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149838": {
   "guid": 149838,
@@ -40085,7 +41792,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149839": {
   "guid": 149839,
@@ -40159,7 +41869,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149791": {
   "guid": 149791,
@@ -40234,7 +41947,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "149794": {
   "guid": 149794,
@@ -40314,7 +42030,10 @@
   "publicServiceEffect": 152165,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153121": {
   "guid": 153121,
@@ -40372,7 +42091,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "154552": {
   "guid": 154552,
@@ -40430,7 +42152,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "155936": {
   "guid": 155936,
@@ -40488,7 +42213,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "156001": {
   "guid": 156001,
@@ -40563,7 +42291,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast",
+   "NormalLand"
+  ]
  },
  "156008": {
   "guid": 156008,
@@ -40638,7 +42370,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast",
+   "NormalLand"
+  ]
  },
  "156009": {
   "guid": 156009,
@@ -40713,7 +42449,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast",
+   "NormalLand"
+  ]
  },
  "156010": {
   "guid": 156010,
@@ -40788,7 +42528,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast",
+   "NormalLand"
+  ]
  },
  "174755": {
   "guid": 174755,
@@ -40841,7 +42585,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "158729": {
   "guid": 158729,
@@ -40901,7 +42648,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144820": {
   "guid": 144820,
@@ -40961,7 +42711,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144965": {
   "guid": 144965,
@@ -41021,7 +42774,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144967": {
   "guid": 144967,
@@ -41081,7 +42837,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144931": {
   "guid": 144931,
@@ -41141,7 +42900,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144984": {
   "guid": 144984,
@@ -41201,7 +42963,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144985": {
   "guid": 144985,
@@ -41261,7 +43026,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144986": {
   "guid": 144986,
@@ -41321,7 +43089,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144987": {
   "guid": 144987,
@@ -41381,7 +43152,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152311": {
   "guid": 152311,
@@ -41441,7 +43215,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152316": {
   "guid": 152316,
@@ -41501,7 +43278,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152317": {
   "guid": 152317,
@@ -41561,7 +43341,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152320": {
   "guid": 152320,
@@ -41621,7 +43404,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152321": {
   "guid": 152321,
@@ -41681,7 +43467,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152322": {
   "guid": 152322,
@@ -41741,7 +43530,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152323": {
   "guid": 152323,
@@ -41801,7 +43593,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152324": {
   "guid": 152324,
@@ -41861,7 +43656,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152325": {
   "guid": 152325,
@@ -41921,7 +43719,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152326": {
   "guid": 152326,
@@ -41981,7 +43782,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152981": {
   "guid": 152981,
@@ -42041,7 +43845,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152982": {
   "guid": 152982,
@@ -42101,7 +43908,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "174703": {
   "guid": 174703,
@@ -42161,7 +43971,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "174708": {
   "guid": 174708,
@@ -42221,7 +44034,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "174709": {
   "guid": 174709,
@@ -42281,7 +44097,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "174710": {
   "guid": 174710,
@@ -42341,7 +44160,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "174711": {
   "guid": 174711,
@@ -42401,7 +44223,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "174712": {
   "guid": 174712,
@@ -42461,7 +44286,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "174713": {
   "guid": 174713,
@@ -42521,7 +44349,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "174714": {
   "guid": 174714,
@@ -42581,7 +44412,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "174715": {
   "guid": 174715,
@@ -42641,7 +44475,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "174716": {
   "guid": 174716,
@@ -42701,7 +44539,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "174718": {
   "guid": 174718,
@@ -42761,7 +44603,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "174719": {
   "guid": 174719,
@@ -42821,7 +44666,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "160617": {
   "guid": 160617,
@@ -42881,7 +44729,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "174706": {
   "guid": 174706,
@@ -42941,7 +44792,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "180455": {
   "guid": 180455,
@@ -43001,7 +44855,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "180457": {
   "guid": 180457,
@@ -43061,7 +44918,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "180459": {
   "guid": 180459,
@@ -43121,7 +44981,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "180461": {
   "guid": 180461,
@@ -43181,7 +45044,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": true
+  "mountainBuilding": true,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "23996": {
   "guid": 23996,
@@ -43243,7 +45109,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "24357": {
   "guid": 24357,
@@ -43305,7 +45174,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "28602": {
   "guid": 28602,
@@ -43367,7 +45239,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "30449": {
   "guid": 30449,
@@ -43431,7 +45306,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80171": {
   "guid": 80171,
@@ -43495,7 +45373,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80172": {
   "guid": 80172,
@@ -43557,7 +45438,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "8541": {
   "guid": 8541,
@@ -43615,7 +45499,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "27499": {
   "guid": 27499,
@@ -43677,7 +45564,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "24355": {
   "guid": 24355,
@@ -43735,7 +45625,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "23997": {
   "guid": 23997,
@@ -43797,7 +45690,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "77926": {
   "guid": 77926,
@@ -43859,7 +45755,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "77927": {
   "guid": 77927,
@@ -43921,7 +45820,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80167": {
   "guid": 80167,
@@ -43983,7 +45885,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "150549": {
   "guid": 150549,
@@ -44041,7 +45946,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153325": {
   "guid": 153325,
@@ -44103,7 +46011,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153327": {
   "guid": 153327,
@@ -44161,7 +46072,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153328": {
   "guid": 153328,
@@ -44223,7 +46137,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153329": {
   "guid": 153329,
@@ -44285,7 +46202,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153330": {
   "guid": 153330,
@@ -44347,7 +46267,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "77947": {
   "guid": 77947,
@@ -44409,7 +46332,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80148": {
   "guid": 80148,
@@ -44471,7 +46397,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "50218": {
   "guid": 50218,
@@ -44531,7 +46460,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81161": {
   "guid": 81161,
@@ -44591,7 +46523,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81162": {
   "guid": 81162,
@@ -44644,7 +46579,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "77948": {
   "guid": 77948,
@@ -44706,7 +46644,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "153326": {
   "guid": 153326,
@@ -44768,7 +46709,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31120": {
   "guid": 31120,
@@ -44834,7 +46778,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "MarshStatic"
+  ]
  },
  "153008": {
   "guid": 153008,
@@ -44900,7 +46847,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast",
+   "NormalLand"
+  ]
  },
  "80590": {
   "guid": 80590,
@@ -44955,7 +46906,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80591": {
   "guid": 80591,
@@ -45010,7 +46964,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "95241": {
   "guid": 95241,
@@ -45065,7 +47022,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "149830": {
   "guid": 149830,
@@ -45120,7 +47080,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80592": {
   "guid": 80592,
@@ -45175,7 +47138,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "80593": {
   "guid": 80593,
@@ -45230,7 +47196,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "151217": {
   "guid": 151217,
@@ -45285,7 +47254,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "179694": {
   "guid": 179694,
@@ -45340,7 +47312,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "180794": {
   "guid": 180794,
@@ -45395,7 +47370,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "179695": {
   "guid": 179695,
@@ -45450,7 +47428,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "95243": {
   "guid": 95243,
@@ -45505,7 +47486,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "95242": {
   "guid": 95242,
@@ -45560,7 +47544,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "82636": {
   "guid": 82636,
@@ -45615,7 +47602,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "95309": {
   "guid": 95309,
@@ -45670,7 +47660,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "114212": {
   "guid": 114212,
@@ -45725,7 +47718,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "81091": {
   "guid": 81091,
@@ -45780,7 +47776,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "41342": {
   "guid": 41342,
@@ -45838,7 +47837,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "42436": {
   "guid": 42436,
@@ -45896,7 +47899,11 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "Coast"
+  ]
  },
  "152205": {
   "guid": 152205,
@@ -45954,7 +47961,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Coast"
+  ]
  },
  "144819": {
   "guid": 144819,
@@ -46009,7 +48019,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144925": {
   "guid": 144925,
@@ -46064,7 +48077,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144926": {
   "guid": 144926,
@@ -46119,7 +48135,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144927": {
   "guid": 144927,
@@ -46174,7 +48193,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144928": {
   "guid": 144928,
@@ -46229,7 +48251,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144929": {
   "guid": 144929,
@@ -46284,7 +48309,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "144930": {
   "guid": 144930,
@@ -46339,7 +48367,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "145861": {
   "guid": 145861,
@@ -46394,7 +48425,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "145862": {
   "guid": 145862,
@@ -46449,7 +48483,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "145863": {
   "guid": 145863,
@@ -46504,7 +48541,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "145864": {
   "guid": 145864,
@@ -46559,7 +48599,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "145865": {
   "guid": 145865,
@@ -46614,7 +48657,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "145869": {
   "guid": 145869,
@@ -46669,7 +48715,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "145867": {
   "guid": 145867,
@@ -46724,7 +48773,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "145977": {
   "guid": 145977,
@@ -46779,7 +48831,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "147026": {
   "guid": 147026,
@@ -46834,7 +48889,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "147027": {
   "guid": 147027,
@@ -46889,7 +48947,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "147028": {
   "guid": 147028,
@@ -46944,7 +49005,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "147288": {
   "guid": 147288,
@@ -46999,7 +49063,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "147289": {
   "guid": 147289,
@@ -47054,7 +49121,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "147291": {
   "guid": 147291,
@@ -47109,7 +49179,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "147292": {
   "guid": 147292,
@@ -47164,7 +49237,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152339": {
   "guid": 152339,
@@ -47219,7 +49295,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152340": {
   "guid": 152340,
@@ -47274,7 +49353,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152341": {
   "guid": 152341,
@@ -47329,7 +49411,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152342": {
   "guid": 152342,
@@ -47384,7 +49469,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152343": {
   "guid": 152343,
@@ -47439,7 +49527,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152344": {
   "guid": 152344,
@@ -47494,7 +49585,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152345": {
   "guid": 152345,
@@ -47549,7 +49643,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152346": {
   "guid": 152346,
@@ -47604,7 +49701,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152347": {
   "guid": 152347,
@@ -47659,7 +49759,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152348": {
   "guid": 152348,
@@ -47714,7 +49817,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152349": {
   "guid": 152349,
@@ -47769,7 +49875,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152350": {
   "guid": 152350,
@@ -47824,7 +49933,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "158417": {
   "guid": 158417,
@@ -47879,7 +49991,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "158418": {
   "guid": 158418,
@@ -47934,7 +50049,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "151995": {
   "guid": 151995,
@@ -47992,7 +50110,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "151996": {
   "guid": 151996,
@@ -48050,7 +50171,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152146": {
   "guid": 152146,
@@ -48108,7 +50232,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152147": {
   "guid": 152147,
@@ -48166,7 +50293,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152148": {
   "guid": 152148,
@@ -48224,7 +50354,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152149": {
   "guid": 152149,
@@ -48282,7 +50415,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152150": {
   "guid": 152150,
@@ -48340,7 +50476,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152154": {
   "guid": 152154,
@@ -48398,7 +50537,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152157": {
   "guid": 152157,
@@ -48456,7 +50598,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "152158": {
   "guid": 152158,
@@ -48514,7 +50659,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2220": {
   "guid": 2220,
@@ -48572,7 +50720,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31751": {
   "guid": 31751,
@@ -48630,7 +50781,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2732": {
   "guid": 2732,
@@ -48688,7 +50842,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2743": {
   "guid": 2743,
@@ -48746,7 +50903,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2744": {
   "guid": 2744,
@@ -48804,7 +50964,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2745": {
   "guid": 2745,
@@ -48862,7 +51025,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2682": {
   "guid": 2682,
@@ -48920,7 +51086,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "8987": {
   "guid": 8987,
@@ -48978,7 +51147,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "8425": {
   "guid": 8425,
@@ -49036,7 +51208,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "23743": {
   "guid": 23743,
@@ -49094,7 +51269,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "29537": {
   "guid": 29537,
@@ -49152,7 +51330,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31763": {
   "guid": 31763,
@@ -49210,7 +51391,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "31765": {
   "guid": 31765,
@@ -49268,7 +51452,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2803": {
   "guid": 2803,
@@ -49326,7 +51513,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "2804": {
   "guid": 2804,
@@ -49384,7 +51574,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "NormalLand"
+  ]
  },
  "5881": {
   "guid": 5881,
@@ -49442,7 +51635,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Marsh"
+  ]
  },
  "152002": {
   "guid": 152002,
@@ -49500,7 +51696,10 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": [
+   "Embankment"
+  ]
  },
  "150267": {
   "guid": 150267,
@@ -49538,7 +51737,8 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": []
  },
  "180662": {
   "guid": 180662,
@@ -49576,7 +51776,8 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": []
  },
  "180663": {
   "guid": 180663,
@@ -49614,7 +51815,8 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": []
  },
  "180664": {
   "guid": 180664,
@@ -49652,7 +51854,8 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": []
  },
  "145102": {
   "guid": 145102,
@@ -49690,6 +51893,7 @@
   "publicServiceEffect": null,
   "waterBuilding": null,
   "riverBuilding": null,
-  "mountainBuilding": null
+  "mountainBuilding": null,
+  "terrain": []
  }
 }

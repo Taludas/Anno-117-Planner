@@ -434,7 +434,9 @@ class StatisticsTab(QWidget):
     # ------------------------------------------------------------------ live
 
     def _start_live(self) -> None:
-        self.live.start(self.ctx.settings.get("live_source", "auto"))
+        mode = self.ctx.settings.get("live_source", "auto")
+        self.store.measured = mode != "replay"
+        self.live.start(mode)
 
     def _source_changed(self) -> None:
         mode = self.source_combo.currentData()

@@ -134,14 +134,14 @@ Lies den Stand deines Spiels aus einem Spielstand (`.a8s`), statt ihn einzutippe
 * **Spielstand als neuen Plan importieren…** baut einen Plan aus dem Spielstand und speichert ihn als neue Plan-Datei.
 * **Spielstand in diesen Plan übernehmen…** aktualisiert den offenen Plan mit dem, was im Spiel steht.
 
-Was ein Spielstand mitbringt: deine Inseln mit ihren Namen, die gebauten Gebäude mit Items, Aquädukten, Modulen und Gebäuden in Reichweite, Wohnhäuser, Schutzgötter und Hingabe, Fruchtbarkeiten, Inselgröße und Kartenlage (auf der Kampagnenkarte jede Insel, auf einer Zufallskarte die Inseln von Aegyptus und Cinis), Häfen und Anleger, erforschte Entdeckungen, den dominanten Schutzgott, abgeschaltete Bedürfnisse und deine Handelsrouten als Lieferanten mit Schiffsvorlagen.
+Was ein Spielstand mitbringt: deine Inseln mit ihren Namen, die gebauten Gebäude mit Items, Aquädukten, Modulen und Gebäuden in Reichweite, Wohnhäuser, Schutzgötter und Hingabe, Fruchtbarkeiten, Inselgröße und Kartenlage (auf der Kampagnenkarte jede Insel, auf einer Zufallskarte die Inseln von Aegyptus und Cinis), Häfen und Anleger, den Prachtrang deiner Amphitheater und Hippodrome, die Stufe des Vulkanbodens mit den freigeschalteten Effekten des Vulkans, jeden gebauten Produzententyp (der produktivste deckt den Bedarf, die anderen behalten ihre gebaute Anzahl als feste Gebäude; bekommt die Insel die Ware auch per Route, gilt das für alle, und die Lieferanten bringen den Rest), die Endfabriken von Baumaterialien als Baumaterial der Insel, erforschte Entdeckungen, den dominanten Schutzgott, abgeschaltete Bedürfnisse und deine Handelsrouten als Lieferanten mit Schiffsvorlagen. Lädt eine Route an der Insel eines Statthalters, wird dessen Hafen zum Lieferanten; er gibt, was die Produktionsgebäude des Statthalters in dieser Region herstellen.
 
 **Was in Reichweite ist**, misst der Import aus dem Spielstand, je Gebäudetyp und je Stufe:
 
 * Für Produktionsgebäude: der Anteil der Gebäude eines Typs, den jedes Item, jeder Radiuseffekt, das Aquädukt und das Modul erreicht (z. B. 62 % der Haferfarmen am Aquädukt). Das Produktivitätsfenster zeigt ihn unter **In Reichweite** und lässt ihn ändern.
 * Für Wohnhäuser: der Anteil der Wohnhäuser jeder Stufe in Reichweite jedes öffentlichen Gebäudes, jedes Radiuseffekts von Gebäuden (Epicure of Water, Schreine, Feuerwachen, …, auch die negativen) und der Villen mit Items für Wohnhäuser. Sie fließen in die Abdeckung und die Flächeneffekte der Stufe ein, so dass die berechneten Attribute dem Spiel näher kommen.
 
-**Übernehmen** findet die Inseln deines Plans über die Spielinsel (ab der ersten Übernahme) oder über Region und Name und fügt Inseln hinzu, die der Plan noch nicht hat. Es übernimmt immer die gebauten Gebäude mit ihrer Item-Ausstattung und dem, was in Reichweite ist, Schutzgötter und Hingabe, Fruchtbarkeiten, Inselgröße und -lage, Häfen und Forschung. Im **Schutzmodus** (Standard) bleiben deine geplanten Wohnhäuser, Lieferanten und Bedürfnis-Auswahl, wie sie sind; schalte ihn in den Einstellungen aus, um auch die Wohnhäuser aus dem Spielstand zu nehmen.
+**Übernehmen** findet die Inseln deines Plans über die Spielinsel (ab der ersten Übernahme) oder über Region und Name und fügt Inseln hinzu, die der Plan noch nicht hat. Es übernimmt immer die gebauten Gebäude mit ihrer Item-Ausstattung und dem, was in Reichweite ist, Schutzgötter und Hingabe, Fruchtbarkeiten, Inselgröße und -lage, Häfen, Prachtränge, den Vulkan und die Forschung. Statthalter-Häfen, die die Routen des Spielstands nutzen, kommen hinzu, wenn der Plan sie noch nicht hat. Im **Schutzmodus** (Standard) bleiben deine geplanten Wohnhäuser, Lieferanten und Bedürfnis-Auswahl, wie sie sind; schalte ihn in den Einstellungen aus, um auch die Wohnhäuser aus dem Spielstand zu nehmen.
 
 **Autosaves:** Hake unter **Einstellungen → Spielstand-Import** **Neue Autosaves automatisch übernehmen** an, wähle deinen Spielstand-Ordner (`Dokumente\Anno 117 - Pax Romana\accounts\…`) und ein Intervall. Der Planer übernimmt dann den neuesten Autosave, sobald das Spiel einen neuen geschrieben hat.
 
@@ -160,7 +160,9 @@ Eine Austauschdatei trägt einen Plan zwischen Werkzeugen: diesem Planer, dem An
 
 **Was übernommen wird:** Inseln mit ihrer Spielinsel, Wohnhäuser, gebaute Gebäude, Baumaterialien, Items, Aquädukte, Module, Reichweitenanteile, Bedürfnis-Auswahl, Fruchtbarkeiten, Schutzgötter und Hingabe, gewählte Hersteller, Lieferanten, Häfen, Kartenpositionen, Abdeckungen, Entdeckungen, Schwierigkeit, Vulkan und Jahreszeiten, Flotte, Häfen der Statthalter, Schifffahrt und passiver Handel. Eine vom Planer geschriebene Datei ergibt genau denselben Plan zurück.
 
-**Messwerte eines Spielstands:** Nach einem [Spielstand-Import](#spielstand-import) trägt der Export auch, was der Spielstand gemessen hat: Einwohner je Stufe, die Items in Villen und Officia mit ihrer Lage, das Modul jeder Farm, den Anteil eines Gebäudetyps, den ein Reichweiteneffekt erreicht. Eine Datei des Spielstand-Programms des Layout-Tools bringt diese ebenfalls mit; der Planer macht aus den gemessenen Reichweitenanteilen die Anteile des Produktivitätsfensters.
+**Messwerte eines Spielstands:** Nach einem [Spielstand-Import](#spielstand-import) trägt der Export auch, was der Spielstand gemessen hat: Einwohner je Stufe, die Items in Villen und Officia mit ihrer Lage, das Modul jeder Farm, den Anteil eines Gebäudetyps, den ein Reichweiteneffekt erreicht, die vollständige Liste der Fruchtbarkeiten jeder Insel deine Handelsrouten mit Stationen, Slots und Schiffen, die Lieferungen, die die Inseln aufgezeichnet haben, den Mindestbestand jeder Insel und den Statistikverlauf des Spielstands: Bestand, Produktion und Verbrauch jeder Ware je Insel über die letzten zwei Stunden Spielzeit (12 Messpunkte). Lieferanten, wie die Routen sie ergeben, sind als *gemessen* markiert: ihre Mengen sind die Aufteilung des Bedarfs durch den Planer, keine Mindestmengen. Änderst du die Lieferanten einer Insel, sind sie *geplant*. Eine Datei des Spielstand-Programms des Layout-Tools bringt diese ebenfalls mit; der Planer macht aus den gemessenen Reichweitenanteilen die Anteile des Produktivitätsfensters.
+
+**Verlauf und Live-Werte** sind Messwerte und bleiben, wie sie sind: Der Planer leitet sie nie aus dem Plan ab. Ein Spielstand-Import oder -Abgleich erneuert den Verlauf der Inseln im Spielstand und behält den Rest. Solange der Tab [Statistiken](#statistiken) mit dem Spiel verbunden ist, schreibt der Export die aktuellen Werte des Spiels für jede mit ihrer Spielinsel verknüpfte Insel als Live-Werte der Datei (Produktion, Verbrauch, Idealwerte, Gebäude, Produktivität; einen Bestand sendet das Spiel nicht). Ohne Verbindung oder mit einer Aufzeichnung bleiben die Live-Werte der Datei, wie sie kamen.
 
 **Der Bericht** nach einem Import oder Export nennt in fünf Gruppen, was nicht genau übernommen wurde:
 
@@ -286,11 +288,12 @@ Das **Feld rechts** zeigt:
 * **Gebäude:** wie viele du brauchst. **Gebäude aufrunden** schaltet auf ganze Gebäude um.
 * **Gebaut / Fehlend:** trage ein, was du hast, und die Differenz erscheint als fehlend (+) oder als über Bedarf gebaut (−). Die Ansichten **Bedürfnisse** und **Alle Gebäude** haben beide diese Spalten, und auch die Kacheln zeigen die Differenz. Die gebaute Zahl gilt je Gebäudetyp für die ganze Insel.
 * **Produktion:** woher die Ware kommt:
-  * selbst hergestellt, mit Wahl des Herstellers, falls es mehrere gibt,
+  * selbst hergestellt. Stellen mehrere Gebäudetypen die Ware her, beginnt der Planer mit dem, der auf dieser Insel pro Gebäude am meisten herstellt (mit seiner Produktivität), unter denen, die die Insel bauen kann; du kannst einen anderen wählen,
   * **Import von** *einer anderen Insel* (der Lieferant produziert dann mehr, und eine Route erscheint),
   * **Import aus dem Hafen** *eines Statthalters*, sobald du diesen Hafen auf der Werkstatt-Seite Handel hinzugefügt hast. Er liefert höchstens, was der Statthalter produziert, und der Name nennt diese Rate. Eine Route erscheint, und der restliche Bedarf gilt als von Händlern gekauft,
   * **Von mehreren Inseln importieren…**, um aufzuteilen, auch auf Häfen von Statthaltern,
-  * **Import (Handel)** von Händlern, der keine Gebäude hinzufügt.
+  * **Import (Handel)** von Händlern, der keine Gebäude hinzufügt,
+  * **Feste Anzahl Gebäude…** legt je Typ eine Anzahl Gebäude fest, die mit voller Leistung laufen, zum Beispiel 9 Goldwäscher neben deinen Goldminen. Sie liefern zuerst; den Rest deckt der oben gewählte Typ oder die Lieferanten. So stellst du einen Teil einer Ware auf der Insel her und importierst den Rest. Die Spalte Gebäude zeigt sie als „+ 9 fest“, der Tooltip, was jeder Typ herstellt, und einen Überschuss.
 * **t/min:** der Bedarf. Grün heißt, dass passiver Handel einen Teil deckt; der Tooltip nennt Tonnen und Münzen.
 * **Produktivität:** öffnet den Dialog für dieses Gebäude auf dieser Insel:
   * Items, normal oder verstärkt, und ihr heroischer Effekt,
@@ -385,9 +388,25 @@ Vergleiche **Item-Setups** nebeneinander, für **Produktionsgebäude** und **Woh
 
 * gewonnene Bewohner und Wohnhäuser je t/min,
 * Kacheln je t/min der ganzen Kette (Gebäude, Felder, Freiflächen, Lagerhaus-Anteil und Straßen),
-* Bewohner je Kachel, Arbeitskraft und Einkommen je t/min.
+* Bewohner je Kachel, Arbeitskraft und Einkommen je t/min,
+* **Nettogewinn:** die Bewohner, die das Bedürfnis je t/min bringt, minus die Bewohner, die Häuser stattdessen auf den Kacheln der Kette fassen würden. Grün: Die Kette ist ihren Platz wert.
+* **Wohnhäuser bis Gewinn:** wie viele Wohnhäuser die Kette, aus ganzen Gebäuden gebaut, versorgen muss, bis sie mehr Bewohner bringt als diese Häuser. „Nie“, wo sie es je t/min nicht tut, egal wie groß die Kette ist.
+* **Ausgewogene Kette:** der Nettogewinn der kleinsten Kette, die du wirklich bauen würdest: ganze Gebäude mit mindestens 90 % ihres Landes genutzt (nach Kacheln gewichtet, da eine halb leere Farm mehr verschwendet als eine halb leere Werkstatt; bis 40 Endgebäude, sonst die am besten genutzte Größe). Der Tooltip zeigt ihre Gebäude je Region, die versorgten Wohnhäuser und ihre Kacheln. Das Vergleichsfenster zeigt sie auch für jede Variante.
+* **Bestmöglich:** der Nettogewinn pro t/min mit jedem Bonus, den das Spiel einem Gebäude bietet, auch als **Boni: Bestmöglich** wählbar: alle Entdeckungen, alle Schutzpatron-Monumente (Thoths Bibliothekseffekt, die Module, die die Monumente freischalten), Amphitheater und Hippodrom auf Prachtstufe X (der Bonus der Pferdezüchter in Latium), für jedes Gebäude sein bester Schutzpatron mit voller Hingabe, Aquädukt, Modul, alle Speicher in Reichweite (Aegyptus; sie addieren sich) und die beste Item-Bestückung für eine Villa mit den meisten Item-Plätzen. Der Tooltip zeigt die Ausstattung jedes Gebäudes.
+* **Items in Reichweite…:** Hake die Items an, die Bewohner bringen und die du wirklich neben deine Wohnhäuser stellst (die meisten sind einzigartig oder heroisch: eins pro Spiel, oft mit kleinem Radius), ob ihr Boost erfüllt ist und ob ihr heroischer Effekt aktiv ist (Gabrias: +2 Bewohner mit Lyren, solange er aktiv ist). Jedes Item zeigt seine Effekte wie im Item-Inspektor. Bei Bestmöglich erhöhen angehakte Items für eine Ware den Gewinn der Kette (Bäckerin Augcrusta: +2 für Brot), angehakte Items für jedes Wohnhaus in Reichweite die Häuser stattdessen (Acerbas +1, Decimus +10 % / +15 %). Mit den Favoriten des Produktions-Sandkastens zählen die Items der Favoriten-Bestückung jeder Stufe. Ein ✦ markiert Waren, deren Bedürfnis ein Item ohne die Ware erfüllt (genannt, nicht eingerechnet).
+* **Tooltips** zeigen Schritt für Schritt, wie jeder Wert entsteht. Beim Überfahren der nächsten Zelle erscheint ihr Tooltip sofort; ein Klick auf einen Wert hält seinen Tooltip fest (scrollbar, Text markierbar), bis du woanders klickst. Doppelklick auf eine Ware vergleicht die Regionen, auf eine Stufe öffnet ihre Häuser stattdessen.
 
-Stelle **Straßen** und **Produktionsgebäude pro Lagerhaus** ein und wähle dieselben **Boni** wie oben.
+**Ist eine Kette ihren Platz wert?** Die beiden letzten Spalten vergleichen sie mit Wohnraum auf derselben Fläche:
+
+* **Häuser stattdessen…** legt je Region fest, was die Kacheln einer Kette fassen würden: eine Stufe und die Bedürfnisse, die ihre Häuser bekommen, angehakt im selben Dialog wie bei den Wohnhäusern des Gebäude-Sandkastens. Standardmäßig nur öffentliche Gebäude und Monumente; Bezug ist so die Stufe mit den meisten Bewohnern je Kachel: Patrizier in Latium, Edelmänner in Albion, Priester in Aegyptus. Die unter **Öffentliche Gebäude** gesetzten Prachtstufen von Amphitheater und Hippodrom zählen mit. Doppelklick auf eine Stufe in der Tabelle ändert ihre Region.
+* Die Kacheln jedes Gebäudes kosten die Bewohner, die Häuser **in der Region fassen würden, in der es steht**. Minen, Steinbrüche und Flussgebäude stehen auf festen Plätzen, Hafengebäude (Austernfarm, Sardinenhütte, Salzgärten, …) an der Küste oder im Wasser und Gebäude in Aegyptus' Flussaue: Sie kosten keine. Albions Moor zählt, denn trockengelegt trägt es Häuser.
+* **Gebäudetypen:** Wo mehrere Gebäudetypen eine Ware herstellen (Kohlemine oder Köhler, Goldmine oder Goldwäscher), nimmt jede Kette den, dessen Kacheln die wenigsten Bewohner kosten, einschließlich des Brennstoffs der Gebäude, die Kohle verbrennen.
+* **Ketten gebaut:** *in der Region der Stufe* (was dort nicht herstellbar ist, wird importiert und nicht gezählt) oder *wo ihre Kacheln die wenigsten Bewohner kosten*: Jeder Schritt, auch das Endgebäude, steht in der Region, in der sein Land am wenigsten wert ist, mit den Boni dieser Region. Seife entsteht dann in Aegyptus, ihr Schmalz von den Wildgansjägern in der Flussaue.
+* **Items, die Rohstoffe tauschen:** Mit dieser Option darf ein Gebäude ein Item nutzen, das einen seiner Rohstoffe gegen eine andere Ware tauscht (Tiranna: Tyrischer Purpur → Farbstoffe im Webstuhl), wo das Bewohner spart. Nur der Tausch zählt, nicht die übrigen Effekte des Items; in der Region der Stufe nimmt die Kette dann die Produzenten, deren Kacheln die wenigsten Bewohner kosten.
+* **Doppelklick auf eine Ware** vergleicht ihre Kette in der Region der Stufe mit ihrem Endgebäude in jeder Region (die Rohstoffe dort, wo sie die wenigsten Bewohner kosten): Kacheln je Region, verlorene Bewohner, Nettogewinn, Gewinnschwelle und die Gebäude mit ihren Regionen.
+* Transport zwischen Regionen, die Arbeitskraft der Kette und die öffentlichen Gebäude der zusätzlichen Häuser werden nicht gezählt.
+
+Stelle **Straßen** und **Produktionsgebäude pro Lagerhaus** ein und wähle dieselben **Boni** wie oben. Mit **Favoriten des Produktions-Sandkastens** nutzt jedes Gebäude seine Favoriten-Bestückung in jeder Region.
 
 **Öffentliche Gebäude:** Ist ein Gebäude seine Fläche wert? Für jedes öffentliche Gebäude, jeden Prachtbau, jeden Schrein, jedes Produktionsgebäude mit Bewohnerbonus und jedes Gebäude, das einen durch ein eingesetztes Item erhält (Iphitus von Iolia für die Schneider; in einem öffentlichen Gebäude oder Schrein reicht ein Item wie das Gebäude entlang der Straßen), in dieser Reihenfolge gruppiert, berechnet die Seite in einem idealen Blocklayout:
 
@@ -406,7 +425,7 @@ Produktionsgebäude bekommen einen Kreis, den nichts vergrößert. Gebäude auf 
 
 ### Handel
 
-Wähle links einen NPC-Händler oder Statthalter. Die Felder oben setzen die **Spielphase** sowie den **Nachschub**, die **Budgets** und den **Vorrat** des passiven Handels im Plan. Diese drei ändern deinen Plan.
+Wähle links einen NPC-Händler, Piraten oder Statthalter. Die Piraten (Caeso in Latium, Voada in Albion, Kandis in Aegyptus) handeln wie die anderen Händler, sobald du ein **Handelsabkommen** mit ihnen hast; sie beginnen im Krieg, das Abkommen lässt sich im Frieden oder Verteidigungspakt erbitten. Mit ihnen hat jede Region drei Händler statt zwei. Die Felder oben setzen die **Spielphase** sowie den **Nachschub**, die **Budgets** und den **Vorrat** des passiven Handels im Plan. Diese drei ändern deinen Plan.
 
 **Angebotene Waren** listet den Vorrat mit Nachschub, Lagergrenze und dem, was du sonst bauen müsstest: Gebäude, gesparte Kacheln und Wohnhäuser, die dort Platz hätten. Hake an, was du wirklich kaufen würdest. Bei Händlern wirkt das nur auf die Summe unter der Tabelle. Bei Statthaltern bestimmen die Haken auch, was **Angehakte Waren liefern an** schickt.
 
@@ -594,7 +613,7 @@ Jede Errungenschaft mit Belohnung und Ruhm. Hake **erreicht** an, um sie zu dein
 
 ### Ruhmeshalle
 
-Belohnungen je Region (Latium, Albion, Aegyptus, Imperium), angeordnet wie im Spiel. Klicke eine Belohnung an, um sie als **besessen** zu markieren; ihr Preis geht von deinem Ruhm ab. Ruhm kommt aus deinen abgehakten Errungenschaften. Eine Stufe öffnet sich, sobald du in dieser Region genug ausgegeben hast. Belohnungen, die einen Spezialisten, eine Gottheit oder eine Entdeckung freischalten, verlinken darauf.
+Belohnungen je Region (Latium, Albion, Aegyptus, Imperium), angeordnet wie im Spiel. Klicke eine Belohnung an, um sie als **besessen** zu markieren; ihr Preis geht von deinem Ruhm ab. Ruhm kommt aus deinen abgehakten Errungenschaften und aus Community-Herausforderungen: Die lädt das Spiel von Ubisofts Servern, trage daher oben rechts bei **Community-Herausforderungen** ein, wie viele du abgeschlossen hast: **Lokale** bringen je 10 Ruhm, **globale** (alle Spieler arbeiten auf ein Ziel hin) je 50. Eine Stufe öffnet sich, sobald du in dieser Region genug ausgegeben hast. Belohnungen, die einen Spezialisten, eine Gottheit oder eine Entdeckung freischalten, verlinken darauf.
 
 ---
 
@@ -614,7 +633,19 @@ Diese App will exakt sein, aber manche Werte stehen nicht in den Spieldateien. H
 | **Produktion der Statthalter** | Die Rate ist Produzenten × Ausstoß bei 100 %. Das setzt voll laufende Gebäude voraus und lässt den Eigenverbrauch des Statthalters außer Acht, der echte Überschuss kann also niedriger sein. | Betrachte sie als Obergrenze und prüfe das Lager seines Hafens. |
 | **Lager der Statthalter** | Im Spiel teilen sich ihre Schiffe und deine Route ein Lager, der Planer zieht aber nichts gegeneinander ab. Deine Käufe im Hafen sind nicht durch ihr Handelsbudget begrenzt, was eine Annahme ist. | Plane nicht beides für dieselbe Ware mit voller Rate. |
 | **Häfen der Statthalter** | Die Position setzt du selbst, und der Hafen lädt annahmegemäß so schnell wie ein einfacher Handelsposten. | Trage die Zeit der Route aus der Statistik des Spiels ein. |
+| **Phasen der Piraten** | Kandis' zwei Budgets nennen keine Spielphase; das zweite gilt annahmegemäß ab seinem zweiten Schiff (mittleres Spiel), wie bei Caeso und Voada. Das erste Handelsschiff von Caeso und Voada fährt ab dem mittleren Spiel, das von Kandis von Anfang an (laut Spieldateien). | Vergleiche das Budget im Handelsfenster des Spiels. |
 | **Kosten des passiven Handels** | Bezahlt wird nur, was eine Insel verbraucht, unter der Annahme, dass Schiffe den Rest bei vollem Lager dalassen. Die Bilanz gilt als Münzen pro Minute. Rabatte wie die besseren Preise des Konsuls sind nicht enthalten. | Betrachte es als gute Näherung. |
+
+### Kacheln pro Ware: Ketten gegen Häuser
+
+* **Transport wird nicht gezählt.** Eine über mehrere Regionen verteilte Kette braucht Handelsrouten, Schiffe und deren Zeit; der Vergleich wiegt nur das Land.
+* **Die Arbeitskraft der Kette** und die **öffentlichen Gebäude, die die zusätzlichen Häuser bräuchten,** werden nicht gezählt: nur die Bewohner, die die Häuser fassen würden.
+* **Kacheln eines Hauses** enthalten seinen Straßenanteil in Blöcken mit der Blocklänge der Seite Öffentliche Gebäude (11 Kacheln bei 7 Häusern je Reihe). Die Kacheln der Waren nutzen den oben eingestellten Straßenanteil.
+* **Feste Plätze und Küste:** Minen, Steinbrüche und Flussgebäude (Lehmgrube, Glasschmelzer, Goldwäscher, Kornmühle, Störzucht) und Gebäude, die das Spiel nur an der Küste oder im Wasser erlaubt (Austernfarm, Sardinenhütte, Salzgärten, Herzmuschelfarm, …), und Gebäude in Aegyptus' Flussaue (die Ufer-Farmen, Wildgansjäger, …) kosten keine Bewohner, da dort kein Haus stehen könnte. Albions Moorgebäude zählen wie andere Gebäude: Trockengelegtes Moor trägt Häuser.
+* **Minen und Steinbrüche** haben annahmegemäß ein freies Vorkommen, daher gewinnt die Kohlemine überall, wo Kohle gebraucht wird, gegen den Köhler.
+* **Bestmöglich** gibt jedem Gebäude seinen eigenen besten Schutzpatron und seine eigene volle Villa und stellt alle Speicher in Reichweite um es herum (ihre Effekte addieren sich: +15, +25 und +35 %). Wiederholbare Entdeckungen zählen einmal; Feste, Stadtstatus und der vorherrschende Schutzpatron sind nicht enthalten; Vulkan und Jahreszeiten folgen deinem Plan.
+* **Items in Reichweite:** Ein angehaktes Item zählt, als stünden jedes versorgte Wohnhaus und jedes Haus stattdessen in seiner Reichweite.
+* **Schutzpatrone:** Mit den Sandkasten-Favoriten bekommt jedes Gebäude seinen eigenen besten Schutzpatron, wie im Sandkasten; auf einer Insel wird nur einer verehrt.
 
 ### Handelsrouten
 
@@ -626,6 +657,7 @@ Diese App will exakt sein, aber manche Werte stehen nicht in den Spieldateien. H
 * Das Spiel lädt Stufen und Preise online, daher sind alle **aus dem Spielmenü übertragen**.
 * Stufen: Latium II bei 50, III bei 160, IV bei 320, V bei 540, VI bei 980. Albion II bei 100, III bei 240, IV bei 500. Aegyptus II bei 75, III bei 200.
 * **Ruhm je Errungenschaft** (Bronze 15, Silber 30, Gold 50) steht nicht in den Dateien. Er wurde im Spiel geprüft.
+* **Community-Herausforderungen** und ihr Ruhm kommen von Ubisofts Servern (die Dateien enthalten nur den Text „Community: {}“), daher trägst du ein, wie viele du abgeschlossen hast. Der **Ruhm je Herausforderung** (lokal 10, global 50) steht auch nicht in den Dateien; er wurde im Spiel geprüft.
 
 ### Feste und Entscheidungen
 

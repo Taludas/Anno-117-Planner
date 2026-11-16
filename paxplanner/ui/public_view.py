@@ -28,6 +28,7 @@ from PySide6.QtWidgets import (
 
 from paxplanner.context import AppContext
 from paxplanner.model.coverage import Coverage, best_coverage
+from paxplanner.model.land_value import splendour_attributes
 from paxplanner.model.sandbox import public_building_attributes
 from paxplanner.ui import theme
 from paxplanner.ui.residence_options import granters
@@ -296,28 +297,9 @@ class PublicBuildingsView(QWidget):
         return (bonus - 1.0) * 100.0
 
     def _splendour_attributes(self, guid: int, residence: int, needs: list[int]) -> dict[str, float]:
-        """What the splendour rank entered adds to a residence in the wonder's range: the rank's own effects replace the
-        lower ones, the extra rewards of every reached rank stay; attributes of supplied residences need its service."""
-        data = self.ctx.data
-        wonder = data.wonders.get(guid)
+        """What the splendour rank entered adds to a residence in the wonder's range (``splendour_attributes``)."""
         spin = self.splendour.get(guid)
-        if not wonder or spin is None or spin.value() <= 0:
-            return {}
-        reached = wonder["ranks"][: spin.value()]
-        products = {data.needs.get(n, {}).get("product") for n in needs}
-        result: dict[str, float] = {}
-        for effect_guid in [*reached[-1]["effects"], *(r.get("additionalEffect") for r in reached)]:
-            effect = data.effects.get(effect_guid) if effect_guid else None
-            for buff in (effect or {}).get("buffs", []):
-                calc = (data.buffs.get(buff) or {}).get("calc") or {}
-                if effect and residence in effect.get("targets", []):
-                    for attribute, value in (calc.get("attributes") or {}).items():
-                        result[attribute] = result.get(attribute, 0.0) + value
-                supplied = calc.get("needAttributes") or {}
-                if products & set(supplied.get("products") or []):
-                    for attribute, value in (supplied.get("attributes") or {}).items():
-                        result[attribute] = result.get(attribute, 0.0) + value
-        return result
+        return splendour_attributes(self.ctx.data, guid, spin.value() if spin is not None else 0, residence, needs)
 
     def _tech_bonus(self, building: int) -> float:
         if not self.use_techs.isChecked():

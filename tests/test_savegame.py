@@ -261,6 +261,216 @@ def test_real_savegame(data: GameData) -> None:
     assert document["source"]["kind"] == "savegame" and document["source"]["file"].endswith(".a8s")
     assert any(i.get("population") for i in document["islands"]) and any(i.get("itemHolders") for i in document["islands"])
     assert any(i.get("appliedEffects") for i in document["islands"]) and all(i.get("gameIsland") for i in document["islands"])
+    # the save's period snapshots: series of the file's islands, game clock (R28)
+    island_ids = {i["id"] for i in document["islands"]}
+    assert document["history"] and all(s["island"] in island_ids and s["clock"] == "game" for s in document["history"])
+    assert "live" not in document  # no live link: nothing measured, nothing derived
     back, report = import_plan(parse_exchange(json.dumps(document)), data)
     strip = lambda p: [{k: v for k, v in i.items() if k != "ext"} for i in p.to_json()["islands"]]
     assert strip(back) == strip(plan) and not report.differences
+    assert plan_to_document(back, data)[0]["history"] == document["history"]
+
+
+def test_module_records_name_the_effect(data: GameData) -> None:
+    """A module attachment record (scope 1) names the module's effect (Effect Silo Roman), the module data its buffs:
+    the farm carrying the module counts as attached."""
+    from paxplanner.savegame.convert import SCOPE_MODULE_OWNER, derive_production
+
+    modules = {m["guid"]: m for m in data.silo_modules}
+    farm = next(f for f, factory in data.factories.items() if factory.raw.get("additionalModule") in modules)
+    module = data.factories[farm].raw["additionalModule"]
+    effect = next(g for g, e in data.effects.items() if set(e["buffs"]) & set(modules[module]["functionalBuffs"]) and g not in e["buffs"])
+    placed = [
+        {"id": "f1", "building": farm, "x": 0.0, "z": 0.0, "angle": 0.0, "water": 0},
+        {"id": "f2", "building": farm, "x": 9.0, "z": 0.0, "angle": 0.0, "water": 0},
+        {"id": "m1", "building": module, "x": 2.0, "z": 0.0, "angle": 0.0, "water": 0},
+    ]
+    record = {"guid": effect, "scope": SCOPE_MODULE_OWNER, "source": "m1", "distance": None, "owner": "f1"}
+    settings, decisions, notes = derive_production({"placed": placed, "sockets": [], "effects": [record]}, data, lambda _: False)
+    assert settings[farm].silo and settings[farm].shares == {"silo": 50.0} and not [n for n in notes if n.startswith("module")]
+    assert next(d for d in decisions if d["kind"] == "module")["affected_instances"] == ["f1"]
+
+
+def test_wonder_ranks_volcano_and_fertilities(data: GameData) -> None:
+    """Splendour ranks from the island's effect records, the volcano's level and unlocks from the session's records
+    of the player, the save's fertilities as a complete set; a merge takes ranks (keeping the coverage) and volcano."""
+    from paxplanner.model.project import VolcanoSettings, WonderSettings
+    from paxplanner.savegame.convert import derive_volcano, derive_wonders, exchange_record
+
+    amphitheatre, hippodrome = 3621, 152714
+    if not data.volcano_effects or hippodrome not in data.wonders:
+        pytest.skip("game data without the DLC")
+    top = data.wonders[hippodrome]["ranks"][9]["effects"][0]
+    reward = data.wonders[amphitheatre]["ranks"][3]["additionalEffect"]
+    area = {"effects": [{"guid": top, "scope": 4}, {"guid": reward, "scope": 4}], "counts": {}}
+    assert {g: w.rank for g, w in derive_wonders(area, data).items()} == {hippodrome: 10, amphitheatre: 4}
+    assert derive_wonders({"effects": [], "counts": {amphitheatre: 1}}, data)[amphitheatre].rank == 1  # built, no splendour yet
+    effects = sorted(data.volcano_effects)
+    records = [{"guid": e, "scale": 5.0, "participant": 41} for e in effects[:2]]
+    records.append({"guid": effects[2], "scale": 3.0, "participant": 31104})  # another participant's
+    assert derive_volcano([{"session_effects": records}], [LATIUM], data) == (5, effects[:2])
+    assert derive_volcano([{"session_effects": records}], [6627], data) is None  # Albion has no volcano
+    fertility = next(iter(data.fertilities))
+    raw = exchange_record({"fertilities": [fertility], "lode": [], "placed": [], "sockets": []}, data, [], "", {})["raw"]
+    assert raw["fertilities"] == {str(fertility): True} and raw["fertilitiesComplete"] is True
+    plan, save = _plan(), _save()
+    plan.islands[0].wonders = {hippodrome: WonderSettings(rank=3, coverage=60.0)}
+    plan.volcano.phase = 2
+    save.islands[0].wonders = {hippodrome: WonderSettings(rank=10)}
+    save.volcano = VolcanoSettings(enabled=True, level=5, effects=effects[:2])
+    merge_savegame(plan, save)
+    assert plan.islands[0].wonders[hippodrome] == WonderSettings(rank=10, coverage=60.0)
+    assert (plan.volcano.enabled, plan.volcano.level, plan.volcano.effects, plan.volcano.phase) == (True, 5, effects[:2], 2)
+
+
+def test_governor_harbour_from_the_routes(data: GameData) -> None:
+    """A route loading at a governor's island makes the governor a supplier: its harbour gets what its production
+    buildings in that session give. The routes go into trade.routes, the suppliers they give are "measured"."""
+    from paxplanner.model.exchange_export import plan_to_document
+    from paxplanner.savegame.convert import derive_trade
+
+    governor = data.governors[0]["guid"]
+    fisher = next(f for f in data.producers[SARDINES] if "Roman" in (f.raw.get("regions") or []))
+    roma, capua = IslandPlan("Roma", LATIUM, id="a100", residences={LIBERTI: 300}), IslandPlan("Capua", LATIUM, id="a200")
+    plan = Plan(islands=[roma, capua])
+    load = lambda index: {"product": SARDINES, "amount": None, "load": True, "index": index}
+    unload = {"product": SARDINES, "amount": 50, "load": False, "index": 0}
+    fish = [{"area": 500, "owner": governor, "slots": [load(0)]}, {"area": 100, "owner": 41, "slots": [unload]}]
+    more = [{"area": 200, "owner": 41, "slots": [load(1)]}, {"area": 100, "owner": 41, "slots": [unload]}]
+    empire = {"routes": {7: {"name": "Fish", "ships": 2, "stations": fish}, 8: {"name": "More", "ships": 1, "stations": more}}}
+    others = {500: {"key": 500, "owner": governor, "counts": {fisher.guid: 2}, "session": LATIUM, "slot": None}}
+    report = derive_trade(plan, data, empire, {100: {"visits": {}}, 200: {"visits": {}}}, [], others)
+    key = f"governor:{governor}"
+    # equal weights: the governor gets its half, the island covers the rest (a governor is never the residual)
+    assert roma.supplied_by[SARDINES][key] > 0 and roma.supplied_by[SARDINES]["a200"] == -1.0
+    assert plan.governor_sources[governor].goods == {SARDINES: round(2 * fisher.per_minute, 4)}
+    assert plan.governor_sources[governor].session == LATIUM and report["governors"][0]["basis"] == "measured"
+    assert f"{key}>a100" in plan.routes and "a200>a100" in plan.routes
+    routes = plan.ext["raw"]["trade"]["routes"]
+    assert "island" not in routes[0]["stations"][0] and routes[0]["stations"][0]["ext"]["planner"]["governor"] == governor
+    assert [s.get("island") for s in routes[1]["stations"]] == ["a200", "a100"]
+    assert plan.ext["planner"]["measuredImports"] == {f"a100|{SARDINES}": roma.supplied_by[SARDINES]}
+    document, _ = plan_to_document(plan, data)
+    entry = document["trade"]["imports"][0]
+    assert entry["basis"] == "measured" and {"governor": governor} in entry["suppliers"]
+    assert document["trade"]["governorHarbours"][0]["governor"] == governor and len(document["trade"]["routes"]) == 2
+
+
+def test_merge_takes_the_trade_of_the_save() -> None:
+    """A merge adds the save's governor harbours, takes its routes (island ids of the plan) and marks the suppliers
+    still as the routes give them."""
+    from paxplanner.model.project import GovernorSource
+
+    plan, save = _plan(), _save()
+    save.governor_sources = {31099: GovernorSource(LATIUM, goods={SARDINES: 2.0})}
+    save.ext = {
+        "raw": {"trade": {"routes": [{"id": 1, "stations": [{"island": "a9025"}, {"island": "a8513"}, {}]}]}},
+        "planner": {"measuredImports": {f"a8513|{SARDINES}": {"a9025": -1.0}, f"a9025|{SARDINES}": {"a8513": -1.0}}},
+    }
+    merge_savegame(plan, save)
+    assert 31099 in plan.governor_sources
+    assert [s.get("island") for s in plan.ext["raw"]["trade"]["routes"][0]["stations"]] == ["a9025", "x1", None]
+    # roma keeps its planned supplier (protected): only the added island's entry is as the routes give it
+    assert plan.ext["planner"]["measuredImports"] == {f"a9025|{SARDINES}": {"x1": -1.0}}
+
+
+def test_producer_types_as_built(data: GameData) -> None:
+    """The island's producer of a good is the most productive type it can build; other built types keep their
+    count as fixed buildings (Gold Washers next to Gold Mines). A merge in protected mode keeps the plan's own fixed
+    numbers of a good and takes the others."""
+    from paxplanner.model.engine import Engine
+    from paxplanner.savegame.convert import derive_fixed
+
+    washer, mine = 31753, 50280
+    if not all(g in data.factories for g in (washer, mine)):
+        pytest.skip("game data without these producers")
+    gold_ore = data.factories[mine].output
+    island = IslandPlan("Cinis", LATIUM, id="a1", existing={washer: 9, mine: 13})
+    engine = Engine(data, Plan(islands=[island]))
+    chosen = engine.chosen_factory(island, gold_ore, "Roman")
+    assert chosen is not None and chosen.guid == mine  # 0.4 t/min against 0.25
+    fixed, notes = derive_fixed(island, engine, "Roman")
+    assert fixed == {washer: 9} and len(notes) == 1
+    plan, save = _plan(), _save()
+    plan.islands[0].fixed_producers = {washer: 3}
+    save.islands[0].fixed_producers = {washer: 9, 2200: 2}
+    merge_savegame(plan, save, data=data)
+    assert plan.islands[0].fixed_producers == {washer: 3, 2200: 2}
+
+
+def test_trade_rules_of_the_reference_derivation(data: GameData) -> None:
+    """R37: a route without ships moves nothing; where every stop loads and unloads a good, the roles come from the
+    signs of the recorded net amounts. The recorded visits go into trade.visits."""
+    from paxplanner.savegame.convert import derive_trade
+
+    roma, capua = IslandPlan("Roma", LATIUM, id="a100", residences={LIBERTI: 300}), IslandPlan("Capua", LATIUM, id="a200")
+    plan = Plan(islands=[roma, capua])
+    both = lambda index: [
+        {"product": SARDINES, "amount": 50, "load": True, "index": index},
+        {"product": SARDINES, "amount": 50, "load": False, "index": index + 1},
+    ]
+    stations = [{"area": 200, "owner": 41, "slots": both(0)}, {"area": 100, "owner": 41, "slots": both(0)}]
+    empire = {
+        "routes": {
+            5: {
+                "name": "Idle",
+                "ships": 0,
+                "stations": [{"area": 200, "owner": 41, "slots": both(0)[:1]}, {"area": 100, "owner": 41, "slots": both(0)[1:]}],
+            },
+            6: {"name": "Both ways", "ships": 1, "stations": stations},
+        }
+    }
+    visit = lambda net: {"route": 6, "trader": 41, "ship": 37224, "time": 1000, "goods": {SARDINES: net}}
+    areas = {100: {"visits": {6: [1000]}, "recorded": [visit(30)]}, 200: {"visits": {6: [1000]}, "recorded": [visit(-30)]}}
+    report = derive_trade(plan, data, empire, areas, [])
+    assert roma.supplied_by == {SARDINES: {"a200": -1.0}} and not capua.supplied_by
+    assert any("no ships" in n for n in report["notes"]) and any("recorded net amounts" in n for n in report["notes"])
+    visits = plan.ext["raw"]["trade"]["visits"]
+    assert {v["island"] for v in visits} == {"a100", "a200"} and visits[0]["clock"] == "game" and visits[0]["shipType"] == 37224
+    assert len(plan.ext["raw"]["trade"]["routes"]) == 2  # the idle route is kept as configuration
+
+
+def test_governor_in_several_regions(data: GameData) -> None:
+    """A governor whose islands the routes load at in two regions: one harbour where most loading stops are, giving
+    what its buildings in both regions make."""
+    from paxplanner.savegame.convert import derive_trade
+
+    governor = data.governors[0]["guid"]
+    fisher = next(f for f in data.producers[SARDINES] if "Roman" in (f.raw.get("regions") or []))
+    roma = IslandPlan("Roma", LATIUM, id="a100", residences={LIBERTI: 300})
+    plan = Plan(islands=[roma])
+    load = {"product": SARDINES, "amount": None, "load": True, "index": 0}
+    unload = {"product": SARDINES, "amount": 50, "load": False, "index": 0}
+    route = lambda area: {
+        "name": "Fish",
+        "ships": 1,
+        "stations": [{"area": area, "owner": governor, "slots": [load]}, {"area": 100, "owner": 41, "slots": [unload]}],
+    }
+    empire = {"routes": {7: route(500), 8: route(600), 9: route(501)}}
+    others = {
+        500: {"key": 500, "owner": governor, "counts": {fisher.guid: 1}, "session": LATIUM, "slot": None},
+        501: {"key": 501, "owner": governor, "counts": {}, "session": LATIUM, "slot": None},
+        600: {"key": 600, "owner": governor, "counts": {fisher.guid: 2}, "session": 6627, "slot": None},
+    }
+    derive_trade(plan, data, empire, {100: {"visits": {}}}, [], others)
+    source = plan.governor_sources[governor]
+    assert source.session == LATIUM and source.goods == {SARDINES: round(3 * fisher.per_minute, 4)}
+
+
+def test_exchange_record_of_the_save_measurements(data: GameData) -> None:
+    """Minimum stock, range bonuses, the enabled sockets and whether an item's boost condition is met."""
+    from paxplanner.savegame.convert import exchange_record
+
+    item = next(iter(data.items))
+    area = {
+        "placed": [],
+        "minimum_stock": {SARDINES: 50},
+        "range_buffs": {3621: 20},
+        "itemMap": {"0A00000000000000": {"guid": item, "boosted": True}},
+        "boost_conditions": {"0A00000000000000": True},
+        "sockets": [{"building": 1, "id": "0100000000000000", "enabled": 2, "items": [{"item": item, "ref": "0A00000000000000"}]}],
+    }
+    raw = exchange_record(area, data, [], "", {})["raw"]
+    assert raw["minimumStock"] == {str(SARDINES): 50} and raw["rangeBuffs"] == {"3621": 20}
+    holder = raw["itemHolders"][0]
+    assert holder["enabledSockets"] == 2 and holder["items"] == [{"item": item, "slot": 0, "boosted": True, "boostConditionMet": True}]

@@ -225,7 +225,7 @@ class NeedDetailDialog(QDialog):
         if line is not None:
             for key, amount in sorted(line.consumers.items(), key=lambda kv: -kv[1]):
                 kind, _, ref = key.partition(":")
-                if kind in ("need", "factory", "silo"):
+                if kind in ("need", "factory", "silo", "fixed"):
                     name, icon = ctx.name(int(ref)), icon_html(ctx.data.icon_of(int(ref)), 18)
                 elif kind == "island":
                     other = ctx.plan.island(ref)

@@ -76,6 +76,7 @@ class ResidenceBoost:
     # residents also provide their full workforce as these types: workforce -> share of the residences reached
     additional_workforces: dict[int, float] = field(default_factory=dict)
     attributes: dict[str, float] = field(default_factory=dict)  # per residence
+    attributes_percent: dict[str, float] = field(default_factory=dict)  # % of the residence's totals (Decimus)
     need_attributes: list[tuple[set[int], dict[str, float]]] = field(default_factory=list)  # (supplied goods, per residence)
     applied: list[AppliedBuff] = field(default_factory=list)
 
@@ -92,6 +93,20 @@ class EffectSource:
 
 
 # ---------------------------------------------------------------------- results
+
+
+@dataclass
+class FixedProducer:
+    """A fixed number of buildings of one type (``IslandPlan.fixed_producers``), running at full output: they supply
+    their good first, the line's own producer or its imports cover the rest."""
+
+    factory: Factory
+    buildings: int
+    output: float  # t/min of the good
+    boost: Boost
+    workforce: int | None = None
+    workforce_amount: float = 0.0
+    money: float = 0.0
 
 
 @dataclass
@@ -116,6 +131,16 @@ class ProductionLine:
     deposit: bool = False  # island resource (e.g. obsidian): only the demand is shown, nothing to produce or import
     deposit_rate: float = math.inf  # t/min the island's deposit can deliver on average (refilled by each eruption)
     shortfall: float = 0.0  # demand the island's by-product / deposit cannot cover
+    fixed: list[FixedProducer] = field(default_factory=list)  # other producer types with a fixed number of buildings
+
+    @property
+    def fixed_output(self) -> float:
+        return sum(f.output for f in self.fixed)
+
+    @property
+    def surplus(self) -> float:
+        """t/min the fixed buildings make beyond the demand."""
+        return max(0.0, self.fixed_output - max(0.0, self.amount - self.byproduct - self.passive)) if self.fixed else 0.0
 
     @property
     def covered(self) -> float:
@@ -124,8 +149,9 @@ class ProductionLine:
 
     @property
     def net_amount(self) -> float:
-        """t/min the line's own buildings (or imports) have to deliver."""
-        return self.amount if self.deposit else max(0.0, self.amount - self.byproduct - self.passive)
+        """t/min the line's own buildings (or imports) have to deliver, after by-products, trade budgets and the
+        fixed buildings of other types."""
+        return self.amount if self.deposit else max(0.0, self.amount - self.byproduct - self.passive - self.fixed_output)
 
     @property
     def buildings_ceil(self) -> int:
@@ -212,6 +238,7 @@ class Engine:
         # buildings of other regions cannot be built on an island (no Albion bakery in Latium): a producer choice of
         # another region is ignored unless allowed (Workshop comparisons of chains, e.g. the Egyptian mine)
         self.foreign_producers = foreign_producers
+        self._most_productive: dict[tuple[str, int], int] = {}  # (island id, product) -> the default producer
         # assume the public buildings of an island reach all of its buildings (attribute buffs in street range)
         # needs of wonders (Amphitheatre, Hippodrome) reach the whole island, other public buildings only their range
         self.wonder_needs: set[int] = {
@@ -748,6 +775,9 @@ class Engine:
                     else:
                         result.attributes[attribute] = result.attributes.get(attribute, 0.0) + source.scale * value
                     touched = True
+                for attribute, value in calc.get("attributesPercent", {}).items():
+                    result.attributes_percent[attribute] = result.attributes_percent.get(attribute, 0.0) + source.scale * value
+                    touched = True
                 need_attributes = calc.get("needAttributes")
                 if need_attributes and need_attributes.get("attributes"):
                     scaled = {k: v * source.scale for k, v in need_attributes["attributes"].items()}
@@ -796,8 +826,29 @@ class Engine:
         if region is not None:
             # Goods of other regions are imported unless the player picks a producer explicitly.
             regional = [f for f in producers if region in f.regions]
+            if island is not None and len(regional) > 1:
+                return self.most_productive(island, product, regional)
             return regional[0] if regional else None
         return producers[0] if producers else None
+
+    def most_productive(self, island: IslandPlan, product: int, candidates: list[Factory]) -> Factory:
+        """The type that makes the most of the good per building on the island (with its productivity and extra
+        output), among the types it can build: in the build menu or a floodplain variant, with the fertility it needs.
+        Ties keep the data order (e.g. the Charcoal Kiln before the Coal Mine)."""
+        key = (island.id, product)
+        if key not in self._most_productive:
+            best, rate = candidates[0], -1.0
+            for factory in candidates:
+                if not factory.in_build_menu and factory.guid not in self.data.floodplain_factories:
+                    continue
+                boost = self.boost(island, factory)
+                if boost.fertility <= 0.0:
+                    continue
+                output = factory.per_minute * boost.factor * (1.0 + boost.extra_same)
+                if output > rate + 1e-9:
+                    best, rate = factory, output
+            self._most_productive[key] = best.guid
+        return self.data.factories[self._most_productive[key]]
 
     def material_factory(self, island: IslandPlan, product: int, region: str | None) -> Factory | None:
         """What makes a building material here: the chosen producer, else the region's (when it is set to be imported)."""
@@ -901,6 +952,14 @@ class Engine:
                             breakdown["effects"] += value
                         else:
                             per_house[attribute] = per_house.get(attribute, 0.0) + value
+            # percentages of the residence's totals (Decimus: Population +10 %, rival specialists: Health +25 %, ...)
+            for attribute, percent in rboost.attributes_percent.items():
+                if attribute == "Population":
+                    added = residents_per_house * percent / 100.0
+                    residents_per_house += added
+                    breakdown["effects"] += added
+                elif attribute in per_house:
+                    per_house[attribute] *= 1.0 + percent / 100.0
             residents = houses * residents_per_house
             per_house["Population"] = residents_per_house
             levels.append(
@@ -954,6 +1013,9 @@ class Engine:
         for line in lines.values():
             if line.workforce is not None:
                 workforce_demand[line.workforce] += line.workforce_amount
+            for entry in line.fixed:
+                if entry.workforce is not None:
+                    workforce_demand[entry.workforce] += entry.workforce_amount
             money += line.money
         self._add_building_residents(island, region, levels, lines)
         status, next_status, status_population = self._city_status(region, levels)
@@ -1001,6 +1063,17 @@ class Engine:
             trade_cost,
         )
 
+    def built_counts(self, lines: dict[int, ProductionLine]) -> dict[int, float]:
+        """The production buildings of the lines: the producers' (rounded up when the engine rounds) and the fixed
+        buildings of other types."""
+        counts: dict[int, float] = defaultdict(float)
+        for line in lines.values():
+            if line.factory is not None and not line.imported:
+                counts[line.factory.guid] += line.buildings_ceil if self.round_buildings else line.buildings
+            for entry in line.fixed:
+                counts[entry.factory.guid] += entry.buildings
+        return dict(counts)
+
     def _building_attributes(
         self, island: IslandPlan | None, region: str | None, levels: list[LevelResult], lines: dict[int, ProductionLine]
     ) -> dict[str, float]:
@@ -1010,13 +1083,12 @@ class Engine:
         island's public building coverage (wonders reach everything)."""
         result: dict[str, float] = defaultdict(float)
         counts: dict[int, float] = defaultdict(float)
-        for line in lines.values():
-            if line.factory is not None and not line.imported:
-                count = line.buildings_ceil if self.round_buildings else line.buildings
-                counts[line.factory.guid] += count
-                for attribute, value in (line.factory.raw.get("attributes") or {}).items():
-                    if attribute != "Population":  # inhabitants of buildings count per tier (_add_building_residents)
-                        result[attribute] += value * count
+        for guid, count in self.built_counts(lines).items():
+            factory = self.data.factories[guid]
+            counts[guid] += count
+            for attribute, value in (factory.raw.get("attributes") or {}).items():
+                if attribute != "Population":  # inhabitants of buildings count per tier (_add_building_residents)
+                    result[attribute] += value * count
         for source in self.island_sources(island) if island is not None else []:
             targeted = [(guid, count) for guid, count in counts.items() if guid in source.targets]
             if not targeted:
@@ -1102,12 +1174,9 @@ class Engine:
         """Production and public buildings get Population from public buildings in range, splendour, items, ...:
         inhabitants of the building's tier (AttributeProvider.Population). Not for residences (handled per house)."""
         buildings: list[tuple[int, float, int | None, dict[str, float]]] = []  # guid, count, tier, own attributes
-        for line in lines.values():
-            if line.factory is not None and not line.imported:
-                count = line.buildings_ceil if self.round_buildings else line.buildings
-                buildings.append(
-                    (line.factory.guid, count, line.factory.raw.get("populationLevel"), line.factory.raw.get("attributes") or {})
-                )
+        for guid, count in self.built_counts(lines).items():
+            factory = self.data.factories[guid]
+            buildings.append((guid, count, factory.raw.get("populationLevel"), factory.raw.get("attributes") or {}))
         for service in self._public_buildings(island, region, levels):
             buildings.append((service["guid"], 1.0, service.get("populationLevel"), service.get("attributes") or {}))
         if not buildings:
@@ -1325,6 +1394,18 @@ class Engine:
         boosts: dict[int, Boost] = {}
         # by-products of the previous round: they cover part of the demand, the rest needs buildings or imports
         covered_by: dict[int, float] = {}
+        # other producer types with a fixed number of buildings, per good
+        fixed_by_product: dict[int, list[tuple[Factory, int]]] = defaultdict(list)
+        for guid, count in island.fixed_producers.items() if island is not None else []:
+            fixed_factory = self.data.factories.get(guid)
+            if fixed_factory is not None and count > 0 and fixed_factory.per_minute > 0 and fixed_factory.output:
+                fixed_by_product[fixed_factory.output].append((fixed_factory, count))
+
+        def consumers_of_fixed(entry: FixedProducer, consumers: dict[int, dict[str, float]]) -> dict[int, float]:
+            """What the fixed buildings of a type take of each input (their consumer key)."""
+            key = f"fixed:{entry.factory.guid}"
+            return {p: c[key] for p, c in consumers.items() if c.get(key)}
+
         credit = self.passive_credit(island)
         for _ in range(64):
             derived: dict[int, float] = defaultdict(float)
@@ -1336,64 +1417,66 @@ class Engine:
                     consumers[product][key] += value
             lines = {}
             imports = {}
-            for product, amount in total.items():
-                if amount <= EPS:
+            for product in [*total, *(p for p in fixed_by_product if p not in total)]:
+                amount = total.get(product, 0.0)
+                fixed_types = fixed_by_product.get(product, [])
+                if amount <= EPS and not fixed_types:
                     continue
                 if product in self.data.deposit_products:
                     lines[product] = ProductionLine(product, None, amount, deposit=True, deposit_rate=self.deposit_rate(island, product))
                     continue
                 net = max(0.0, amount - covered_by.get(product, 0.0) - credit.get(product, 0.0))
+                # fixed buildings of other types run at full output and supply first
+                fixed: list[FixedProducer] = []
+                for fixed_factory, count in fixed_types:
+                    if fixed_factory.guid not in boosts:
+                        boosts[fixed_factory.guid] = self.boost(island, fixed_factory)
+                    fixed_boost = boosts[fixed_factory.guid]
+                    regular = count * fixed_factory.per_minute * fixed_boost.factor if fixed_boost.fertility > 0.0 else 0.0
+                    entry = FixedProducer(fixed_factory, count, regular * (1.0 + fixed_boost.extra_same), fixed_boost)
+                    work = self._run(
+                        island, fixed_factory, fixed_boost, regular, float(count), derived, consumers, byproducts, byproduct_from
+                    )
+                    entry.workforce, entry.workforce_amount, entry.money = work
+                    fixed.append(entry)
+                fixed_output = sum(f.output for f in fixed)
+                rest = max(0.0, net - fixed_output)
                 factory = None if island is not None and product in island.supplied_by else self.chosen_factory(island, product, region)
                 if factory is None or factory.per_minute <= 0:
-                    if net > EPS:
-                        imports[product] = net
-                    if net > EPS or credit.get(product):
-                        lines[product] = ProductionLine(product, None, amount, imported=True)
+                    if rest > EPS:
+                        imports[product] = rest
+                    if rest > EPS or credit.get(product) or fixed:
+                        lines[product] = ProductionLine(product, None, amount, imported=rest > EPS or not fixed, fixed=fixed)
                     continue
                 if factory.guid not in boosts:
                     boosts[factory.guid] = self.boost(island, factory)
                 boost = boosts[factory.guid]
                 if boost.fertility <= 0.0:
                     # the island lacks the fertility: the good has to come from elsewhere
-                    if net > EPS:
-                        imports[product] = net
-                        lines[product] = ProductionLine(product, None, amount, imported=True, no_fertility=True)
+                    if rest > EPS:
+                        imports[product] = rest
+                    if rest > EPS or fixed:
+                        lines[product] = ProductionLine(product, None, amount, imported=rest > EPS, no_fertility=rest > EPS, fixed=fixed)
                     continue
-                # the line keeps the full demand; only what the by-products do not cover needs buildings
-                regular = net / (1.0 + boost.extra_same)
+                # the line keeps the full demand; only what by-products and fixed buildings do not cover needs buildings
+                regular = rest / (1.0 + boost.extra_same)
                 buildings = regular / (factory.per_minute * boost.factor)
-                line = ProductionLine(product, factory, amount, buildings, boost)
-                for input_product, input_amount in self.factory_inputs(factory, boost):
-                    need = regular * input_amount / factory.output_amount
-                    derived[input_product] += need
-                    consumers[input_product][f"factory:{factory.guid}"] += need
-                    line.inputs[input_product] = need
-                if factory.raw.get("needsFuel") and self.data.fuel:
-                    fuel_product = self.data.fuel["product"]
-                    need = buildings * self.fuel_per_building(factory, boost)
-                    derived[fuel_product] += need
-                    consumers[fuel_product][f"factory:{factory.guid}"] += need
-                    line.inputs[fuel_product] = line.inputs.get(fuel_product, 0.0) + need
-                settings = island.factories.get(factory.guid) if island is not None else None
-                silo = self.silo_for(factory) if settings and settings.silo else None
-                if silo and self.unlocked(silo["guid"]):
-                    count = math.ceil(buildings - 1e-6) if self.round_buildings else buildings
-                    for entry in silo["inputs"]:
-                        need = count * entry["amount"] * 60.0 / (silo["cycleTime"] or 60.0)
-                        derived[entry["product"]] += need
-                        consumers[entry["product"]][f"silo:{factory.guid}"] += need
-                        line.inputs[entry["product"]] = line.inputs.get(entry["product"], 0.0) + need
-                for other, per_output in boost.extra_other.items():
-                    byproducts[other] += regular * per_output
-                    byproduct_from[other][factory.guid] += regular * per_output
-                for other, extra_amount in factory.extra_outputs:
-                    byproducts[other] += regular * extra_amount / factory.output_amount
-                    byproduct_from[other][factory.guid] += regular * extra_amount / factory.output_amount
+                line = ProductionLine(product, factory, amount, buildings, boost, fixed=fixed)
                 count = math.ceil(buildings - 1e-6) if self.round_buildings else buildings
-                line.workforce, per_building = self.workforce_per_building(factory, boost)
-                line.workforce_amount = count * per_building
-                line.money = count * self.money_per_building(factory, boost)
+                line.workforce, line.workforce_amount, line.money = self._run(
+                    island, factory, boost, regular, count, derived, consumers, byproducts, byproduct_from, line.inputs
+                )
+                for entry in fixed:
+                    line.money += entry.money
+                    for input_product, need in consumers_of_fixed(entry, consumers).items():
+                        line.inputs[input_product] = line.inputs.get(input_product, 0.0) + need
                 lines[product] = line
+            for line in lines.values():
+                if line.factory is None:
+                    for entry in line.fixed:
+                        line.money += entry.money
+                        for input_product, need in consumers_of_fixed(entry, consumers).items():
+                            line.inputs[input_product] = line.inputs.get(input_product, 0.0) + need
 
             new_total = dict(base)
             for product, amount in derived.items():
@@ -1423,6 +1506,50 @@ class Engine:
             if converged:
                 break
         return lines, imports
+
+    def _run(
+        self,
+        island: IslandPlan | None,
+        factory: Factory,
+        boost: Boost,
+        regular: float,
+        count: float,
+        derived: dict[int, float],
+        consumers: dict[int, dict[str, float]],
+        byproducts: dict[int, float],
+        byproduct_from: dict[int, dict[int, float]],
+        inputs: dict[int, float] | None = None,
+    ) -> tuple[int | None, float, float]:
+        """Buildings of one type making ``regular`` t/min (before extra output): their inputs, fuel and silo goods go
+        into ``derived`` (under the consumer key "factory:<guid>", or "fixed:<guid>" without ``inputs``), their
+        by-products into ``byproducts``. Returns (workforce type, workforce, money) for ``count`` buildings."""
+        key = f"factory:{factory.guid}" if inputs is not None else f"fixed:{factory.guid}"
+        silo_key = f"silo:{factory.guid}" if inputs is not None else key
+
+        def take(product: int, need: float, consumer: str) -> None:
+            derived[product] += need
+            consumers[product][consumer] += need
+            if inputs is not None:
+                inputs[product] = inputs.get(product, 0.0) + need
+
+        for input_product, input_amount in self.factory_inputs(factory, boost):
+            take(input_product, regular * input_amount / factory.output_amount, key)
+        if factory.raw.get("needsFuel") and self.data.fuel:
+            take(self.data.fuel["product"], (regular / (factory.per_minute * boost.factor) if factory.per_minute else 0.0)
+                 * self.fuel_per_building(factory, boost), key)  # fmt: skip
+        settings = island.factories.get(factory.guid) if island is not None else None
+        silo = self.silo_for(factory) if settings and settings.silo else None
+        if silo and self.unlocked(silo["guid"]):
+            for entry in silo["inputs"]:
+                take(entry["product"], count * entry["amount"] * 60.0 / (silo["cycleTime"] or 60.0), silo_key)
+        for other, per_output in boost.extra_other.items():
+            byproducts[other] += regular * per_output
+            byproduct_from[other][factory.guid] += regular * per_output
+        for other, extra_amount in factory.extra_outputs:
+            byproducts[other] += regular * extra_amount / factory.output_amount
+            byproduct_from[other][factory.guid] += regular * extra_amount / factory.output_amount
+        workforce, per_building = self.workforce_per_building(factory, boost)
+        return workforce, count * per_building, count * self.money_per_building(factory, boost)
 
     def trade_price(self, product: int, profile: str = "ThirdParty") -> float:
         """Coins per ton when an NPC (``ThirdParty`` / ``SecondParty``) sells the good to the player."""
@@ -1557,7 +1684,7 @@ class Engine:
                         need_attributes={p: dict(a) for p, a in lvl.need_attributes.items()},
                     )
             for line in result.lines.values():
-                if line.imported:
+                if line.imported and not line.fixed:
                     continue
                 key = (line.product, line.factory.guid if line.factory else None)
                 if key not in lines:
@@ -1568,6 +1695,16 @@ class Engine:
                 for k, v in line.byproduct_from.items():
                     agg_line.byproduct_from[k] = agg_line.byproduct_from.get(k, 0.0) + v
                 agg_line.buildings += line.buildings
+                for entry in line.fixed:
+                    same = next((f for f in agg_line.fixed if f.factory.guid == entry.factory.guid), None)
+                    if same is None:
+                        agg_line.fixed.append(FixedProducer(entry.factory, entry.buildings, entry.output, entry.boost, entry.workforce,
+                                                            entry.workforce_amount, entry.money))  # fmt: skip
+                    else:
+                        same.buildings += entry.buildings
+                        same.output += entry.output
+                        same.workforce_amount += entry.workforce_amount
+                        same.money += entry.money
                 agg_line.workforce_amount += line.workforce_amount
                 agg_line.money += line.money
                 agg_line.passive += line.passive
@@ -1595,6 +1732,7 @@ class Engine:
                 by_product[product].byproduct += line.byproduct
                 by_product[product].passive += line.passive
                 by_product[product].passive_cost += line.passive_cost
+                by_product[product].fixed.extend(line.fixed)
                 for k, v in line.byproduct_from.items():
                     by_product[product].byproduct_from[k] = by_product[product].byproduct_from.get(k, 0.0) + v
                 continue
@@ -1695,6 +1833,8 @@ class ChainNode:
     workforce_amount: float = 0.0
     children: list[ChainNode] = field(default_factory=list)
     is_fuel: bool = False
+    region: str | None = None  # where the building stands, if not the chain's region (chains over several regions)
+    item: int | None = None  # an item swapping the building's inputs (Tiles per product)
 
     def walk(self) -> Iterable[ChainNode]:
         yield self

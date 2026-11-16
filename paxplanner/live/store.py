@@ -44,10 +44,20 @@ class AreaState:
     history: dict[int, deque[Sample]] = field(default_factory=dict)
     updated: float = 0.0
 
+    @property
+    def island_id(self) -> int:
+        return self.key[1]
+
+    @property
+    def area_index(self) -> int:
+        return self.key[2]
+
 
 class StatisticsStore:
     def __init__(self) -> None:
         self.areas: dict[tuple[int, int, int], AreaState] = {}
+        # whether the areas are the game's own figures (pipe, feed); a replay adds movement to its recorded values
+        self.measured = True
         self.session_name: str | None = None
         self.known_names: Callable[[], Iterable[str]] = lambda: ()  # names to restore the game's "K_ln" from
 

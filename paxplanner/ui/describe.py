@@ -102,6 +102,8 @@ def buff_lines(
         lines.append(t("buff.providedNeed", need=ctx.name(need)))
     for attribute, value in calc.get("attributes", {}).items():
         lines.append(f"{_attribute_name(ctx, attribute)} {fmt(value * scale, 1, sign=True)}")
+    for attribute, value in calc.get("attributesPercent", {}).items():
+        lines.append(f"{_attribute_name(ctx, attribute)} {pct(value)}")
     if calc.get("needAttributes"):
         na = calc["needAttributes"]
         products = ", ".join(ctx.name(p) for p in na.get("products", []) if p)

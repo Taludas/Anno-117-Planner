@@ -166,6 +166,75 @@ class ImportSplitDialog(QDialog):
         return {island_id: spin.value() for island_id, spin in self.spins.items() if spin.value() > 0}
 
 
+class FixedProducersDialog(QDialog):
+    """A fixed number of buildings per producer type of a good: they run at full output and supply first; the
+    producer chosen in the Production column (or the island's suppliers) covers the rest."""
+
+    def __init__(
+        self,
+        ctx: AppContext,
+        icons: Icons,
+        island: IslandPlan,
+        product: int,
+        region: str | None,
+        demand: float,
+        parent: QWidget | None = None,
+    ):
+        super().__init__(parent)
+        self.ctx = ctx
+        self.island = island
+        self.demand = demand
+        good = ctx.name(product)
+        self.setWindowTitle(ctx.t("calc.fixedTitle", good=good))
+        layout = QVBoxLayout(self)
+        layout.addWidget(label(ctx.t("calc.fixedInfo", good=good), wrap=True))
+        engine = ctx.engine()
+        grid = QGridLayout()
+        self.spins: dict[int, tuple[QSpinBox, float]] = {}
+        self.types = [
+            f
+            for f in ctx.data.producers_for(product, region)
+            if (region is None or region in f.regions) and (f.in_build_menu or f.guid in ctx.data.floodplain_factories)
+        ]
+        for row, factory in enumerate(self.types):
+            boost = engine.boost(island, factory)
+            rate = factory.per_minute * boost.factor * (1.0 + boost.extra_same) if boost.fertility > 0 else 0.0
+            icon = QLabel()
+            icon.setPixmap(icons.icon(factory.guid, 22).pixmap(22, 22))
+            grid.addWidget(icon, row, 0)
+            grid.addWidget(QLabel(ctx.name(factory.guid)), row, 1)
+            built = island.existing.get(factory.guid, 0)
+            grid.addWidget(label(ctx.t("calc.fixedRow", rate=fmt(rate, 2), built=built), "subtitle"), row, 2)
+            spin = QSpinBox()
+            spin.setRange(0, 9999)
+            spin.setValue(island.fixed_producers.get(factory.guid, 0))
+            spin.valueChanged.connect(self._update)
+            grid.addWidget(spin, row, 3)
+            self.spins[factory.guid] = (spin, rate)
+        grid.setColumnStretch(2, 1)
+        layout.addLayout(grid)
+        self.total = label("", "subtitle")
+        layout.addWidget(self.total)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.button(QDialogButtonBox.StandardButton.Ok).setText(ctx.t("game.apply"))
+        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(ctx.t("game.cancel"))
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+        self._update()
+
+    def _update(self) -> None:
+        fixed = sum(spin.value() * rate for spin, rate in self.spins.values())
+        self.total.setText(self.ctx.t("calc.fixedTotal", fixed=fmt(fixed, 2), demand=fmt(self.demand, 2)))
+
+    def apply(self) -> None:
+        for guid, (spin, _) in self.spins.items():
+            if spin.value() > 0:
+                self.island.fixed_producers[guid] = spin.value()
+            else:
+                self.island.fixed_producers.pop(guid, None)
+
+
 class ResidentTile(QFrame):
     def __init__(
         self,
@@ -860,6 +929,17 @@ class CalculatorTab(QWidget):
         island = self.island()
         if island is None:
             return
+        if source == "fixed":
+            line = self.result().lines.get(product)
+            region = self.ctx.data.session_region(island.session)
+            demand = max(0.0, line.amount - line.byproduct - line.passive) if line else 0.0
+            dialog = FixedProducersDialog(self.ctx, self.icons, island, product, region, demand, self)
+            if dialog.exec() != QDialog.DialogCode.Accepted:
+                self._schedule_refresh()  # restore the previous selection in the combo box
+                return
+            dialog.apply()
+            self._changed()
+            return
         if source == "split":
             line = self.result().lines.get(product)
             dialog = ImportSplitDialog(self.ctx, island, product, line.net_amount if line else 0.0, self)
@@ -1119,7 +1199,7 @@ class CalculatorTab(QWidget):
         exports: list[str] = []
         for key, amount in sorted(line.consumers.items(), key=lambda kv: -kv[1]):
             kind, _, ref = key.partition(":")
-            if kind in ("need", "factory", "silo"):
+            if kind in ("need", "factory", "silo", "fixed"):
                 local.append(f"{self.ctx.name(int(ref))} {fmt(amount, 2)}")
             elif kind == "island":
                 other = self.ctx.plan.island(ref)
@@ -1165,6 +1245,19 @@ class CalculatorTab(QWidget):
             lines.append(t("calc.byproductCovered", surplus=fmt((line.byproduct - line.amount) * share, 2)))
         return "\n".join(lines)
 
+    def _fixed_text(self, line: ProductionLine, scale: float = 1.0) -> str:
+        return self.ctx.t("calc.fixedSuffix", count=fmt(sum(f.buildings for f in line.fixed) * scale, 0))
+
+    def _fixed_tip(self, line: ProductionLine, scale: float = 1.0) -> str:
+        t = self.ctx.t
+        lines = [
+            t("calc.fixedTip", count=fmt(f.buildings * scale, 0), name=self.ctx.name(f.factory.guid), rate=fmt(f.output * scale, 2))
+            for f in line.fixed
+        ]
+        if line.surplus > 1e-6:
+            lines.append(t("calc.fixedSurplus", amount=fmt(line.surplus * scale, 2)))
+        return "\n".join(lines)
+
     def _deposit_tip(self, line: ProductionLine, share: float = 1.0) -> str:
         t = self.ctx.t
         lines = [t("calc.depositByproductTip", produced=fmt(line.byproduct * share, 2), needed=fmt(line.amount * share, 2))]
@@ -1205,6 +1298,7 @@ class CalculatorTab(QWidget):
             combo.addItem("⇄ " + text, f"island:{key}")
         if others or harbours:
             combo.addItem("⇄ " + self.ctx.t("calc.importSplit"), "split")
+        combo.addItem("✚ " + self.ctx.t("calc.fixedProducers"), "fixed")
         split = island.supplied_by.get(product) or {}
         if len(split) == 1 and next(iter(split.values())) < 0:
             current: Any = f"island:{next(iter(split))}"
@@ -1299,12 +1393,19 @@ class CalculatorTab(QWidget):
             item.setText(COL_SOURCE, self.ctx.t("calc.depositByproduct", produced=fmt(produced, 2), balance=fmt(balance, 2, sign=True)))
             item.setForeground(COL_SOURCE, QColor(theme.GREEN if balance >= -1e-6 else theme.RED))
             item.setToolTip(COL_SOURCE, self._deposit_tip(line, share))
-        elif line.imported and line.net_amount <= 1e-6:
+        elif line.factory is None and not line.imported and line.fixed:
+            # the fixed buildings cover the demand
+            item.setText(COL_BUILDINGS, self._fixed_text(line, scale))
+            item.setToolTip(COL_BUILDINGS, self._fixed_tip(line, scale))
+        elif line.imported and line.net_amount <= 1e-6 and not line.fixed:
             # all of it comes with a trade budget
             item.setText(COL_BUILDINGS, "⇄ " + self.ctx.t("calc.passive"))
             item.setForeground(COL_BUILDINGS, QColor(theme.GREEN))
         elif line.imported:
-            item.setText(COL_BUILDINGS, "⇄ " + self.ctx.t("calc.noFertility" if line.no_fertility else "calc.import"))
+            text = "⇄ " + self.ctx.t("calc.noFertility" if line.no_fertility else "calc.import")
+            item.setText(COL_BUILDINGS, text + (f"  {self._fixed_text(line, scale)}" if line.fixed else ""))
+            if line.fixed:
+                item.setToolTip(COL_BUILDINGS, self._fixed_tip(line, scale))
             if line.no_fertility:
                 item.setToolTip(COL_BUILDINGS, self.ctx.t("calc.noFertilityTip"))
             item.setForeground(COL_BUILDINGS, QColor(theme.RED))
@@ -1318,9 +1419,10 @@ class CalculatorTab(QWidget):
                 item.setForeground(COL_BUILDINGS, QColor(theme.GOLD_SOFT))
                 item.setToolTip(COL_BUILDINGS, covered_tip)
             else:
-                item.setText(COL_BUILDINGS, self._buildings_text(line.buildings * scale))
+                fixed = f"  {self._fixed_text(line, scale)}" if line.fixed else ""
+                item.setText(COL_BUILDINGS, self._buildings_text(line.buildings * scale) + fixed)
                 tip = self._supply_tip(root, line.buildings * scale, region) if root else ""
-                tips = [fmt(line.buildings * scale, 2), covered_tip, tip]
+                tips = [fmt(line.buildings * scale, 2), self._fixed_tip(line, scale) if line.fixed else "", covered_tip, tip]
                 item.setToolTip(COL_BUILDINGS, "\n\n".join(t for t in tips if t))
             if covered_tip:
                 item.setToolTip(COL_AMOUNT, covered_tip)

@@ -78,3 +78,20 @@ def key_of(record: dict[str, Any], region: str | None) -> int | None:
     if isinstance(record.get("islandId"), int) and isinstance(record.get("areaIndex"), int):
         return area_key(region, int(record["islandId"]), int(record["areaIndex"]))
     return None
+
+
+def linked_area_keys(island: IslandPlan | None, areas: list[Any]) -> list[tuple[int, int, int]]:
+    """Game islands (live areas: ``key``, ``session_guid``, ``island_id``, ``area_index``, ``name``) linked to a plan
+    island: every island of the session when the player chose so, else the island's game reference, else its name."""
+    if island is None:
+        return [a.key for a in areas]
+    same_session = [a for a in areas if a.session_guid == island.session]
+    if link_mode(island) == ALL_AREAS:
+        return [a.key for a in same_session]
+    if island.game_key is not None:
+        island_id, area_index, _ = split_key(island.game_key)
+        found = [a.key for a in same_session if (a.island_id, a.area_index) == (island_id, area_index)]
+        if found:
+            return found
+    name = (island.game_name or island.name).strip().casefold()
+    return [a.key for a in areas if a.name.strip().casefold() == name]

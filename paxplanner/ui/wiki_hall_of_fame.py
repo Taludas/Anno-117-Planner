@@ -3,8 +3,10 @@ reward cards in a grid of 5 x 3 (cards of 1 or 2 cells), each with its price in 
 description and picture on the right; below, how much fame has been spent in the tier and how much opens the next one,
 and the fame left.
 
-Fame comes from the achievements ticked as solved in the Achievements page (Bronze 15, Silver 30, Gold 50); bought
-cards are kept in the settings ("hall_of_fame_owned") and their prices are spent. The cards come from the game files,
+Fame comes from the achievements ticked as solved in the Achievements page (Bronze 15, Silver 30, Gold 50) and from
+the community challenges: the completed local (10 fame) and global ones (50 fame), entered by hand (the game gets the
+challenges from Ubisoft's servers: the game files hold only the text "Community: {}" and the fame's online item id);
+bought cards are kept in the settings ("hall_of_fame_owned") and their prices are spent. The cards come from the game files,
 the tiers and prices from ``hall_of_fame.json`` (transcribed from the game's menu: Ubisoft serves them online)."""
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QPushButton,
     QSizePolicy,
+    QSpinBox,
     QVBoxLayout,
     QWidget,
 )
@@ -38,6 +41,10 @@ DETAIL_WIDTH = 380  # the selected reward on the right
 CHROME_HEIGHT = 260  # tabs, title, tier bar and note above and below the grid
 ROMAN = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII")
 OWNED = "hall_of_fame_owned"
+COMMUNITY = "hall_of_fame_community"  # completed community challenges per kind, entered by hand
+# fame per completed community challenge (the user's values; the game gets the challenges online): a local one,
+# and a global one all players work towards together
+COMMUNITY_FAME = {"local": 10, "global": 50}
 SELECTED_BACKGROUND = "#4a0e2b"
 OWNED_GREEN = "#3f7a2a"
 
@@ -227,6 +234,23 @@ class HallOfFameView(QWidget):
         self.region_tabs.currentChanged.connect(lambda _: self._region_changed())
         top.addWidget(self.region_tabs)
         top.addStretch(1)
+        self.community_label = label("", "dim")
+        top.addWidget(self.community_label)
+        # completed challenges per kind (local, global)
+        self.community: dict[str, QSpinBox] = {}
+        self.community_kind_labels: dict[str, QLabel] = {}
+        counts = self.community_counts()
+        for kind in COMMUNITY_FAME:
+            self.community_kind_labels[kind] = label("", "dim")
+            top.addWidget(self.community_kind_labels[kind])
+            spin = QSpinBox()
+            spin.setRange(0, 10_000)
+            spin.setKeyboardTracking(False)
+            spin.setValue(counts[kind])
+            spin.valueChanged.connect(lambda value, k=kind: self._community_changed(k, value))
+            self.community[kind] = spin
+            top.addWidget(spin)
+        top.addSpacing(16)
         self.balance = label("", "title")
         self.balance.setTextFormat(Qt.TextFormat.RichText)
         top.addWidget(self.balance)
@@ -269,10 +293,36 @@ class HallOfFameView(QWidget):
     def owned(self) -> set[int]:
         return {int(g) for g in self.ctx.settings.get(OWNED) or []} | self.free()
 
-    def earned(self) -> int:
+    def achievement_fame(self) -> int:
         """Fame of the achievements ticked as solved."""
         solved = {int(g) for g in self.ctx.settings.get("wiki_achievements_solved") or []}
         return sum(FAME.get(a.get("difficulty") or "", 0) for a in self.achievements.get("achievements", []) if a["guid"] in solved)
+
+    def community_counts(self) -> dict[str, int]:
+        """Completed community challenges per kind, as entered (the game files do not hold the challenges)."""
+        stored = self.ctx.settings.get(COMMUNITY)
+        stored = stored if isinstance(stored, dict) else {}
+        counts = {}
+        for kind in COMMUNITY_FAME:
+            try:
+                counts[kind] = max(0, int(stored.get(kind) or 0))
+            except (TypeError, ValueError):
+                counts[kind] = 0
+        return counts
+
+    def community_fame(self) -> int:
+        """Fame from the community challenges entered: 10 per local, 50 per global one."""
+        return sum(COMMUNITY_FAME[kind] * count for kind, count in self.community_counts().items())
+
+    def earned(self) -> int:
+        return self.achievement_fame() + self.community_fame()
+
+    def _community_changed(self, kind: str, value: int) -> None:
+        counts = self.community_counts()
+        if value != counts[kind]:
+            self.ctx.settings[COMMUNITY] = {**counts, kind: value}
+            self.ctx.save_settings()
+            self.refresh()
 
     def spent(self, tiles: list[dict[str, Any]] | None = None) -> int:
         owned = self.owned()
@@ -350,6 +400,13 @@ class HallOfFameView(QWidget):
             text = self.ctx.i18n.loca(header.get("loca"), region) if header.get("loca") else region
             labels.append(text.title())
         self.region_tabs.set_labels(labels)
+        self.community_label.setText(self.ctx.t("hof.community"))
+        self.community_label.setToolTip(self.ctx.t("hof.communityTip"))
+        for kind, spin in self.community.items():
+            fame = COMMUNITY_FAME[kind]
+            self.community_kind_labels[kind].setText(self.ctx.t(f"hof.community.{kind}"))
+            self.community_kind_labels[kind].setToolTip(self.ctx.t(f"hof.community.{kind}Tip", fame=fame))
+            spin.setToolTip(self.ctx.t(f"hof.community.{kind}Tip", fame=fame))
         self._region_changed()
 
     def _region_changed(self) -> None:
@@ -399,7 +456,7 @@ class HallOfFameView(QWidget):
         available = self.earned() - self.spent()
         self._shown_fame = (self.earned(), self.spent())
         self.balance.setText(f"{self.fame_html(available, 30)}")
-        self.balance.setToolTip(t("hof.balanceTip", earned=self.earned(), spent=self.spent()))
+        self.balance.setToolTip(t("hof.balanceTip", earned=self.achievement_fame(), community=self.community_fame(), spent=self.spent()))
         if not tiers:
             self.grid.addWidget(label(t("hof.noLayout"), "dim", wrap=True), 0, 0)
             self.bar.set_values("", "", 0, 0, "", QPixmap())

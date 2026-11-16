@@ -119,7 +119,10 @@ def area_lines(ctx: AppContext, buffs: list[int]) -> list[tuple[str, bool | None
         for attribute, value in (calc.get("attributes") or {}).items():
             name = ctx.t("game.residents") if attribute == "Population" else attribute_name(ctx, attribute)
             lines.append((f"{name} {fmt(value, 1, sign=True)}", value > 0))
-        lines += [(line, None) for line in effect_lines(ctx, [buff], keys=others)]
+        for attribute, value in (calc.get("attributesPercent") or {}).items():
+            name = ctx.t("game.residents") if attribute == "Population" else attribute_name(ctx, attribute)
+            lines.append((f"{name} {fmt(value, 1, sign=True)} %", value > 0))
+        lines += [(line, None) for line in effect_lines(ctx, [buff], keys=others - {"attributesPercent"})]
     return lines
 
 

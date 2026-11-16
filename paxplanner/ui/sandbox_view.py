@@ -108,7 +108,7 @@ from paxplanner.ui.widgets import (
 )
 
 SLOT_SIZE = 44
-RESIDENCE_NUMBERS = {"consumptionModifier", "workforceModifier", "attributes"}
+RESIDENCE_NUMBERS = {"consumptionModifier", "workforceModifier", "attributes", "attributesPercent"}
 ATTRIBUTES = ("Happiness", "Health", "FireSafety", "Belief", "Knowledge", "Prestige")
 
 

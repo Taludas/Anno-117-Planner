@@ -11,7 +11,7 @@ from PySide6.QtWidgets import QComboBox, QHBoxLayout, QHeaderView, QTreeWidget, 
 
 from paxplanner.live.protocol import ProductionEntry
 from paxplanner.model.engine import IslandResult
-from paxplanner.model.game_island import ALL_AREAS, AREA, AUTO, area_key, link_mode, set_link_mode, split_key
+from paxplanner.model.game_island import ALL_AREAS, AREA, AUTO, area_key, link_mode, linked_area_keys, set_link_mode
 from paxplanner.model.project import IslandPlan
 from paxplanner.ui import theme
 from paxplanner.ui.widgets import fmt, label
@@ -90,19 +90,7 @@ class ProgressView(QWidget):
 
     def linked_keys(self, island: IslandPlan | None) -> list[tuple[int, int, int]]:
         """Game islands (areas) shown for a plan island: chosen by the player, else the one with the island's name."""
-        areas = self._areas()
-        if island is None:
-            return [a.key for a in areas]
-        same_session = [a for a in areas if a.session_guid == island.session]
-        if link_mode(island) == ALL_AREAS:
-            return [a.key for a in same_session]
-        if island.game_key is not None:
-            island_id, area_index, _ = split_key(island.game_key)
-            found = [a.key for a in same_session if (a.island_id, a.area_index) == (island_id, area_index)]
-            if found:
-                return found
-        name = (island.game_name or island.name).strip().casefold()
-        return [a.key for a in areas if a.name.strip().casefold() == name]
+        return linked_area_keys(island, self._areas())
 
     def _fill_links(self) -> None:
         t = self.ctx.t

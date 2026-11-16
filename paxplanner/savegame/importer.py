@@ -3,9 +3,9 @@
 Merge: islands of the save are matched to the plan's islands by their game island (``IslandPlan.game_key``, the area
 key of the save), else by region and name. A matched island takes from the save what is built and set in the game: the
 built production buildings with their items, aqueduct, modules and buildings in range (each with the share of the
-buildings it reaches), the share of each tier's residences in range of public buildings, radius effects and villa
+buildings it reaches), the splendour rank of its wonders, the share of each tier's residences in range of public buildings, radius effects and villa
 items, the patron and devotion, the fertilities, island size and map position, and the harbour. Islands the plan doesn't have are added. The plan takes the
-researched discoveries and the dominant patron. Protected mode (the default) keeps the plan's own planning: residences,
+researched discoveries, the dominant patron and the volcano's level and unlocked effects. Protected mode (the default) keeps the plan's own planning: residences,
 suppliers and need choices; without it the residences come from the save as well.
 """
 
@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 from paxplanner.model.gamedata import GameData
-from paxplanner.model.project import FactorySettings, IslandPlan, Plan
+from paxplanner.model.project import FactorySettings, IslandPlan, Plan, WonderSettings
 from paxplanner.model.routes import CAMPAIGN
 from paxplanner.savegame import convert, decode
 from paxplanner.savegame.tools import tool_paths
@@ -62,9 +62,11 @@ def read_savegame(
             raise decode.ParseError("the session count does not match the session GUIDs")
         say("read")
         empire = convert.read_empire(outer)
-        areas = [convert.read_session(xml) for xml in sessions]
+        governors = {g["guid"] for g in data.governors}
+        areas = [convert.read_session(xml, governors) for xml in sessions]
         extras = [convert.read_session_extra(xml) for xml in sessions]
-        plan, report = convert.build_plan(data, save.stem, empire, areas, extras, guids, city_names(data, language))
+        plan, report = convert.build_plan(data, save.stem, empire, areas, extras, guids, city_names(data, language), language=language)
+        history = convert.read_history(outer)
     finally:
         shutil.rmtree(work, ignore_errors=True)
     for island in plan.islands:
@@ -72,7 +74,13 @@ def read_savegame(
         island.game_name = island.name
     # where the plan came from (exchange format R22); the game version is not stored readably in the save
     saved = datetime.fromtimestamp(save.stat().st_mtime, tz=UTC).isoformat(timespec="seconds")
-    plan.ext = {"raw": {"source": {"kind": "savegame", "file": save.name, "savedAt": saved}}}
+    source = {"kind": "savegame", "file": save.name, "savegameFormatVersion": report.get("savegame_format_version"), "saveTime": saved}
+    plan.ext.setdefault("raw", {})["source"] = {k: v for k, v in source.items() if v is not None}
+    # the save's period snapshots of the plan's islands (exchange format R28): measured, never derived from the plan
+    series = convert.history_series(history, {i.game_key: i.id for i in plan.islands if i.game_key is not None})
+    if series:
+        plan.ext["raw"]["history"] = series
+    report["history_series"] = len(series)
     return plan, report
 
 
@@ -104,7 +112,7 @@ def merge_savegame(plan: Plan, imported: Plan, protected: bool = True, data: Gam
             ids[source.id] = source.id
             continue
         ids[source.id] = target.id
-        _update_island(target, source, protected, heroic)
+        _update_island(target, source, protected, heroic, data.factories if data is not None else None)
         report.updated.append(target.name)
     for source in added:
         island = replace(source)
@@ -118,6 +126,8 @@ def merge_savegame(plan: Plan, imported: Plan, protected: bool = True, data: Gam
         report.added.append(island.name)
     if (imported.ext.get("raw") or {}).get("source"):
         plan.ext.setdefault("raw", {})["source"] = imported.ext["raw"]["source"]
+    _merge_trade(plan, imported, ids)
+    _merge_history(plan, imported, ids)
     plan.techs = list(imported.techs)
     plan.tech_counts = dict(imported.tech_counts)
     if imported.map.template == CAMPAIGN:
@@ -126,14 +136,77 @@ def merge_savegame(plan: Plan, imported: Plan, protected: bool = True, data: Gam
         plan.map.dlc01 = imported.map.dlc01
     if imported.dominant_patron is not None:
         plan.dominant_patron = imported.dominant_patron
+    if imported.volcano.enabled:
+        # the level and the unlocked effects are the game's; the chosen phase and durations stay
+        plan.volcano.enabled = True
+        plan.volcano.level = imported.volcano.level
+        plan.volcano.effects = list(imported.volcano.effects)
     return report
 
 
+def _merge_trade(plan: Plan, imported: Plan, ids: dict[str, str]) -> None:
+    """The save's trade: the governor harbours its routes load at (a harbour the plan has stays as set), its routes and
+    recorded visits (``trade.routes`` and ``trade.visits`` of an exchange export, island ids of the plan), and which
+    suppliers still are as the save's routes give them (exported with basis "measured")."""
+    for guid, source in imported.governor_sources.items():
+        plan.governor_sources.setdefault(guid, source)
+    trade = (imported.ext.get("raw") or {}).get("trade") or {}
+    raw = plan.ext.setdefault("raw", {})
+    if trade.get("routes"):
+        for route in trade["routes"]:
+            for station in route.get("stations") or []:
+                if station.get("island") in ids:
+                    station["island"] = ids[station["island"]]
+        raw.setdefault("trade", {})["routes"] = trade["routes"]
+    if trade.get("visits"):
+        for visit in trade["visits"]:
+            if visit.get("island") in ids:
+                visit["island"] = ids[visit["island"]]
+        raw.setdefault("trade", {})["visits"] = trade["visits"]
+    planner = plan.ext.setdefault("planner", {})
+    measured: dict[str, dict[str, float]] = {}
+    for key, suppliers in ((imported.ext.get("planner") or {}).get("measuredImports") or {}).items():
+        receiver, product = key.split("|")
+        island = plan.island(str(ids.get(receiver, receiver)))
+        entry = {str(ids.get(s, s)): float(amount) for s, amount in suppliers.items()}
+        if island is not None and island.supplied_by.get(int(product)) == entry:
+            measured[f"{island.id}|{product}"] = entry
+    planner["measuredImports"] = measured
+    # an island's id in an exchange file (its own where an import had to replace it)
+    file_ids = {str((i.ext.get("planner") or {}).get("exchangeId") or i.id) for i in plan.islands if i.id in ids.values()}
+    planner["fileIslands"] = sorted({*planner.get("fileIslands", []), *file_ids})
+
+
+def _merge_history(plan: Plan, imported: Plan, ids: dict[str, str]) -> None:
+    """The save's history series replace those of the islands it holds; the series of other islands (from an earlier
+    save or an exchange file) are kept, since the planner cannot refresh them."""
+    series = (imported.ext.get("raw") or {}).get("history")
+    if not series:
+        return
+    raw = plan.ext.setdefault("raw", {})
+    # an island's series name its id in an exchange file where an import had to replace it
+    file_id = {i.id: str((i.ext.get("planner") or {}).get("exchangeId") or i.id) for i in plan.islands}
+
+    def island_of(save_id: Any) -> str:
+        target = ids.get(str(save_id), str(save_id))
+        return file_id.get(target, target)
+
+    incoming = [{**s, "island": island_of(s["island"])} for s in series]
+    refreshed = {s["island"] for s in incoming}
+    kept = [s for s in raw.get("history") or [] if not isinstance(s, dict) or str(s.get("island")) not in refreshed]
+    raw["history"] = kept + incoming
+
+
 # what a savegame measures beyond the plan (island records of the exchange format, see convert.exchange_record)
-MEASURED = ("population", "itemHolders", "moduleAttachments", "appliedEffects", "islandFile")
+MEASURED = (
+    "population", "itemHolders", "moduleAttachments", "appliedEffects", "islandFile", "fertilities", "fertilitiesComplete",
+    "minimumStock", "rangeBuffs",
+)  # fmt: skip
 
 
-def _update_island(target: IslandPlan, source: IslandPlan, protected: bool, heroic: set[Any]) -> None:
+def _update_island(
+    target: IslandPlan, source: IslandPlan, protected: bool, heroic: set[Any], data_factories: dict[int, Any] | None = None
+) -> None:
     target.game_key = source.game_key
     target.game_name = source.game_name
     raw, measured = target.ext.setdefault("raw", {}), source.ext.get("raw") or {}
@@ -149,6 +222,19 @@ def _update_island(target: IslandPlan, source: IslandPlan, protected: bool, hero
     kept = [e for e in target.island_effects if e not in heroic and e not in source.island_effects]
     target.island_effects = kept + list(source.island_effects)
     target.existing = dict(source.existing)
+    # construction materials as built in the game (R50)
+    target.materials = dict(source.materials)
+    target.materials_on = source.materials_on
+    # fixed buildings of other producer types as built in the game; in protected mode a good the plan fixes itself
+    # keeps the plan's numbers
+    if not protected:
+        target.fixed_producers = dict(source.fixed_producers)
+    else:
+        own = {f.output for g in target.fixed_producers if (f := data_factories.get(g)) is not None} if data_factories else set()
+        for guid, count in source.fixed_producers.items():
+            factory = data_factories.get(guid) if data_factories else None
+            if factory is None or factory.output not in own:
+                target.fixed_producers[guid] = count
     # what is built carries its setup from the game; a manual productivity stays
     for factory in set(source.existing) | set(source.factories):
         incoming = source.factories.get(factory) or FactorySettings()
@@ -168,6 +254,10 @@ def _update_island(target: IslandPlan, source: IslandPlan, protected: bool, hero
     target.harbour = source.harbour
     target.piers = source.piers
     target.harbour_item = source.harbour_item
+    # the splendour rank of the wonders built in the game; the coverage stays the plan's
+    for guid, wonder in source.wonders.items():
+        current = target.wonders.get(guid)
+        target.wonders[guid] = WonderSettings(rank=wonder.rank, coverage=current.coverage if current else wonder.coverage)
     # what reaches the residences in the game, for the tiers the save has (planned tiers keep their shares)
     for level in source.residences:
         target.residence_effects[level] = dict(source.residence_effects.get(level) or {})

@@ -448,6 +448,9 @@ def residence_breakdown(engine: Engine, trial: IslandPlan, result: LevelResult) 
                 add(attribute, Part("need", need["guid"], share * value * houses))
     factor = level.get("populationToWorkforceFactor", 0.0)
     house_residents = result.residents - result.building_residents
+    # a percentage's share of a total: the percentages apply to the sum of everything else
+    percent_total = dict(rboost.attributes_percent)
+    totals_after = {"residents": house_residents, **{a: v for a, v in result.attributes.items() if a != "Population"}}
     for applied in rboost.applied:
         calc = (data.buffs.get(applied.buff) or {}).get("calc") or {}
         for attribute, value in (calc.get("attributes") or {}).items():
@@ -455,6 +458,11 @@ def residence_breakdown(engine: Engine, trial: IslandPlan, result: LevelResult) 
                 "residents" if attribute == "Population" else attribute,
                 Part(applied.source, applied.source_guid, applied.scale * value * houses),
             )
+        for attribute, value in (calc.get("attributesPercent") or {}).items():
+            key = "residents" if attribute == "Population" else attribute
+            total = totals_after.get(key, 0.0)
+            share = applied.scale * value / (100.0 + percent_total.get(attribute, 0.0))
+            add(key, Part(applied.source, applied.source_guid, total * share))
         need_attributes = calc.get("needAttributes") or {}
         if set(need_attributes.get("products") or []) & supplied:
             for attribute, value in (need_attributes.get("attributes") or {}).items():

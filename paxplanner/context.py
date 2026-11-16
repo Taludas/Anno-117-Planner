@@ -182,7 +182,7 @@ class AppContext(QObject):
 
     def export_exchange(self, path: Path) -> ExchangeReport:
         owned = [dlc for dlc in DLCS if dlc not in self.disabled_dlcs]
-        document, report = plan_to_document(self.plan, self.data, owned, self.i18n.language)
+        document, report = plan_to_document(self.plan, self.data, owned, self.i18n.language, self.live_store)
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(document, ensure_ascii=False, indent=1), encoding="utf-8")
         tmp.replace(path)

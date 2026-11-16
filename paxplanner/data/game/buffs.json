@@ -20098,9 +20098,6 @@
    "additionalWorkforces": [
     2181
    ],
-   "attributes": {
-    "Health": 25.0
-   },
    "needAttributes": {
     "products": [
      2685
@@ -20109,6 +20106,9 @@
      "Health": 3.0,
      "FireSafety": 1.0
     }
+   },
+   "attributesPercent": {
+    "Health": 25.0
    }
   },
   "properties": {
@@ -20172,9 +20172,6 @@
    "additionalWorkforces": [
     2181
    ],
-   "attributes": {
-    "Health": 35.0
-   },
    "needAttributes": {
     "products": [
      2685
@@ -20183,6 +20180,9 @@
      "Health": 3.0,
      "FireSafety": 2.0
     }
+   },
+   "attributesPercent": {
+    "Health": 35.0
    }
   },
   "properties": {
@@ -20246,9 +20246,6 @@
    "additionalWorkforces": [
     2181
    ],
-   "attributes": {
-    "Happiness": 35.0
-   },
    "needAttributes": {
     "products": [
      2679
@@ -20257,6 +20254,9 @@
      "Happiness": 3.0,
      "Knowledge": 1.0
     }
+   },
+   "attributesPercent": {
+    "Happiness": 35.0
    }
   },
   "properties": {
@@ -20320,9 +20320,6 @@
    "additionalWorkforces": [
     2181
    ],
-   "attributes": {
-    "Happiness": 40.0
-   },
    "needAttributes": {
     "products": [
      2679
@@ -20331,6 +20328,9 @@
      "Happiness": 3.0,
      "Knowledge": 2.0
     }
+   },
+   "attributesPercent": {
+    "Happiness": 40.0
    }
   },
   "properties": {
@@ -20394,9 +20394,6 @@
    "additionalWorkforces": [
     2184
    ],
-   "attributes": {
-    "Prestige": 25.0
-   },
    "needAttributes": {
     "products": [
      2683
@@ -20405,6 +20402,9 @@
      "Money": 1.0,
      "Prestige": 3.0
     }
+   },
+   "attributesPercent": {
+    "Prestige": 25.0
    }
   },
   "properties": {
@@ -20468,9 +20468,6 @@
    "additionalWorkforces": [
     2184
    ],
-   "attributes": {
-    "Prestige": 35.0
-   },
    "needAttributes": {
     "products": [
      2683
@@ -20479,6 +20476,9 @@
      "Money": 2.0,
      "Prestige": 3.0
     }
+   },
+   "attributesPercent": {
+    "Prestige": 35.0
    }
   },
   "properties": {
@@ -20542,9 +20542,6 @@
    "additionalWorkforces": [
     2192
    ],
-   "attributes": {
-    "FireSafety": 25.0
-   },
    "needAttributes": {
     "products": [
      6707
@@ -20553,6 +20550,9 @@
      "Health": 1.0,
      "FireSafety": 3.0
     }
+   },
+   "attributesPercent": {
+    "FireSafety": 25.0
    }
   },
   "properties": {
@@ -20616,9 +20616,6 @@
    "additionalWorkforces": [
     2192
    ],
-   "attributes": {
-    "FireSafety": 35.0
-   },
    "needAttributes": {
     "products": [
      6707
@@ -20627,6 +20624,9 @@
      "Health": 2.0,
      "FireSafety": 3.0
     }
+   },
+   "attributesPercent": {
+    "FireSafety": 35.0
    }
   },
   "properties": {
@@ -20690,9 +20690,6 @@
    "additionalWorkforces": [
     2184
    ],
-   "attributes": {
-    "Knowledge": 15.0
-   },
    "needAttributes": {
     "products": [
      2678
@@ -20701,6 +20698,9 @@
      "Knowledge": 3.0,
      "Prestige": 1.0
     }
+   },
+   "attributesPercent": {
+    "Knowledge": 15.0
    }
   },
   "properties": {
@@ -20764,9 +20764,6 @@
    "additionalWorkforces": [
     2184
    ],
-   "attributes": {
-    "Knowledge": 20.0
-   },
    "needAttributes": {
     "products": [
      2678
@@ -20775,6 +20772,9 @@
      "Knowledge": 3.0,
      "Prestige": 2.0
     }
+   },
+   "attributesPercent": {
+    "Knowledge": 20.0
    }
   },
   "properties": {
@@ -20838,9 +20838,6 @@
    "additionalWorkforces": [
     2181
    ],
-   "attributes": {
-    "Belief": 15.0
-   },
    "needAttributes": {
     "products": [
      2684
@@ -20849,6 +20846,9 @@
      "Happiness": 1.0,
      "Belief": 3.0
     }
+   },
+   "attributesPercent": {
+    "Belief": 15.0
    }
   },
   "properties": {
@@ -20912,9 +20912,6 @@
    "additionalWorkforces": [
     2181
    ],
-   "attributes": {
-    "Belief": 20.0
-   },
    "needAttributes": {
     "products": [
      2684
@@ -20923,6 +20920,9 @@
      "Happiness": 2.0,
      "Belief": 3.0
     }
+   },
+   "attributesPercent": {
+    "Belief": 20.0
    }
   },
   "properties": {
@@ -20986,9 +20986,6 @@
    "additionalWorkforces": [
     2192
    ],
-   "attributes": {
-    "Money": 25.0
-   },
    "needAttributes": {
     "products": [
      6710
@@ -20997,6 +20994,9 @@
      "Money": 3.0,
      "Belief": 1.0
     }
+   },
+   "attributesPercent": {
+    "Money": 25.0
    }
   },
   "properties": {
@@ -21060,9 +21060,6 @@
    "additionalWorkforces": [
     2192
    ],
-   "attributes": {
-    "Money": 35.0
-   },
    "needAttributes": {
     "products": [
      6710
@@ -21071,6 +21068,9 @@
      "Money": 3.0,
      "Belief": 2.0
     }
+   },
+   "attributesPercent": {
+    "Money": 35.0
    }
   },
   "properties": {
@@ -21583,7 +21583,7 @@
   "stackable": false,
   "description": null,
   "calc": {
-   "attributes": {
+   "attributesPercent": {
     "Belief": 25.0,
     "Knowledge": 25.0
    }
@@ -21627,7 +21627,7 @@
   "stackable": false,
   "description": null,
   "calc": {
-   "attributes": {
+   "attributesPercent": {
     "Belief": 35.0,
     "Knowledge": 35.0
    }
@@ -46683,7 +46683,7 @@
   "stackable": false,
   "description": null,
   "calc": {
-   "attributes": {
+   "attributesPercent": {
     "Happiness": -2.0
    }
   },
@@ -68006,10 +68006,10 @@
   "stackable": false,
   "description": null,
   "calc": {
-   "attributes": {
+   "functionalEffect": 156182,
+   "attributesPercent": {
     "Population": 10.0
-   },
-   "functionalEffect": 156182
+   }
   },
   "properties": {
    "BuildingUpgrade": {
@@ -68092,10 +68092,10 @@
   "stackable": false,
   "description": null,
   "calc": {
-   "attributes": {
+   "functionalEffect": 156184,
+   "attributesPercent": {
     "Population": 15.0
-   },
-   "functionalEffect": 156184
+   }
   },
   "properties": {
    "BuildingUpgrade": {

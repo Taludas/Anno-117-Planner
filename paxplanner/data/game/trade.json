@@ -770,7 +770,8 @@
    ],
    "itemTrader": true,
    "offeredItems": 43018,
-   "kontor": 33047
+   "kontor": 33047,
+   "pirate": false
   },
   {
    "guid": 32778,
@@ -1505,7 +1506,8 @@
    ],
    "itemTrader": true,
    "offeredItems": 43019,
-   "kontor": 33048
+   "kontor": 33048,
+   "pirate": false
   },
   {
    "guid": 27124,
@@ -2991,7 +2993,8 @@
    ],
    "itemTrader": true,
    "offeredItems": 43021,
-   "kontor": 37203
+   "kontor": 37203,
+   "pirate": false
   },
   {
    "guid": 27079,
@@ -4053,7 +4056,8 @@
    ],
    "itemTrader": true,
    "offeredItems": 43020,
-   "kontor": 37204
+   "kontor": 37204,
+   "pirate": false
   },
   {
    "guid": 153067,
@@ -4363,7 +4367,8 @@
    ],
    "itemTrader": true,
    "offeredItems": 174416,
-   "kontor": 153121
+   "kontor": 153121,
+   "pirate": false
   },
   {
    "guid": 153068,
@@ -4728,9 +4733,1450 @@
    ],
    "itemTrader": true,
    "offeredItems": 174397,
-   "kontor": 155936
+   "kontor": 155936,
+   "pirate": false
+  },
+  {
+   "guid": 37495,
+   "name": "Pirate_Heartlands_01 (Caeso)",
+   "loca": {
+    "english": "Caeso Regulus Syracus",
+    "german": "Caeso Regulus Syracus",
+    "spanish": "Caeso Regulus Syracus",
+    "french": "Caeso Regulus Syracus",
+    "italian": "Caeso Regulus Syracus",
+    "japanese": "​カエソ・​レグルス・​シ​ラ​クス",
+    "korean": "​카에소 ​레굴루스 ​시라쿠스",
+    "polish": "Caeso Regulus Syracus",
+    "brazilian": "Caeso Regulus Syracus",
+    "russian": "Кесон Регул Сиракуз",
+    "simplified_chinese": "​“狮​心”​凯​索​·​叙​拉​古",
+    "traditional_chinese": "​凱​索．​獅​心．​敘​拉​古"
+   },
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_pirate_caeso.png",
+   "template": "Participant 3rdParty Pirate",
+   "profileType": "ThirdParty",
+   "regions": [
+    "Roman"
+   ],
+   "description": {
+    "english": "Caeso Syracus is Latium's resident Raider. Because he supplies slaves to the rich and powerful, <i>Emperors tend to turn a blind eye to his operation</i>, leaving it to the Governors to pick up the pieces.    \n\nCaeso is a blood-associate of the local \"families\"; a silhouette of an organisation steeped in the pre-Roman heritage and traditions of Lilybaion, and Syrah— his private island.\n\nBusiness is booming as of late, the shortage of war captives a by-product of the PAX. How Caeso gets hold of his slaves is something of a trade secret.",
+    "german": "Caeso Syracus ist der berüchtigste Räuber von Latium. Da er die Reichen und Mächtigen mit Sklaven versorgt, <i>drücken Kaiser ob seiner Machenschaften gern ein Auge zu</i>. Deshalb bleibt es an den Praetoren hängen, hinter ihm aufzuräumen.\n\nCaeso ist blutsverwandt mit den örtlichen „Familien“, einer schattenhaften Organisation aus vorrömischer Zeit, deren Traditionen in Lilybaion sowie auf seiner Privatinsel Syrah verankert sind.\n\nIn letzter Zeit laufen seine Geschäfte glänzend, denn aufgrund der PAX gibt es kaum noch Kriegsgefangene. Wie Caeso an seine Sklaven kommt, bleibt sein Geschäftsgeheimnis.",
+    "spanish": "Caeso Syracus es el bandido que reside en el Latium. Debido a su negocio de esclavos para los más ricos y poderosos, <i>los emperadores suelen hacer la vista gorda con sus operaciones</i>, por lo que depende de los gobernadores recoger los platos rotos.    \n\nCaeso está vinculado a las «familias» locales, el reducto de una organización arraigada en la cultura y las tradiciones prerromanas de Lilybaion y Syrah, su isla privada.\n\nActualmente su negocio va viento en popa; la escasez de cautivos de guerra es un efecto colateral de la Pax. El método que emplea Caeso para obtener a sus esclavos es un secreto empresarial.",
+    "french": "Caeso Syracus, le pillard attitré du Latium, alimente les riches et puissants en esclaves, au point que <i>les empereurs eux-mêmes préfèrent fermer les yeux sur ses activités</i> et s'en remettent aux gouverneurs pour en administrer les retombées. \n\nLié par un serment de sang aux « familles » locales, il évolue dans l'ombre d'une organisation dont les racines plongent au plus profond de l'héritage et des antiques traditions de Lilybaion et de Syrah, son île privée.\n\nSes affaires connaissent un essor sans précédent, la rareté des captifs de guerre n'étant qu'une conséquence du fragile équilibre qu'impose la Pax Romana. Quant aux origines de ses esclaves, elles demeurent le secret le mieux gardé de ce redoutable personnage.",
+    "italian": "Caeso Syracus è un Predone del Latium. Poiché fornisce schiavi ai ricchi e ai potenti, <i>gli imperatori tendono a chiudere un occhio sulle sue attività</i>, lasciando che siano i governatori a raccogliere i cocci.    \n\nCaeso è legato alle \"famiglie\" locali. Fa parte di un'organizzazione che affonda le radici nelle tradizioni pre-romane di Lilybaion e Syrah, la sua isola privata.\n\nGli affari vanno a gonfie vele e la Pax ha ridotto il numero di prigionieri di guerra. Il modo in cui Caeso si procura gli schiavi è una sorta di segreto commerciale.",
+    "japanese": "​カエソ・​シ​ラ​クス​は​ラティウム​に​根​を​張​って​いる​侵略者​で​ある。​彼​は​富裕​層​や​権力​者​に​奴隷​を​供給​し​て​いる​ため、<i>​皇帝​たち​は​彼​の​活動​を​黙認​する​傾向​に​あり</i>、​その​残務​処理​は​総督​たち​に​任​さ​れ​て​いる。    \n​\n​カエソ​は​ローマ​の​土着​組織​と​血縁​関係​に​ある。​「ファミリー」​と​呼ばれる​その​組織​は、​ローマ​時代​以前​の​リリュバイオン​の​遺産​と​伝統​に​深​く​根​ざ​した​組織​の​影​の​よう​な​存在​で​あり、​彼​が​私​有する​島、​シラー​を​拠点​として​いる。\n​\n​パックス・​ロマーナ​の​副産物​として​戦争​捕虜​が​不足​し​て​おり、​ここ​最近​の​彼​の​ビジネス​は​好調​だ。​カエソ​が​奴隷​を​手​に​入れる​方法​は、​一種​の​企業​秘密​で​ある。",
+    "korean": "​카에소 ​시라쿠스는 ​라티움의 ​약탈자입니다. ​부유하고 ​권력 ​있는 ​자들에게 ​노예를 ​공급하기에 <i>​황제들은 ​그의 ​행각을 ​묵인하는 ​경향이 ​있으며</i>, ​총독들에게 ​뒷수습을 ​맡깁니다.    \n​\n​카에소는 ​현지의 ​\"가족들\"과 ​혈연관계이며, ​릴리바이온과 ​그의 ​사유지인 ​시라의 ​로마 ​이전 ​유산과 ​전통에 ​깊이 ​뿌리박은 ​조직의 ​그림자입니다.\n​\n​최근 ​사업이 ​호황을 ​누리고 ​있는데, ​'평화'로 ​인한 ​전쟁 ​포로의 ​부족이 ​한몫했습니다. ​카에소가 ​어떻게 ​노예들을 ​확보하는지는 ​일종의 ​영업 ​비밀입니다.",
+    "polish": "Caeso Syracus jest mieszkającym w Latium łupieżcą. Ponieważ dostarcza niewolników bogatym i wpływowym obywatelom, <i>kolejni cesarze przymykają oko na jego działalność</i>, zostawiając jej konsekwencje na barkach namiestników.    \n\nCaeso jest spokrewniony z lokalnymi \"rodami\"; nieformalnej organizacji, która stoi na straży przedrzymskiego dziedzictwa oraz tradycji w Lilibeum i na Syrah — jego prywatnej wyspie.\n\nOstatnimi czasy interes niewolniczy się rozkręcił, skutkiem ubocznym pokoju, jest bowiem brak jeńców wojennych. To, skąd Caeso bierze swoich niewolników pozostaje jednak jego tajemnicą handlową.",
+    "brazilian": "Caeso Syracus é o Saqueador residente de Latium. Como ele fornece escravos aos ricos e poderosos, os <i>imperadores tendem a fingir ignorância da operação</i>, fazendo com que os governadores se virem com as consequências.    \n\nCaeso é um associado de sangue das \"famílias\" locais, um símbolo de uma organização imersa na herança e nas tradições pré-romanas de Lilybaion e Syrah, a ilha particular dele.\n\nOs negócios estão prosperando ultimamente, e a escassez de prisioneiros de guerra é um subproduto da PAX. Como Caeso consegue seus escravos é um certo segredo comercial.",
+    "russian": "Кесон Сиракуз – пират и разбойник, житель Лация. Он поставляет рабов – поэтому у него есть власть и деньги, а <i>император закрывает глаза на его делишки</i>, оставляя все проблемы наместникам.\n\nКесон связан кровными узами с местными семьями, тенью общества, живущего доримским наследием и традициями Лилибая, а Сира – его личный остров.\n\nВ последнее время он процветает, ведь из-за PAX стало не хватать военнопленных. А где Кесон добывает рабов – своего рода профессиональная тайна.",
+    "simplified_chinese": "​凯​索​·​叙​拉​古​是​拉丁​姆​的​常驻​劫掠​者。​由于​他​为​那些​权​贵​们​提供​奴隶，<i>​皇帝​通常​对​他的​行径​睁一只眼​闭一只眼，</i>​任由​总督​们​来​收拾残局。\n​\n​凯​索​与​当地​的​“家族”​是​血​亲，​是​这个​于​前​罗马​时代​就​已​存在，​至今​仍​奉行​许多​里里​拜​恩​传统​和​旧​习​的​组织​的​代表，​该​组织​的​大本营​就​位于​他的​私人​岛屿​——​希​拉。\n​\n​“罗马和平”​导致​战争​俘虏​短缺，​反倒​让​他​最近​的​生意​异常​红​火。​至于​凯​索​是​如何​弄到​这些​奴隶​的，​那是​他的​商业​机密。",
+    "traditional_chinese": "​凱​索．​敘​拉​古​是​住在​拉丁​姆​的​劫掠​者。​由於​他​提供​奴隸​給​當地​的​權貴，<i>​皇帝​總是​對​他的​行動​睜一隻眼​閉一隻眼</i>，​交​由​總督​來​處理。\n​\n​凱​索​是​當地​「家族」​的​血親，​他們​深​植​於​前​羅馬​時代，​有著​里里​拜​恩​以及​希​拉​——​也就是​他的​私人​島嶼​的​傳統。\n​\n​近期​事業​仍舊​蓬勃發展，​但​由於​盛世​的​關係​導致​戰俘​短缺。​凱​索​是​如何​能​持續​掌握​他的​奴隸​則是​商業​機密。"
+   },
+   "goodsTrader": true,
+   "deliversAllGoods": true,
+   "offeredGoods": [
+    {
+     "unlock": null,
+     "goods": [
+      {
+       "product": 2121,
+       "perMinute": 0.5,
+       "limit": 25.0
+      },
+      {
+       "product": 2144,
+       "perMinute": 0.25,
+       "limit": 25.0
+      }
+     ]
+    },
+    {
+     "unlock": {
+      "guid": 43965,
+      "name": "Early Game Phase Roman",
+      "loca": null,
+      "requirement": {
+       "mode": "all",
+       "conditions": [
+        {
+         "counter": "Unlocked",
+         "context": 3245,
+         "loca": {
+          "english": "Latium",
+          "german": "Latium",
+          "spanish": "Latium",
+          "french": "Latium",
+          "italian": "Latium",
+          "japanese": "​ラティウム",
+          "korean": "​라티움",
+          "polish": "Latium",
+          "brazilian": "Latium",
+          "russian": "Лаций",
+          "simplified_chinese": "​拉丁​姆",
+          "traditional_chinese": "​拉丁​姆"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     },
+     "goods": [
+      {
+       "product": 2121,
+       "perMinute": 0.3,
+       "limit": 15.0
+      },
+      {
+       "product": 2144,
+       "perMinute": 0.3,
+       "limit": 15.0
+      },
+      {
+       "product": 2145,
+       "perMinute": 0.3,
+       "limit": 15.0
+      },
+      {
+       "product": 2146,
+       "perMinute": 0.3,
+       "limit": 15.0
+      }
+     ]
+    },
+    {
+     "unlock": {
+      "guid": 43966,
+      "name": "Mid Game Phase Roman",
+      "loca": null,
+      "requirement": {
+       "mode": "all",
+       "conditions": [
+        {
+         "counter": "ObjectCount",
+         "context": 3141,
+         "loca": {
+          "english": "Plebeian Residence",
+          "german": "Plebejer-Wohnhaus",
+          "spanish": "Residencia plebeya",
+          "french": "Résidence de Plébéiens",
+          "italian": "Residenza del plebeo",
+          "japanese": "​プレブス​の​住居",
+          "korean": "​평민 ​주거지",
+          "polish": "Dom Plebejusza",
+          "brazilian": "Residência de plebeu",
+          "russian": "Жилой дом плебея",
+          "simplified_chinese": "​平民​住所",
+          "traditional_chinese": "​平民​住所"
+         },
+         "op": "MoreThan",
+         "amount": 1.0
+        }
+       ]
+      }
+     },
+     "goods": [
+      {
+       "product": 2121,
+       "perMinute": 0.3,
+       "limit": 15.0
+      },
+      {
+       "product": 2144,
+       "perMinute": 0.3,
+       "limit": 15.0
+      }
+     ]
+    },
+    {
+     "unlock": {
+      "guid": 43967,
+      "name": "Late Game Phase Roman",
+      "loca": null,
+      "requirement": {
+       "mode": "all",
+       "conditions": [
+        {
+         "counter": "ObjectCount",
+         "context": 3142,
+         "loca": {
+          "english": "Eques Residence",
+          "german": "Equites-Wohnhaus",
+          "spanish": "Residencia équite",
+          "french": "Résidence d'Equites",
+          "italian": "Residenza dell'equite",
+          "japanese": "​エクィテス​の​住居",
+          "korean": "​기사 ​주거지",
+          "polish": "Dom Ekwity",
+          "brazilian": "Residência de eques",
+          "russian": "Жилой дом эквита",
+          "simplified_chinese": "​骑士​住所",
+          "traditional_chinese": "​騎士​住所"
+         },
+         "op": "MoreThan",
+         "amount": 1.0
+        }
+       ]
+      }
+     },
+     "goods": [
+      {
+       "product": 2121,
+       "perMinute": 0.3,
+       "limit": 20.0
+      },
+      {
+       "product": 2144,
+       "perMinute": 0.3,
+       "limit": 20.0
+      },
+      {
+       "product": 2145,
+       "perMinute": 1.0,
+       "limit": 60.0
+      },
+      {
+       "product": 2146,
+       "perMinute": 1.0,
+       "limit": 60.0
+      }
+     ]
+    }
+   ],
+   "preferredGoods": [
+    {
+     "product": 2137,
+     "priceMultiplier": 1.5,
+     "unlock": null
+    },
+    {
+     "product": 2139,
+     "priceMultiplier": 1.5,
+     "unlock": null
+    },
+    {
+     "product": 2159,
+     "priceMultiplier": 1.8,
+     "unlock": {
+      "guid": 43965,
+      "name": "Early Game Phase Roman",
+      "loca": null,
+      "requirement": {
+       "mode": "all",
+       "conditions": [
+        {
+         "counter": "Unlocked",
+         "context": 3245,
+         "loca": {
+          "english": "Latium",
+          "german": "Latium",
+          "spanish": "Latium",
+          "french": "Latium",
+          "italian": "Latium",
+          "japanese": "​ラティウム",
+          "korean": "​라티움",
+          "polish": "Latium",
+          "brazilian": "Latium",
+          "russian": "Лаций",
+          "simplified_chinese": "​拉丁​姆",
+          "traditional_chinese": "​拉丁​姆"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "product": 2153,
+     "priceMultiplier": 1.6,
+     "unlock": {
+      "guid": 43966,
+      "name": "Mid Game Phase Roman",
+      "loca": null,
+      "requirement": {
+       "mode": "all",
+       "conditions": [
+        {
+         "counter": "ObjectCount",
+         "context": 3141,
+         "loca": {
+          "english": "Plebeian Residence",
+          "german": "Plebejer-Wohnhaus",
+          "spanish": "Residencia plebeya",
+          "french": "Résidence de Plébéiens",
+          "italian": "Residenza del plebeo",
+          "japanese": "​プレブス​の​住居",
+          "korean": "​평민 ​주거지",
+          "polish": "Dom Plebejusza",
+          "brazilian": "Residência de plebeu",
+          "russian": "Жилой дом плебея",
+          "simplified_chinese": "​平民​住所",
+          "traditional_chinese": "​平民​住所"
+         },
+         "op": "MoreThan",
+         "amount": 1.0
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "budgets": {
+    "VeryHigh": [
+     {
+      "unlock": null,
+      "buy": 200.0,
+      "sell": 200.0
+     },
+     {
+      "unlock": {
+       "guid": 43966,
+       "name": "Mid Game Phase Roman",
+       "loca": null,
+       "requirement": {
+        "mode": "all",
+        "conditions": [
+         {
+          "counter": "ObjectCount",
+          "context": 3141,
+          "loca": {
+           "english": "Plebeian Residence",
+           "german": "Plebejer-Wohnhaus",
+           "spanish": "Residencia plebeya",
+           "french": "Résidence de Plébéiens",
+           "italian": "Residenza del plebeo",
+           "japanese": "​プレブス​の​住居",
+           "korean": "​평민 ​주거지",
+           "polish": "Dom Plebejusza",
+           "brazilian": "Residência de plebeu",
+           "russian": "Жилой дом плебея",
+           "simplified_chinese": "​平民​住所",
+           "traditional_chinese": "​平民​住所"
+          },
+          "op": "MoreThan",
+          "amount": 1.0
+         }
+        ]
+       }
+      },
+      "buy": 300.0,
+      "sell": 300.0
+     }
+    ],
+    "Normal": [
+     {
+      "unlock": null,
+      "buy": 250.0,
+      "sell": 250.0
+     },
+     {
+      "unlock": {
+       "guid": 43966,
+       "name": "Mid Game Phase Roman",
+       "loca": null,
+       "requirement": {
+        "mode": "all",
+        "conditions": [
+         {
+          "counter": "ObjectCount",
+          "context": 3141,
+          "loca": {
+           "english": "Plebeian Residence",
+           "german": "Plebejer-Wohnhaus",
+           "spanish": "Residencia plebeya",
+           "french": "Résidence de Plébéiens",
+           "italian": "Residenza del plebeo",
+           "japanese": "​プレブス​の​住居",
+           "korean": "​평민 ​주거지",
+           "polish": "Dom Plebejusza",
+           "brazilian": "Residência de plebeu",
+           "russian": "Жилой дом плебея",
+           "simplified_chinese": "​平民​住所",
+           "traditional_chinese": "​平民​住所"
+          },
+          "op": "MoreThan",
+          "amount": 1.0
+         }
+        ]
+       }
+      },
+      "buy": 250.0,
+      "sell": 250.0
+     }
+    ]
+   },
+   "tradeShips": [
+    {
+     "unlock": {
+      "guid": 69859,
+      "name": "Mid Game Phase Roman & Trader Fleet",
+      "loca": null,
+      "requirement": {
+       "mode": "all",
+       "conditions": [
+        {
+         "counter": "Unlocked",
+         "context": 69852,
+         "loca": null,
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "Unlocked",
+         "context": 43966,
+         "loca": null,
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unlock": {
+      "guid": 69860,
+      "name": "Late Game Phase Roman & Trader Fleet",
+      "loca": null,
+      "requirement": {
+       "mode": "all",
+       "conditions": [
+        {
+         "counter": "Unlocked",
+         "context": 69852,
+         "loca": null,
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "Unlocked",
+         "context": 43967,
+         "loca": null,
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unlock": {
+      "guid": 69861,
+      "name": "End Game Phase Roman & Trader Fleet",
+      "loca": null,
+      "requirement": {
+       "mode": "all",
+       "conditions": [
+        {
+         "counter": "Unlocked",
+         "context": 69852,
+         "loca": null,
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "Unlocked",
+         "context": 43968,
+         "loca": null,
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "itemTrader": true,
+   "offeredItems": 43017,
+   "kontor": 37496,
+   "pirate": true
+  },
+  {
+   "guid": 37494,
+   "name": "Pirate_Wetlands_01 (Voada)",
+   "loca": {
+    "english": "Voada Of The Scathach",
+    "german": "Voada von den Scáthach",
+    "spanish": "Voada de los scáthach",
+    "french": "Voada des Scáthach",
+    "italian": "Voada degli Scathach",
+    "japanese": "​スカアハ​族​の​ウォアダ",
+    "korean": "​스카하크의 ​보아다",
+    "polish": "Voada z plemienia Scathach.",
+    "brazilian": "Voada dos scathach",
+    "russian": "Воада из народа скатах",
+    "simplified_chinese": "​斯​卡​萨​赫​的​沃​阿​妲",
+    "traditional_chinese": "​斯​卡​薩​赫​部族​的​「沃​達」"
+   },
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_pirate_voada.png",
+   "template": "Participant 3rdParty Pirate",
+   "profileType": "ThirdParty",
+   "regions": [
+    "Celtic"
+   ],
+   "description": {
+    "english": "Voada is the face of the Celtic rebellion. The Queen of the Scathach, a tribe once famed for its iron mines, rails against the obliteration of Celtic customs. She wants to send the Romans back to the sea, unable to forget the incident that deprived her of her mines, her home and her son. \nA warrior all her days, she reveres the Celtic gods and sees war as the only way to unite her people, and preserve the old ways.\nDespite the whipscars on her back, or because of them, Voada is swift to repel any Romans that wander into her territory. The one deep, dark fear that keeps her awake at night is that her own people could forsake her – that they would bury their own songs and traditions, choosing to become Roman instead.\n",
+    "german": "Voada ist das Gesicht der keltischen Rebellion. Als Königin der Scáthach – des Stammes, der einst für seine Eisenminen bekannt war – wehrt sie sich verbissen gegen jeden Einzelnen, der ihre keltischen Traditionen bedroht. Am liebsten würde sie alle Römer vertreiben, denn sie nahmen ihr nicht nur die Minen, sondern auch ihre Heimat und ihren Sohn.\nSie ist Kriegerin durch und durch, verehrt die keltischen Gottheiten und betrachtet den Krieg als einzige Möglichkeit, ihr Volk zu einen und alte Traditionen zu bewahren.\nTrotz der zahlreichen Peitschennarben auf ihrem Rücken – oder vielleicht gerade deshalb – geht Voada ohne zu zögern gegen jeden Römer vor, der ihr Reich betritt. Ihre einzige Angst ist, dass ihr Volk sie eines Tages im Stich lassen könnte ... indem es den römischen Weg dem keltischen vorzieht und seine eigenen Lieder und Traditionen vergisst.\n",
+    "spanish": "Voada es el rostro visible de la rebelión celta. La reina de los scáthach, una tribu antaño afamada por sus minas de hierro, clama contra el exterminio de las costumbres celtas. Pretende mandar a los romanos por donde han venido, pues aún es incapaz de olvidar el incidente que le arrebató sus minas, su hogar y su hijo. \nComo guerrera desde que tiene uso de razón, venera a los dioses celtas y considera que la guerra es el único modo de unir a su pueblo y preservar la tradición.\nA pesar de los muchos latigazos a sus espaldas, o quizás gracias a ellos, Voada expugna con celeridad a cualquier romano que ose adentrarse en su territorio. El único y profundo miedo por el que pasa las noches en vela es que su pueblo la deje de lado, que entierren sus cantares y raigambres y que elijan volverse romanos.\n",
+    "french": "Voada est le visage de la rébellion celte. Reine des Scáthach, un peuple autrefois renommé pour ses mines de fer, elle s'insurge contre l'effacement des coutumes celtes. Elle rêve de renvoyer les Romains à la mer, incapable d'oublier l'événement qui l'a privée de ses mines, de son foyer... et de son fils. \nGuerrière de toujours, elle vénère les dieux celtes et voit dans la guerre le seul moyen d'unir son peuple et de préserver les anciennes traditions.\nMarquée par les cicatrices du fouet, ou peut-être à cause d'elles, Voada n'hésite pas à repousser quiconque ose s'aventurer sur ses terres. Son unique crainte, profonde et ténébreuse, est que les siens finissent par l'abandonner... qu'ils enterrent leurs chants et leurs racines, pour choisir de devenir Romains.\n",
+    "italian": "Voada è il volto della ribellione celtica. È la regina degli scathach, una tribù un tempo famosa per le sue miniere di ferro, e si scaglia contro la cancellazione delle usanze celtiche. Vuole rispedire i romani da dove sono venuti, incapace di dimenticare l'incidente che l'ha privata delle sue miniere, della sua casa e di suo figlio. \nGuerriera da sempre, venera gli dei celtici e considera la guerra l'unico modo per unire il suo popolo e preservare le vecchie usanze.\nNonostante la sua schiena rechi ancora i segni delle frustate, o forse anche per questo motivo, Voada è sempre pronta a respingere i romani che avanzano nel suo territorio. L'unica profonda e oscura paura che la tiene sveglia la notte è che il suo stesso popolo possa abbandonarla, dimenticando i canti e le tradizioni per diventare romani.\n",
+    "japanese": "​ウォアダ​は​ケルト​の​反乱​の​象徴​だ。​かつて​鉄​鉱山​で​有名​だ​っ​た​一族、​スカアハ​族​の​女王​で​ある​彼女​は、​ケルト​の​伝統​を​破壊​さ​せまい​と​反抗​し​て​いる。​彼女​は​ローマ​人​を​海​へ​追い返す​こと​を​望み、​鉱山、​故郷、​そして​息子​を​奪​っ​た​事件​を​忘れる​こと​が​でき​ない。\n​戦士​として​死ぬ​こと​を​覚悟​し、​ケルト​の​神々​を​崇拝​する​彼女​は、​戦争​を​ただ​一つ​の​道​と​み​なし、​人々​を​団結​さ​せ​古い​伝統​を​守る​ため​の​手段​として​いる。\n​背中​の​鞭​の​傷​にもかかわらず、​あるいは​その​傷​ゆえに、​ウォアダ​は​領内​に​迷い​込​ん​だ​ローマ​人​を​素​早く​撃退​する。​彼女​が​夜​も​眠​れ​なく​なるほど​深​く​感じ​て​いる​唯一​の​恐怖​は、​自ら​の​民​が​彼女​を​見​捨​て、​自ら​の​歌​と​伝統​を​捨​て​去​り、​ローマ​人​に​なる​こと​を​選ぶ​かも​し​れ​ない​という​可能性​で​ある。\n",
+    "korean": "​보아다는 ​켈트족 ​반군의 ​핵심이자, ​한때 ​철광산으로 ​유명했던 ​부족 ​스카하크의 ​여왕입니다. ​로마인들에게 ​광산과 ​고향, ​아들까지 ​빼앗긴 ​보아다는 ​켈트 ​관습의 ​말살에 ​분노하며, ​로마인들을 ​바다로 ​다시 ​돌려보내고자 ​합니다.\n​평생 ​전사로 ​살아온 ​보아다는 ​켈트 ​신들을 ​숭배하며, ​전쟁이 ​백성을 ​하나로 ​묶고 ​옛 ​문화를 ​지킬 ​수 ​있는 ​유일한 ​길이라 ​믿습니다.\n​등에 ​남은 ​채찍 ​자국 ​때문인지는 ​모르겠지만, ​보아다는 ​영토에 ​들어서는 ​로마인은 ​누구든 ​즉시 ​쫓아냅니다. ​보아다를 ​밤잠 ​설치게 ​하는 ​유일한 ​공포는 ​백성들이 ​오랜 ​전통과 ​노래를 ​묻어버리고 ​로마인이 ​되기를 ​택하는 ​것입니다.\n",
+    "polish": "Voada jest symbolem celtyckiej rebelii. Królowa Scathach, plemienia, które kiedyś słynęło ze swoich kopalń żelaza, sprzeciwia się rugowaniu celtyckich obyczajów. Pragnie zepchnąć Rzymian z powrotem do morza, nie mogąc zapomnieć o wydarzeniach, w wyniku których straciła swoje kopalnie, swój dom i swojego syna. \nTocząc przez całe życie wojny, Voada oddaje cześć celtyckim bogom i postrzega wojowanie jako jedyny sposób na zjednoczenie swojego ludu i zachowanie dawnych tradycji.\nMimo blizn, jakimi baty oprawców poorały jej plecy, a może właśnie dzięki nim, Voada szybko rozprawia się z każdym Rzymianinem, jaki tylko zabłąka się na jej terytorium. Sen z powiek spędza jej tylko jedna ponura i ciężka obawa – że jej lud kiedyś się od niej odwróci i zapomni o swych pieśniach i zwyczajach, chcąc upodobnić się do Rzymian.\n",
+    "brazilian": "Voada é a face da rebelião celta. A Rainha dos scathach, uma tribo outrora famosa por suas minas de ferro, ela protesta contra a aniquilação dos costumes celtas. Ela quer mandar os romanos de volta ao mar, incapaz de esquecer o incidente que a privou de suas minas, de seu lar e de seu filho. \nGuerreira por toda a vida, ela reverencia os deuses celtas e vê a guerra como a única maneira de unir seu povo e preservar os velhos costumes.\nApesar das cicatrizes do açoite em suas costas, ou por causa delas, Voada é rápida em repelir qualquer romano que adentre seu território. O único medo profundo e sombrio que a mantém acordada à noite é que seu próprio povo a abandone... que eles enterrem suas próprias canções e tradições, optando por se tornarem romanos.\n",
+    "russian": "Воада – лицо кельтского восстания. Она – королева скатах, племени, что некогда славилось железными рудниками, и протестует против уничтожения обычаев кельтов. Воада жаждет отправить римлян обратно за море, поскольку не может забыть, как ее лишили рудников, дома и сына.\nОна всю жизнь была воином и почитала кельтских богов. Для Воады война – способ объединить народ и вернуть былое.\nНесмотря на шрамы от кнута на спине – или из-за них, – Воада быстро отваживает любых римлян, что осмеливаются зайти на ее земли. Больше всего на свете ее гнетет и не дает ей спать по ночам глубинный, темный страх – что ее собственный народ предаст ее, похоронив все свои песни и традиции ради того, чтобы стать римлянами.\n",
+    "simplified_chinese": "​沃​阿​妲​是​凯​尔​特​反叛​者​的​领袖。​作为​斯​卡​萨​赫​——​一个​曾​以​铁​矿​闻名​的​部落​——​的​女王，​她​痛斥​罗马​人​抹杀​凯​尔​特​传统​的​暴行。​一心​想把​罗马​人​赶​回​海里​的​她，​始终​无法​忘却​那​场​夺走​了​她的​矿场、​家园​以及​儿子​的​事变。\n​这位​身​经​百战​的​战士​尊崇​凯​尔​特​诸​神，​视​战争​为​团结​人民、​延续​古老​传统​的​唯一​途径。\n​背上​的​鞭​痕​让​她​忘不了​过去​的​伤​痛，​也​或许​正因​如此，​任何​闯入​她​领​地​的​罗马​人​都会​遭到​她的​迅猛​驱逐。​但​真正​让​她​感到​深深​恐惧，​令​她​彻夜​难​眠​的是：​她​害怕​自己​的​人民​可能​会​背弃​她​——​害怕​他们​会​深埋​自己​的​歌谣​与​传统，​甘愿​沦​为​罗马​的​臣民。\n",
+    "traditional_chinese": "​沃​達​是​凱​爾​特​叛亂​軍​的​象徵。​身為​曾​以​鐵礦​聞​名​的​斯​卡​薩​赫​部族​女王，​她​起身​反抗​羅馬​對​凱​爾​特​傳統​的​摧殘。​她​渴望​將​羅馬​人​驅逐​回​大海，​因為​她​無法​忘記​那​場​將​她的​礦場、​家園​以及​兒子​奪走​的​悲劇。\n​自幼​便是​戰士​的​她​崇敬​凱​爾​特​眾​神，​堅信​唯有​戰爭​能​團結​人民​和​保存​古老​傳統。\n​即便​背上​遍布​鞭​痕，​或是​說​因為​這些​傷痕，​沃​達​總是​能​迅速​地​擊退​任何​入侵​她​領地​的​羅馬​人。​在​夜深​時​讓​她​難以​入睡，​內心​最​深層​的​恐懼​是​她的​族人​可能會​拋棄​她​——​埋葬​他們​的​傳統​歌謠，​選擇​成為​羅馬​人。\n"
+   },
+   "goodsTrader": true,
+   "deliversAllGoods": true,
+   "offeredGoods": [
+    {
+     "unlock": null,
+     "goods": [
+      {
+       "product": 2093,
+       "perMinute": 0.3,
+       "limit": 20.0
+      },
+      {
+       "product": 2157,
+       "perMinute": 0.3,
+       "limit": 20.0
+      }
+     ]
+    },
+    {
+     "unlock": {
+      "guid": 43970,
+      "name": "Early Game Phase Celtic",
+      "loca": null,
+      "requirement": {
+       "mode": "all",
+       "conditions": [
+        {
+         "counter": "Unlocked",
+         "context": 6627,
+         "loca": {
+          "english": "Albion",
+          "german": "Albion",
+          "spanish": "Albion",
+          "french": "Albion",
+          "italian": "Albion",
+          "japanese": "​アルビオン",
+          "korean": "​알비온",
+          "polish": "Albion",
+          "brazilian": "Albion",
+          "russian": "Альбион",
+          "simplified_chinese": "​阿​尔​比​恩",
+          "traditional_chinese": "​阿​爾​比​恩"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     },
+     "goods": [
+      {
+       "product": 2093,
+       "perMinute": 0.3,
+       "limit": 15.0
+      },
+      {
+       "product": 2157,
+       "perMinute": 0.3,
+       "limit": 15.0
+      },
+      {
+       "product": 31706,
+       "perMinute": 0.3,
+       "limit": 35.0
+      }
+     ]
+    },
+    {
+     "unlock": {
+      "guid": 43971,
+      "name": "Mid Game Phase Celtic",
+      "loca": null,
+      "requirement": {
+       "mode": "any",
+       "conditions": [
+        {
+         "counter": "ObjectCount",
+         "context": 6475,
+         "loca": {
+          "english": "Mercator Residence",
+          "german": "Mercatoren-Wohnhaus",
+          "spanish": "Residencia mercadora",
+          "french": "Résidence de Mercators",
+          "italian": "Residenza dei mercator",
+          "japanese": "​メルカトル​の​住居",
+          "korean": "​상인 ​주거지",
+          "polish": "Domy merkatora",
+          "brazilian": "Residência de mercator",
+          "russian": "Жилой дом меркатора",
+          "simplified_chinese": "​商人​住所",
+          "traditional_chinese": "​商人​住所"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "ObjectCount",
+         "context": 6471,
+         "loca": {
+          "english": "Smith Residence",
+          "german": "Schmiede-Wohnhaus",
+          "spanish": "Residencia forjera",
+          "french": "Résidence de forgerons",
+          "italian": "Residenza dei fabbri",
+          "japanese": "​スミス​の​住居",
+          "korean": "​대장장이 ​주거지",
+          "polish": "Dom Rzemieślnika",
+          "brazilian": "Residência de ferreiro",
+          "russian": "Жилой дом кузнеца",
+          "simplified_chinese": "​铁匠​住所",
+          "traditional_chinese": "​鐵匠​住所"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     },
+     "goods": [
+      {
+       "product": 2093,
+       "perMinute": 0.3,
+       "limit": 20.0
+      },
+      {
+       "product": 2157,
+       "perMinute": 0.3,
+       "limit": 20.0
+      },
+      {
+       "product": 31706,
+       "perMinute": 0.3,
+       "limit": 20.0
+      },
+      {
+       "product": 2163,
+       "perMinute": 0.5,
+       "limit": 35.0
+      }
+     ]
+    },
+    {
+     "unlock": {
+      "guid": 43972,
+      "name": "Late Game Phase Celtic",
+      "loca": null,
+      "requirement": {
+       "mode": "any",
+       "conditions": [
+        {
+         "counter": "ObjectCount",
+         "context": 6514,
+         "loca": {
+          "english": "Noble Residence",
+          "german": "Edelmänner-Wohnhaus",
+          "spanish": "Residencia noble",
+          "french": "Résidence de Nobles",
+          "italian": "Residenza dei nobili",
+          "japanese": "​ノビレス​の​住居",
+          "korean": "​귀족 ​주거지",
+          "polish": "Dom wielmoży",
+          "brazilian": "Residência de nobre",
+          "russian": "Жилой дом знати",
+          "simplified_chinese": "​领​主​住所",
+          "traditional_chinese": "​領主​住所"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "ObjectCount",
+         "context": 6472,
+         "loca": {
+          "english": "Alderman Residence",
+          "german": "Ältesten-Wohnhaus",
+          "spanish": "Residencia álder",
+          "french": "Résidences d'Aldermen",
+          "italian": "Residenza degli aldermanni",
+          "japanese": "​アルダー​の​住居",
+          "korean": "​장로 ​주거지",
+          "polish": "Dom Starszego",
+          "brazilian": "Residência de edil",
+          "russian": "Жилой дом олдермена",
+          "simplified_chinese": "​长老​住所",
+          "traditional_chinese": "​長老​住所"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     },
+     "goods": [
+      {
+       "product": 2093,
+       "perMinute": 0.3,
+       "limit": 20.0
+      },
+      {
+       "product": 2157,
+       "perMinute": 0.3,
+       "limit": 20.0
+      },
+      {
+       "product": 31706,
+       "perMinute": 0.3,
+       "limit": 20.0
+      },
+      {
+       "product": 2163,
+       "perMinute": 0.5,
+       "limit": 40.0
+      }
+     ]
+    }
+   ],
+   "preferredGoods": [
+    {
+     "product": 2127,
+     "priceMultiplier": 1.5,
+     "unlock": null
+    },
+    {
+     "product": 2169,
+     "priceMultiplier": 1.5,
+     "unlock": null
+    },
+    {
+     "product": 2173,
+     "priceMultiplier": 1.6,
+     "unlock": {
+      "guid": 43970,
+      "name": "Early Game Phase Celtic",
+      "loca": null,
+      "requirement": {
+       "mode": "all",
+       "conditions": [
+        {
+         "counter": "Unlocked",
+         "context": 6627,
+         "loca": {
+          "english": "Albion",
+          "german": "Albion",
+          "spanish": "Albion",
+          "french": "Albion",
+          "italian": "Albion",
+          "japanese": "​アルビオン",
+          "korean": "​알비온",
+          "polish": "Albion",
+          "brazilian": "Albion",
+          "russian": "Альбион",
+          "simplified_chinese": "​阿​尔​比​恩",
+          "traditional_chinese": "​阿​爾​比​恩"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "product": 31709,
+     "priceMultiplier": 1.5,
+     "unlock": {
+      "guid": 43971,
+      "name": "Mid Game Phase Celtic",
+      "loca": null,
+      "requirement": {
+       "mode": "any",
+       "conditions": [
+        {
+         "counter": "ObjectCount",
+         "context": 6475,
+         "loca": {
+          "english": "Mercator Residence",
+          "german": "Mercatoren-Wohnhaus",
+          "spanish": "Residencia mercadora",
+          "french": "Résidence de Mercators",
+          "italian": "Residenza dei mercator",
+          "japanese": "​メルカトル​の​住居",
+          "korean": "​상인 ​주거지",
+          "polish": "Domy merkatora",
+          "brazilian": "Residência de mercator",
+          "russian": "Жилой дом меркатора",
+          "simplified_chinese": "​商人​住所",
+          "traditional_chinese": "​商人​住所"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "ObjectCount",
+         "context": 6471,
+         "loca": {
+          "english": "Smith Residence",
+          "german": "Schmiede-Wohnhaus",
+          "spanish": "Residencia forjera",
+          "french": "Résidence de forgerons",
+          "italian": "Residenza dei fabbri",
+          "japanese": "​スミス​の​住居",
+          "korean": "​대장장이 ​주거지",
+          "polish": "Dom Rzemieślnika",
+          "brazilian": "Residência de ferreiro",
+          "russian": "Жилой дом кузнеца",
+          "simplified_chinese": "​铁匠​住所",
+          "traditional_chinese": "​鐵匠​住所"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "budgets": {
+    "VeryHigh": [
+     {
+      "unlock": null,
+      "buy": 200.0,
+      "sell": 200.0
+     },
+     {
+      "unlock": {
+       "guid": 43971,
+       "name": "Mid Game Phase Celtic",
+       "loca": null,
+       "requirement": {
+        "mode": "any",
+        "conditions": [
+         {
+          "counter": "ObjectCount",
+          "context": 6475,
+          "loca": {
+           "english": "Mercator Residence",
+           "german": "Mercatoren-Wohnhaus",
+           "spanish": "Residencia mercadora",
+           "french": "Résidence de Mercators",
+           "italian": "Residenza dei mercator",
+           "japanese": "​メルカトル​の​住居",
+           "korean": "​상인 ​주거지",
+           "polish": "Domy merkatora",
+           "brazilian": "Residência de mercator",
+           "russian": "Жилой дом меркатора",
+           "simplified_chinese": "​商人​住所",
+           "traditional_chinese": "​商人​住所"
+          },
+          "op": "AtLeast",
+          "amount": 1.0
+         },
+         {
+          "counter": "ObjectCount",
+          "context": 6471,
+          "loca": {
+           "english": "Smith Residence",
+           "german": "Schmiede-Wohnhaus",
+           "spanish": "Residencia forjera",
+           "french": "Résidence de forgerons",
+           "italian": "Residenza dei fabbri",
+           "japanese": "​スミス​の​住居",
+           "korean": "​대장장이 ​주거지",
+           "polish": "Dom Rzemieślnika",
+           "brazilian": "Residência de ferreiro",
+           "russian": "Жилой дом кузнеца",
+           "simplified_chinese": "​铁匠​住所",
+           "traditional_chinese": "​鐵匠​住所"
+          },
+          "op": "AtLeast",
+          "amount": 1.0
+         }
+        ]
+       }
+      },
+      "buy": 300.0,
+      "sell": 300.0
+     }
+    ],
+    "Normal": [
+     {
+      "unlock": null,
+      "buy": 250.0,
+      "sell": 250.0
+     },
+     {
+      "unlock": {
+       "guid": 43971,
+       "name": "Mid Game Phase Celtic",
+       "loca": null,
+       "requirement": {
+        "mode": "any",
+        "conditions": [
+         {
+          "counter": "ObjectCount",
+          "context": 6475,
+          "loca": {
+           "english": "Mercator Residence",
+           "german": "Mercatoren-Wohnhaus",
+           "spanish": "Residencia mercadora",
+           "french": "Résidence de Mercators",
+           "italian": "Residenza dei mercator",
+           "japanese": "​メルカトル​の​住居",
+           "korean": "​상인 ​주거지",
+           "polish": "Domy merkatora",
+           "brazilian": "Residência de mercator",
+           "russian": "Жилой дом меркатора",
+           "simplified_chinese": "​商人​住所",
+           "traditional_chinese": "​商人​住所"
+          },
+          "op": "AtLeast",
+          "amount": 1.0
+         },
+         {
+          "counter": "ObjectCount",
+          "context": 6471,
+          "loca": {
+           "english": "Smith Residence",
+           "german": "Schmiede-Wohnhaus",
+           "spanish": "Residencia forjera",
+           "french": "Résidence de forgerons",
+           "italian": "Residenza dei fabbri",
+           "japanese": "​スミス​の​住居",
+           "korean": "​대장장이 ​주거지",
+           "polish": "Dom Rzemieślnika",
+           "brazilian": "Residência de ferreiro",
+           "russian": "Жилой дом кузнеца",
+           "simplified_chinese": "​铁匠​住所",
+           "traditional_chinese": "​鐵匠​住所"
+          },
+          "op": "AtLeast",
+          "amount": 1.0
+         }
+        ]
+       }
+      },
+      "buy": 250.0,
+      "sell": 250.0
+     }
+    ]
+   },
+   "tradeShips": [
+    {
+     "unlock": {
+      "guid": 43971,
+      "name": "Mid Game Phase Celtic",
+      "loca": null,
+      "requirement": {
+       "mode": "any",
+       "conditions": [
+        {
+         "counter": "ObjectCount",
+         "context": 6475,
+         "loca": {
+          "english": "Mercator Residence",
+          "german": "Mercatoren-Wohnhaus",
+          "spanish": "Residencia mercadora",
+          "french": "Résidence de Mercators",
+          "italian": "Residenza dei mercator",
+          "japanese": "​メルカトル​の​住居",
+          "korean": "​상인 ​주거지",
+          "polish": "Domy merkatora",
+          "brazilian": "Residência de mercator",
+          "russian": "Жилой дом меркатора",
+          "simplified_chinese": "​商人​住所",
+          "traditional_chinese": "​商人​住所"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "ObjectCount",
+         "context": 6471,
+         "loca": {
+          "english": "Smith Residence",
+          "german": "Schmiede-Wohnhaus",
+          "spanish": "Residencia forjera",
+          "french": "Résidence de forgerons",
+          "italian": "Residenza dei fabbri",
+          "japanese": "​スミス​の​住居",
+          "korean": "​대장장이 ​주거지",
+          "polish": "Dom Rzemieślnika",
+          "brazilian": "Residência de ferreiro",
+          "russian": "Жилой дом кузнеца",
+          "simplified_chinese": "​铁匠​住所",
+          "traditional_chinese": "​鐵匠​住所"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unlock": {
+      "guid": 43972,
+      "name": "Late Game Phase Celtic",
+      "loca": null,
+      "requirement": {
+       "mode": "any",
+       "conditions": [
+        {
+         "counter": "ObjectCount",
+         "context": 6514,
+         "loca": {
+          "english": "Noble Residence",
+          "german": "Edelmänner-Wohnhaus",
+          "spanish": "Residencia noble",
+          "french": "Résidence de Nobles",
+          "italian": "Residenza dei nobili",
+          "japanese": "​ノビレス​の​住居",
+          "korean": "​귀족 ​주거지",
+          "polish": "Dom wielmoży",
+          "brazilian": "Residência de nobre",
+          "russian": "Жилой дом знати",
+          "simplified_chinese": "​领​主​住所",
+          "traditional_chinese": "​領主​住所"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "ObjectCount",
+         "context": 6472,
+         "loca": {
+          "english": "Alderman Residence",
+          "german": "Ältesten-Wohnhaus",
+          "spanish": "Residencia álder",
+          "french": "Résidences d'Aldermen",
+          "italian": "Residenza degli aldermanni",
+          "japanese": "​アルダー​の​住居",
+          "korean": "​장로 ​주거지",
+          "polish": "Dom Starszego",
+          "brazilian": "Residência de edil",
+          "russian": "Жилой дом олдермена",
+          "simplified_chinese": "​长老​住所",
+          "traditional_chinese": "​長老​住所"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unlock": {
+      "guid": 43973,
+      "name": "End Game Phase Celtic",
+      "loca": null,
+      "requirement": {
+       "mode": "all",
+       "conditions": [
+        {
+         "counter": "Unlocked",
+         "context": 36908,
+         "loca": {
+          "english": "Foundation",
+          "german": "Fundament",
+          "spanish": "Cimientos",
+          "french": "Fondations",
+          "italian": "Fondamenta",
+          "japanese": "​基礎",
+          "korean": "​기초",
+          "polish": "Fundament",
+          "brazilian": "Fundação",
+          "russian": "Фундамент",
+          "simplified_chinese": "​地基",
+          "traditional_chinese": "​地基"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "itemTrader": true,
+   "offeredItems": 43022,
+   "kontor": 37498,
+   "pirate": true
+  },
+  {
+   "guid": 153069,
+   "name": "Pirate_Aegyptus_01 (Kandis)",
+   "loca": {
+    "english": "Kandis Of Kashta",
+    "german": "Kandis von Kashta",
+    "spanish": "Kandis de Kashta",
+    "french": "Kandis de Kashta",
+    "italian": "Kandis di Kashta",
+    "japanese": "​カシュタ​の​カン​ディス",
+    "korean": "​카쉬타의 ​칸디스",
+    "polish": "Kandis z Kashty",
+    "brazilian": "Candace de Kashta",
+    "russian": "Кандакия Каштийская",
+    "simplified_chinese": "​卡​什​塔​的​坎​迪​丝",
+    "traditional_chinese": "​卡​什​塔​的​坎​迪​絲"
+   },
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_dlc03_pirate_kandis.png",
+   "template": "Participant 3rdParty Pirate",
+   "profileType": "ThirdParty",
+   "regions": [
+    "Egyptian"
+   ],
+   "description": {
+    "english": "The Kandis of Kashta can trace her ancestry back to King Piye, who wore the double crown. <br/>\nFrom the wells of distant Waha Desher to the source of the Nile, she is known to take her share of all tax and trade: all of Rome’s previous attempts to dispose of her having failed in spectacular ways.<br/>\nBut Kashta does not thirst for blood: it seeks power and stability.<br/> \nUnlike her hot-blooded viceroy, the Kandis is cautious, calculating, and likely to surprise any Roman general fool enough to rely on the testimony of his eyes.",
+    "german": "Die Kandis von Kashta kann ihre Abstammung bis zu König Piye zurückverfolgen, der die Doppelkrone trug.<br/>\nVon den Brunnen im fernen Waha Desher bis zur Quelle des Nils kennt man sie dafür, ihren Anteil an allen Steuern und Handelserlösen einzufordern. Alle bisherigen Versuche Roms, sie loszuwerden, sind spektakulär gescheitert.<br/>\nAber Kashta will kein Blutvergießen, es will Macht und Stabilität.<br/>\nAnders als ihr heißblütiger Vizekönig ist die Kandis vorsichtig, berechnend und wird vermutlich jeden römischen General überraschen, der dumm genug ist, sich allein auf seine Augen zu verlassen.",
+    "spanish": "La kandis de Kashta remonta su linaje al rey Piye, quien portó la doble corona. <br/>\nDesde los pozos del lejano Waha Desher hasta las fuentes del Nilo, es bien sabido que saca tajada de todo impuesto y comercio: todos los intentos de Roma por derrocarla han fracasado de forma estrepitosa.<br/>\nPero Kashta no tiene sed de sangre, sino de poder y estabilidad.<br/> \nA diferencia de su vehemente virrey, la kandis es precavida, calculadora y suele sorprender a cualquier general romano lo bastante tonto como para fiarse de su apariencia.",
+    "french": "La Kandis de Kashta fait remonter son ascendance au roi Piye, qui porta la double couronne. <br/>\nDes puits de la lointaine Waha Desher jusqu'aux sources du Nil, elle est connue pour prélever sa part sur toutes les taxes et toutes les marchandises, tandis que les précédentes tentatives de Rome pour se débarrasser d'elle ont toutes échoué de façon spectaculaire.<br/>\nPour autant, Kashta n'a pas soif de sang : le royaume aspire au pouvoir et à la stabilité.<br/> \nContrairement à son vice-roi au sang chaud, la Kandis est prudente et calculatrice, et pourrait bien surprendre tout général romain assez sot pour se fier à ce qu'il voit.",
+    "italian": "La stirpe della Kandis di Kashta può risalire fino al sovrano Piye, colui che indossava la doppia corona. <br/>\nDai pozzi della lontana Waha Desher fino alla sorgente del Nilo, la Kandis è nota per pretendere la sua porzione di tutte le tasse e del commercio: tutti i precedenti tentativi di Roma di sbarazzarsi di lei sono falliti in modo catastrofico.<br/>\nMa Kashta non ha sete di sangue, desidera solo potere e stabilità.<br/>\n A differenza del suo focoso viceré, la Kandis è cauta, calcolatrice ed è in grado di sorprendere qualsiasi generale romano abbastanza sciocco da fidarsi solo dei propri occhi.",
+    "japanese": "​カシュタ​の​カン​ディス​の​祖先​は、​二つ​の​王冠​を​戴​い​た​ピイ​王​に​まで​遡る。<br/>\n​遠く​離れ​た​ワ​ハ・​デッシャー​の​井戸​から​ナイル​川​の​源流​まで、​彼女​は​あらゆる​税​と​交易​から​分け前​を​受け​取​って​いる。​ローマ​による​彼女​の​排除​の​試み​は、​すべて​が​壮大​な​失敗​に​終​わ​って​いる​の​だ。<br/>\n​しかし、​カシュタ​は​血​を​渇望​し​て​はい​ない。​力​と​安定​を​求め​て​いる​のみ​だ。<br/>\n​血気​盛ん​な​副​王​と​は​異​なり、​カン​ディス​は​慎重​で​計算​高​く、​愚か​に​も​自ら​の​目​で​見​た​もの​だけ​を​信じる​よう​な​ローマ​の​将軍​を​驚​かせる​こと​だ​ろう。",
+    "korean": "​카쉬타의 ​칸디스는 ​이중관을 ​쓴 ​피예 ​왕까지 ​거슬러 ​올라가는 ​혈통을 ​지녔습니다.<br/>\n​먼 ​와하 ​데셔의 ​우물에서 ​나일강의 ​발원지에 ​이르기까지, ​그녀는 ​모든 ​세금과 ​교역에서 ​자신의 ​몫을 ​챙기는 ​것으로 ​알려져 ​있으며, ​이전에 ​로마가 ​제거하고자 ​했던 ​여러 ​시도는 ​모두 ​처참하게 ​실패로 ​돌아갔습니다.<br/>\n​그러나 ​카쉬타는 ​피를 ​갈망하지 ​않습니다. ​권력과 ​안정을 ​추구할 ​뿐입니다.<br/> \n​혈기 ​왕성한 ​총독과 ​달리, ​칸디스는 ​신중하고 ​계산적입니다. ​눈에 ​보이는 ​것만 ​믿는 ​어리석은 ​로마 ​장군이라면 ​누구든 ​그녀의 ​태도에 ​놀랄 ​것입니다.",
+    "polish": "Ród Kandis z Kashty wywodzi się aż od króla Piye, który nosił podwójną koronę.<br/>\nOd studni odległego Waha Desher po źródła Nilu wiadomo, że pobiera swoją część wszystkich podatków i zysków z handlu, a wszystkie dotychczasowe próby Rzymu, by się jej pozbyć, zakończyły się spektakularną porażką.<br/>\nKashta nie łaknie jednak krwi, lecz władzy i stabilności.<br/> \nW przeciwieństwie do swojego porywczego wicekróla Kandis jest ostrożna, wyrachowana i z pewnością zaskoczy każdego rzymskiego generała na tyle głupiego, by ufać jedynie własnym oczom.",
+    "brazilian": "A Candace de Kashta pode traçar sua ancestralidade até o Rei Piye, que usava a dupla coroa. <br/>\nDas fontes do distante Waha Desher à nascente do Nilo, ela é conhecida por receber sua parte de todos os impostos e comércios: todas as tentativas anteriores de Roma de se livrar dela falharam de maneiras espetaculares.<br/>\nMas Kashta não tem sede de sangue: busca poder e estabilidade.<br/> \nDiferente de seu vice-rei impetuoso, a Candace é cautelosa, calculista e provavelmente surpreenderá qualquer general romano tolo o suficiente para confiar no testemunho de seus olhos.",
+    "russian": "Род Кандакии Каштийской восходит к царю Пианхи, владыке двойного венца.<br/>\nОт далеких колодцев Ваха-Дешер до истоков Нила она берет свою долю от всех податей и всей торговли. Как Рим ни тщился от нее избавиться, каждая попытка феерически проваливалась.<br/>\nОднако Кашта не жаждет крови, а стремится к власти и стабильности.<br/>\nВ отличие от своего вспыльчивого наместника, Кандакия осторожна, расчетлива и готова удивить любого римского генерала, которому хватит глупости полагаться на то, что видят глаза.",
+    "simplified_chinese": "​卡​什​塔​的​坎​迪​丝，​其​祖先​可以​追溯到​戴着​双​冠​的​皮​耶​王。<br/>\n​从​遥远​的​瓦​哈​德​瑟​水井​到​尼罗​河​的​发源​地，​人人​都​知道​她​会​从​所有​的​税收​和​贸易​中​分​得​一杯​羹：​罗马​先前​每一​次​铲除​她的​尝试​均​以​惨败​告终。<br/>\n​然而​卡​什​塔​并不​嗜​血：​它​追求​的是​权力​与​稳定。<br/>\n​与​她​那​冲动​的​总督​不同，​坎​迪​丝​谨慎​而​深谋​远虑，​对于​那些​仅​凭​眼前​表象​便​妄​下​定论​的​罗马​将军，​她​总是​能​给​他们​带来​“惊喜”。",
+    "traditional_chinese": "​卡​什​塔​女王​的​血統​可​追溯​至​曾​頭​戴​雙​冠​的​皮​耶​王。<br/>\n​從​遙遠​瓦​哈​德​瑟​的​水井​到​尼羅河​源頭，​眾​所​皆知​的是，​她​會​從​所有​稅收​與​貿易​中​取​走​自己​應得​的​那份，​而​羅馬​過去​試圖​除掉​她的​行動，​全都​以​驚人​的​方式​失敗。<br/>\n​然而，​卡​什​塔​女王​並不​渴求​鮮血，​而是​追求​權力​與​穩定。<br/>\n​卡​什​塔​女王​不像​她​那位​血氣方剛​的​總督，​她​行事​謹慎、​精於​算計，​而且​任何​愚蠢​到​只​相信​自己​雙眼​所見​的​羅馬​將領，​都​可能​被​她​殺​得​措手不及。"
+   },
+   "goodsTrader": true,
+   "deliversAllGoods": true,
+   "offeredGoods": [
+    {
+     "unlock": null,
+     "goods": [
+      {
+       "product": 31697,
+       "perMinute": 0.5,
+       "limit": 25.0
+      },
+      {
+       "product": 8563,
+       "perMinute": 0.5,
+       "limit": 25.0
+      },
+      {
+       "product": 2080,
+       "perMinute": 0.5,
+       "limit": 25.0
+      },
+      {
+       "product": 151684,
+       "perMinute": 0.5,
+       "limit": 25.0
+      },
+      {
+       "product": 2077,
+       "perMinute": 0.5,
+       "limit": 25.0
+      },
+      {
+       "product": 2085,
+       "perMinute": 0.5,
+       "limit": 25.0
+      }
+     ]
+    }
+   ],
+   "preferredGoods": [
+    {
+     "product": 151697,
+     "priceMultiplier": 1.5,
+     "unlock": null
+    },
+    {
+     "product": 151690,
+     "priceMultiplier": 1.5,
+     "unlock": null
+    },
+    {
+     "product": 151691,
+     "priceMultiplier": 1.5,
+     "unlock": null
+    },
+    {
+     "product": 151698,
+     "priceMultiplier": 1.5,
+     "unlock": null
+    },
+    {
+     "product": 151692,
+     "priceMultiplier": 1.5,
+     "unlock": null
+    },
+    {
+     "product": 151703,
+     "priceMultiplier": 1.5,
+     "unlock": null
+    }
+   ],
+   "budgets": {
+    "VeryHigh": [
+     {
+      "unlock": null,
+      "buy": 200.0,
+      "sell": 200.0
+     },
+     {
+      "unlock": null,
+      "buy": 300.0,
+      "sell": 300.0
+     }
+    ],
+    "Normal": [
+     {
+      "unlock": null,
+      "buy": 250.0,
+      "sell": 250.0
+     },
+     {
+      "unlock": null,
+      "buy": 250.0,
+      "sell": 250.0
+     }
+    ]
+   },
+   "tradeShips": [
+    {
+     "unlock": null
+    },
+    {
+     "unlock": {
+      "guid": 140503,
+      "name": "MidGame",
+      "loca": null,
+      "requirement": {
+       "mode": "any",
+       "conditions": [
+        {
+         "counter": "PopulationByLevel",
+         "context": 1497,
+         "loca": {
+          "english": "Equites",
+          "german": "Equites",
+          "spanish": "Équites",
+          "french": "Equites",
+          "italian": "Equites",
+          "japanese": "​エクィテス",
+          "korean": "​기사",
+          "polish": "Ekwici",
+          "brazilian": "Equites",
+          "russian": "Эквиты",
+          "simplified_chinese": "​骑士",
+          "traditional_chinese": "​騎士"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "PopulationByLevel",
+         "context": 1504,
+         "loca": {
+          "english": "Nobles",
+          "german": "Edelmänner",
+          "spanish": "Nobles",
+          "french": "Nobles",
+          "italian": "Nobili",
+          "japanese": "​ノビレス",
+          "korean": "​귀족",
+          "polish": "Wielmożowie",
+          "brazilian": "Nobres",
+          "russian": "Кельтская знать",
+          "simplified_chinese": "​领​主",
+          "traditional_chinese": "​領主"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "PopulationByLevel",
+         "context": 1502,
+         "loca": {
+          "english": "Aldermen",
+          "german": "Älteste",
+          "spanish": "Álderes",
+          "french": "Aldermen",
+          "italian": "Aldermanni",
+          "japanese": "​アルダー",
+          "korean": "​장로",
+          "polish": "Starsi",
+          "brazilian": "Edis",
+          "russian": "Олдермены",
+          "simplified_chinese": "​长老",
+          "traditional_chinese": "​長老"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "PopulationByLevel",
+         "context": 150511,
+         "loca": {
+          "english": "Chanters",
+          "german": "Priester",
+          "spanish": "Cantoras",
+          "french": "Chantresses",
+          "italian": "Cantori",
+          "japanese": "​奉唱​巫女",
+          "korean": "​찬가사",
+          "polish": "Śpiewaczki",
+          "brazilian": "Cantores",
+          "russian": "Певчие",
+          "simplified_chinese": "​吟诵​者",
+          "traditional_chinese": "​吟誦​者"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "PopulationByLevel",
+         "context": 150542,
+         "loca": {
+          "english": "Gymnasiarchs",
+          "german": "Gymnasiarchen",
+          "spanish": "Gimnasiarcas",
+          "french": "Gymnasiarques",
+          "italian": "Ginnasiarchi",
+          "japanese": "​ギムナシアリコス",
+          "korean": "​김나시아르코스",
+          "polish": "Gimnazjarchinie",
+          "brazilian": "Gymnasiarcas",
+          "russian": "Гимнасиархи",
+          "simplified_chinese": "​体育​官",
+          "traditional_chinese": "​體育​官"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unlock": {
+      "guid": 140504,
+      "name": "LateMidGame",
+      "loca": null,
+      "requirement": {
+       "mode": "any",
+       "conditions": [
+        {
+         "counter": "PopulationByLevel",
+         "context": 1498,
+         "loca": {
+          "english": "Patricians",
+          "german": "Patrizier",
+          "spanish": "Patricios",
+          "french": "Patriciens",
+          "italian": "Patrizi",
+          "japanese": "​パトリキ",
+          "korean": "​파트리키",
+          "polish": "Patrycjusze",
+          "brazilian": "Patrícios",
+          "russian": "Патриции",
+          "simplified_chinese": "​贵族",
+          "traditional_chinese": "​貴族"
+         },
+         "op": "AtLeast",
+         "amount": 1.0
+        },
+        {
+         "counter": "PopulationTotal",
+         "context": null,
+         "loca": null,
+         "op": "AtLeast",
+         "amount": 2500.0
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "itemTrader": true,
+   "offeredItems": 174410,
+   "kontor": 153122,
+   "pirate": true
   }
  ],
+ "tradeTreaty": {
+  "state": "TradeTreaty",
+  "loca": {
+   "english": "Trade Treaty",
+   "german": "Handelsabkommen",
+   "spanish": "Tratado comercial",
+   "french": "Traité commercial",
+   "italian": "Trattato commerciale",
+   "japanese": "​貿易協定",
+   "korean": "​교역 ​조약",
+   "polish": "Układ handlowy",
+   "brazilian": "Tratado Comercial",
+   "russian": "Торговый договор",
+   "simplified_chinese": "​贸易​条约",
+   "traditional_chinese": "​貿易​條約"
+  },
+  "icon": "data/ui/fhd/base/icon_content/diplomacy/icon_2d_treaty_trade.png",
+  "action": {
+   "english": "Request Trade Treaty",
+   "german": "Handelsabkommen erbitten",
+   "spanish": "Pedir tratado comercial",
+   "french": "Solliciter un traité commercial",
+   "italian": "Richiesta di un Trattato commerciale",
+   "japanese": "​貿易協定​の​要請",
+   "korean": "​교역 ​조약 ​요청",
+   "polish": "Poproś o zawarcie układu handlowego",
+   "brazilian": "Solicitar Tratado Comercial",
+   "russian": "Запросить торговый договор",
+   "simplified_chinese": "​请求​签订​贸易​条约",
+   "traditional_chinese": "​請求​貿易​條約"
+  },
+  "fromStates": [
+   {
+    "state": "DefensivePact",
+    "loca": {
+     "english": "Defensive Pact",
+     "german": "Verteidigungspakt",
+     "spanish": "Pacto de defensa",
+     "french": "Pacte défensif",
+     "italian": "Patto difensivo",
+     "japanese": "​防衛​協定",
+     "korean": "​방어 ​조약",
+     "polish": "Pakt obronny",
+     "brazilian": "Pacto Defensivo",
+     "russian": "Оборонительный договор",
+     "simplified_chinese": "​协防​条约",
+     "traditional_chinese": "​防禦​協定"
+    }
+   },
+   {
+    "state": "Peace",
+    "loca": {
+     "english": "Peace",
+     "german": "Frieden",
+     "spanish": "Paz",
+     "french": "Paix",
+     "italian": "Pace",
+     "japanese": "​和平",
+     "korean": "​평화",
+     "polish": "Pokój",
+     "brazilian": "Paz",
+     "russian": "Мир",
+     "simplified_chinese": "​和平",
+     "traditional_chinese": "​和平"
+    }
+   }
+  ]
+ },
  "governors": [
   {
    "guid": 31099,

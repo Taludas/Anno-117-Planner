@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
     QLayout,
     QLayoutItem,
     QPushButton,
+    QScrollArea,
     QSizePolicy,
     QSpinBox,
     QSplitter,
@@ -524,3 +525,127 @@ class FlowLayout(QLayout):
         if apply:
             place_row()
         return y + row_height - rect.y() + margins.bottom()
+
+
+# ---------------------------------------------------------------------- tooltips that stay
+
+TIP_OFFSET = QPoint(14, 14)  # the tip keeps off the cursor (as the Item Inspector's pool popup): it never flickers
+TIP_MAX = (720, 600)  # largest size of a tip (it scrolls beyond)
+
+
+class StickyTip(QFrame):
+    """A cell's tooltip in its own window (the Item Inspector's pool popup): shown next to the cursor while the cell
+    is hovered, pinned by a click on the cell - then a popup that stays (scrollable, its text selectable) until a click
+    elsewhere or Esc."""
+
+    def __init__(self, parent: QWidget):
+        super().__init__(parent, Qt.WindowType.ToolTip)
+        self.setObjectName("panel")
+        self.setStyleSheet(f"QFrame#panel {{ background: {theme.BG_SECTION}; border: 1px solid {theme.GOLD_SOFT}; }}")
+        box = QVBoxLayout(self)
+        box.setContentsMargins(10, 8, 10, 8)
+        self.area = QScrollArea()
+        self.area.setWidgetResizable(True)
+        self.area.setFrameShape(QFrame.Shape.NoFrame)
+        self.area.setStyleSheet("QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; }")
+        self.text = QLabel()
+        self.text.setTextFormat(Qt.TextFormat.PlainText)
+        self.text.setWordWrap(True)
+        self.text.setMaximumWidth(TIP_MAX[0] - 40)
+        self.area.setWidget(self.text)
+        box.addWidget(self.area, 1)
+        self.hint = QLabel()
+        self.hint.setObjectName("dim")
+        box.addWidget(self.hint)
+        self.pinned = False
+
+    def fill(self, text: str, hint: str = "") -> None:
+        self.text.setText(text)
+        self.hint.setText(hint)
+        self.hint.setVisible(bool(hint))
+        content = self.text.sizeHint()
+        chrome = (self.hint.sizeHint().height() + 6 if hint else 0) + 24
+        width = min(TIP_MAX[0], max(content.width() + 28, self.hint.sizeHint().width() + 24 if hint else 0))
+        height = content.height() + chrome
+        if height > TIP_MAX[1]:
+            width = min(TIP_MAX[0], width + self.area.verticalScrollBar().sizeHint().width())
+        self.resize(width, min(TIP_MAX[1], height))
+
+    def show_at(self, pos: QPoint, pinned: bool) -> None:
+        # pinned: a popup window that keeps its place until a click elsewhere (and can be scrolled); changing the
+        # window type hides the window, so the state is set afterwards
+        flags = Qt.WindowType.Popup if pinned else Qt.WindowType.ToolTip
+        if self.windowFlags() & Qt.WindowType.WindowType_Mask != flags:
+            self.setWindowFlags(flags)
+        self.pinned = pinned
+        self.text.setTextInteractionFlags(
+            Qt.TextInteractionFlag.TextSelectableByMouse if pinned else Qt.TextInteractionFlag.NoTextInteraction
+        )
+        screen = self.screen().availableGeometry() if self.screen() else None
+        x, y = pos.x(), pos.y()
+        if screen is not None:
+            # flip to the other side of the cursor where it would leave the screen
+            if x + self.width() > screen.right():
+                x = max(screen.left(), pos.x() - 2 * TIP_OFFSET.x() - self.width())
+            if y + self.height() > screen.bottom():
+                y = max(screen.top(), pos.y() - 2 * TIP_OFFSET.y() - self.height())
+        self.move(x, y)
+        self.show()
+
+    def hideEvent(self, event) -> None:
+        self.pinned = False
+        super().hideEvent(event)
+
+
+class StickyToolTips(QObject):
+    """A table's cell tooltips in a ``StickyTip``: hover a cell to see its tip next to the cursor (moving to another cell
+    updates it at once), click a cell to keep its tip open. ``pin_columns``: the columns a click pins (None: all)."""
+
+    def __init__(self, table: QTableWidget, hint: str = "", pin_columns: Callable[[int], bool] | None = None):
+        super().__init__(table)
+        self.table = table
+        self.hint = hint
+        self.pin_columns = pin_columns
+        self.tip = StickyTip(table)
+        self.cell: tuple[int, int] | None = None
+        table.viewport().installEventFilter(self)
+        table.viewport().setMouseTracking(True)
+
+    def _text(self, pos: QPoint) -> tuple[tuple[int, int] | None, str]:
+        item = self.table.itemAt(pos)
+        if item is None:
+            return None, ""
+        return (item.row(), item.column()), item.toolTip()
+
+    def _show(self, cell: tuple[int, int], text: str, pinned: bool) -> None:
+        from PySide6.QtGui import QCursor
+
+        self.cell = cell
+        self.tip.fill(text, "" if pinned else self.hint)
+        self.tip.show_at(QCursor.pos() + TIP_OFFSET, pinned)
+
+    def eventFilter(self, watched: QObject, event: QEvent) -> bool:
+        kind = event.type()
+        if self.tip.pinned and self.tip.isVisible():
+            return kind == QEvent.Type.ToolTip
+        if kind == QEvent.Type.ToolTip:
+            cell, text = self._text(event.pos())  # type: ignore[attr-defined]
+            if cell is not None and text:
+                self._show(cell, text, pinned=False)
+            else:
+                self.tip.hide()
+            return True
+        if kind == QEvent.Type.MouseMove and self.tip.isVisible():
+            cell, text = self._text(event.position().toPoint())  # type: ignore[attr-defined]
+            if cell != self.cell:
+                if cell is not None and text:
+                    self._show(cell, text, pinned=False)  # the next cell's tip at once, as in the Item Inspector
+                else:
+                    self.tip.hide()
+        elif kind == QEvent.Type.Leave:
+            self.tip.hide()
+        elif kind == QEvent.Type.MouseButtonPress and event.button() == Qt.MouseButton.LeftButton:  # type: ignore[attr-defined]
+            cell, text = self._text(event.position().toPoint())  # type: ignore[attr-defined]
+            if cell is not None and text and (self.pin_columns is None or self.pin_columns(cell[1])):
+                self._show(cell, text, pinned=True)
+        return False

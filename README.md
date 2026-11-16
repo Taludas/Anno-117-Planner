@@ -134,14 +134,14 @@ Read your game's state from a savegame (`.a8s`) instead of entering it by hand. 
 * **Import savegame as new plan…** builds a plan from the save and stores it as a new plan file.
 * **Merge savegame into this plan…** updates the open plan with what is in the game.
 
-What a savegame brings: your islands with their names, the built buildings with their items, aqueducts, modules and buildings in range, residences, patrons and devotion, fertilities, island size and map position (on the campaign map every island, on a random map the Aegyptus islands and Cinis), harbours and piers, researched discoveries, the dominant patron, switched-off needs, and your trade routes as suppliers with ship templates.
+What a savegame brings: your islands with their names, the built buildings with their items, aqueducts, modules and buildings in range, residences, patrons and devotion, fertilities, island size and map position (on the campaign map every island, on a random map the Aegyptus islands and Cinis), harbours and piers, the splendour rank of your Amphitheatres and Hippodromes, the volcano's Volcanic Soil level and its unlocked effects, every producer type you built (the most productive type covers the demand, the others keep their built count as fixed buildings, and where the island also receives the good by route, all of them do and the suppliers bring the rest), the end factories of construction materials as the island's materials, researched discoveries, the dominant patron, switched-off needs, and your trade routes as suppliers with ship templates. A route that loads at a governor's island makes that governor's harbour a supplier; the harbour gives what the governor's production buildings in that region make.
 
 **What is in range** is measured from the save, per building type and per tier:
 
 * For production buildings: the share of a type's buildings that each item, radius effect, aqueduct and module reaches (e.g. 62 % of the Oat Farms at the aqueduct). The productivity window shows it under **In range** and lets you change it.
 * For residences: the share of each tier's residences in range of each public building, of each building's radius effect (Epicure of Water, shrines, fire stations, …, also the negative ones) and of villas holding items for residences. These go into the tier's coverage and area effects, so the calculated attributes match the game more closely.
 
-**Merging** finds your plan's islands by the game island (after the first merge) or by region and name, and adds islands the plan doesn't have yet. It always takes over the built buildings with their item setups and what is in range, patrons and devotion, fertilities, island size and position, harbours and research. In **protected mode** (the default) your planned residences, suppliers and need choices stay as they are; switch it off in Settings to take the residences from the save too.
+**Merging** finds your plan's islands by the game island (after the first merge) or by region and name, and adds islands the plan doesn't have yet. It always takes over the built buildings with their item setups and what is in range, patrons and devotion, fertilities, island size and position, harbours, splendour ranks, the volcano and research. Governor harbours the save's routes use are added if the plan doesn't have them yet. In **protected mode** (the default) your planned residences, suppliers and need choices stay as they are; switch it off in Settings to take the residences from the save too.
 
 **Autosaves:** under **Settings → Savegame import**, tick **Merge new autosaves automatically**, choose your saves folder (`Documents\Anno 117 - Pax Romana\accounts\…`) and an interval. The planner then merges the newest autosave whenever the game has written a new one.
 
@@ -160,7 +160,9 @@ An exchange file carries a plan between tools: this planner, the Anno 117 calcul
 
 **What it takes over:** islands with their game island, residences, buildings built, construction materials, items, aqueducts, modules, range shares, need choices, fertilities, patrons and devotion, chosen producers, suppliers, harbours, map positions, coverages, discoveries, difficulty, volcano and seasons, fleet, governor harbours, shipping and passive trade. A file written by the planner gives exactly the same plan back.
 
-**Measurements of a savegame:** after a [savegame import](#savegame-import) the export also carries what the save measured: residents per tier, the items in villas and officia with their position, the module of each farm, the share of each building type a range effect reaches. A file of the layout tool's savegame writer brings these as well; the planner turns the measured range shares into the shares of the productivity window.
+**Measurements of a savegame:** after a [savegame import](#savegame-import) the export also carries what the save measured: residents per tier, the items in villas and officia with their position, the module of each farm, the share of each building type a range effect reaches, the complete list of each island's fertilities, your trade routes with their stations, slots and ships, the deliveries the islands recorded, each island's minimum stock, and the save's statistics history: stock, production and consumption of every good per island over the last two hours of game time (12 snapshots). Suppliers as the routes give them are marked *measured*: their amounts are the planner's split of the demand, not minimums. Once you change an island's suppliers, they're marked *planned*. A file of the layout tool's savegame writer brings these as well; the planner turns the measured range shares into the shares of the productivity window.
+
+**History and live values** are measurements and stay as they are: the planner never makes them up from the plan. A savegame import or merge refreshes the history of the islands in the save and keeps the rest. While the [Statistics](#statistics) tab is connected to the game, the export writes the game's latest figures of every island linked to its game island as the file's live values (production, consumption, ideal values, buildings, productivity; the game sends no stock). Without a connection, or with a replay file, the file's live values stay as they came.
 
 **The report** after an import or export lists in five groups what didn't come over exactly:
 
@@ -286,11 +288,12 @@ The **panel on the right** shows:
 * **Buildings:** how many you need. **Round up buildings** switches to whole buildings.
 * **Built / Missing:** enter what you have, and the difference shows as missing (+) or as built beyond the need (−). Both the **Needs** and the **All buildings** views have these columns, and the tiles show the difference too. The built count is per building type for the whole island.
 * **Production:** where the good comes from:
-  * yourself, choosing the producer if there are several,
+  * yourself. Where several building types make the good, the planner starts with the one that makes the most per building on this island (with its productivity), among those the island can build; you can choose another,
   * **Import from** *another island* (the supplier then produces more, and a route appears),
   * **Import from** *a governor's harbour*, once you've added that harbour on the Workshop's Trade page. It gives at most what the governor produces, and the name shows that rate. A route appears, and any remaining demand counts as bought from traders,
   * **Import from several islands…** to split it, including governor harbours,
-  * **Import (trade)** from traders, which adds no buildings.
+  * **Import (trade)** from traders, which adds no buildings,
+  * **Fixed buildings…** sets a number of buildings per type that run at full output, for example 9 Gold Washers next to your Gold Mines. They supply first; the type chosen above, or the suppliers, cover the rest. That's how you produce part of a good on the island and import the rest. The Buildings column shows them as "+ 9 fixed", and the tooltip shows what each type makes and any surplus.
 * **t/min:** the demand. Green means passive trade covers part of it; hover for tons and coins.
 * **Productivity:** opens the boost dialog for this building on this island:
   * items, regular or boosted, and their heroic effect,
@@ -385,9 +388,25 @@ Compare **item setups** side by side, for **Production buildings** and **Residen
 
 * residents and residences per t/min,
 * tiles per t/min of the whole chain (buildings, fields, free areas, warehouse share and streets),
-* residents per tile, workforce and income per t/min.
+* residents per tile, workforce and income per t/min,
+* **Net gain:** the residents the need adds per t/min minus the residents houses would hold on the chain's tiles instead. Green: the chain is worth its space.
+* **Residences to break even:** how many residences the chain, built in whole buildings, must supply before it adds more residents than those houses. "Never" where it doesn't per t/min, however big the chain.
+* **Balanced chain:** the net gain of the smallest chain you'd actually build: whole buildings with at least 90 % of its land in use (weighted by tiles, as a half-empty farm wastes more than a half-empty workshop; up to 40 end buildings, else the best used size). The tooltip lists its buildings per region, the residences it supplies and its tiles. The comparison window shows it for every variant too.
+* **Best possible:** the net gain per t/min with every boost the game offers each building, also selectable as **Boosts: Best possible**: every discovery, every patron wonder (Thoth's Library effect, the modules the wonders unlock), the Amphitheatre and Hippodrome at splendour rank X ("Chariot and Crew" near Horse Breeders in Latium), each building's best patron at full devotion, aqueduct, module, every granary in range (Aegyptus; they stack) and the best item setup for a villa with the most item slots. The tooltip lists every building's setup.
+* **Items in range…:** tick the items adding residents you actually place next to your residences (most are unique or heroic: one per game, often a small radius), whether their boost is met and whether their heroic effect is active (Gabrias: +2 residents with Standing Lyres while it is). Each item shows its effects as in the Item Inspector. With Best possible, ticked items for a good raise the chain's gain (Baker Augcrusta: +2 for Bread), ticked items for every residence in range raise the houses instead (Acerbas +1, Decimus +10 % / +15 %). With Production sandbox favourites the items of each tier's favourite residence setup count. A ✦ marks goods an item can provide without the good (named, not counted).
+* **Tooltips** show how every value is calculated, step by step. Hovering the next cell shows its tooltip at once; click a value to pin its tooltip (scrollable, text selectable) until you click elsewhere. Double-click a good to compare regions, a tier for its houses instead.
 
-Set **Streets** and **Production buildings per warehouse**, and choose the same **Boosts** as above.
+**Is a chain worth its space?** The two last columns compare it with housing on the same land:
+
+* **Houses instead…** sets per region what a chain's tiles would hold: a tier and the needs its houses get, ticked in the same dialog as the Building sandbox's residences. By default only public buildings and wonders, so the tier with the most residents per tile is the reference: Patricians in Latium, Nobles in Albion, Chanters in Aegyptus. The splendour ranks of the Amphitheatre and Hippodrome set under **Public buildings** count too. Double-click a tier in the table to change its region.
+* Every building's tiles cost the residents houses would hold **in the region it stands in**. Mines, quarries and river buildings stand on fixed slots, harbour buildings (Oyster Bed, Fishing Hut, Salt Ponds, …) on the coast or in the water, and buildings on Aegyptus' floodplain: they cost none. Albion's marsh counts, as drained marsh holds houses.
+* **Producer types:** where several building types make a good (Coal Mine or Charcoal Burner, Gold Mine or Gold Washer), every chain takes the one whose tiles cost the fewest residents, including the fuel of buildings that burn coal.
+* **Chains built:** *in the tier's region* (what it can't make there is imported and not counted), or *where their tiles cost the fewest residents*: every step, the final building too, stands in the region where its land is worth least, with that region's boosts. Soap is then made in Aegyptus, its lard from the Wild Goose Chasers on the floodplain.
+* **Items that swap inputs:** with this option, a building may use an item that swaps one of its inputs for another good (Tiranna: Tyrian Purple → Pigments in the Loom Weavery) where that saves residents. Only the swap counts, not the item's other effects; in the tier's region the chain then takes the producers whose tiles cost the fewest residents.
+* **Double-click a good** to compare its chain in the tier's region with its final building in each region (the inputs where they cost the fewest residents): tiles per region, residents lost, net gain, break-even and the buildings with their regions.
+* Shipping between regions, the chain's workforce and the public buildings of the extra houses aren't counted.
+
+Set **Streets** and **Production buildings per warehouse**, and choose the same **Boosts** as above. With **Production sandbox favourites**, every building uses its favourite setup in each region.
 
 **Public buildings:** is a building worth its footprint? For each public building, wonder, shrine, production building with a residents boost and building that gets one from an item placed in it (Iphitus of Iolia for the Clothiers; in a public building or shrine an item reaches along the streets like the building), grouped in that order, the page calculates, in an ideal block layout:
 
@@ -406,7 +425,7 @@ Production buildings reach a circle that nothing enlarges. Buildings on a fixed 
 
 ### Trade
 
-Pick an NPC trader or governor on the left. The controls at the top set the **Game phase**, and the plan's **Trader restocks**, **Passive trade budgets** and **Passive trade stock**. Those three change your plan.
+Pick an NPC trader, pirate or governor on the left. The pirates (Caeso in Latium, Voada in Albion, Kandis in Aegyptus) trade like the other traders once you have a **Trade Treaty** with them; they start at war, and the treaty can be requested at peace or in a defensive pact. With them, each region has three traders instead of two. The controls at the top set the **Game phase**, and the plan's **Trader restocks**, **Passive trade budgets** and **Passive trade stock**. Those three change your plan.
 
 **Goods on offer** lists the stock with refill rate, stock limit, and what you'd otherwise have to build: buildings, tiles saved and residences that would fit there. Tick the goods you'd really buy. For a trader that only affects the total below the table. For a governor, the ticks also choose what **Deliver ticked goods** sends.
 
@@ -594,7 +613,7 @@ Every achievement with reward and fame. Tick **solved** to add to your fame. **S
 
 ### Hall of Fame
 
-Rewards per region (Latium, Albion, Aegyptus, Empire), laid out as in the game. Click a reward to mark it **owned**, which takes its price off your fame. Fame comes from your ticked achievements. A tier opens once you've spent enough in that region. Rewards that unlock a specialist, deity or discovery link to it.
+Rewards per region (Latium, Albion, Aegyptus, Empire), laid out as in the game. Click a reward to mark it **owned**, which takes its price off your fame. Fame comes from your ticked achievements and from community challenges: the game gets those from Ubisoft's servers, so enter how many you completed in **Community challenges** at the top right: **Local** ones give 10 fame each, **Global** ones (all players work towards one goal) 50 each. A tier opens once you've spent enough in that region. Rewards that unlock a specialist, deity or discovery link to it.
 
 ---
 
@@ -614,7 +633,19 @@ This app tries to be exact, but some values aren't in the game files. Here's eve
 | **Governor production** | The rate is producers × 100 % output. It assumes their buildings run fully and ignores what the governor uses themself, so the real surplus can be lower. | Treat it as an upper limit and check their harbour's stock. |
 | **Governor stock** | Their ships and your route share one stock in the game, but the planner doesn't subtract one from the other. Your purchases at the harbour aren't limited by their trade budget, which is an assumption. | Don't plan both on the same good at full rate. |
 | **Governor harbours** | The position is yours to set, and the harbour is assumed to load at a basic trading post's speed. | Enter the route's time from the game's statistics. |
+| **Pirates' phases** | Kandis's two budgets name no game phase, so the second is assumed to start with his second ship (mid game), as Caeso's and Voada's do. Caeso's and Voada's first trade ship sails in the mid game, Kandis's from the start (as the files say). | Compare the budget in the game's trade screen. |
 | **Passive trade cost** | Only goods an island uses are paid for, assuming ships leave the rest once storage is full. The balance is treated as coins per minute. Discounts like the Consul's better prices aren't included. | Treat it as a good approximation. |
+
+### Tiles per product: chains against houses
+
+* **Shipping isn't counted.** A chain split over several regions needs trade routes, ships and their time; the comparison only weighs the land.
+* **The chain's workforce** and the **public buildings the extra houses would need** aren't counted: only the residents the houses would hold.
+* **Tiles of a house** include its share of the streets in blocks of the Public buildings page's block length (11 tiles at 7 houses per row). The goods' tiles use the street percentage set above.
+* **Fixed slots and the coast:** mines, quarries and river buildings (Clay Pit, Glass Smelter, Gold Washer, Grain Mill, Sturgeon Hatchery) and buildings the game only lets stand on the coast or in the water (Oyster Bed, Fishing Hut, Salt Ponds, Cockle Picker, …) and buildings on Aegyptus' floodplain (the riverbank farms, Wild Goose Chaser, …) cost no residents, as no house could stand there. Albion's marsh buildings count like other buildings: drained marsh holds houses.
+* **Mines and quarries** are assumed to have a free deposit, so the Coal Mine wins over the Charcoal Burner wherever coal is needed.
+* **Best possible** gives every building its own best patron and its own villa full of items, and puts every granary in range around it (their effects stack: +15, +25 and +35 %). Repeatable discoveries count once; festivals, city status and the dominant patron aren't included; volcano and seasons follow your plan.
+* **Items in range:** a ticked item counts as if every supplied residence and every house instead stood in its range.
+* **Patrons:** with sandbox favourites, every building gets its own best patron, as in the sandbox; on one island only one patron is worshipped.
 
 ### Trade routes
 
@@ -626,6 +657,7 @@ This app tries to be exact, but some values aren't in the game files. Here's eve
 * The game loads tiers and prices online, so all of them are **transcribed from the game's menu**.
 * Tiers: Latium II at 50, III at 160, IV at 320, V at 540, VI at 980. Albion II at 100, III at 240, IV at 500. Aegyptus II at 75, III at 200.
 * **Fame per achievement** (Bronze 15, Silver 30, Gold 50) isn't in the files. It was checked in the game.
+* **Community challenges** and their fame come from Ubisoft's servers (the files only hold the text "Community: {}"), so you enter how many you completed. **Fame per challenge** (local 10, global 50) isn't in the files either; it was checked in the game.
 
 ### Festivals and decisions
 

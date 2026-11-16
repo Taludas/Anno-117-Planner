@@ -5315,7 +5315,7 @@
   }
  },
  "layout": {
-  "_source": "Transcribed from the game's Hall of Fame menu (2026-10-30, game version 1.4) and the user's notes (Aegyptus: tier III at 200, music and ship skin of tier I checked in the game on 2026-11-06; Latium and Albion re-checked from screenshots on 2026-11-12: Latium IV has Shadow of Syrah as the 2x2 tile, Market of Syrah at the bottom and Woodland Rebirth instead of Sylvan Mausoleum; Albion IV has the Painted building skin as the 2x2 tile and the Painted residence skin as the 2x1 tile): the tiers, prices and grid places come from Ubisoft's servers and are not in the game files. Grid: 5 columns x 3 rows per tier. free: owned from the beginning (no cost). unlocks[i]: fame spent in the region in total (tiers I to i+1) that opens tier i+2.",
+  "_source": "Transcribed from the game's Hall of Fame menu (2026-10-30, game version 1.4) and the user's notes (Aegyptus: tier III at 200, music and ship skin of tier I checked in the game on 2026-11-06; Latium and Albion re-checked from screenshots on 2026-11-12: Latium IV has Shadow of Syrah as the 2x2 tile, Market of Syrah at the bottom and Woodland Rebirth instead of Sylvan Mausoleum; Albion IV has the Painted residence skin (85) as the 2x2 tile and the Painted market skin (50) as the 2x1 tile on its left): the tiers, prices and grid places come from Ubisoft's servers and are not in the game files. Grid: 5 columns x 3 rows per tier. free: owned from the beginning (no cost). unlocks[i]: fame spent in the region in total (tiers I to i+1) that opens tier i+2.",
   "regions": [
    {
     "id": "Roman",

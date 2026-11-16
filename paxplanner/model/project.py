@@ -151,6 +151,9 @@ class IslandPlan:
     # product -> {island id: t/min} delivered by other islands of the plan (-1 = everything); the rest is traded
     supplied_by: dict[int, dict[str, float]] = field(default_factory=dict)
     existing: dict[int, int] = field(default_factory=dict)  # factory GUID -> buildings already built
+    # factory GUID -> a fixed number of buildings of that type, running at full output: they supply their good first,
+    # the island's producer (or its suppliers) covers the rest (e.g. Gold Washers next to Gold Mines)
+    fixed_producers: dict[int, int] = field(default_factory=dict)
     factories: dict[int, FactorySettings] = field(default_factory=dict)
     island_effects: list[int] = field(default_factory=list)  # heroic island-wide effects, festivals, ...
     island_items: list[ItemSlot] = field(default_factory=list)  # items whose effect covers the whole island
@@ -300,6 +303,7 @@ class Plan:
                         for k, v in (raw.get("supplied_by") or {}).items()
                     },
                     existing={int(k): int(v) for k, v in (raw.get("existing") or {}).items()},
+                    fixed_producers={int(k): int(v) for k, v in (raw.get("fixed_producers") or {}).items() if int(v) > 0},
                     factories=factories,
                     island_effects=raw.get("island_effects", []),
                     island_items=[ItemSlot(**s) for s in raw.get("island_items", [])],

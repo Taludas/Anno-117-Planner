@@ -81,6 +81,7 @@ class Importer:
         # entries with a supplier the planner cannot hold (CP4): "<file island id>|<product>" -> the suppliers taken over;
         # while the plan keeps exactly these, the export writes the file's entry back with the degraded supplier
         self.degraded: dict[str, dict[str, float]] = {}
+        self.measured: dict[str, dict[str, float]] = {}  # imports with basis "measured": the suppliers as read
         # (plan island id, product, planner supplier id, amount): a supplier's amount read as the planner's cap, while
         # the format means a minimum; checked against the demand once the plan is complete
         self.minimums: list[tuple[str, int, str, float]] = []
@@ -118,6 +119,8 @@ class Importer:
             planner["mappedImports"] = self.mapped
         if self.degraded:
             planner["degradedImports"] = self.degraded
+        if self.measured:
+            planner["measuredImports"] = self.measured
         # the file's islands: an id among them that the plan later deletes is a deleted island (R14, CP7); any other
         # unknown id (a non-player island, a station of another participant) is no island of the plan and stays
         planner["fileIslands"] = sorted({str(_dict(r).get("id")) for r in _list(doc.get("islands")) if _dict(r).get("id") is not None})
@@ -251,6 +254,8 @@ class Importer:
         material_counts: dict[int, int] = defaultdict(int)
         material_on: bool | None = None
         materials_existing = {as_int(k): as_int(v) for k, v in _dict(ext_planner.get("materialsExisting")).items()}
+        # the planner's own built count of a type it fixed (the file's built count is then the fixed number)
+        fixed_existing = {as_int(k): as_int(v) for k, v in _dict(ext_planner.get("fixedExisting")).items()}
         unknown: list[str] = []
         for key, entry in _dict(record.get("buildings")).items():
             guid = as_int(key)
@@ -273,6 +278,12 @@ class Importer:
                     own = materials_existing.get(guid)
                     if own is not None or built:
                         island.existing[guid] = own if own is not None else int(built or 0)
+                elif _dict(entry).get("fullyUtilize") is True and built:
+                    # R51: a fully utilized producer runs at its built capacity, the rest of the good comes from
+                    # the island's producer or its suppliers: a fixed number of buildings in the planner
+                    island.fixed_producers[guid] = built
+                    own = fixed_existing.get(guid)
+                    island.existing[guid] = own if own is not None else built
                 elif built:
                     island.existing[guid] = built
             elif guid not in data.buildings:
@@ -344,20 +355,29 @@ class Importer:
                 island.producers[product] = producer
             else:
                 report.add("carried", "unknownIds", island=island.name, kind="producer", ids=str(producer))
-        # R52: several producer types of one good built and none chosen: the type with the most buildings
+        # several producer types of one good built: the file's producer (else the type with the most buildings) covers
+        # the demand, the other types run with their built count as fixed buildings
         by_product: dict[int, list[int]] = defaultdict(list)
         for factory in island.existing:
             record_ = data.factories.get(factory)
-            if record_ is not None:
+            if record_ is not None and factory not in self.rules.material_of_factory:
                 by_product[record_.output].append(factory)
-        own_file = _dict(self.doc.get("generator")).get("name") == GENERATOR  # the planner's own choice: none
+        named = {as_int(k): as_int(_dict(v).get("producer")) for k, v in _dict(record.get("products")).items()}
+        own_file = _dict(self.doc.get("generator")).get("name") == GENERATOR  # the planner's own files state them already
         for product, types in by_product.items():
-            if len(types) > 1 and product not in island.producers and not own_file:
-                kept = max(types, key=lambda f: (island.existing[f], -f))
-                island.producers[product] = kept
-                others = ", ".join(self._name(f) for f in types if f != kept)
+            if len(types) < 2 or own_file:
+                continue
+            main = island.producers.get(product) or named.get(product)
+            if not main:
+                main = max(types, key=lambda f: (island.existing[f], -f))
+                island.producers[product] = main
+            fixed = [f for f in types if f != main and f not in island.fixed_producers]
+            for factory in fixed:
+                island.fixed_producers[factory] = island.existing[factory]
+            if fixed:
+                others = ", ".join(self._name(f) for f in fixed)
                 report.add(
-                    "approximated", "producerTypes", island=island.name, product=self._name(product), kept=self._name(kept), others=others
+                    "approximated", "producerTypes", island=island.name, product=self._name(product), kept=self._name(main), others=others
                 )
 
     def _factories(self, island: IslandPlan, record: Json, ext_planner: Json) -> dict[str, bool]:
@@ -410,7 +430,12 @@ class Importer:
             percent = round(share * 100.0 if share <= 1.0 else share, 1)
             explicit = _dict(stated.get(str(factory)))
             settings = island.factory(factory)
-            item = next((i["guid"] for i in data.items.values() if (i.get("effect") or {}).get("guid") == effect), None)
+            # an item's effect is part of the item: the record names the item (source "item")
+            item = (
+                effect
+                if effect in data.items
+                else next((i["guid"] for i in data.items.values() if (i.get("effect") or {}).get("guid") == effect), None)
+            )
             if item is not None:
                 key, listed = f"item:{item}", any(s.item == item for s in settings.items)
                 if not listed and "items" not in explicit and percent > 0:
@@ -679,9 +704,13 @@ class Importer:
         # R52: the planner cannot hold local production and deliveries of one good at once (its own files hold what it
         # had: deliveries make the good imported in full)
         own_file = _dict(self.doc.get("generator")).get("name") == GENERATOR
-        if not own_file and any(f.output == product for g in receiver.existing if (f := self.data.factories.get(g)) is not None):
-            report.add("not_mapped", "localProduction", island=receiver.name, product=product_name)
-            return
+        local = [g for g in receiver.existing if (f := self.data.factories.get(g)) is not None and f.output == product]
+        if not own_file and local and not any(g in receiver.fixed_producers for g in local):
+            # local production and deliveries of one good (R51): the island's built producers run at full output, the
+            # suppliers bring the rest
+            for guid in local:
+                receiver.fixed_producers[guid] = receiver.existing[guid]
+            report.add("approximated", "localFixed", island=receiver.name, product=product_name)
         suppliers: list[tuple[str, Json]] = []  # (planner supplier id, entry)
         degraded = False
         for supplier in _list(entry.get("suppliers")):
@@ -740,6 +769,12 @@ class Importer:
         if delivered:
             receiver.supplied_by[product] = delivered
             self.mapped.append(f"{entry.get('island')}|{product}")
+            # derived from a savegame's routes: written so again. Listed by this planner in ext.planner as well, for a
+            # file whose writer dropped the basis; such an entry without basis and amounts is unchanged
+            listed = f"{entry.get('island')}|{product}" in set(_list(self.ext_planner.get("measuredImports")))
+            unchanged = entry.get("basis") is None and not any(_dict(s).get("amount") for s in _list(entry.get("suppliers")))
+            if entry.get("basis") == "measured" or (listed and unchanged):
+                self.measured[f"{receiver.id}|{product}"] = dict(delivered)
             if degraded:
                 self.degraded[f"{entry.get('island')}|{product}"] = dict(delivered)
 

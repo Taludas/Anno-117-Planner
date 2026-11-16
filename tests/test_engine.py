@@ -851,3 +851,30 @@ def test_building_materials_survive_saving(data: GameData) -> None:
     island = IslandPlan("Quarry", _session(data, "Roman"), materials={2178: 3}, materials_on=True)
     loaded = Plan.from_json(json.loads(json.dumps(Plan(islands=[island]).to_json()))).islands[0]
     assert loaded.materials_on and loaded.materials == {2178: 3}
+
+
+def test_fixed_buildings_of_another_type(data: GameData) -> None:
+    """Fixed buildings of a type run at full output and supply first; the island's producer (the most productive
+    type) covers the rest, or its suppliers do. Beyond the demand they make a surplus."""
+    washer, mine = 31753, 50280
+    if not all(g in data.factories for g in (washer, mine)):
+        pytest.skip("game data without the gold producers")
+    gold_ore = data.factories[mine].output
+    rate_washer, rate_mine = data.factories[washer].per_minute, data.factories[mine].per_minute
+    island = IslandPlan("Cinis", 3245, id="c", extra_demand={gold_ore: 5.0}, fixed_producers={washer: 9})
+    other = IslandPlan("Roma", 3245, id="r")
+    plan = Plan(islands=[island, other])
+    line = Engine(data, plan, round_buildings=False).solve()["c"].lines[gold_ore]
+    assert line.factory.guid == mine and line.fixed_output == pytest.approx(9 * rate_washer)
+    assert line.buildings == pytest.approx((5.0 - 9 * rate_washer) / rate_mine) and line.surplus == 0.0
+    workforce = data.factories[washer].raw.get("workforce")
+    if workforce:
+        assert Engine(data, plan, round_buildings=False).solve()["c"].workforce_demand.get(workforce, 0.0) > 0
+    # the rest from another island: the fixed buildings stay, only the rest is imported
+    island.supplied_by = {gold_ore: {"r": -1.0}}
+    result = Engine(data, plan, round_buildings=False).solve()["c"]
+    assert result.imports[gold_ore] == pytest.approx(5.0 - 9 * rate_washer) and result.lines[gold_ore].fixed_output > 0
+    # more fixed output than demand: a surplus, no import
+    island.extra_demand = {gold_ore: 1.0}
+    result = Engine(data, plan, round_buildings=False).solve()["c"]
+    assert gold_ore not in result.imports and result.lines[gold_ore].surplus == pytest.approx(9 * rate_washer - 1.0)

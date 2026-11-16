@@ -294,6 +294,15 @@ def test_hall_of_fame_page() -> None:
     view._toggle(69427)  # Statue Fountain, 15
     view._toggle(69429)  # Cobbled Mosaic, 15
     assert view.spent() == 50 and view.unlocked(1)
+    # community challenges (served online, not in the game files): completed local ones give 10 fame, global ones 50
+    view.community["local"].setValue(3)
+    view.community["global"].setValue(1)
+    assert ctx.settings["hall_of_fame_community"] == {"local": 3, "global": 1}
+    assert view.community_fame() == 80 and view.achievement_fame() == 50 and view.earned() == 130
+    ctx.settings["hall_of_fame_community"] = {"local": "junk", "global": 2}
+    assert view.earned() == 150
+    ctx.settings["hall_of_fame_community"] = 40  # not counts: nothing
+    assert view.earned() == 50
 
 
 def test_island_atlas(wiki: WikiData) -> None:
