@@ -33201,8 +33201,119 @@
     "simplified_chinese": "​诺​克拉​提​乌​斯​家族​的​族​长，​帝国​的​猎犬。",
     "traditional_chinese": "​諾​克拉​提​烏​斯​家族​的​族長，​也是​帝國​的​獵犬。"
    },
-   "alliance": null,
-   "allianceDescription": null,
+   "alliance": {
+    "guid": 187858,
+    "loca": {
+     "english": "Iron Fist",
+     "german": "Eisenfaust",
+     "spanish": "Puño de hierro",
+     "french": "Main de fer",
+     "italian": "Pugno di ferro",
+     "japanese": "​鉄拳",
+     "korean": "​철권",
+     "polish": "Żelazna Ręka",
+     "brazilian": "Mão de Ferro",
+     "russian": "Железный Кулак",
+     "simplified_chinese": "​铁拳",
+     "traditional_chinese": "​鐵腕"
+    },
+    "scope": "ObjectsInMeta",
+    "targets": [
+     187900
+    ],
+    "buffs": [
+     {
+      "guid": 187859,
+      "loca": {
+       "english": "Iron Fist",
+       "german": "Eisenfaust",
+       "spanish": "Puño de hierro",
+       "french": "Main de fer",
+       "italian": "Pugno di ferro",
+       "japanese": "​鉄拳",
+       "korean": "​철권",
+       "polish": "Żelazna Ręka",
+       "brazilian": "Mão de Ferro",
+       "russian": "Железный Кулак",
+       "simplified_chinese": "​铁拳",
+       "traditional_chinese": "​鐵腕"
+      },
+      "lines": [
+       {
+        "text": {
+         "english": "Toughness",
+         "german": "Zähigkeit",
+         "spanish": "Firmeza",
+         "french": "Robustesse",
+         "italian": "Resistenza",
+         "japanese": "​強靭​度",
+         "korean": "​강인함",
+         "polish": "Wytrzymałość",
+         "brazilian": "Resistência",
+         "russian": "Стойкость",
+         "simplified_chinese": "​韧性",
+         "traditional_chinese": "​強韌​度"
+        },
+        "value": "+1",
+        "kind": "BuffUnitDefense",
+        "icon": "data/ui/fhd/base/icon_content/military/icon_2d_defense_base.png"
+       },
+       {
+        "text": {
+         "english": "Upkeep Cost",
+         "german": "Unterhaltskosten",
+         "spanish": "Coste de sostenimiento",
+         "french": "Coût d'entretien",
+         "italian": "Costo manutenzione",
+         "japanese": "​維持​費",
+         "korean": "​유지비",
+         "polish": "Koszt utrzymania",
+         "brazilian": "Custo de Manutenção",
+         "russian": "Стоимость обслуживания",
+         "simplified_chinese": "​维护​成本",
+         "traditional_chinese": "​維護​費​成本"
+        },
+        "value": "-5%",
+        "kind": "BuffMaintenance",
+        "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_buy_sell.png"
+       },
+       {
+        "text": {
+         "english": "Workforce Needed",
+         "german": "Arbeitskräfte benötigt",
+         "spanish": "Mano de obra necesaria",
+         "french": "Main-d'œuvre requise",
+         "italian": "Manodopera richiesta",
+         "japanese": "​必要​な​労働​力",
+         "korean": "​노동력 ​필요",
+         "polish": "Potrzebna siła robocza",
+         "brazilian": "Mão de obra necessária",
+         "russian": "Необходимая рабочая сила",
+         "simplified_chinese": "​劳动​力​需求",
+         "traditional_chinese": "​所需​勞動力"
+        },
+        "value": "-10%",
+        "kind": "BuffWorkforceAmount",
+        "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
+       }
+      ]
+     }
+    ]
+   },
+   "allianceDescription": {
+    "english": "Decimus sees you as his rightful heir, his means of shaping the future beyond death. The terror and loyalty he inspires in his legions now drives yours.",
+    "german": "Decimus betrachtet dich als seinen rechtmäßigen Erben und sein Werkzeug, um die Zukunft jenseits des Todes zu gestalten. Der Schrecken und die Loyalität, die er in seinen Legionen erweckt, treiben nun die deinen an.",
+    "spanish": "Decimus te contempla como su legado en el mundo, su impronta más allá de la muerte. El terror y la lealtad que inspira en sus legiones son ahora los que impulsan a las tuyas.",
+    "french": "Decimus voit en vous son héritier légitime, celui qui lui permettra de façonner l'avenir par-delà la mort. La terreur et la loyauté qu'il inspirait à ses légions servent désormais votre cause.",
+    "italian": "Decimus ritiene che tu possa governare al suo posto dopo di lui. Sei il suo mezzo con cui lui plasmerà il futuro dopo la sua morte. Il terrore e la lealtà che incute nelle sue legioni ora guidano le tue.",
+    "japanese": "​デキムス​は​あなた​を​正当​な​後継​者​と​見​なし、​己​の​死後​も​未来​を​形作る​手段​と​考え​て​いる。​彼​が​軍団​に​植え付け​た​恐怖​と​忠誠​心​は、​今や​あなた​の​軍団​を​動​かし​て​いる。",
+    "korean": "​데키무스는 ​당신을 ​자신의 ​정당한 ​후계자, ​죽음을 ​넘어 ​미래를 ​만들어 ​갈 ​수단으로 ​여깁니다. ​그가 ​자신의 ​군단에 ​심어온 ​공포와 ​충성심은 ​이제 ​당신의 ​군단을 ​이끌고 ​있습니다.",
+    "polish": "Decimus postrzega cię jako swego prawowitego spadkobiercę i kogoś, kto wedle jego zamysłu będzie kształtował przyszłość po jego śmierci. Strach i lojalność, jakie budzi on w swoich legionach, wiodą teraz również ciebie.",
+    "brazilian": "Decimus vê você como seu herdeiro legítimo, seu meio de moldar o futuro após a morte. O terror e a lealdade que ele inspira em suas legiões agora elevam as suas.",
+    "russian": "Децим видит в вас свое наследие — орудие, которое позволит ему подчинить себе будущее даже после смерти. Страх и преданность, которые он внушил своим легионам, теперь властвуют и над вашими.",
+    "simplified_chinese": "​德​西​穆​斯​将​你​视为​他的​正统​继承​人，​是​让​自己​的​意志​在​死​后​得以​延续​的​方式。​他​令​麾下​军团​畏惧​并​忠诚​于​自己，​这种​手腕​如今​也​主宰​着​你的​军团。",
+    "traditional_chinese": "​德​西​穆​斯​視​你​為​他的​合法​繼承人，​是​他​塑造​死後​未來​的​執行​者。​他​令​軍團​強大​的​威懾​力​和​忠誠，​如今​也​驅使​著​你。"
+   },
    "defeatItem": {
     "guid": 155327,
     "loca": {
@@ -48879,6 +48990,87 @@
   "High": 3.0
  },
  "assets": {
+  "187900": {
+   "name": "Asset Pool All Troops Infantry",
+   "loca": {
+    "english": "Legionaries",
+    "german": "Legionäre",
+    "spanish": "Legionarios",
+    "french": "Légionnaires",
+    "italian": "Legionari",
+    "japanese": "​ローマ​軍団​兵",
+    "korean": "​군단병",
+    "polish": "Legioniści",
+    "brazilian": "Legionários",
+    "russian": "Легионеры",
+    "simplified_chinese": "​军团​兵",
+    "traditional_chinese": "​軍團​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
+   "template": "AssetPool",
+   "members": [
+    30456,
+    172234,
+    172237
+   ]
+  },
+  "30456": {
+   "name": "Troop Roman Legionary",
+   "loca": {
+    "english": "Legionaries",
+    "german": "Legionäre",
+    "spanish": "Legionarios",
+    "french": "Légionnaires",
+    "italian": "Legionari",
+    "japanese": "​ローマ​軍団​兵",
+    "korean": "​군단병",
+    "polish": "Legioniści",
+    "brazilian": "Legionários",
+    "russian": "Легионеры",
+    "simplified_chinese": "​军团​兵",
+    "traditional_chinese": "​軍團​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
+   "template": "LandUnit"
+  },
+  "172234": {
+   "name": "Troop Celtic Legionary",
+   "loca": {
+    "english": "Legionaries",
+    "german": "Legionäre",
+    "spanish": "Legionarios",
+    "french": "Légionnaires",
+    "italian": "Legionari",
+    "japanese": "​ローマ​軍団​兵",
+    "korean": "​군단병",
+    "polish": "Legioniści",
+    "brazilian": "Legionários",
+    "russian": "Легионеры",
+    "simplified_chinese": "​军团​兵",
+    "traditional_chinese": "​軍團​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
+   "template": "LandUnit"
+  },
+  "172237": {
+   "name": "Troop Egyptian Legionary",
+   "loca": {
+    "english": "Legionaries",
+    "german": "Legionäre",
+    "spanish": "Legionarios",
+    "french": "Légionnaires",
+    "italian": "Legionari",
+    "japanese": "​ローマ​軍団​兵",
+    "korean": "​군단병",
+    "polish": "Legioniści",
+    "brazilian": "Legionários",
+    "russian": "Легионеры",
+    "simplified_chinese": "​军团​兵",
+    "traditional_chinese": "​軍團​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
+   "template": "LandUnit"
+  },
   "152068": {
    "name": "Public Egyptian Tomb",
    "loca": {
@@ -49746,7 +49938,20 @@
    "name": "Matcher Trade Ships Diplomacy",
    "loca": null,
    "icon": null,
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionUnit",
+     "MatcherCriterionUnit": {
+      "Type": [
+       "Naval"
+      ],
+      "Category": [
+       "NonMilitary"
+      ]
+     }
+    }
+   }
   },
   "38995": {
    "name": "Asset Pool All Ships",
@@ -51938,25 +52143,65 @@
    "name": "Captain Transfer L Upkeep Buff Boosted Matcher",
    "loca": null,
    "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_unique_022_paullus_julius_frigoris.png",
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionShipConfiguration",
+     "MatcherCriterionShipConfiguration": {
+      "ShipConfiguration": {
+       "$ref": 52097
+      }
+     }
+    }
+   }
+  },
+  "52097": {
+   "name": "Trireme - Flagship - Roman",
+   "loca": null,
+   "icon": null,
+   "template": "ShipConfiguration"
   },
   "144684": {
    "name": "Captain Combat L SelfHeal Buff Boosted Matcher",
    "loca": null,
    "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_023.png",
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionShipConfiguration",
+     "MatcherCriterionShipConfiguration": {
+      "RequiredMilitaryModuleCount": 2
+     }
+    }
+   }
   },
   "144685": {
    "name": "Captain Nautics L Workforce Buff Boosted Matcher",
    "loca": null,
    "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_male/icon_3d_roman_male_65.png",
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionShipConfiguration",
+     "MatcherCriterionShipConfiguration": {
+      "RequiredModuleCount": 3
+     }
+    }
+   }
   },
   "144688": {
    "name": "Captain Transfer L Hitpoints Buff Boosted Matcher",
    "loca": null,
    "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_027.png",
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionShipConfiguration",
+     "MatcherCriterionShipConfiguration": {
+      "RequiredMilitaryModuleCount": 2
+     }
+    }
+   }
   },
   "149818": {
    "name": "Fertility Egyptian Sesame",
@@ -62840,18 +63085,18 @@
   "175090": {
    "name": "Specialist FinalDecision (Main Story Reward)",
    "loca": {
-    "english": "Hana Lector, Promulgator of Perspectives",
-    "german": "Hana Lector, Verkünderin von Perspektiven",
-    "spanish": "Hana Lector, promulgadora de perspectivas",
-    "french": "Hana Lector, propagatrice de perspectives",
-    "italian": "Hana Lector, promulgatrice di prospettive",
-    "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-    "korean": "​하나 ​렉터, ​관점의 ​전파자",
-    "polish": "Hana Lector, Głosicielka Poglądów",
-    "brazilian": "Hana Lector, promulgadora de perspectivas",
-    "russian": "Гана Лектор, Глас Объективности",
-    "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-    "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+    "english": "Hanus Lector, Promulgator of Perspectives",
+    "german": "Hanus Lector, Verkünder von Perspektiven",
+    "spanish": "Hanus Lector, promulgador de perspectivas",
+    "french": "Hanibus Lector, propagateur de perspectives",
+    "italian": "Hanus Lector, promulgatore di prospettive",
+    "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+    "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+    "polish": "Hanus Lector, Głosiciel Poglądów",
+    "brazilian": "Hanus Lector, promulgador de perspectivas",
+    "russian": "Ган Лектор, Глас Объективности",
+    "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+    "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
    },
    "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_48.png",
    "template": "ItemWithBoost"
@@ -63506,7 +63751,15 @@
    "name": "Captain Combat L Archers Buff Boosted Matcher",
    "loca": null,
    "icon": "data/ui/fhd/base/icon_content/items_specialist/other_female/icon_3d_other_female_007.png",
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionShipConfiguration",
+     "MatcherCriterionShipConfiguration": {
+      "RequiredMilitaryModuleCount": 2
+     }
+    }
+   }
   },
   "106409": {
    "name": "Asset Pool All Caeso Ships",
@@ -63884,7 +64137,7 @@
    "name": "Production Food Egyptian Stuffed Goose",
    "loca": {
     "english": "Farcer",
-    "german": "Gänsebräter",
+    "german": "Garküche",
     "spanish": "Obrador de farsa",
     "french": "Charcutier",
     "italian": "Farcitore",
@@ -64476,7 +64729,15 @@
    "name": "DLC03 Captain Combat L SelfHeal Buff Boosted Matcher",
    "loca": null,
    "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_49.png",
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionShipConfiguration",
+     "MatcherCriterionShipConfiguration": {
+      "RequiredMilitaryModuleCount": 2
+     }
+    }
+   }
   },
   "4062": {
    "name": "Deposit Roman Marble",
@@ -68653,25 +68914,6 @@
     172237
    ]
   },
-  "30456": {
-   "name": "Troop Roman Legionary",
-   "loca": {
-    "english": "Legionaries",
-    "german": "Legionäre",
-    "spanish": "Legionarios",
-    "french": "Légionnaires",
-    "italian": "Legionari",
-    "japanese": "​ローマ​軍団​兵",
-    "korean": "​군단병",
-    "polish": "Legioniści",
-    "brazilian": "Legionários",
-    "russian": "Легионеры",
-    "simplified_chinese": "​军团​兵",
-    "traditional_chinese": "​軍團​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
-   "template": "LandUnit"
-  },
   "31818": {
    "name": "Troop Roman Slinger",
    "loca": {
@@ -69223,44 +69465,6 @@
    "icon": "data/ui/fhd/dlc03/icon_content/military/icon_3d_unit_elite_archers.png",
    "template": "LandUnit"
   },
-  "172234": {
-   "name": "Troop Celtic Legionary",
-   "loca": {
-    "english": "Legionaries",
-    "german": "Legionäre",
-    "spanish": "Legionarios",
-    "french": "Légionnaires",
-    "italian": "Legionari",
-    "japanese": "​ローマ​軍団​兵",
-    "korean": "​군단병",
-    "polish": "Legioniści",
-    "brazilian": "Legionários",
-    "russian": "Легионеры",
-    "simplified_chinese": "​军团​兵",
-    "traditional_chinese": "​軍團​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
-   "template": "LandUnit"
-  },
-  "172237": {
-   "name": "Troop Egyptian Legionary",
-   "loca": {
-    "english": "Legionaries",
-    "german": "Legionäre",
-    "spanish": "Legionarios",
-    "french": "Légionnaires",
-    "italian": "Legionari",
-    "japanese": "​ローマ​軍団​兵",
-    "korean": "​군단병",
-    "polish": "Legioniści",
-    "brazilian": "Legionários",
-    "russian": "Легионеры",
-    "simplified_chinese": "​军团​兵",
-    "traditional_chinese": "​軍團​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
-   "template": "LandUnit"
-  },
   "71163": {
    "name": "Asset Pool All Troops Cavalry",
    "loca": {
@@ -69458,6 +69662,23 @@
      "russian": "Глобально:",
      "simplified_chinese": "​（全局）",
      "traditional_chinese": "​（全域）"
+    },
+    "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_region_global.png"
+   },
+   "ObjectsInMeta": {
+    "loca": {
+     "english": ":",
+     "german": ":",
+     "spanish": ":",
+     "french": " :",
+     "italian": ":",
+     "japanese": "​：",
+     "korean": "​:",
+     "polish": ":",
+     "brazilian": ":",
+     "russian": ":",
+     "simplified_chinese": "​：",
+     "traditional_chinese": "​："
     },
     "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_region_global.png"
    }

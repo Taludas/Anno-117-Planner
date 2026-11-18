@@ -25,6 +25,9 @@ class ItemSlot:
 
     item: int
     boosted: bool = False
+    # the building holding it, for items of residences: a Governor's Villa (radius 36) or an Officium (24); None
+    # where the plan does not know it
+    holder: int | None = None
 
 
 @dataclass
@@ -41,6 +44,10 @@ class FactorySettings:
     # share (%) of the factory's buildings an item / effect reaches (a savegame measures it; missing: all of them):
     # "item:<guid>", "effect:<guid>", "building:<guid>", "aqueduct", "silo"
     shares: dict[str, float] = field(default_factory=dict)
+    # what gives the factory's buildings residents (Population for its tier: Market, Temple, a shrine, the Porridge
+    # research's effect around Porridge Kitchens, ...): public building or area effect GUID -> share (%) of the
+    # buildings in its range. Not used where a savegame measured the inhabitants (IslandPlan.building_inhabitants)
+    residents: dict[int, float] = field(default_factory=dict)
 
     def share(self, key: str) -> float:
         return max(0.0, min(100.0, self.shares.get(key, 100.0))) / 100.0
@@ -173,8 +180,17 @@ class IslandPlan:
     # items in villas / officia affecting residences (radius effects) and the share (%) of residences in their range
     residence_items: list[ItemSlot] = field(default_factory=list)
     villa_coverage: float = 100.0
+    # the share (%) of a tier's residences in range of one of these items: item -> {population level: %} (a savegame
+    # import measures it per villa / officium); an item or tier without a value takes ``villa_coverage``
+    item_coverage: dict[int, dict[int, float]] = field(default_factory=dict)
     # area effects on residences (shrines, Thermopolia, boons, ...): population level -> {effect: share (%) in range}
     residence_effects: dict[int, dict[int, float]] = field(default_factory=dict)
+    # people living in non-residences (Population that public buildings, area effects and items give the buildings in
+    # their range, counted for the building's tier; per production building see FactorySettings.residents),
+    # measured by a savegame (the buildings' registered inhabitants): per production building type the inhabitants
+    # per building, and per tier those of the other buildings (warehouses, institutions, public buildings, ...)
+    building_inhabitants: dict[int, float] = field(default_factory=dict)
+    other_inhabitants: dict[int, float] = field(default_factory=dict)
     # fertilities (and deposits) the island lacks - the buildings needing them only produce with fertility granted
     # by discoveries / items (productivity x granted %), else not at all
     missing_fertilities: list[int] = field(default_factory=list)
@@ -287,6 +303,7 @@ class Plan:
                     # older plans stored a share (%) per effect
                     building_effects=[int(e) for e in (v.get("building_effects") or [])],
                     shares={str(key): float(share) for key, share in (v.get("shares") or {}).items()},
+                    residents={int(key): float(share) for key, share in (v.get("residents") or {}).items()},
                 )
                 for k, v in (raw.get("factories") or {}).items()
             }
@@ -320,10 +337,16 @@ class Plan:
                     public_coverage=float(raw.get("public_coverage", 100.0)),
                     residence_items=[ItemSlot(**s) for s in raw.get("residence_items", [])],
                     villa_coverage=float(raw.get("villa_coverage", 100.0)),
+                    item_coverage={
+                        int(item): {int(level): float(v) for level, v in tiers.items()}
+                        for item, tiers in (raw.get("item_coverage") or {}).items()
+                    },
                     residence_effects={
                         int(level): {int(e): float(v) for e, v in effects.items()}
                         for level, effects in (raw.get("residence_effects") or {}).items()
                     },
+                    building_inhabitants={int(k): float(v) for k, v in (raw.get("building_inhabitants") or {}).items()},
+                    other_inhabitants={int(k): float(v) for k, v in (raw.get("other_inhabitants") or {}).items()},
                     island_size=str(raw.get("island_size", "Large")),
                     missing_fertilities=[int(f) for f in raw.get("missing_fertilities", [])],
                     map_slot=None if raw.get("map_slot") is None else str(raw["map_slot"]),

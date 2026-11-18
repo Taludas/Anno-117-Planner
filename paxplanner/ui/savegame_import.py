@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import sys
 import time
+import traceback
 from pathlib import Path
 from typing import Any
 
@@ -31,11 +32,36 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from paxplanner import __version__
 from paxplanner.context import AppContext
 from paxplanner.model.project import Plan
+from paxplanner.paths import user_dir
+from paxplanner.savegame.decode import ParseError
 from paxplanner.savegame.importer import MergeReport, merge_savegame, read_savegame
 from paxplanner.savegame.tools import DOTNET_URL, TOOLS, dotnet_ok, download_tool, tool_paths
 from paxplanner.ui.widgets import label
+
+
+def error_report(error: Exception) -> str:
+    """The message of a failed import. A tool failure (ParseError) says what went wrong; any other error is a save the
+    reader did not expect: the message names where it happened, the whole traceback goes to savegame_import.log in the
+    user folder so players can send it."""
+    if isinstance(error, ParseError):
+        return str(error)
+    frames = [f for f in traceback.extract_tb(error.__traceback__) if "paxplanner" in f.filename.replace("\\", "/")]
+    where = f" ({Path(frames[-1].filename).name}:{frames[-1].lineno}, {frames[-1].name})" if frames else ""
+    text = f"{type(error).__name__}: {error}{where}"
+    try:
+        log = user_dir() / "savegame_import.log"
+        log.parent.mkdir(parents=True, exist_ok=True)
+        stamp = time.strftime("%Y-%m-%d %H:%M:%S")
+        with open(log, "a", encoding="utf-8") as handle:
+            handle.write(f"--- {stamp} planner {__version__}\n" + "".join(traceback.format_exception(error)) + "\n")
+        text += f"\n\n{log}"
+    except OSError:
+        pass
+    return text
+
 
 AUTOSAVE_PATTERN = "*utosave*.a8s"
 SETTLED_SECONDS = 20  # an autosave younger than this may still be written
@@ -185,7 +211,7 @@ class _Job(QThread):
         try:
             plan, report = read_savegame(self.save, self.settings, self.ctx.data, self.language, self.step.emit)
         except Exception as error:  # noqa: BLE001 - tool failures, broken or unknown saves: shown to the player
-            self.failed.emit(str(error))
+            self.failed.emit(error_report(error))
             return
         self.done.emit(plan, report)
 

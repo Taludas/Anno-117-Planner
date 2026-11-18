@@ -216,6 +216,22 @@ class Importer:
         villa = as_float(_dict(record.get("villaCoverage")).get("default"))
         if villa is not None:
             island.villa_coverage = villa
+        # the planner's own (ext.planner): villa coverage per item and tier, inhabitants a savegame measured
+        island.item_coverage = {
+            item: {lv: v for k, raw in _dict(tiers).items() if (lv := as_int(k)) is not None and (v := as_float(raw)) is not None}
+            for key, tiers in _dict(ext_planner.get("itemCoverage")).items()
+            if (item := as_int(key)) is not None
+        }
+        for field_name, key in (("building_inhabitants", "buildingInhabitants"), ("other_inhabitants", "otherInhabitants")):
+            setattr(
+                island,
+                field_name,
+                {
+                    g: v
+                    for k, raw in _dict(ext_planner.get(key)).items()
+                    if (g := as_int(k)) is not None and (v := as_float(raw)) is not None
+                },
+            )
         public = as_float(record.get("publicCoverage"))
         if public is not None:
             island.public_coverage = public
@@ -232,7 +248,7 @@ class Importer:
         harbour = _dict(record.get("harbour"))
         if harbour:
             island.harbour = as_int(harbour.get("warehouse"))
-            island.piers = int(as_int(harbour.get("spots")) or 0)
+            island.piers = int(as_int(harbour.get("tradingSpots")) or 0)
             island.harbour_item = _slot(harbour.get("item"))
         if isinstance(record.get("islandSize"), str):
             island.island_size = record["islandSize"]
@@ -467,6 +483,12 @@ class Importer:
             factory = as_int(key)
             if factory is not None and factory in island.factories:
                 island.factories[factory].shares = {str(k): float(v) for k, v in _dict(shares).items() if as_float(v) is not None}
+        for key, shares in _dict(ext_planner.get("factoryResidents")).items():
+            factory = as_int(key)
+            if factory is not None and factory in data.factories:
+                island.factory(factory).residents = {
+                    g: float(v) for k, v in _dict(shares).items() if (g := as_int(k)) is not None and as_float(v) is not None
+                }
         for factory in [f for f, s in island.factories.items() if s == FactorySettings()]:
             del island.factories[factory]
         return projection

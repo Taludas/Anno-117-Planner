@@ -101,8 +101,63 @@ class Describer:
     attribute: Callable[[str], str] = lambda literal: literal
     # name of a relation zone with the emperor (EffortZone -> "Supporter")
     zone: Callable[[str], str] = lambda literal: type_label(literal)
+    # the catalogue entry of an asset (a matcher's "criterion", a pool's "members", "loca")
+    asset: Callable[[int], Json] = lambda _: {}
 
     # ------------------------------------------------------------------ helpers
+
+    @staticmethod
+    def _context(node: Any) -> bool:
+        """Does a filter use the context object (the item's holder)?"""
+        if isinstance(node, dict):
+            body = cast("Json", node)
+            return bool(body.get("UseContextObjects")) or any(Describer._context(v) for v in body.values())
+        if isinstance(node, list):
+            return any(Describer._context(v) for v in cast("list[Any]", node))
+        return False
+
+    def on_item_island(self, condition: Json) -> bool:
+        """The condition counts where the item is: its location filter, or the objects it counts, are placed by the
+        context object (the item's holder) -> "on this item's island"."""
+        object_filter = cast("Json", condition.get("ObjectFilter") or {})
+        return self._context(condition.get("ConditionLocationFilter")) or self._context(object_filter.get("ObjectLocations"))
+
+    @staticmethod
+    def on_holder(condition: Json) -> bool:
+        """The condition checks the item's holder itself (the ship or building it is socketed in)."""
+        return bool(cast("Json", condition.get("ObjectFilter") or {}).get("UseContextObjects"))
+
+    def items(self, value: Any) -> str:
+        """Items named by a reference: the asset's name; a pool without a name of its own lists its members (up to 8),
+        a larger one reads "items"."""
+        guid = self.ref_guid(value)
+        if guid is None:
+            return self.ref(value)
+        entry = self.asset(guid)
+        members = self.members(guid)
+        if members and not entry.get("loca"):
+            return "; ".join(self.name(m) for m in members) if len(members) <= 8 else self.t("cond.anyItems")  # names hold commas
+        return self.name(guid)
+
+    def holder_requirement(self, condition: Json) -> str | None:
+        """What the holder of the item must be or have (``ObjectFilter.Matcher``): socketed in the flagship, a ship
+        with at least n (military) modules. None without a matcher criterion."""
+        object_filter = cast("Json", condition.get("ObjectFilter") or {})
+        matcher = self.ref_guid(object_filter.get("Matcher"))
+        criterion = cast("Json", self.asset(matcher).get("criterion") or {}) if matcher is not None else {}
+        inner = cast("Json", criterion.get("Criterion") or {})
+        ship = cast("Json", inner.get("MatcherCriterionShipConfiguration") or {})
+        if not ship:
+            return None
+        if ship.get("ShipConfiguration"):
+            text = self.t("cond.holderIs", holder=self.ref(object_filter.get("ObjectGUID")))
+        elif ship.get("RequiredMilitaryModuleCount"):
+            text = self.t("cond.holderMilitaryModules", count=self.ref(ship["RequiredMilitaryModuleCount"]))
+        elif ship.get("RequiredModuleCount"):
+            text = self.t("cond.holderModules", count=self.ref(ship["RequiredModuleCount"]))
+        else:
+            return None
+        return self.t("cond.not", condition=text) if ship.get("Negate") else text
 
     def ref(self, value: Any) -> str:
         if isinstance(value, dict):
@@ -238,6 +293,8 @@ class Describer:
         if kind in ("ConditionAlwaysTrue", ""):
             return None
         text, pools = self._text(kind, body, condition)
+        if self.on_item_island(condition):
+            text += " " + self.t("cond.onItemIsland")
         if negate:
             text = self.t("cond.not", condition=text)
         return ConditionLine(depth, text, pools)
@@ -268,13 +325,16 @@ class Describer:
             )
         if kind == "ConditionItemUsed":
             target = b.get("TargetItem")
-            what = self.ref(target) if target else self.t(f"cond.itemType.{b.get('ItemType')}") if b.get("ItemType") else "?"
+            what = self.items(target) if target else self.t(f"cond.itemType.{b.get('ItemType')}") if b.get("ItemType") else "?"
             where = cast("Json", c.get("ObjectFilter") or {}).get("ObjectGUID")
             amount = b.get("ItemAmount", 1)
             calc = str(b.get("ItemCountCalculation") or "")
             text = t("cond.itemUsed", amount=self.ref(amount), items=what)
             if b.get("NeedsAllTargetItems"):
                 text = t("cond.itemUsedAll", items=what)
+            if self.on_holder(c):
+                # the items counted are the ones in the item's own holder (villa, building, ship)
+                return t("cond.itemUsedWith", amount=self.ref(amount), items=what), self.pools_in(target)
             if where:
                 text += " " + t("cond.inBuilding", building=self.ref(where))
             if calc == "InSameArea":
@@ -395,6 +455,10 @@ class Describer:
             return t("cond.dlc", dlc=", ".join(dlcs)), []
         if kind == "ConditionObjectCount":
             what = cast("Json", c.get("ObjectFilter") or {}).get("ObjectGUID")
+            if self.on_holder(c):
+                # the object counted is the item's holder: its matcher says what it must be or have
+                requirement = self.holder_requirement(c)
+                return requirement or t("cond.holderIs", holder=self.ref(what)), []
             return t(
                 "cond.objectCount", op=self.op(b.get("ComparisonOp")), amount=self.ref(b.get("Amount", 1)), what=self.ref(what)
             ) + self.location(c), self.pools_in(what)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import dataclasses
 import math
 import uuid
 from typing import Any
@@ -51,6 +52,7 @@ from paxplanner.ui.dialogs import (
     MaterialsDialog,
     run_dialog,
 )
+from paxplanner.ui.island_items import IslandItemsPanel, items_reaching
 from paxplanner.ui.needs_tiles import NeedTilesView
 from paxplanner.ui.progress_view import ProgressView
 from paxplanner.ui.residence_options import AreaEffectsDialog, AreaGroup, NeedsPickDialog, area_groups, group_icon_path
@@ -75,7 +77,7 @@ from paxplanner.ui.widgets import (
 )
 
 ALL = "__all__"
-TILE_BUTTON = "QPushButton { padding: 2px 3px; }"  # needs / in range buttons of the narrow resident tiles
+TILE_BUTTON = "QPushButton { padding: 2px 2px; }"  # needs / in range buttons of the narrow resident tiles
 ATTRIBUTE_ORDER = ["Population", "Money", "Happiness", "Health", "FireSafety", "Belief", "Knowledge", "Prestige"]
 
 # tree columns
@@ -251,7 +253,7 @@ class ResidentTile(QFrame):
     ):
         super().__init__()
         self.setObjectName("panel")
-        self.setFixedWidth(150)
+        self.setFixedWidth(176)  # room for the three chips (needs 29/30, radius effects, items)
         ctx = tab.ctx
         layout = QVBoxLayout(self)
         layout.setContentsMargins(6, 4, 6, 6)
@@ -275,14 +277,14 @@ class ResidentTile(QFrame):
             disabled = len((island.disabled_needs.get(level["guid"]) or []) if island else [])
             # compact: the symbol and the count, the full text as tooltip
             buttons = QHBoxLayout()
-            buttons.setSpacing(4)
+            buttons.setSpacing(3)
             needs = QPushButton(f"{total - disabled}/{total}")
             needs.setIcon(tab.icons.icon(ctx.data.ui_icons.get("consumption"), 18))
             needs.setToolTip(ctx.t("sandbox.needs", n=total - disabled, total=total).rstrip(" …") + "<br>" + ctx.t("sandbox.needsTip"))
             needs.setCursor(Qt.CursorShape.PointingHandCursor)
             needs.clicked.connect(lambda: tab.edit_needs(level["guid"]))
             needs.setStyleSheet(TILE_BUTTON)
-            buttons.addWidget(needs, 3)
+            buttons.addWidget(needs)
             groups = tab.area_groups(level["guid"])
             chosen = (island.residence_effects.get(level["guid"]) or {}) if island else {}
             active = [g for g in groups if g.active(chosen)]
@@ -296,7 +298,25 @@ class ResidentTile(QFrame):
             area.setToolTip(tip)
             area.clicked.connect(lambda: tab.edit_area(level["guid"]))
             area.setStyleSheet(TILE_BUTTON)
-            buttons.addWidget(area, 2)
+            buttons.addWidget(area)
+            # the island's items reaching the tier: villa / officium items and heroic effects
+            reaching = items_reaching(ctx, island, level["guid"]) if island else []
+            items = QPushButton(str(len(reaching)))
+            items.setIcon(tab.icons.icon(GOVERNORS_VILLA, 18))
+            items.setCursor(Qt.CursorShape.PointingHandCursor)
+            tip = f"<b>{ctx.t('calc.itemsChip', n=len(reaching))}</b><br>{ctx.t('calc.itemsChipTip')}"
+            if reaching:
+                tip += "<br><br>" + "<br>".join(
+                    f"{icon_html(ctx.data.icon_path((ctx.data.items.get(g) or {}).get('icon')), 18)} {ctx.name(g)}" for g in reaching
+                )
+            items.setToolTip(tip)
+            items.clicked.connect(lambda: tab.edit_items(level["guid"]))
+            items.setStyleSheet(TILE_BUTTON)
+            buttons.addWidget(items)
+            for button in (needs, area, items):
+                # each chip as wide as its count needs: no cut-off text
+                button.setIconSize(QSize(16, 16))
+                button.setMinimumWidth(button.sizeHint().width())
             layout.addLayout(buttons)
         house_row = QHBoxLayout()
         house_row.addStretch(1)
@@ -455,27 +475,47 @@ class AttributePanel(Panel):
         holder.setToolTip(t("calc.moneyTooltip") + (" " + t("calc.tradeCostTip") if result.trade_cost > 0 else ""))
         self.layout_.addWidget(holder)
         island = self.tab.island()
-        if island is not None:
-            row = QHBoxLayout()
-            row.addWidget(label(t("calc.villaCoverage")))
-            villa = NoWheelSpinBox()
-            villa.setRange(0, 100)
-            villa.setSuffix(" %")
-            villa.setValue(round(island.villa_coverage))
-            villa.setToolTip(t("calc.villaCoverageTip"))
-            villa.setKeyboardTracking(False)
-            villa.valueChanged.connect(self._villa_changed)
-            row.addWidget(villa)
-            row.addStretch(1)
-            self.layout_.addLayout(row)
+        if island is not None and single_island:
+            self._island_inputs(island, result)
         self.layout_.addStretch(1)
 
-    def _villa_changed(self, value: int) -> None:
-        island = self.tab.island()
-        if island is not None:
-            island.villa_coverage = float(value)
-            self.tab.ctx.plan_modified()
+    def _island_inputs(self, island: IslandPlan, result: IslandResult) -> None:
+        """Under the city status: the romanization (Albion, Aegyptus)."""
+        ctx = self.tab.ctx
+        t = ctx.t
+        grid = QGridLayout()
+        grid.setHorizontalSpacing(8)
+        row = 0
+        if ctx.data.session_region(island.session) not in (None, "Roman"):
+            # the romanization blends the city status values (as the game shows it, or estimated)
+            estimate = round(ctx.engine().solve_island(dataclasses.replace(island, romanization=None)).romanization * 100)
+            own = QCheckBox(t("islandEffects.romanization"))
+            own.setChecked(island.romanization is not None)
+            value = NoWheelSpinBox()
+            value.setRange(0, 100)
+            value.setSuffix(" %")
+            value.setValue(round(island.romanization) if island.romanization is not None else estimate)
+            value.setEnabled(island.romanization is not None)
+            value.setKeyboardTracking(False)
+            tip = t("islandEffects.romanizationTip", estimate=estimate)
+            own.setToolTip(tip)
+            value.setToolTip(tip)
 
+            def romanization_changed(*_: Any) -> None:
+                value.setEnabled(own.isChecked())
+                island.romanization = float(value.value()) if own.isChecked() else None
+                self.tab._changed()
+
+            own.toggled.connect(romanization_changed)
+            value.valueChanged.connect(romanization_changed)
+            grid.addWidget(own, row, 0)
+            grid.addWidget(value, row, 1)
+            row += 1
+        grid.setColumnStretch(3, 1)
+        self.layout_.addLayout(grid)
+
+
+GOVERNORS_VILLA = 31032  # the items chip's symbol
 
 # calculator views per tab: needs (0), all buildings (1), imports (2), trade routes (4), in game (3)
 VIEW_ORDER = (0, 1, 2, 4, 3)
@@ -889,8 +929,27 @@ class CalculatorTab(QWidget):
     def edit_island_effects(self) -> None:
         island = self.island()
         if island:
-            dialog = IslandEffectsDialog(self.ctx, self.icons, island, self)
+            dialog = IslandEffectsDialog(self.ctx, self.icons, island, self, items=False)
             run_dialog(dialog, lambda: (dialog.apply(), self._changed()))
+
+    def edit_items(self, level: int | None = None) -> None:
+        """The island's villa / officium items and heroic effects (the tier's first)."""
+        island = self.island()
+        if island is None:
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle(self.ctx.t("calc.itemsTitle", island=island.name))
+        dialog.resize(1000, 800)
+        layout = QVBoxLayout(dialog)
+        panel = IslandItemsPanel(self.ctx, self.icons, island, level)
+        layout.addWidget(panel, 1)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.button(QDialogButtonBox.StandardButton.Ok).setText(self.ctx.t("game.apply"))
+        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(self.ctx.t("game.cancel"))
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        layout.addWidget(buttons)
+        run_dialog(dialog, lambda: (panel.apply(), self._changed()))
 
     def edit_game_settings(self) -> None:
         dialog = GameSettingsDialog(self.ctx, self.icons, self)

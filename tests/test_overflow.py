@@ -89,11 +89,20 @@ def test_overflow_page_sandbox() -> None:
     wiki = WikiTab(ctx, Icons(ctx.data))
     page = wiki.page("overflow")
     page.load_example()
+    page.dominant_box.setChecked(False)  # the example ticks it when the plan's dominant patron is Ceres
     page.difficulty.setCurrentIndex(page.difficulty.findData("Easy"))
     page.research.setValue(0)
     result = page.evaluate()
     assert round(result.overflow) == 1065 and round(result.risk) == 14
     assert "1,065" in page.cards[2].value.text()
+    # Ceres dominant ("Conditor's Grace"): the Kontor stores 300 t more of every good, less is above it
+    assert page.dominant is not None and page.dominant.amount == 300 and page.dominant.patron == 43594
+    stocks = [box.value() for box in page.stock.values()]
+    page.dominant_box.setChecked(True)
+    assert page.kontor_storage() == 250 + 300
+    assert page.evaluate().base == pytest.approx(sum(max(0, s - 550) for s in stocks))
+    assert "Ceres" in page.dominant_box.text()
+    page.dominant_box.setChecked(False)
     # the settings keep the sandbox
     assert ctx.settings["wiki_overflow"]["depots"] == 1
     # Felinist on all granaries: their weight drops by a fifth, the depot's stays

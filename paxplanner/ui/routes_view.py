@@ -46,6 +46,7 @@ from PySide6.QtWidgets import (
 )
 
 from paxplanner.context import AppContext
+from paxplanner.i18n import sort_key
 from paxplanner.model.navigation import Navigation, navigation
 from paxplanner.model.project import GOVERNOR_PREFIX, GovernorSource, IslandPlan, ItemSlot, Plan, RouteSettings, ShipTemplate
 from paxplanner.model.routes import (
@@ -76,6 +77,7 @@ from paxplanner.model.routes import (
     transfer_reference,
 )
 from paxplanner.ui import theme
+from paxplanner.ui.item_card import ItemCard, item_pools
 from paxplanner.ui.widgets import (
     Icons,
     NoWheelComboBox,
@@ -659,26 +661,52 @@ class ShipTemplateDialog(QDialog):
         layout.addLayout(self.modules_grid)
         self.module_spins: dict[int, QSpinBox] = {}
         self.module_limits: dict[int, int] = {}  # module -> how many of its kind the ship takes
-        captain_row = QHBoxLayout()
-        self.captain = QComboBox()
-        self.captain.setIconSize(QSize(28, 28))
-        self.captain.addItem(t("routes.noCaptain"), None)
-        rarity = {"Common": 0, "Uncommon": 1, "Rare": 2, "Epic": 3, "Legendary": 4}
-        captains = sorted(ctx.data.ships.get("captains", []), key=lambda c: (-rarity.get(c.get("rarity") or "", 0), ctx.i18n.loca(c)))
+        # the captains as cards like in the Item Inspector, A to Z in the language of the app: their effects are seen
+        # before one is chosen; the tick in front of the icon picks one (none: no captain), the boost tick says whether
+        # the boost condition is met
+        self.boosted_value = template.boosted
+        self.pools = item_pools(ctx, self)
+        captain_head = QHBoxLayout()
+        captain_head.addWidget(label(f"<b>{t('routes.captain')}</b>"))
+        self.captain_chosen = label("", "dim")
+        captain_head.addWidget(self.captain_chosen, 1)
+        self.captain_search = QLineEdit()
+        self.captain_search.setPlaceholderText(t("boost.searchItems"))
+        self.captain_search.setClearButtonEnabled(True)
+        self.captain_search.textChanged.connect(self._filter_captains)
+        captain_head.addWidget(self.captain_search)
+        layout.addLayout(captain_head)
+        collate = sort_key(ctx.i18n.language)
+        captains = sorted(ctx.data.ships.get("captains", []), key=lambda c: collate(ctx.i18n.loca(c)))
+        body = QWidget()
+        body.setObjectName("clear")
+        column = QVBoxLayout(body)
+        column.setContentsMargins(0, 0, 0, 0)
+        column.setSpacing(6)
+        self.captain_cards: dict[int, ItemCard] = {}
         for captain in captains:
-            self.captain.addItem(icons.icon(captain.get("icon"), 28), ctx.i18n.loca(captain), captain["guid"])
-            self.captain.setItemData(self.captain.count() - 1, self._buff_text(captain["buffs"]), Qt.ItemDataRole.ToolTipRole)
-        self.captain.setCurrentIndex(max(0, self.captain.findData(template.captain)))
-        self.captain.currentIndexChanged.connect(self._update)
-        captain_row.addWidget(self.captain, 1)
-        self.boosted = QCheckBox(t("routes.boosted"))
-        self.boosted.setChecked(template.boosted)
-        self.boosted.toggled.connect(self._update)
-        captain_row.addWidget(self.boosted)
-        layout.addWidget(label(f"<b>{t('routes.captain')}</b>"))
-        layout.addLayout(captain_row)
-        self.captain_info = label("", "dim", wrap=True)
-        layout.addWidget(self.captain_info)
+            chosen = captain["guid"] == template.captain
+            card = ItemCard(
+                ctx,
+                captain["guid"],
+                self.pools,
+                use=chosen,
+                boosted=(template.boosted if chosen else False) if captain["boostBuffs"] else None,
+            )
+            card.changed.connect(lambda c=card: self._captain_changed(c))
+            column.addWidget(card)
+            self.captain_cards[captain["guid"]] = card
+        column.addStretch(1)
+        self.captain_scroll = QScrollArea()
+        self.captain_scroll.setWidgetResizable(True)
+        self.captain_scroll.setWidget(body)
+        self.captain_scroll.setMinimumHeight(300)
+        layout.addWidget(self.captain_scroll, 1)
+        self._show_chosen_captain()
+        chosen_card = self.captain_card
+        if chosen_card is not None:
+            # the chosen captain at the top of the list
+            QTimer.singleShot(0, lambda: self.captain_scroll.verticalScrollBar().setValue(chosen_card.y()))
         compare_row = QHBoxLayout()
         compare_row.addWidget(label(f"<b>{t('routes.statsTitle')}</b>"))
         compare_row.addStretch(1)
@@ -785,12 +813,11 @@ class ShipTemplateDialog(QDialog):
             ship=int(self.ship.currentData()),
             id=self.template.id,
             modules=modules,
-            captain=self.captain.currentData(),
-            boosted=self.boosted.isChecked(),
+            captain=self.captain_card.item if self.captain_card is not None else None,
+            boosted=self.boosted_value,
         )
 
     def _update(self) -> None:
-        t = self.ctx.t
         ship = self._ship()
         if ship is None:
             return
@@ -800,19 +827,33 @@ class ShipTemplateDialog(QDialog):
             spin.blockSignals(True)
             spin.setMaximum(min(self.module_limits[guid], spin.value() + max(0, ship["maxModules"] - used)))
             spin.blockSignals(False)
-        captain = next((c for c in self.ctx.data.ships.get("captains", []) if c["guid"] == self.captain.currentData()), None)
-        self.boosted.setEnabled(bool(captain and captain["boostBuffs"]))
-        if captain:
-            buffs = captain["boostBuffs"] if self.boosted.isChecked() and captain["boostBuffs"] else captain["buffs"]
-            hint = self.ctx.i18n.loca(captain["boostHint"]) if captain.get("boostHint") else ""
-            from paxplanner.ui.wiki_items import boost_condition  # (the Item Inspector imports the Workshop)
-
-            checked = boost_condition(self.ctx, captain["guid"]) if captain["boostBuffs"] else ""
-            condition = f"<br><i>{t('routes.boostCondition')}: {html.escape(checked)}</i>" if checked else ""
-            self.captain_info.setText(self._buff_text(buffs) + (f"<br><i>{t('routes.boostHint')}: {hint}</i>" if hint else "") + condition)
-        else:
-            self.captain_info.setText("")
         self._fill_stats(ship)
+
+    @property
+    def captain_card(self) -> ItemCard | None:
+        """The ticked captain's card, None for no captain."""
+        return next((card for card in self.captain_cards.values() if card.used), None)
+
+    def _captain_changed(self, card: ItemCard) -> None:
+        """One captain per ship: ticking one unticks the others; its boost tick decides the boost."""
+        if card.used:
+            for other in self.captain_cards.values():
+                if other is not card and other.used:
+                    other.set_state(use=False, boosted=False)
+        chosen = self.captain_card
+        self.boosted_value = chosen.boosted if chosen is not None else False
+        self._show_chosen_captain()
+        ship = self._ship()
+        if ship is not None:
+            self._fill_stats(ship)
+
+    def _show_chosen_captain(self) -> None:
+        chosen = self.captain_card
+        self.captain_chosen.setText(chosen.name if chosen is not None else self.ctx.t("routes.noCaptain"))
+
+    def _filter_captains(self, text: str) -> None:
+        for card in self.captain_cards.values():
+            card.setHidden(not card.matches(text.strip()))
 
     def _reference(self, ship: dict[str, Any]) -> tuple[ShipTemplate, Plan | None, str]:
         """What the template is compared with: the bare ship (game values), the template as saved or another one."""

@@ -307764,31 +307764,61 @@
         ],
         "EscortObjectDespawn": "StayOnMap",
         "AttackerObjectDespawn": "LeaveMap",
-        "AttackerObjects": [
+        "AttackerList": [
          {
-          "AttackerObject": {
-           "$type": "QuestObjectList",
-           "ObjectList": {
-            "Object": {
-             "$ref": 109991
-            },
-            "Amount": 1,
-            "UseProcessingParticipantAsOwner": false,
-            "OwnerProfile": {
-             "$ref": 97381
-            },
-            "VisualOwnerProfile": {
-             "$ref": 37495
+          "SpawnTime": {
+           "$time": 60.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 109991
+              },
+              "Amount": 1,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              },
+              "VisualOwnerProfile": {
+               "$ref": 37495
+              }
+             }
             }
            }
-          }
+          ]
+         },
+         {
+          "SpawnTime": {
+           "$time": 170.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 109991
+              },
+              "MinAmount": 1,
+              "MaxAmount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              },
+              "VisualOwnerProfile": {
+               "$ref": 37495
+              }
+             }
+            }
+           }
+          ]
          }
         ],
         "MinAttackerDistanceFromObject": 60,
         "MaxAttackerDistanceFromObject": 80,
-        "AttackerSpawnInterval": {
-         "$time": 45.0
-        },
         "StarterFullText": {
          "$text": -6909991399702618107
         },
@@ -308250,31 +308280,86 @@
          "$time": 120.0
         },
         "AttackerObjectDespawn": "LeaveMap",
-        "AttackerObjects": [
+        "AttackerList": [
          {
-          "AttackerObject": {
-           "$type": "QuestObjectList",
-           "ObjectList": {
-            "Object": {
-             "$ref": 109991
-            },
-            "Amount": 2,
-            "UseProcessingParticipantAsOwner": false,
-            "OwnerProfile": {
-             "$ref": 97381
-            },
-            "VisualOwnerProfile": {
-             "$ref": 37495
+          "SpawnTime": {
+           "$time": 55.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 109991
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              },
+              "VisualOwnerProfile": {
+               "$ref": 37495
+              }
+             }
             }
            }
-          }
+          ]
+         },
+         {
+          "SpawnTime": {
+           "$time": 120.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 109991
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              },
+              "VisualOwnerProfile": {
+               "$ref": 37495
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "SpawnTime": {
+           "$time": 300.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 109991
+              },
+              "MinAmount": 1,
+              "MaxAmount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              },
+              "VisualOwnerProfile": {
+               "$ref": 37495
+              }
+             }
+            }
+           }
+          ]
          }
         ],
         "MinAttackerDistanceFromObject": 60,
         "MaxAttackerDistanceFromObject": 80,
-        "AttackerSpawnInterval": {
-         "$time": 35.0
-        },
         "StarterFullText": {
          "$text": -6909991399702618107
         },
@@ -388417,7 +388502,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -388459,7 +388544,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -388501,7 +388586,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -388543,7 +388628,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -388586,7 +388671,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 90,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -388656,7 +388741,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -388698,7 +388783,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -388740,7 +388825,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -388782,7 +388867,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -388825,7 +388910,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 90,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -388895,7 +388980,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -388937,7 +389022,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -388979,7 +389064,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389021,7 +389106,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389064,7 +389149,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 90,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389203,7 +389288,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389245,7 +389330,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389287,7 +389372,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389331,7 +389416,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 90,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389411,7 +389496,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 90,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389480,7 +389565,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389522,7 +389607,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389564,7 +389649,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389608,7 +389693,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 90,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389688,7 +389773,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 90,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389757,7 +389842,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389799,7 +389884,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389841,7 +389926,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389885,7 +389970,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 90,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -389965,7 +390050,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 90,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -390243,7 +390328,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -390332,7 +390417,7 @@
            "ConditionTutorialInteraction": {
             "Priority": 50,
             "HintType": "UIElement",
-            "Style": "Normal",
+            "Style": "NewFeature",
             "AllowedInputTypes": [
              "MouseKeyboard",
              "Gamepad"
@@ -607759,7 +607844,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -610396,6 +610481,7 @@
           "$ref": 149683
          },
          "CheckObjectOwner": true,
+         "UseProcessingProfileForOwnerCheck": true,
          "FilterObjectOwner": {
           "$ref": 41
          },
@@ -616360,10 +616446,6 @@
       {
        "to": 174791,
        "kind": "next"
-      },
-      {
-       "to": 175028,
-       "kind": "next"
       }
      ],
      "parent": 174049
@@ -617986,24 +618068,6 @@
      "parent": 174049
     },
     {
-     "id": 175028,
-     "kind": "Sequence",
-     "name": "Set FirstEvidenceFound_ValeriaNewInformation == false",
-     "edges": [],
-     "actions": [
-      {
-       "type": "ActionModifyVariable",
-       "props": {
-        "ActionModifyVariable": {
-         "VariableName": "FirstEvidenceFound_ValeriaNewInformation",
-         "Modifier": "Set"
-        }
-       }
-      }
-     ],
-     "parent": 174049
-    },
-    {
      "id": 179702,
      "kind": "FunctionImmediate",
      "name": "Theater Play Lead active?",
@@ -619275,6 +619339,15 @@
            "BoolValue": true
           }
          }
+        }
+       }
+      },
+      {
+       "type": "ActionModifyVariable",
+       "props": {
+        "ActionModifyVariable": {
+         "VariableName": "FirstEvidenceFound_ValeriaNewInformation",
+         "Modifier": "Set"
         }
        }
       }
@@ -620838,7 +620911,7 @@
          "$ref": 155010
         },
         "QuestEntryObjectiveOperator": "And",
-        "QuestEntryObjectivePriority": 60,
+        "QuestEntryObjectivePriority": 70,
         "ObjectiveTextFull": {
          "$text": -6909414372879172101
         },
@@ -632132,8 +632205,7 @@
       "Condition": {
        "$type": "ConditionObjHPCheck",
        "ConditionObjHPCheck": {
-        "HPPercentage": 1,
-        "HPComparison": "AtLeast"
+        "HPComparison": "Equals"
        },
        "ObjectFilter": {
         "ReadObjectLabelOrTag": "PirateShipChasingActor1",
@@ -632155,7 +632227,7 @@
     {
      "id": 184504,
      "kind": "FunctionImmediate",
-     "name": "If PirateShipChasingActor2 alive",
+     "name": "If PirateShipChasingActor2 sunk",
      "edges": [
       {
        "to": 184503,
@@ -632166,8 +632238,7 @@
       "Condition": {
        "$type": "ConditionObjHPCheck",
        "ConditionObjHPCheck": {
-        "HPPercentage": 1,
-        "HPComparison": "AtLeast"
+        "HPComparison": "Equals"
        },
        "ObjectFilter": {
         "ReadObjectLabelOrTag": "PirateShipChasingActor2",
@@ -635598,6 +635669,7 @@
           "$ref": 149683
          },
          "CheckObjectOwner": true,
+         "UseProcessingProfileForOwnerCheck": true,
          "FilterObjectOwner": {
           "$ref": 41
          },
@@ -649448,7 +649520,7 @@
        "index": 0
       },
       {
-       "to": 185412,
+       "to": 186530,
        "kind": "option",
        "index": 0
       },
@@ -649483,7 +649555,7 @@
        "index": 1
       },
       {
-       "to": 185412,
+       "to": 186530,
        "kind": "option",
        "index": 1
       },
@@ -649498,7 +649570,7 @@
        "index": 2
       },
       {
-       "to": 185412,
+       "to": 186530,
        "kind": "option",
        "index": 2
       },
@@ -650086,79 +650158,36 @@
      "parent": 152807
     },
     {
-     "id": 185412,
-     "kind": "Sequence",
-     "name": "Remove amphora and add ring",
+     "id": 186530,
+     "kind": "FunctionImmediate",
+     "name": "Albion?",
      "input": "Or",
-     "edges": [],
-     "actions": [
+     "edges": [
       {
-       "type": "ActionAddGoodsToItemContainer",
-       "props": {
-        "ActionAddGoodsToItemContainer": {
-         "Goods": [
-          {
-           "Good": {
-            "$ref": 156649
-           },
-           "Amount": 1
-          }
-         ],
-         "ItemContainerObjects": {
-          "$type": "ObjectFilter",
-          "ObjectFilter": {
-           "ReadObjectLabelOrTag": "DLC03_Rival_02_KontorAlbion",
-           "FilterObjectOwner": {
-            "$ref": 41
-           },
-           "ObjectStates": [
-            "GameLogic"
-           ],
-           "ObjectTypes": [
-            "GameObject"
-           ]
-          }
-         },
-         "AllowFallbackSpawning": true
-        }
-       },
-       "rewards": [
-        {
-         "kind": "goods",
-         "asset": 156649,
-         "amount": 1
-        }
-       ]
+       "to": 185412,
+       "kind": "true"
       },
       {
-       "type": "ActionDeleteItem",
-       "props": {
-        "ActionDeleteItem": {
-         "ItemGUID": {
-          "$ref": 156648
-         },
-         "AmountToRemove": 1
-        }
-       },
-       "rewards": [
-        {
-         "kind": "removeItem",
-         "amount": 1
-        }
-       ]
+       "to": 186529,
+       "kind": "false"
       }
      ],
-     "rewards": [
-      {
-       "kind": "goods",
-       "asset": 156649,
-       "amount": 1
-      },
-      {
-       "kind": "removeItem",
-       "amount": 1
+     "condition": {
+      "Condition": {
+       "$type": "ConditionCompareVariable",
+       "ConditionCompareVariable": {
+        "VariableToCheck": "HideInAlbion",
+        "ComparisonOperation": "Equals",
+        "SecondVariable": {
+         "$type": "BoolVariableOrValue",
+         "BoolVariableOrValue": {
+          "BoolValue": true
+         }
+        }
+       }
       }
-     ],
+     },
+     "immediate": true,
      "parent": 152807
     },
     {
@@ -650355,6 +650384,158 @@
        }
       ]
      },
+     "parent": 152807
+    },
+    {
+     "id": 185412,
+     "kind": "Sequence",
+     "name": "Remove amphora and add ring ALBION",
+     "input": "Or",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionAddGoodsToItemContainer",
+       "props": {
+        "ActionAddGoodsToItemContainer": {
+         "Goods": [
+          {
+           "Good": {
+            "$ref": 156649
+           },
+           "Amount": 1
+          }
+         ],
+         "ItemContainerObjects": {
+          "$type": "ObjectFilter",
+          "ObjectFilter": {
+           "ReadObjectLabelOrTag": "DLC03_Rival_02_KontorAlbion",
+           "FilterObjectOwner": {
+            "$ref": 41
+           },
+           "ObjectStates": [
+            "GameLogic"
+           ],
+           "ObjectTypes": [
+            "GameObject"
+           ]
+          }
+         },
+         "AllowFallbackSpawning": true
+        }
+       },
+       "rewards": [
+        {
+         "kind": "goods",
+         "asset": 156649,
+         "amount": 1
+        }
+       ]
+      },
+      {
+       "type": "ActionDeleteItem",
+       "props": {
+        "ActionDeleteItem": {
+         "ItemGUID": {
+          "$ref": 156648
+         },
+         "AmountToRemove": 1
+        }
+       },
+       "rewards": [
+        {
+         "kind": "removeItem",
+         "amount": 1
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "goods",
+       "asset": 156649,
+       "amount": 1
+      },
+      {
+       "kind": "removeItem",
+       "amount": 1
+      }
+     ],
+     "parent": 152807
+    },
+    {
+     "id": 186529,
+     "kind": "Sequence",
+     "name": "Remove amphora and add ring LATIUM",
+     "input": "Or",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionAddGoodsToItemContainer",
+       "props": {
+        "ActionAddGoodsToItemContainer": {
+         "Goods": [
+          {
+           "Good": {
+            "$ref": 156649
+           },
+           "Amount": 1
+          }
+         ],
+         "ItemContainerObjects": {
+          "$type": "ObjectFilter",
+          "ObjectFilter": {
+           "ReadObjectLabelOrTag": "DLC03_Rival_02_Kontor",
+           "FilterObjectOwner": {
+            "$ref": 41
+           },
+           "ObjectStates": [
+            "GameLogic"
+           ],
+           "ObjectTypes": [
+            "GameObject"
+           ]
+          }
+         },
+         "AllowFallbackSpawning": true
+        }
+       },
+       "rewards": [
+        {
+         "kind": "goods",
+         "asset": 156649,
+         "amount": 1
+        }
+       ]
+      },
+      {
+       "type": "ActionDeleteItem",
+       "props": {
+        "ActionDeleteItem": {
+         "ItemGUID": {
+          "$ref": 156648
+         },
+         "AmountToRemove": 1
+        }
+       },
+       "rewards": [
+        {
+         "kind": "removeItem",
+         "amount": 1
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "goods",
+       "asset": 156649,
+       "amount": 1
+      },
+      {
+       "kind": "removeItem",
+       "amount": 1
+      }
+     ],
      "parent": 152807
     },
     {
@@ -652726,7 +652907,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -652975,7 +653156,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -653099,9 +653280,8 @@
           "$ref": 185438
          },
          "SpawnObjectAmount": 1,
-         "OwnerIsProcessingParticipant": true,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -654101,7 +654281,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -655286,9 +655466,8 @@
           "$ref": 185438
          },
          "SpawnObjectAmount": 1,
-         "OwnerIsProcessingParticipant": true,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -656169,7 +656348,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -658891,8 +659070,14 @@
    "system": "Quests",
    "repeatable": false,
    "unused": false,
-   "orphan": true,
-   "pools": [],
+   "orphan": false,
+   "pools": [
+    {
+     "guid": 152189,
+     "name": "Quest Pool Raider Rival Quests",
+     "weight": 1.0
+    }
+   ],
    "startedBy": [],
    "condition": {
     "Condition": {
@@ -658967,6 +659152,62 @@
           }
          }
         ]
+       }
+      }
+     },
+     {
+      "SubCondition": {
+       "$type": "PreConditionList",
+       "PreConditionList": {
+        "Condition": {
+         "$type": "ConditionPlayerCounter",
+         "ConditionPlayerCounter": {
+          "PlayerCounter": "PopulationByLevel",
+          "Context": {
+           "$ref": 150534
+          },
+          "ComparisonOp": "AtLeast",
+          "CounterAmount": 1,
+          "CounterScope": "Global",
+          "CheckedProfile": {
+           "$ref": 41
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "SubCondition": {
+       "$type": "PreConditionList",
+       "PreConditionList": {
+        "Condition": {
+         "$type": "ConditionIsDLCActive",
+         "ConditionIsDLCActive": {
+          "DLCAssetList": [
+           {
+            "DLCAsset": {
+             "$ref": 67904
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "SubCondition": {
+       "$type": "PreConditionList",
+       "PreConditionList": {
+        "Condition": {
+         "$type": "ConditionActiveSession",
+         "ConditionActiveSession": {
+          "ActiveSession": {
+           "$ref": 149679
+          }
+         }
+        }
        }
       }
      }
@@ -659396,6 +659637,10 @@
       {
        "to": 185935,
        "kind": "success"
+      },
+      {
+       "to": 186549,
+       "kind": "success"
       }
      ],
      "objective": {
@@ -659489,6 +659734,10 @@
       {
        "to": 185842,
        "kind": "next"
+      },
+      {
+       "to": 186566,
+       "kind": "next"
       }
      ],
      "actions": [
@@ -659547,6 +659796,38 @@
      "parent": 153669
     },
     {
+     "id": 186549,
+     "kind": "Sequence",
+     "name": "Delete Deserters 1",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionSetObjectVisibility",
+       "props": {
+        "ActionSetObjectVisibility": {
+         "ShowEffect": false,
+         "EnableSounds": true
+        },
+        "ObjectFilter": {
+         "ObjectGUID": {
+          "$ref": 185347
+         },
+         "FilterObjectOwner": {
+          "$ref": 41
+         },
+         "ObjectStates": [
+          "GameLogic"
+         ],
+         "ObjectTypes": [
+          "GameObject"
+         ]
+        }
+       }
+      }
+     ],
+     "parent": 153669
+    },
+    {
      "id": 185842,
      "kind": "Sequence",
      "name": "Activate Deserters 1",
@@ -659582,6 +659863,81 @@
        }
       }
      ],
+     "parent": 153669
+    },
+    {
+     "id": 186566,
+     "kind": "DeliveryObjectiveComponent",
+     "name": "Deliver deserters to player harbor 1",
+     "edges": [
+      {
+       "to": 185843,
+       "kind": "success"
+      },
+      {
+       "to": 186623,
+       "kind": "success"
+      }
+     ],
+     "objective": {
+      "type": "DeliveryObjective",
+      "text": -6916392175121257193,
+      "headline": -6902563948850617646,
+      "entry": 156845,
+      "props": {
+       "$type": "DeliveryObjective",
+       "ConditionQuestDelivery": {
+        "DeliveryGood": [
+         {
+          "Asset": {
+           "$ref": 185889
+          }
+         }
+        ],
+        "DeliveryType": "TargetObject",
+        "AllowLandUnitsToDeliver": true,
+        "AllowedDeliveryObjectLayers": [
+         "Water",
+         "Air"
+        ],
+        "DeliveryExecutionPlace": {
+         "$type": "ConditionObjectPlayerKontor"
+        },
+        "ConfirmOnReach": true,
+        "DeliveryInteractionWindow": {
+         "$ref": 44519
+        },
+        "ShipDeliveryHullText": {
+         "$text": -6912276492181183391
+        },
+        "ShipDeliveryModuleText": {
+         "$text": -6908266571455197124
+        }
+       },
+       "ConditionQuestObjective": {
+        "LinkedQuestEntry": {
+         "$ref": 156845
+        },
+        "QuestEntryObjectiveOperator": "And",
+        "ObjectiveTextFull": {
+         "$text": -6916392175121257193
+        },
+        "ObjectiveTextHeadline": {
+         "$text": -6902563948850617646
+        },
+        "ObjectiveTextStep": {
+         "$text": -6902563948850617646
+        }
+       }
+      },
+      "vars": {
+       "Conditions:QuestCondition.CurrentAmount": 0,
+       "AssetData(Conditions:QuestCondition:GetDeliveryObject(ObjectiveIndex)).Text": {
+        "$ref": 185889
+       },
+       "Conditions:QuestCondition:GetAmount(ObjectiveIndex)": 1
+      }
+     },
      "parent": 153669
     },
     {
@@ -659629,12 +659985,334 @@
      "parent": 153669
     },
     {
+     "id": 185843,
+     "kind": "Sequence",
+     "name": "Activate Deserters 3",
+     "edges": [
+      {
+       "to": 153712,
+       "kind": "next"
+      }
+     ],
+     "actions": [
+      {
+       "type": "ActionSpawnObjects",
+       "props": {
+        "ActionSpawnObjects": {
+         "SpawnObjectGUID": {
+          "$ref": 185348
+         },
+         "SpawnObjectAmount": 1,
+         "SpawnOwnerProfile": {
+          "$ref": 34
+         },
+         "VisualSpawnOwnerProfile": {
+          "$ref": 41
+         },
+         "TagScope": "Storyline",
+         "LinkObjectLifetimeToStoryline": true
+        },
+        "ContextAndLocationPreset": {
+         "ContextAndLocationPreset": {
+          "$ref": 153694
+         }
+        }
+       }
+      }
+     ],
+     "parent": 153669
+    },
+    {
+     "id": 186623,
+     "kind": "Sequence",
+     "name": "Add deserters to kontor 1",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionAddGoodsToItemContainer",
+       "props": {
+        "ActionAddGoodsToItemContainer": {
+         "Goods": [
+          {
+           "Good": {
+            "$ref": 185889
+           },
+           "Amount": 1
+          }
+         ],
+         "ItemContainerObjects": {
+          "$type": "ObjectFilter",
+          "ObjectFilter": {
+           "ReadObjectLabelOrTag": "DLC03_Rival06_MissionHarbour",
+           "FilterObjectOwner": {
+            "$ref": 41
+           },
+           "ObjectStates": [
+            "GameLogic"
+           ],
+           "ObjectTypes": [
+            "GameObject"
+           ]
+          }
+         },
+         "AllowFallbackSpawning": true
+        }
+       },
+       "rewards": [
+        {
+         "kind": "goods",
+         "asset": 185889,
+         "amount": 1
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "goods",
+       "asset": 185889,
+       "amount": 1
+      }
+     ],
+     "parent": 153669
+    },
+    {
      "id": 185844,
      "kind": "SelectObjectiveComponent",
      "name": "Select Deserters at Theater",
      "edges": [
       {
        "to": 185934,
+       "kind": "success"
+      },
+      {
+       "to": 186550,
+       "kind": "success"
+      }
+     ],
+     "objective": {
+      "type": "SelectObjectObjective",
+      "text": -6904684045662222472,
+      "headline": -6913924797379711803,
+      "entry": 156845,
+      "props": {
+       "$type": "SelectObjectObjective",
+       "ConditionQuestObjective": {
+        "LinkedQuestEntry": {
+         "$ref": 156845
+        },
+        "QuestEntryObjectiveOperator": "And",
+        "ObjectiveTextFull": {
+         "$text": -6904684045662222472
+        },
+        "ObjectiveTextHeadline": {
+         "$text": -6913924797379711803
+        },
+        "ObjectiveTextStep": {
+         "$text": -6913924797379711803
+        }
+       },
+       "ConditionQuestSelectObject": {
+        "SelectObjects": [
+         {
+          "Object": {
+           "$type": "ObjectFilter",
+           "ObjectFilter": {
+            "ObjectGUID": {
+             "$ref": 185346
+            },
+            "FilterObjectOwner": {
+             "$ref": 41
+            },
+            "ObjectStates": [
+             "GameLogic"
+            ],
+            "ObjectTypes": [
+             "GameObject"
+            ]
+           }
+          }
+         }
+        ],
+        "QuestUseRuinState": "DontCare",
+        "TagScope": "Storyline"
+       },
+       "ConditionPropsExecutionPlaceSettings": {
+        "ExecutionPlace": {
+         "$type": "ConditionObjectAnywhere"
+        },
+        "ExecutionPlaceConfirmOnReached": true,
+        "ExecutionPlaceAllowedVehicles": [
+         "Naval"
+        ],
+        "ExecutionPlaceAllowedDeliveryObjectLayers": [
+         "Water",
+         "Air"
+        ]
+       }
+      },
+      "vars": {
+       "Conditions:QuestCondition.CurrentAmount": 0
+      }
+     },
+     "parent": 153669
+    },
+    {
+     "id": 153712,
+     "kind": "SequenceCharNotif",
+     "name": "Ben Baalion has a clue 3",
+     "edges": [
+      {
+       "to": 185937,
+       "kind": "next"
+      }
+     ],
+     "actions": [
+      {
+       "type": "ActionNotification",
+       "props": {
+        "ActionNotification": {
+         "Notification": {
+          "$type": "CharacterNotification",
+          "CharacterNotification": {
+           "Profile": {
+            "$ref": 27075
+           }
+          },
+          "BaseNotification": {
+           "NotificationTone": "Neutral"
+          },
+          "NotificationSubtitle": {
+           "Subtitle": {
+            "$text": -6914468379024128258
+           }
+          }
+         }
+        }
+       }
+      }
+     ],
+     "notifications": [
+      {
+       "character": 27075,
+       "subtitle": -6914468379024128258,
+       "tone": "Neutral"
+      }
+     ],
+     "parent": 153669
+    },
+    {
+     "id": 185934,
+     "kind": "SequenceCharNotif",
+     "name": "Ben Baalion comments found",
+     "edges": [
+      {
+       "to": 185845,
+       "kind": "next"
+      }
+     ],
+     "actions": [
+      {
+       "type": "ActionNotification",
+       "props": {
+        "ActionNotification": {
+         "Notification": {
+          "$type": "CharacterNotification",
+          "CharacterNotification": {
+           "Profile": {
+            "$ref": 27075
+           },
+           "RewardList": [
+            {
+             "IconAsset": {
+              "$ref": 185888
+             },
+             "Infotip": {
+              "$ref": 500106
+             },
+             "Amount": 1
+            }
+           ]
+          },
+          "BaseNotification": {
+           "NotificationText": {
+            "$text": -6909532276770751982
+           },
+           "NotificationTone": "Neutral"
+          },
+          "NotificationSubtitle": {
+           "Subtitle": {
+            "$text": -6904193403439927696
+           }
+          }
+         }
+        }
+       }
+      }
+     ],
+     "notifications": [
+      {
+       "character": 27075,
+       "text": -6909532276770751982,
+       "subtitle": -6904193403439927696,
+       "tone": "Neutral",
+       "shownRewards": [
+        {
+         "asset": 185888,
+         "amount": 1
+        }
+       ]
+      }
+     ],
+     "parent": 153669
+    },
+    {
+     "id": 186550,
+     "kind": "Sequence",
+     "name": "Delete Deserters 1 1",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionSetObjectVisibility",
+       "props": {
+        "ActionSetObjectVisibility": {
+         "ShowEffect": false,
+         "EnableSounds": true
+        },
+        "ObjectFilter": {
+         "ObjectGUID": {
+          "$ref": 185346
+         },
+         "FilterObjectOwner": {
+          "$ref": 41
+         },
+         "ObjectStates": [
+          "GameLogic"
+         ],
+         "ObjectTypes": [
+          "GameObject"
+         ]
+        }
+       }
+      }
+     ],
+     "parent": 153669
+    },
+    {
+     "id": 185937,
+     "kind": "SelectObjectiveComponent",
+     "name": "Select Deserters at Player Island",
+     "edges": [
+      {
+       "to": 185938,
+       "kind": "success"
+      },
+      {
+       "to": 186557,
+       "kind": "success"
+      },
+      {
+       "to": 186624,
        "kind": "success"
       }
      ],
@@ -659661,6 +660339,27 @@
         }
        },
        "ConditionQuestSelectObject": {
+        "SelectObjects": [
+         {
+          "Object": {
+           "$type": "ObjectFilter",
+           "ObjectFilter": {
+            "ObjectGUID": {
+             "$ref": 185348
+            },
+            "FilterObjectOwner": {
+             "$ref": 41
+            },
+            "ObjectStates": [
+             "GameLogic"
+            ],
+            "ObjectTypes": [
+             "GameObject"
+            ]
+           }
+          }
+         }
+        ],
         "QuestUseRuinState": "DontCare",
         "TagScope": "Storyline"
        },
@@ -659678,56 +660377,22 @@
         ]
        }
       },
+      "rewards": [
+       {
+        "kind": "item",
+        "asset": 185894,
+        "amount": 1
+       }
+      ],
       "vars": {
        "Conditions:QuestCondition.CurrentAmount": 0
       }
      },
-     "parent": 153669
-    },
-    {
-     "id": 185934,
-     "kind": "SequenceCharNotif",
-     "name": "Ben Baalion comments found",
-     "edges": [
+     "rewards": [
       {
-       "to": 185845,
-       "kind": "next"
-      }
-     ],
-     "actions": [
-      {
-       "type": "ActionNotification",
-       "props": {
-        "ActionNotification": {
-         "Notification": {
-          "$type": "CharacterNotification",
-          "CharacterNotification": {
-           "Profile": {
-            "$ref": 27075
-           }
-          },
-          "BaseNotification": {
-           "NotificationText": {
-            "$text": -6909532276770751982
-           },
-           "NotificationTone": "Neutral"
-          },
-          "NotificationSubtitle": {
-           "Subtitle": {
-            "$text": -6904193403439927696
-           }
-          }
-         }
-        }
-       }
-      }
-     ],
-     "notifications": [
-      {
-       "character": 27075,
-       "text": -6909532276770751982,
-       "subtitle": -6904193403439927696,
-       "tone": "Neutral"
+       "kind": "item",
+       "asset": 185894,
+       "amount": 1
       }
      ],
      "parent": 153669
@@ -659751,7 +660416,16 @@
        "$type": "GoToObjective",
        "ConditionQuestGoTo": {
         "BringToObject": {
-         "$type": "ConditionObjectPlayerKontor"
+         "$type": "ConditionObjectPrebuiltObject",
+         "ConditionObjectPrebuiltObject": {
+          "PrebuiltObject": {
+           "$ref": 153121
+          },
+          "PrebuiltObjectOwnerProfile": {
+           "$ref": 41
+          },
+          "TagScope": "Storyline"
+         }
         },
         "AllowedVehicles": [
          "Naval"
@@ -659817,221 +660491,16 @@
      "parent": 153669
     },
     {
-     "id": 185936,
-     "kind": "DeliveryObjectiveComponent",
-     "name": "Deliver deserters to player harbor",
-     "edges": [
-      {
-       "to": 185843,
-       "kind": "success"
-      }
-     ],
-     "objective": {
-      "type": "DeliveryObjective",
-      "text": -6902563948850617646,
-      "headline": -6902563948850617646,
-      "entry": 156845,
-      "props": {
-       "$type": "DeliveryObjective",
-       "ConditionQuestDelivery": {
-        "DeliveryGood": [
-         {
-          "Asset": {
-           "$ref": 185888
-          }
-         }
-        ],
-        "DeliveryType": "TargetObject",
-        "AllowLandUnitsToDeliver": true,
-        "AllowedDeliveryObjectLayers": [
-         "Water",
-         "Air"
-        ],
-        "DeliveryExecutionPlace": {
-         "$type": "ConditionObjectPlayerKontor"
-        },
-        "ConfirmOnReach": true,
-        "DeliveryInteractionWindow": {
-         "$ref": 44519
-        },
-        "ShipDeliveryHullText": {
-         "$text": -6912276492181183391
-        },
-        "ShipDeliveryModuleText": {
-         "$text": -6908266571455197124
-        }
-       },
-       "ConditionQuestObjective": {
-        "LinkedQuestEntry": {
-         "$ref": 156845
-        },
-        "QuestEntryObjectiveOperator": "And",
-        "ObjectiveTextFull": {
-         "$text": -6902563948850617646
-        },
-        "ObjectiveTextHeadline": {
-         "$text": -6902563948850617646
-        },
-        "ObjectiveTextStep": {
-         "$text": -6902563948850617646
-        }
-       }
-      },
-      "vars": {
-       "Conditions:QuestCondition.CurrentAmount": 0,
-       "AssetData(Conditions:QuestCondition:GetDeliveryObject(ObjectiveIndex)).Text": {
-        "$ref": 185888
-       },
-       "Conditions:QuestCondition:GetAmount(ObjectiveIndex)": 1
-      }
-     },
-     "parent": 153669
-    },
-    {
-     "id": 185843,
-     "kind": "Sequence",
-     "name": "Activate Deserters 3",
-     "edges": [
-      {
-       "to": 153712,
-       "kind": "next"
-      }
-     ],
-     "actions": [
-      {
-       "type": "ActionSpawnObjects",
-       "props": {
-        "ActionSpawnObjects": {
-         "SpawnObjectGUID": {
-          "$ref": 185348
-         },
-         "SpawnObjectAmount": 1,
-         "SpawnOwnerProfile": {
-          "$ref": 41
-         },
-         "VisualSpawnOwnerProfile": {
-          "$ref": 41
-         },
-         "TagScope": "Storyline",
-         "LinkObjectLifetimeToStoryline": true
-        },
-        "ContextAndLocationPreset": {
-         "ContextAndLocationPreset": {
-          "$ref": 153694
-         }
-        }
-       }
-      }
-     ],
-     "parent": 153669
-    },
-    {
-     "id": 153712,
-     "kind": "SequenceCharNotif",
-     "name": "Ben Baalion has a clue 3",
-     "edges": [
-      {
-       "to": 185937,
-       "kind": "next"
-      }
-     ],
-     "actions": [
-      {
-       "type": "ActionNotification",
-       "props": {
-        "ActionNotification": {
-         "Notification": {
-          "$type": "CharacterNotification",
-          "CharacterNotification": {
-           "Profile": {
-            "$ref": 27075
-           }
-          },
-          "BaseNotification": {
-           "NotificationTone": "Neutral"
-          },
-          "NotificationSubtitle": {
-           "Subtitle": {
-            "$text": -6914468379024128258
-           }
-          }
-         }
-        }
-       }
-      }
-     ],
-     "notifications": [
-      {
-       "character": 27075,
-       "subtitle": -6914468379024128258,
-       "tone": "Neutral"
-      }
-     ],
-     "parent": 153669
-    },
-    {
-     "id": 185937,
-     "kind": "SelectObjectiveComponent",
-     "name": "Select Deserters at Player Island",
-     "edges": [
-      {
-       "to": 185938,
-       "kind": "success"
-      }
-     ],
-     "objective": {
-      "type": "SelectObjectObjective",
-      "text": -6913924797379711803,
-      "headline": -6913924797379711803,
-      "entry": 156845,
-      "props": {
-       "$type": "SelectObjectObjective",
-       "ConditionQuestObjective": {
-        "LinkedQuestEntry": {
-         "$ref": 156845
-        },
-        "QuestEntryObjectiveOperator": "And",
-        "ObjectiveTextFull": {
-         "$text": -6913924797379711803
-        },
-        "ObjectiveTextHeadline": {
-         "$text": -6913924797379711803
-        },
-        "ObjectiveTextStep": {
-         "$text": -6913924797379711803
-        }
-       },
-       "ConditionQuestSelectObject": {
-        "QuestUseRuinState": "DontCare",
-        "TagScope": "Storyline"
-       },
-       "ConditionPropsExecutionPlaceSettings": {
-        "ExecutionPlace": {
-         "$type": "ConditionObjectAnywhere"
-        },
-        "ExecutionPlaceConfirmOnReached": true,
-        "ExecutionPlaceAllowedVehicles": [
-         "Naval"
-        ],
-        "ExecutionPlaceAllowedDeliveryObjectLayers": [
-         "Water",
-         "Air"
-        ]
-       }
-      },
-      "vars": {
-       "Conditions:QuestCondition.CurrentAmount": 0
-      }
-     },
-     "parent": 153669
-    },
-    {
      "id": 185938,
      "kind": "SequenceCharNotif",
      "name": "Ben Baalion comments found 1 1",
      "edges": [
       {
        "to": 153713,
+       "kind": "next"
+      },
+      {
+       "to": 186579,
        "kind": "next"
       }
      ],
@@ -660091,6 +660560,166 @@
      "parent": 153669
     },
     {
+     "id": 186557,
+     "kind": "Sequence",
+     "name": "Delete Deserters 3",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionDeleteObjects",
+       "props": {
+        "ActionDeleteObjects": {
+         "DespawnBehavior": "Despawn"
+        },
+        "ObjectFilter": {
+         "ObjectGUID": {
+          "$ref": 185348
+         },
+         "FilterObjectOwner": {
+          "$ref": 41
+         },
+         "ObjectStates": [
+          "GameLogic"
+         ],
+         "ObjectTypes": [
+          "GameObject"
+         ]
+        }
+       }
+      }
+     ],
+     "parent": 153669
+    },
+    {
+     "id": 186624,
+     "kind": "Sequence",
+     "name": "Add deserters to kontor 1 1",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionAddGoodsToItemContainer",
+       "props": {
+        "ActionAddGoodsToItemContainer": {
+         "Goods": [
+          {
+           "Good": {
+            "$ref": 185894
+           },
+           "Amount": 1
+          }
+         ],
+         "ItemContainerObjects": {
+          "$type": "ObjectFilter",
+          "ObjectFilter": {
+           "ReadObjectLabelOrTag": "DLC03_Rival06_MissionHarbour",
+           "FilterObjectOwner": {
+            "$ref": 41
+           },
+           "ObjectStates": [
+            "GameLogic"
+           ],
+           "ObjectTypes": [
+            "GameObject"
+           ]
+          }
+         },
+         "AllowFallbackSpawning": true
+        }
+       },
+       "rewards": [
+        {
+         "kind": "goods",
+         "asset": 185894,
+         "amount": 1
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "goods",
+       "asset": 185894,
+       "amount": 1
+      }
+     ],
+     "parent": 153669
+    },
+    {
+     "id": 185936,
+     "kind": "DeliveryObjectiveComponent",
+     "name": "Deliver deserters to player harbor",
+     "edges": [
+      {
+       "to": 185843,
+       "kind": "success"
+      },
+      {
+       "to": 186622,
+       "kind": "success"
+      }
+     ],
+     "objective": {
+      "type": "DeliveryObjective",
+      "text": -6916392175121257193,
+      "headline": -6902563948850617646,
+      "entry": 156845,
+      "props": {
+       "$type": "DeliveryObjective",
+       "ConditionQuestDelivery": {
+        "DeliveryGood": [
+         {
+          "Asset": {
+           "$ref": 185888
+          }
+         }
+        ],
+        "DeliveryType": "TargetObject",
+        "AllowLandUnitsToDeliver": true,
+        "AllowedDeliveryObjectLayers": [
+         "Water",
+         "Air"
+        ],
+        "DeliveryExecutionPlace": {
+         "$type": "ConditionObjectPlayerKontor"
+        },
+        "ConfirmOnReach": true,
+        "DeliveryInteractionWindow": {
+         "$ref": 44519
+        },
+        "ShipDeliveryHullText": {
+         "$text": -6912276492181183391
+        },
+        "ShipDeliveryModuleText": {
+         "$text": -6908266571455197124
+        }
+       },
+       "ConditionQuestObjective": {
+        "LinkedQuestEntry": {
+         "$ref": 156845
+        },
+        "QuestEntryObjectiveOperator": "And",
+        "ObjectiveTextFull": {
+         "$text": -6916392175121257193
+        },
+        "ObjectiveTextHeadline": {
+         "$text": -6902563948850617646
+        },
+        "ObjectiveTextStep": {
+         "$text": -6902563948850617646
+        }
+       }
+      },
+      "vars": {
+       "Conditions:QuestCondition.CurrentAmount": 0,
+       "AssetData(Conditions:QuestCondition:GetDeliveryObject(ObjectiveIndex)).Text": {
+        "$ref": 185888
+       },
+       "Conditions:QuestCondition:GetAmount(ObjectiveIndex)": 1
+      }
+     },
+     "parent": 153669
+    },
+    {
      "id": 153713,
      "kind": "SequenceCharNotif",
      "name": "Ben Baalion suggests a decision",
@@ -660139,6 +660768,90 @@
      "parent": 153669
     },
     {
+     "id": 186579,
+     "kind": "Sequence",
+     "name": "Questbook Update all deserters found",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionUpdateQuestEntry",
+       "props": {
+        "ActionUpdateQuestEntry": {
+         "QuestEntry": {
+          "$ref": 156845
+         },
+         "QuestSummary": {
+          "AddSummaryText": {
+           "$text": -6904075955538288222
+          }
+         }
+        }
+       }
+      }
+     ],
+     "journal": [
+      {
+       "entry": 156845,
+       "summary": -6904075955538288222
+      }
+     ],
+     "parent": 153669
+    },
+    {
+     "id": 186622,
+     "kind": "Sequence",
+     "name": "Add deserters to kontor",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionAddGoodsToItemContainer",
+       "props": {
+        "ActionAddGoodsToItemContainer": {
+         "Goods": [
+          {
+           "Good": {
+            "$ref": 185888
+           },
+           "Amount": 1
+          }
+         ],
+         "ItemContainerObjects": {
+          "$type": "ObjectFilter",
+          "ObjectFilter": {
+           "ReadObjectLabelOrTag": "DLC03_Rival06_MissionHarbour",
+           "FilterObjectOwner": {
+            "$ref": 41
+           },
+           "ObjectStates": [
+            "GameLogic"
+           ],
+           "ObjectTypes": [
+            "GameObject"
+           ]
+          }
+         },
+         "AllowFallbackSpawning": true
+        }
+       },
+       "rewards": [
+        {
+         "kind": "goods",
+         "asset": 185888,
+         "amount": 1
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "goods",
+       "asset": 185888,
+       "amount": 1
+      }
+     ],
+     "parent": 153669
+    },
+    {
      "id": 153714,
      "kind": "DecisionRoot",
      "name": "What to do with Deserters?",
@@ -660153,7 +660866,7 @@
        "index": 0
       },
       {
-       "to": 153721,
+       "to": 153719,
        "kind": "option",
        "index": 1
       },
@@ -660164,8 +660877,9 @@
       }
      ],
      "request": {
-      "timeout": 1800.0,
-      "mandatory": false
+      "description": -6915762348744364089,
+      "mandatory": true,
+      "character": 180643
      },
      "entry": 156845,
      "ui": "Fullscreen",
@@ -660241,18 +660955,104 @@
        "kind": "next"
       }
      ],
+     "actions": [
+      {
+       "type": "ActionSpawnObjects",
+       "props": {
+        "ActionSpawnObjects": {
+         "SpawnObjectGUID": {
+          "$ref": 178644
+         },
+         "SpawnObjectAmount": 1,
+         "SpawnOwnerProfile": {
+          "$ref": 34
+         },
+         "DoSetVisualSpawnOwner": true,
+         "VisualSpawnOwnerProfile": {
+          "$ref": 180643
+         },
+         "WriteSpawnObjectGroupTag": "DeserterShip",
+         "TagScope": "Storyline",
+         "LinkObjectLifetimeToStoryline": true
+        },
+        "ContextAndLocationPreset": {
+         "ContextAndLocationPreset": {
+          "$ref": 154119
+         }
+        }
+       }
+      }
+     ],
      "parent": 153669
     },
     {
-     "id": 153721,
-     "kind": "Sequence",
-     "name": "Unlock Colosseum Event Decision",
+     "id": 153719,
+     "kind": "Objective",
+     "name": "Objective: Start Colosseum Game",
      "edges": [
       {
-       "to": 153719,
-       "kind": "next"
+       "to": 153720,
+       "kind": "success"
+      },
+      {
+       "to": 186567,
+       "kind": "success"
+      },
+      {
+       "to": 186586,
+       "kind": "success"
       }
      ],
+     "objective": {
+      "type": "FulfillConditionObjective",
+      "text": -6914881653835551864,
+      "entry": 156845,
+      "props": {
+       "$type": "FulfillConditionObjective",
+       "ConditionQuestObjective": {
+        "LinkedQuestEntry": {
+         "$ref": 156845
+        },
+        "QuestEntryObjectiveOperator": "And",
+        "ObjectiveTextFull": {
+         "$text": -6914881653835551864
+        }
+       },
+       "ConditionQuestConditionObjective": {
+        "Condition": {
+         "$type": "ConditionMonumentEventActive",
+         "ConditionMonumentEventsActive": {
+          "MonumentEventsActive": [
+           {
+            "MonumentEventGUID": {
+             "$ref": 40562
+            }
+           },
+           {
+            "MonumentEventGUID": {
+             "$ref": 40563
+            }
+           }
+          ]
+         },
+         "ObjectFilter": {
+          "FilterObjectOwner": {
+           "$ref": 41
+          },
+          "ObjectStates": [
+           "GameLogic"
+          ],
+          "ObjectTypes": [
+           "GameObject"
+          ]
+         }
+        }
+       }
+      },
+      "vars": {
+       "Conditions:QuestCondition.CurrentAmount": 0
+      }
+     },
      "parent": 153669
     },
     {
@@ -660359,13 +661159,13 @@
      "name": "Deliver deserters",
      "edges": [
       {
-       "to": 153729,
+       "to": 186625,
        "kind": "success"
       }
      ],
      "objective": {
       "type": "DeliveryObjective",
-      "text": -6902563948850617646,
+      "text": -6907762243385222683,
       "headline": -6902563948850617646,
       "entry": 156845,
       "props": {
@@ -660395,7 +661195,14 @@
          "Air"
         ],
         "DeliveryExecutionPlace": {
-         "$type": "ConditionObjectPlayerKontor"
+         "$type": "ConditionObjectPrebuiltObject",
+         "ConditionObjectPrebuiltObject": {
+          "ReadPrebuiltObjectLabelOrTag": "DeserterShip",
+          "PrebuiltObjectOwnerProfile": {
+           "$ref": 41
+          },
+          "TagScope": "Storyline"
+         }
         },
         "ConfirmOnReach": true,
         "DeliveryInteractionWindow": {
@@ -660414,7 +661221,7 @@
         },
         "QuestEntryObjectiveOperator": "And",
         "ObjectiveTextFull": {
-         "$text": -6902563948850617646
+         "$text": -6907762243385222683
         },
         "ObjectiveTextHeadline": {
          "$text": -6902563948850617646
@@ -660435,65 +661242,152 @@
      "parent": 153669
     },
     {
-     "id": 153719,
-     "kind": "Objective",
-     "name": "Objective: Start Colosseum Game",
+     "id": 153720,
+     "kind": "SequenceCharNotif",
+     "name": "Ben Baalion announces the gladiators ",
      "edges": [
       {
-       "to": 153720,
-       "kind": "success"
+       "to": 153723,
+       "kind": "next"
       }
      ],
-     "objective": {
-      "type": "FulfillConditionObjective",
-      "text": -6914881653835551864,
-      "entry": 156845,
-      "props": {
-       "$type": "FulfillConditionObjective",
-       "ConditionQuestObjective": {
-        "LinkedQuestEntry": {
-         "$ref": 156845
-        },
-        "QuestEntryObjectiveOperator": "And",
-        "ObjectiveTextFull": {
-         "$text": -6914881653835551864
-        }
-       },
-       "ConditionQuestConditionObjective": {
-        "Condition": {
-         "$type": "ConditionMonumentEventActive",
-         "ConditionMonumentEventsActive": {
-          "MonumentEventsActive": [
-           {
-            "MonumentEventGUID": {
-             "$ref": 40562
-            }
-           },
-           {
-            "MonumentEventGUID": {
-             "$ref": 40563
-            }
+     "actions": [
+      {
+       "type": "ActionNotification",
+       "props": {
+        "ActionNotification": {
+         "Notification": {
+          "$type": "CharacterNotification",
+          "CharacterNotification": {
+           "Profile": {
+            "$ref": 27075
            }
-          ]
-         },
-         "ObjectFilter": {
-          "FilterObjectOwner": {
-           "$ref": 41
           },
-          "ObjectStates": [
-           "GameLogic"
-          ],
-          "ObjectTypes": [
-           "GameObject"
-          ]
+          "BaseNotification": {
+           "NotificationTone": "Neutral"
+          },
+          "NotificationSubtitle": {
+           "Subtitle": {
+            "$text": -6906705347058422788
+           }
+          }
          }
         }
        }
-      },
-      "vars": {
-       "Conditions:QuestCondition.CurrentAmount": 0
       }
-     },
+     ],
+     "notifications": [
+      {
+       "character": 27075,
+       "subtitle": -6906705347058422788,
+       "tone": "Neutral"
+      }
+     ],
+     "parent": 153669
+    },
+    {
+     "id": 186567,
+     "kind": "Sequence",
+     "name": "Delete Deserter Icons",
+     "input": "Or",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionDeleteItem",
+       "props": {
+        "ActionDeleteItem": {
+         "ItemGUID": {
+          "$ref": 185888
+         },
+         "AmountToRemove": 1
+        }
+       },
+       "rewards": [
+        {
+         "kind": "removeItem",
+         "amount": 1
+        }
+       ]
+      },
+      {
+       "type": "ActionDeleteItem",
+       "props": {
+        "ActionDeleteItem": {
+         "ItemGUID": {
+          "$ref": 185889
+         },
+         "AmountToRemove": 1
+        }
+       },
+       "rewards": [
+        {
+         "kind": "removeItem",
+         "amount": 1
+        }
+       ]
+      },
+      {
+       "type": "ActionDeleteItem",
+       "props": {
+        "ActionDeleteItem": {
+         "ItemGUID": {
+          "$ref": 185894
+         },
+         "AmountToRemove": 1
+        }
+       },
+       "rewards": [
+        {
+         "kind": "removeItem",
+         "amount": 1
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "removeItem",
+       "amount": 1
+      },
+      {
+       "kind": "removeItem",
+       "amount": 1
+      },
+      {
+       "kind": "removeItem",
+       "amount": 1
+      }
+     ],
+     "parent": 153669
+    },
+    {
+     "id": 186586,
+     "kind": "Sequence",
+     "name": "Questbook Update Colosseum",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionUpdateQuestEntry",
+       "props": {
+        "ActionUpdateQuestEntry": {
+         "QuestEntry": {
+          "$ref": 156845
+         },
+         "QuestSummary": {
+          "AddSummaryText": {
+           "$text": -6910985691363430977
+          }
+         }
+        }
+       }
+      }
+     ],
+     "journal": [
+      {
+       "entry": 156845,
+       "summary": -6910985691363430977
+      }
+     ],
      "parent": 153669
     },
     {
@@ -660504,6 +661398,14 @@
      "edges": [
       {
        "to": 153726,
+       "kind": "success"
+      },
+      {
+       "to": 186567,
+       "kind": "success"
+      },
+      {
+       "to": 186587,
        "kind": "success"
       }
      ],
@@ -660574,6 +661476,384 @@
      "parent": 153669
     },
     {
+     "id": 186625,
+     "kind": "Sequence",
+     "name": "Change Ship Owner",
+     "edges": [
+      {
+       "to": 153729,
+       "kind": "next"
+      }
+     ],
+     "actions": [
+      {
+       "type": "ActionChangeParticipant",
+       "props": {
+        "ActionChangeParticipant": {
+         "SetOwnerParticipant": true,
+         "NewOwnerParticipant": {
+          "$ref": 44
+         },
+         "SetVisualOwnerParticipant": true,
+         "NewVisualOwnerParticipant": {
+          "$ref": 44
+         }
+        },
+        "ObjectFilter": {
+         "ReadObjectLabelOrTag": "DeserterShip",
+         "FilterObjectOwner": {
+          "$ref": 41
+         },
+         "ObjectStates": [
+          "GameLogic"
+         ],
+         "ObjectTypes": [
+          "GameObject"
+         ]
+        }
+       }
+      }
+     ],
+     "parent": 153669
+    },
+    {
+     "id": 153723,
+     "kind": "SequenceCharNotif",
+     "name": "Reward: Decimus is very happy",
+     "edges": [
+      {
+       "to": 185650,
+       "kind": "next"
+      }
+     ],
+     "actions": [
+      {
+       "type": "ActionNotification",
+       "props": {
+        "ActionNotification": {
+         "Notification": {
+          "$type": "CharacterNotification",
+          "CharacterNotification": {
+           "Profile": {
+            "$ref": 180643
+           },
+           "RewardList": [
+            {
+             "IconAsset": {
+              "$ref": 1010017
+             },
+             "Infotip": {
+              "$ref": 500106
+             },
+             "Amount": 15000
+            },
+            {
+             "IconAsset": {
+              "$ref": 181024
+             },
+             "Infotip": {
+              "$ref": 25000083
+             },
+             "Amount": 1
+            }
+           ]
+          },
+          "BaseNotification": {
+           "NotificationText": {
+            "$text": -6902576891520915794
+           },
+           "NotificationTone": "Neutral"
+          },
+          "NotificationSubtitle": {
+           "Subtitle": {
+            "$text": -6903038862902870765
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "ActionAddGoodsToItemContainer",
+       "props": {
+        "ActionAddGoodsToItemContainer": {
+         "Goods": [
+          {
+           "Good": {
+            "$ref": 181024
+           },
+           "Amount": 1
+          },
+          {
+           "Good": {
+            "$ref": 1010017
+           },
+           "Amount": 15000
+          }
+         ],
+         "ItemContainerObjects": {
+          "$type": "ObjectFilter",
+          "ObjectFilter": {
+           "ReadObjectLabelOrTag": "DLC03_Rival06_MissionHarbour",
+           "FilterObjectOwner": {
+            "$ref": 41
+           },
+           "ObjectStates": [
+            "GameLogic"
+           ],
+           "ObjectTypes": [
+            "GameObject"
+           ]
+          }
+         },
+         "AllowFallbackSpawning": true
+        }
+       },
+       "rewards": [
+        {
+         "kind": "goods",
+         "asset": 181024,
+         "amount": 1
+        },
+        {
+         "kind": "goods",
+         "asset": 1010017,
+         "amount": 15000
+        }
+       ]
+      }
+     ],
+     "notifications": [
+      {
+       "character": 180643,
+       "text": -6902576891520915794,
+       "subtitle": -6903038862902870765,
+       "tone": "Neutral",
+       "shownRewards": [
+        {
+         "asset": 1010017,
+         "amount": 15000
+        },
+        {
+         "asset": 181024,
+         "amount": 1
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "goods",
+       "asset": 181024,
+       "amount": 1
+      },
+      {
+       "kind": "goods",
+       "asset": 1010017,
+       "amount": 15000
+      }
+     ],
+     "parent": 153669
+    },
+    {
+     "id": 153726,
+     "kind": "SequenceCharNotif",
+     "name": "Reward: Deserters thank the player",
+     "edges": [
+      {
+       "to": 185652,
+       "kind": "next"
+      }
+     ],
+     "actions": [
+      {
+       "type": "ActionNotification",
+       "props": {
+        "ActionNotification": {
+         "Notification": {
+          "$type": "CharacterNotification",
+          "CharacterNotification": {
+           "Profile": {
+            "$ref": 153073
+           },
+           "RewardList": [
+            {
+             "IconAsset": {
+              "$ref": 1010017
+             },
+             "Infotip": {
+              "$ref": 500106
+             },
+             "Amount": 3000
+            },
+            {
+             "IconAsset": {
+              "$ref": 2173
+             },
+             "Infotip": {
+              "$ref": 500106
+             },
+             "Amount": 25
+            },
+            {
+             "IconAsset": {
+              "$ref": 151691
+             },
+             "Infotip": {
+              "$ref": 500106
+             },
+             "Amount": 25
+            }
+           ]
+          },
+          "BaseNotification": {
+           "NotificationText": {
+            "$text": -6903516905692919350
+           },
+           "NotificationTone": "Neutral"
+          },
+          "NotificationSubtitle": {
+           "Subtitle": {
+            "$text": -6909926794794958794
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "type": "ActionAddGoodsToItemContainer",
+       "props": {
+        "ActionAddGoodsToItemContainer": {
+         "Goods": [
+          {
+           "Good": {
+            "$ref": 1010017
+           },
+           "Amount": 3000
+          },
+          {
+           "Good": {
+            "$ref": 2173
+           },
+           "Amount": 25
+          },
+          {
+           "Good": {
+            "$ref": 151691
+           },
+           "Amount": 25
+          }
+         ],
+         "ItemContainerObjects": {
+          "$type": "ObjectFilter",
+          "ObjectFilter": {
+           "ReadObjectLabelOrTag": "DLC03_Rival06_MissionHarbour",
+           "FilterObjectOwner": {
+            "$ref": 41
+           },
+           "ObjectStates": [
+            "GameLogic"
+           ],
+           "ObjectTypes": [
+            "GameObject"
+           ]
+          }
+         },
+         "AllowFallbackSpawning": true
+        }
+       },
+       "rewards": [
+        {
+         "kind": "goods",
+         "asset": 1010017,
+         "amount": 3000
+        },
+        {
+         "kind": "goods",
+         "asset": 2173,
+         "amount": 25
+        },
+        {
+         "kind": "goods",
+         "asset": 151691,
+         "amount": 25
+        }
+       ]
+      }
+     ],
+     "notifications": [
+      {
+       "character": 153073,
+       "text": -6903516905692919350,
+       "subtitle": -6909926794794958794,
+       "tone": "Neutral",
+       "shownRewards": [
+        {
+         "asset": 1010017,
+         "amount": 3000
+        },
+        {
+         "asset": 2173,
+         "amount": 25
+        },
+        {
+         "asset": 151691,
+         "amount": 25
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "goods",
+       "asset": 1010017,
+       "amount": 3000
+      },
+      {
+       "kind": "goods",
+       "asset": 2173,
+       "amount": 25
+      },
+      {
+       "kind": "goods",
+       "asset": 151691,
+       "amount": 25
+      }
+     ],
+     "parent": 153669
+    },
+    {
+     "id": 186587,
+     "kind": "Sequence",
+     "name": "Questbook Update Colosseum 1",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionUpdateQuestEntry",
+       "props": {
+        "ActionUpdateQuestEntry": {
+         "QuestEntry": {
+          "$ref": 156845
+         },
+         "QuestSummary": {
+          "AddSummaryText": {
+           "$text": -6905249802163655819
+          }
+         }
+        }
+       }
+      }
+     ],
+     "journal": [
+      {
+       "entry": 156845,
+       "summary": -6905249802163655819
+      }
+     ],
+     "parent": 153669
+    },
+    {
      "id": 153729,
      "kind": "SequenceCharNotif",
      "name": "Decimus wants them dead",
@@ -660618,188 +661898,43 @@
      "parent": 153669
     },
     {
-     "id": 153720,
-     "kind": "SequenceCharNotif",
-     "name": "Ben Baalion announces the gladiators ",
+     "id": 185650,
+     "kind": "Sequence",
+     "name": "Unlock Reasons BIG POSITIVE (Punished in Colosseum)",
      "edges": [
       {
-       "to": 153722,
+       "to": 186644,
        "kind": "next"
       }
      ],
      "actions": [
       {
-       "type": "ActionNotification",
+       "type": "ActionUnlockAsset",
        "props": {
-        "ActionNotification": {
-         "Notification": {
-          "$type": "CharacterNotification",
-          "CharacterNotification": {
-           "Profile": {
-            "$ref": 27075
-           }
-          },
-          "BaseNotification": {
-           "NotificationTone": "Neutral"
-          },
-          "NotificationSubtitle": {
-           "Subtitle": {
-            "$text": -6906705347058422788
+        "ActionUnlockAsset": {
+         "UnlockAssets": [
+          {
+           "Asset": {
+            "$ref": 185317
            }
           }
-         }
-        }
-       }
-      }
-     ],
-     "notifications": [
-      {
-       "character": 27075,
-       "subtitle": -6906705347058422788,
-       "tone": "Neutral"
-      }
-     ],
-     "parent": 153669
-    },
-    {
-     "id": 153726,
-     "kind": "SequenceCharNotif",
-     "name": "Reward: Deserters thank the player",
-     "edges": [
-      {
-       "to": 185652,
-       "kind": "next"
-      }
-     ],
-     "actions": [
-      {
-       "type": "ActionNotification",
-       "props": {
-        "ActionNotification": {
-         "Notification": {
-          "$type": "CharacterNotification",
-          "CharacterNotification": {
-           "Profile": {
-            "$ref": 153073
-           }
-          },
-          "BaseNotification": {
-           "NotificationTone": "Neutral"
-          },
-          "NotificationSubtitle": {
-           "Subtitle": {
-            "$text": -6909926794794958794
-           }
-          }
-         }
-        }
-       }
-      }
-     ],
-     "notifications": [
-      {
-       "character": 153073,
-       "subtitle": -6909926794794958794,
-       "tone": "Neutral"
-      }
-     ],
-     "parent": 153669
-    },
-    {
-     "id": 153730,
-     "kind": "DestroyObjectiveComponent",
-     "name": "Destroy Ship",
-     "edges": [
-      {
-       "to": 153738,
-       "kind": "success"
-      }
-     ],
-     "objective": {
-      "type": "DestroyObjective",
-      "text": -6913980021716769945,
-      "headline": -6913980021716769945,
-      "entry": 156845,
-      "props": {
-       "$type": "DestroyObjective",
-       "ConditionQuestObjective": {
-        "LinkedQuestEntry": {
-         "$ref": 156845
-        },
-        "QuestEntryObjectiveOperator": "And",
-        "ObjectiveTextFull": {
-         "$text": -6913980021716769945
-        },
-        "ObjectiveTextHeadline": {
-         "$text": -6913980021716769945
-        },
-        "ObjectiveTextStep": {
-         "$text": -6913980021716769945
+         ]
         }
        },
-       "ConditionQuestDestroy": {
-        "MoveAngleMin_cqd": 45,
-        "MoveAngleMax_cqd": 90,
-        "ObjectsBehaviour": "Patrol",
-        "AllowShipToCancelMovementToDefendItself": true
-       },
-       "ConditionPropsExecutionPlaceSettings": {
-        "ExecutionPlace": {
-         "$type": "ConditionObjectPlayerKontor"
-        },
-        "ExecutionPlaceFullText": {
-         "$text": -6916392175121257193
-        },
-        "ExecutionPlaceHeadlineText": {
-         "$text": -6916392175121257193
-        },
-        "ExecutionPlaceStepText": {
-         "$text": -6916392175121257193
-        },
-        "ExecutionPlaceConfirmOnReached": true,
-        "ExecutionPlaceAllowedVehicles": [
-         "Naval"
-        ],
-        "ExecutionPlaceAllowedDeliveryObjectLayers": [
-         "Water",
-         "Air"
-        ],
-        "ExecutionPlaceInteractionWindow": {
-         "$ref": 44519
+       "rewards": [
+        {
+         "kind": "unlock",
+         "asset": 185317
         }
-       }
-      },
-      "vars": {
-       "Conditions:QuestCondition.CurrentAmount": 0
-      }
-     },
-     "parent": 153669
-    },
-    {
-     "id": 153722,
-     "kind": "Function",
-     "name": "Wait For Colosseum Decision Done",
-     "edges": [
-      {
-       "to": 153723,
-       "kind": "true"
+       ]
       }
      ],
-     "condition": {
-      "Condition": {
-       "$type": "ConditionCompareVariable",
-       "ConditionCompareVariable": {
-        "ComparisonOperation": "Equals",
-        "SecondVariable": {
-         "$type": "BoolVariableOrValue",
-         "BoolVariableOrValue": {
-          "BoolValue": true
-         }
-        }
-       }
+     "rewards": [
+      {
+       "kind": "unlock",
+       "asset": 185317
       }
-     },
-     "immediate": false,
+     ],
      "parent": 153669
     },
     {
@@ -660808,7 +661943,7 @@
      "name": "Unlock Reasons SMALL NEGATIVE (saved them)",
      "edges": [
       {
-       "to": 185950,
+       "to": 186644,
        "kind": "next"
       }
      ],
@@ -660843,6 +661978,133 @@
      "parent": 153669
     },
     {
+     "id": 153730,
+     "kind": "DestroyObjectiveComponent",
+     "name": "Destroy Ship",
+     "edges": [
+      {
+       "to": 153738,
+       "kind": "success"
+      },
+      {
+       "to": 186567,
+       "kind": "success"
+      },
+      {
+       "to": 186585,
+       "kind": "success"
+      }
+     ],
+     "objective": {
+      "type": "DestroyObjective",
+      "text": -6908220393109471422,
+      "headline": -6913980021716769945,
+      "entry": 156845,
+      "props": {
+       "$type": "DestroyObjective",
+       "ConditionQuestObjective": {
+        "LinkedQuestEntry": {
+         "$ref": 156845
+        },
+        "QuestEntryObjectiveOperator": "And",
+        "ObjectiveTextFull": {
+         "$text": -6908220393109471422
+        },
+        "ObjectiveTextHeadline": {
+         "$text": -6913980021716769945
+        },
+        "ObjectiveTextStep": {
+         "$text": -6913980021716769945
+        }
+       },
+       "ConditionQuestDestroy": {
+        "DestroyObjectsPrebuilt": [
+         {
+          "DestroyObject": {
+           "$type": "ConditionObjectPrebuiltObject",
+           "ConditionObjectPrebuiltObject": {
+            "ReadPrebuiltObjectLabelOrTag": "DeserterShip",
+            "PrebuiltObjectOwnerProfile": {
+             "$ref": 41
+            },
+            "TagScope": "Storyline"
+           }
+          }
+         }
+        ],
+        "MoveAngleMin_cqd": 45,
+        "MoveAngleMax_cqd": 90,
+        "ObjectsBehaviour": "Patrol",
+        "AllowShipToCancelMovementToDefendItself": true
+       },
+       "ConditionPropsExecutionPlaceSettings": {
+        "ExecutionPlace": {
+         "$type": "ConditionObjectAnywhere"
+        },
+        "ExecutionPlaceFullText": {
+         "$text": -6916392175121257193
+        },
+        "ExecutionPlaceHeadlineText": {
+         "$text": -6916392175121257193
+        },
+        "ExecutionPlaceStepText": {
+         "$text": -6916392175121257193
+        },
+        "ExecutionPlaceConfirmOnReached": true,
+        "ExecutionPlaceAllowedVehicles": [
+         "Naval"
+        ],
+        "ExecutionPlaceAllowedDeliveryObjectLayers": [
+         "Water",
+         "Air"
+        ],
+        "ExecutionPlaceInteractionWindow": {
+         "$ref": 44519
+        }
+       }
+      },
+      "vars": {
+       "Conditions:QuestCondition.CurrentAmount": 0
+      }
+     },
+     "parent": 153669
+    },
+    {
+     "id": 186644,
+     "kind": "Sequence",
+     "name": "Questbook Archive",
+     "input": "Or",
+     "edges": [
+      {
+       "to": 185950,
+       "kind": "next"
+      }
+     ],
+     "actions": [
+      {
+       "type": "ActionUpdateQuestEntry",
+       "props": {
+        "ActionUpdateQuestEntry": {
+         "QuestEntry": {
+          "$ref": 156845
+         },
+         "ArchivedState": {
+          "ModifyArchivedState": true,
+          "IsArchived": true
+         }
+        }
+       }
+      }
+     ],
+     "journal": [
+      {
+       "entry": 156845,
+       "archived": true
+      }
+     ],
+     "parent": 153669
+    },
+    {
      "id": 153738,
      "kind": "SequenceCharNotif",
      "name": "Reward: Decimus ",
@@ -660862,9 +662124,23 @@
           "CharacterNotification": {
            "Profile": {
             "$ref": 180643
-           }
+           },
+           "RewardList": [
+            {
+             "IconAsset": {
+              "$ref": 181024
+             },
+             "Infotip": {
+              "$ref": 25000083
+             },
+             "Amount": 1
+            }
+           ]
           },
           "BaseNotification": {
+           "NotificationText": {
+            "$text": -6916401638296455152
+           },
            "NotificationTone": "Neutral"
           },
           "NotificationSubtitle": {
@@ -660875,74 +662151,95 @@
          }
         }
        }
+      },
+      {
+       "type": "ActionAddGoodsToItemContainer",
+       "props": {
+        "ActionAddGoodsToItemContainer": {
+         "Goods": [
+          {
+           "Good": {
+            "$ref": 181024
+           },
+           "Amount": 1
+          }
+         ],
+         "ItemContainerObjects": {
+          "$type": "ObjectFilter",
+          "ObjectFilter": {
+           "ReadObjectLabelOrTag": "DLC03_Rival06_MissionHarbour",
+           "FilterObjectOwner": {
+            "$ref": 41
+           },
+           "ObjectStates": [
+            "GameLogic"
+           ],
+           "ObjectTypes": [
+            "GameObject"
+           ]
+          }
+         },
+         "AllowFallbackSpawning": true
+        }
+       },
+       "rewards": [
+        {
+         "kind": "goods",
+         "asset": 181024,
+         "amount": 1
+        }
+       ]
       }
      ],
      "notifications": [
       {
        "character": 180643,
+       "text": -6916401638296455152,
        "subtitle": -6907745752157828989,
-       "tone": "Neutral"
+       "tone": "Neutral",
+       "shownRewards": [
+        {
+         "asset": 181024,
+         "amount": 1
+        }
+       ]
+      }
+     ],
+     "rewards": [
+      {
+       "kind": "goods",
+       "asset": 181024,
+       "amount": 1
       }
      ],
      "parent": 153669
     },
     {
-     "id": 153723,
-     "kind": "SequenceCharNotif",
-     "name": "Reward: Decimus is very happy",
-     "edges": [
-      {
-       "to": 185650,
-       "kind": "next"
-      }
-     ],
+     "id": 186585,
+     "kind": "Sequence",
+     "name": "Questbook Update ship destroyed",
+     "edges": [],
      "actions": [
       {
-       "type": "ActionNotification",
+       "type": "ActionUpdateQuestEntry",
        "props": {
-        "ActionNotification": {
-         "Notification": {
-          "$type": "CharacterNotification",
-          "CharacterNotification": {
-           "Profile": {
-            "$ref": 180643
-           },
-           "RewardList": [
-            {
-             "IconAsset": {
-              "$ref": 1010017
-             },
-             "Infotip": {
-              "$ref": 500106
-             },
-             "Amount": 15000
-            }
-           ]
-          },
-          "BaseNotification": {
-           "NotificationTone": "Neutral"
-          },
-          "NotificationSubtitle": {
-           "Subtitle": {
-            "$text": -6903038862902870765
-           }
+        "ActionUpdateQuestEntry": {
+         "QuestEntry": {
+          "$ref": 156845
+         },
+         "QuestSummary": {
+          "AddSummaryText": {
+           "$text": -6905578116442968462
           }
          }
         }
        }
       }
      ],
-     "notifications": [
+     "journal": [
       {
-       "character": 180643,
-       "subtitle": -6903038862902870765,
-       "tone": "Neutral",
-       "shownRewards": [
-        {
-         "asset": 1010017,
-         "amount": 15000
-        }
-       ]
+       "entry": 156845,
+       "summary": -6905578116442968462
       }
      ],
      "parent": 153669
@@ -660962,7 +662259,7 @@
      "name": "Unlock Reasons SMALL POSITIVE (Let them drown) 1",
      "edges": [
       {
-       "to": 185950,
+       "to": 186644,
        "kind": "next"
       }
      ],
@@ -660992,46 +662289,6 @@
       {
        "kind": "unlock",
        "asset": 185318
-      }
-     ],
-     "parent": 153669
-    },
-    {
-     "id": 185650,
-     "kind": "Sequence",
-     "name": "Unlock Reasons BIG POSITIVE (Punished in Colosseum)",
-     "edges": [
-      {
-       "to": 185950,
-       "kind": "next"
-      }
-     ],
-     "actions": [
-      {
-       "type": "ActionUnlockAsset",
-       "props": {
-        "ActionUnlockAsset": {
-         "UnlockAssets": [
-          {
-           "Asset": {
-            "$ref": 185317
-           }
-          }
-         ]
-        }
-       },
-       "rewards": [
-        {
-         "kind": "unlock",
-         "asset": 185317
-        }
-       ]
-      }
-     ],
-     "rewards": [
-      {
-       "kind": "unlock",
-       "asset": 185317
       }
      ],
      "parent": 153669
@@ -691621,8 +692878,14 @@
    "system": "Quests",
    "repeatable": false,
    "unused": false,
-   "orphan": true,
-   "pools": [],
+   "orphan": false,
+   "pools": [
+    {
+     "guid": 179691,
+     "name": "DLC03_PirateQuestPool",
+     "weight": 1.0
+    }
+   ],
    "startedBy": [],
    "condition": {
     "Condition": {
@@ -691647,10 +692910,7 @@
           },
           "ComparisonOp": "AtLeast",
           "CounterAmount": 1,
-          "CounterScope": "Session",
-          "CounterScopeContext": {
-           "$ref": 149679
-          },
+          "CounterScope": "Area",
           "CheckedProfile": {
            "$ref": 41
           }
@@ -691871,16 +693131,8 @@
        "kind": "accept"
       },
       {
-       "to": 175193,
-       "kind": "decline"
-      },
-      {
        "to": 179580,
        "kind": "decline"
-      },
-      {
-       "to": 175193,
-       "kind": "timeout"
       },
       {
        "to": 179580,
@@ -691920,7 +693172,7 @@
           "ExecutionObject": {
            "$ref": 159164
           },
-          "ObjectDespawn": "StayOnMap",
+          "ObjectDespawn": "LeaveMap",
           "ObjectOwnerProfile": {
            "$ref": 34
           },
@@ -691998,12 +693250,7 @@
      "id": 174899,
      "kind": "Sequence",
      "name": "Quest Entry activated",
-     "edges": [
-      {
-       "to": 175193,
-       "kind": "next"
-      }
-     ],
+     "edges": [],
      "actions": [
       {
        "type": "ActionUpdateQuestEntry",
@@ -692085,36 +693332,6 @@
             }
            }
           }
-         ]
-        }
-       }
-      }
-     ],
-     "parent": 158458
-    },
-    {
-     "id": 175193,
-     "kind": "SequenceCharNotif",
-     "name": "Despawn Starter",
-     "input": "Or",
-     "edges": [],
-     "actions": [
-      {
-       "type": "ActionDeleteObjects",
-       "props": {
-        "ActionDeleteObjects": {
-         "DespawnBehavior": "LeaveMap"
-        },
-        "ObjectFilter": {
-         "ReadObjectLabelOrTag": "FleetStarter",
-         "FilterObjectOwner": {
-          "$ref": 41
-         },
-         "ObjectStates": [
-          "GameLogic"
-         ],
-         "ObjectTypes": [
-          "GameObject"
          ]
         }
        }
@@ -694674,8 +695891,9 @@
            "$text": -6913930030289128070
           }
          },
-         "QuestCategory": {
-          "Category": "Archive"
+         "ArchivedState": {
+          "ModifyArchivedState": true,
+          "IsArchived": true
          }
         }
        }
@@ -694684,7 +695902,8 @@
      "journal": [
       {
        "entry": 158454,
-       "summary": -6913930030289128070
+       "summary": -6913930030289128070,
+       "archived": true
       }
      ],
      "parent": 158458
@@ -698636,8 +699855,9 @@
            "$text": -6910002859695751470
           }
          },
-         "QuestCategory": {
-          "Category": "Archive"
+         "ArchivedState": {
+          "ModifyArchivedState": true,
+          "IsArchived": true
          }
         }
        }
@@ -698646,7 +699866,8 @@
      "journal": [
       {
        "entry": 158455,
-       "summary": -6910002859695751470
+       "summary": -6910002859695751470,
+       "archived": true
       }
      ],
      "parent": 159526
@@ -712257,7 +713478,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -712441,7 +713662,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -712625,7 +713846,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -715121,7 +716342,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -717085,7 +718306,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -717185,7 +718406,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -720599,6 +721820,7 @@
             "$ref": 152068
            },
            "CheckObjectOwner": true,
+           "UseProcessingProfileForOwnerCheck": true,
            "FilterObjectOwner": {
             "$ref": 41
            },
@@ -727839,7 +729061,7 @@
           "Amount": 10
          }
         ],
-        "DeliveryType": "TargetObject",
+        "DeliveryType": "Area",
         "AllowLandUnitsToDeliver": true,
         "AllowKontorsToDeliver": true,
         "AllowedDeliveryObjectLayers": [
@@ -728292,7 +729514,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -728505,7 +729727,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -731230,7 +732452,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -732048,7 +733270,7 @@
          },
          "SpawnObjectAmount": 1,
          "SpawnOwnerProfile": {
-          "$ref": 41
+          "$ref": 34
          },
          "VisualSpawnOwnerProfile": {
           "$ref": 41
@@ -732878,7 +734100,7 @@
      "name": "Archive Entry III",
      "edges": [
       {
-       "to": 178646,
+       "to": 186643,
        "kind": "next"
       }
      ],
@@ -732986,12 +734208,12 @@
      "parent": 154859
     },
     {
-     "id": 178646,
-     "kind": "DenyAndExit",
-     "name": "NewDenyAndExit1",
+     "id": 186643,
+     "kind": "Exit",
+     "name": "NewExit",
      "input": "Or",
      "edges": [],
-     "special": "DenyAndExit",
+     "special": "Exit",
      "parent": 154859
     },
     {
@@ -733026,6 +734248,7 @@
          "ItemContainerObjects": {
           "$type": "ObjectFilter",
           "ObjectFilter": {
+           "ReadObjectLabelOrTag": "Resident_13Kontor",
            "FilterObjectOwner": {
             "$ref": 41
            },
@@ -733074,7 +734297,7 @@
      "name": "Archive Entry I",
      "edges": [
       {
-       "to": 178646,
+       "to": 186643,
        "kind": "next"
       }
      ],
@@ -733806,7 +735029,7 @@
      "name": "Increase pop Egypt",
      "edges": [
       {
-       "to": 154987,
+       "to": 186657,
        "kind": "success"
       }
      ],
@@ -733838,9 +735061,8 @@
          "$ref": 149681
         },
         "ComparisonOp": "AtLeast",
-        "CounterAmount": 50,
-        "CounterScope": "Area",
-        "ReadTaggedLocation": "Resident_14Island",
+        "CounterAmount": 25,
+        "CounterScope": "Global",
         "CheckedProfile": {
          "$ref": 41
         }
@@ -733869,7 +735091,7 @@
        "AssetData(Conditions:QuestCondition.Context).Text": {
         "$ref": 149681
        },
-       "Conditions:QuestCondition.Amount": 50,
+       "Conditions:QuestCondition.Amount": 25,
        "Conditions:QuestCondition.CurrentAmount": 0
       }
      },
@@ -733924,9 +735146,9 @@
      "parent": 154860
     },
     {
-     "id": 154987,
+     "id": 186657,
      "kind": "StatusQuoObjectiveComponent",
-     "name": "Improve Wheat producion Egypt",
+     "name": "Build wheat farm",
      "edges": [
       {
        "to": 156921,
@@ -733935,7 +735157,7 @@
      ],
      "objective": {
       "type": "StatusQuoObjective",
-      "text": -6917236002005390276,
+      "text": -6908560858005730613,
       "headline": -6908560858005730613,
       "entry": 154871,
       "props": {
@@ -733946,7 +735168,7 @@
         },
         "QuestEntryObjectiveOperator": "And",
         "ObjectiveTextFull": {
-         "$text": -6917236002005390276
+         "$text": -6908560858005730613
         },
         "ObjectiveTextHeadline": {
          "$text": -6908560858005730613
@@ -733956,14 +735178,13 @@
         }
        },
        "ConditionPlayerCounter": {
-        "PlayerCounter": "GoodsInStock",
+        "PlayerCounter": "ObjectCount",
         "Context": {
-         "$ref": 2069
+         "$ref": 152143
         },
         "ComparisonOp": "AtLeast",
-        "CounterAmount": 30,
-        "CounterScope": "Area",
-        "ReadTaggedLocation": "Resident_14Island",
+        "CounterAmount": 2,
+        "CounterScope": "Global",
         "CheckedProfile": {
          "$ref": 41
         }
@@ -733990,9 +735211,9 @@
       },
       "vars": {
        "AssetData(Conditions:QuestCondition.Context).Text": {
-        "$ref": 2069
+        "$ref": 152143
        },
-       "Conditions:QuestCondition.Amount": 30,
+       "Conditions:QuestCondition.Amount": 2,
        "Conditions:QuestCondition.CurrentAmount": 0
       }
      },
@@ -734161,7 +735382,7 @@
          "$ref": 1497
         },
         "ComparisonOp": "AtLeast",
-        "CounterAmount": 50,
+        "CounterAmount": 25,
         "CounterScope": "Global",
         "CheckedProfile": {
          "$ref": 41
@@ -734191,7 +735412,7 @@
        "AssetData(Conditions:QuestCondition.Context).Text": {
         "$ref": 1497
        },
-       "Conditions:QuestCondition.Amount": 50,
+       "Conditions:QuestCondition.Amount": 25,
        "Conditions:QuestCondition.CurrentAmount": 0
       }
      },
@@ -739680,11 +740901,11 @@
      "name": "Missing Guests Notification",
      "edges": [
       {
-       "to": 155005,
+       "to": 158440,
        "kind": "next"
       },
       {
-       "to": 158440,
+       "to": 186180,
        "kind": "next"
       }
      ],
@@ -739723,129 +740944,6 @@
      "parent": 154863
     },
     {
-     "id": 155005,
-     "kind": "Objective",
-     "name": "Picture Puzzle: Find Missing Guests",
-     "edges": [
-      {
-       "to": 156949,
-       "kind": "success"
-      },
-      {
-       "to": 158442,
-       "kind": "success"
-      },
-      {
-       "to": 181874,
-       "kind": "success"
-      },
-      {
-       "to": 181875,
-       "kind": "success"
-      }
-     ],
-     "objective": {
-      "type": "PicturePuzzleObjective",
-      "text": -6901393796490299867,
-      "headline": -6901393796490299867,
-      "entry": 154876,
-      "props": {
-       "$type": "PicturePuzzleObjective",
-       "ConditionQuestPicturePuzzle": {
-        "PicturePuzzleObjects": [
-         {
-          "Object": {
-           "$type": "QuestObjectList",
-           "ObjectList": {
-            "Object": {
-             "$ref": 156415
-            },
-            "Amount": 1,
-            "UseProcessingParticipantAsOwner": true,
-            "OwnerProfile": {
-             "$ref": 34
-            },
-            "VisualOwnerProfile": {
-             "$ref": 153074
-            }
-           }
-          },
-          "AdditionalContext": {
-           "ContextAndLocation": {
-            "$type": "ContextAndLocation",
-            "ContextAndLocation": {
-             "Priorities": [
-              {
-               "Context": {
-                "Context": {
-                 "$type": "ObjectFilter",
-                 "ObjectFilter": {
-                  "ReadObjectLabelOrTag": "Resident_17Residence",
-                  "FilterObjectOwner": {
-                   "$ref": 41
-                  },
-                  "ObjectStates": [
-                   "GameLogic"
-                  ],
-                  "ObjectTypes": [
-                   "GameObject"
-                  ]
-                 }
-                }
-               },
-               "Location": {
-                "ObjectLocation": {
-                 "Distance": {
-                  "Min": 1,
-                  "Max": 4
-                 }
-                }
-               }
-              }
-             ]
-            }
-           },
-           "MobSequence": "Walk"
-          }
-         }
-        ]
-       },
-       "ConditionQuestObjective": {
-        "LinkedQuestEntry": {
-         "$ref": 154876
-        },
-        "QuestEntryObjectiveOperator": "And",
-        "ObjectiveTextFull": {
-         "$text": -6901393796490299867
-        },
-        "ObjectiveTextHeadline": {
-         "$text": -6901393796490299867
-        },
-        "ObjectiveTextStep": {
-         "$text": -6901393796490299867
-        }
-       },
-       "ConditionPropsExecutionPlaceSettings": {
-        "ExecutionPlace": {
-         "$type": "ConditionObjectAnywhere"
-        },
-        "ExecutionPlaceConfirmOnReached": true,
-        "ExecutionPlaceAllowedVehicles": [
-         "Naval"
-        ],
-        "ExecutionPlaceAllowedDeliveryObjectLayers": [
-         "Water",
-         "Air"
-        ]
-       }
-      },
-      "vars": {
-       "Conditions:QuestCondition.CurrentAmount": 0
-      }
-     },
-     "parent": 154863
-    },
-    {
      "id": 158440,
      "kind": "Sequence",
      "name": "Update Entry I",
@@ -739872,6 +740970,158 @@
       {
        "entry": 154876,
        "summary": -6905648470788742811
+      }
+     ],
+     "parent": 154863
+    },
+    {
+     "id": 186180,
+     "kind": "SelectObjectiveComponent",
+     "name": "Find missing guests",
+     "edges": [
+      {
+       "to": 158442,
+       "kind": "success"
+      },
+      {
+       "to": 156949,
+       "kind": "success"
+      },
+      {
+       "to": 181874,
+       "kind": "success"
+      },
+      {
+       "to": 181875,
+       "kind": "success"
+      }
+     ],
+     "objective": {
+      "type": "SelectObjectObjective",
+      "text": -6913924797379711803,
+      "headline": -6913924797379711803,
+      "entry": 154876,
+      "props": {
+       "$type": "SelectObjectObjective",
+       "ConditionQuestObjective": {
+        "LinkedQuestEntry": {
+         "$ref": 154876
+        },
+        "QuestEntryObjectiveOperator": "And",
+        "ObjectiveTextFull": {
+         "$text": -6913924797379711803
+        },
+        "ObjectiveTextHeadline": {
+         "$text": -6913924797379711803
+        },
+        "ObjectiveTextStep": {
+         "$text": -6913924797379711803
+        }
+       },
+       "ConditionQuestSelectObject": {
+        "SelectObjects": [
+         {
+          "Object": {
+           "$type": "ConditionObjectSpawnedObject",
+           "ConditionObjectSpawnedObject": {
+            "ExecutionObject": {
+             "$ref": 156415
+            },
+            "ObjectDespawn": "Despawn",
+            "ObjectOwnerProfile": {
+             "$ref": 34
+            },
+            "SpawnTiming": "OnQuestActivated",
+            "VisualObjectOwnerProfile": {
+             "$ref": 41
+            },
+            "TagScope": "Storyline",
+            "LinkObjectLifetimeToStoryline": true
+           },
+           "ContextAndLocation": {
+            "Priorities": [
+             {
+              "Context": {
+               "Context": {
+                "$type": "ObjectFilter",
+                "ObjectFilter": {
+                 "ReadObjectLabelOrTag": "Resident_17Residence",
+                 "FilterObjectOwner": {
+                  "$ref": 41
+                 },
+                 "ObjectStates": [
+                  "GameLogic"
+                 ],
+                 "ObjectTypes": [
+                  "GameObject"
+                 ]
+                }
+               }
+              },
+              "Location": {
+               "ObjectLocation": {
+                "Distance": {
+                 "Min": 1,
+                 "Max": 4
+                }
+               }
+              }
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "QuestUseRuinState": "DontCare",
+        "TagScope": "Storyline"
+       },
+       "ConditionPropsExecutionPlaceSettings": {
+        "ExecutionPlace": {
+         "$type": "ConditionObjectAnywhere"
+        },
+        "ExecutionPlaceConfirmOnReached": true,
+        "ExecutionPlaceAllowedVehicles": [
+         "Naval"
+        ],
+        "ExecutionPlaceAllowedDeliveryObjectLayers": [
+         "Water",
+         "Air"
+        ]
+       }
+      },
+      "vars": {
+       "Conditions:QuestCondition.CurrentAmount": 0
+      }
+     },
+     "parent": 154863
+    },
+    {
+     "id": 158442,
+     "kind": "Sequence",
+     "name": "Update Entry II",
+     "edges": [],
+     "actions": [
+      {
+       "type": "ActionUpdateQuestEntry",
+       "props": {
+        "ActionUpdateQuestEntry": {
+         "QuestEntry": {
+          "$ref": 154876
+         },
+         "TrackQuestEntry": true,
+         "QuestSummary": {
+          "AddSummaryText": {
+           "$text": -6914156647322946112
+          }
+         }
+        }
+       }
+      }
+     ],
+     "journal": [
+      {
+       "entry": 154876,
+       "summary": -6914156647322946112
       }
      ],
      "parent": 154863
@@ -739916,37 +741166,6 @@
        "character": 153074,
        "subtitle": -6906395492103428143,
        "tone": "Neutral"
-      }
-     ],
-     "parent": 154863
-    },
-    {
-     "id": 158442,
-     "kind": "Sequence",
-     "name": "Update Entry II",
-     "edges": [],
-     "actions": [
-      {
-       "type": "ActionUpdateQuestEntry",
-       "props": {
-        "ActionUpdateQuestEntry": {
-         "QuestEntry": {
-          "$ref": 154876
-         },
-         "TrackQuestEntry": true,
-         "QuestSummary": {
-          "AddSummaryText": {
-           "$text": -6914156647322946112
-          }
-         }
-        }
-       }
-      }
-     ],
-     "journal": [
-      {
-       "entry": 154876,
-       "summary": -6914156647322946112
       }
      ],
      "parent": 154863
@@ -756401,6 +757620,7 @@
           "$ref": 163838
          },
          "StartEffect": true,
+         "AffectProcessingParticipant": true,
          "AffectedParticipant": {
           "$ref": 41
          },
@@ -756464,6 +757684,7 @@
           "$ref": 163840
          },
          "StartEffect": true,
+         "AffectProcessingParticipant": true,
          "AffectedParticipant": {
           "$ref": 41
          },
@@ -756527,6 +757748,7 @@
           "$ref": 163842
          },
          "StartEffect": true,
+         "AffectProcessingParticipant": true,
          "AffectedParticipant": {
           "$ref": 41
          },
@@ -756608,6 +757830,7 @@
           "$ref": 183121
          },
          "StartEffect": true,
+         "AffectProcessingParticipant": true,
          "AffectedParticipant": {
           "$ref": 41
          },
@@ -756671,6 +757894,7 @@
           "$ref": 183121
          },
          "StartEffect": true,
+         "AffectProcessingParticipant": true,
          "AffectedParticipant": {
           "$ref": 41
          },
@@ -756734,6 +757958,7 @@
           "$ref": 183121
          },
          "StartEffect": true,
+         "AffectProcessingParticipant": true,
          "AffectedParticipant": {
           "$ref": 41
          },
@@ -869926,6 +871151,7 @@
         "Condition": {
          "$type": "ConditionDiplomacyState",
          "ConditionDiplomacyState": {
+          "IsProfile1QuestOwner": true,
           "Profile1": {
            "$ref": 41
           },
@@ -873285,6 +874511,10 @@
     {
      "storyline": 153567,
      "weight": 1.0
+    },
+    {
+     "storyline": 153669,
+     "weight": 1.0
     }
    ],
    "startedBy": [],
@@ -873494,7 +874724,7 @@
    "topLevel": true,
    "disabledByDefault": false,
    "questLimit": 1.0,
-   "cooldown": 150.0,
+   "cooldown": 9000.0,
    "sessions": [
     149679
    ],
@@ -873552,7 +874782,7 @@
    "topLevel": true,
    "disabledByDefault": false,
    "questLimit": 1.0,
-   "cooldown": 150.0,
+   "cooldown": 9000.0,
    "sessions": [
     149679
    ],
@@ -873564,6 +874794,10 @@
     },
     {
      "storyline": 158456,
+     "weight": 1.0
+    },
+    {
+     "storyline": 158458,
      "weight": 1.0
     }
    ],
@@ -876063,7 +877297,7 @@
   "174214": {
    "guid": 174214,
    "name": "Quest Entry_KashtaBlade",
-   "title": -6911729688061711160,
+   "title": -6902163793392928501,
    "summary": -6906956345824449437,
    "icon": "data/ui/fhd/base/icon_content/dlc/icon_3d_dlc_category_03.png",
    "province": 149679,
@@ -876217,6 +877451,7 @@
    "name": "DLC3_Pirate_03_QuestEntry",
    "title": -6913556053719555371,
    "summary": -6906281189513547929,
+   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_dlc03_pirate_kandis.png",
    "province": 149679,
    "category": "Quests",
    "giver": 153069
@@ -894031,7 +895266,19 @@
     180455,
     180457,
     180459,
-    180461
+    180461,
+    182468,
+    182469,
+    182470,
+    182471,
+    182472,
+    182473,
+    182485,
+    182486,
+    184191,
+    184192,
+    184193,
+    184727
    ]
   },
   "82597": {
@@ -932525,7 +933772,7 @@
    "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/icon_3d_statue_emperor_01.png"
   },
   "149831": {
-   "name": "HoF Ornament Roman 7x8 Mausoleum",
+   "name": "Y2 Ornament Roman 7x8 Mausoleum",
    "template": "OrnamentalBuilding",
    "loca": {
     "english": "Sylvan Mausoleum",
@@ -937100,7 +938347,7 @@
    "template": "Production",
    "loca": {
     "english": "Farcer",
-    "german": "Gänsebräter",
+    "german": "Garküche",
     "spanish": "Obrador de farsa",
     "french": "Charcutier",
     "italian": "Farcitore",
@@ -939492,15 +940739,15 @@
    "name": "DLC03_Trader_01_QuestEntry Papers Please",
    "template": "QuestEntry",
    "loca": {
-    "english": "Papyrii, please!",
+    "english": "Papyri, please!",
     "german": "Papyri, bitte!",
     "spanish": "¡Papiros, por favor!",
     "french": "Vos papyri, je vous prie !",
-    "italian": "Papiri, prego!",
+    "italian": "Papiri, per favore!",
     "japanese": "​パピルス・​プリーズ！",
     "korean": "​파피루스 ​서류, ​제출하세요!",
     "polish": "Papirusy, proszę!",
-    "brazilian": "Papyrii, por favor!",
+    "brazilian": "Papyri, por favor!",
     "russian": "Предъявите ваши папирусы!",
     "simplified_chinese": "​出示​文书！",
     "traditional_chinese": "​請​出示​文件！"
@@ -943897,7 +945144,7 @@
   },
   "156415": {
    "name": "Nile Cruise Guests ",
-   "template": "QuestObjectCollectibleLand",
+   "template": "QuestObjectGeneric",
    "loca": {
     "english": "Missing Guests",
     "german": "Fehlende Gäste",
@@ -945312,17 +946559,17 @@
    "template": "QuestEntry",
    "loca": {
     "english": "Lifeblood of Kashta",
-    "german": null,
-    "spanish": null,
-    "french": null,
-    "italian": null,
-    "japanese": null,
-    "korean": null,
-    "polish": null,
-    "brazilian": null,
-    "russian": null,
-    "simplified_chinese": null,
-    "traditional_chinese": null
+    "german": "Die Lebensader von Kashta",
+    "spanish": "El vigor del Kashta",
+    "french": "Le sang de Kashta",
+    "italian": "Linfa vitale di Kashta",
+    "japanese": "​カシュタ​の​生命​線",
+    "korean": "​카쉬타의 ​생명줄",
+    "polish": "Siła napędowa Kashty",
+    "brazilian": "Força Vital de Kashta",
+    "russian": "Кровь и жизнь Кашты",
+    "simplified_chinese": "​卡​什​塔​的​命脉",
+    "traditional_chinese": "​卡​什​塔​的​命脈"
    }
   },
   "158455": {
@@ -946481,7 +947728,7 @@
    "icon": "data/ui/fhd/base/icon_content/hud_contracts/icon_2d_quest_pickup.png",
    "description": {
     "english": "Your steely argument has provoked discussion in the city, improving Knowledge.",
-    "german": "Deine schlagkräftige Argumentation hat in der Stadt eine Diskussion entfacht, wodurch das Wissen erhöht wurde.",
+    "german": "Deine schlagkräftigen Argumente haben in der Stadt eine Diskussion entfacht, wodurch das Wissen erhöht wurde.",
     "spanish": "Tu sólida argumentación ha provocado debates en la ciudad, lo que aumenta el conocimiento.",
     "french": "Votre argumentation implacable a suscité le débat dans la cité, améliorant la Connaissance.",
     "italian": "La tua argomentazione ferrea ha suscitato discussioni in città, migliorando la Conoscenza.",
@@ -948742,18 +949989,18 @@
    "name": "Quest Entry_KashtaBlade",
    "template": "QuestEntry",
    "loca": {
-    "english": "Lead: Valeria's Barge",
-    "german": "Hinweis: Valerias Boot",
-    "spanish": "Pista: Barcaza de Valeria",
-    "french": "Piste : Barge de Valéria",
-    "italian": "Pista: La nave di Valeria",
-    "japanese": "​手掛かり：​ウァレリア​の​船",
-    "korean": "​단서: ​발레리아의 ​바지선",
-    "polish": "Trop: Barka Valerii",
-    "brazilian": "Pista: barca de Valeria",
-    "russian": "Зацепка: барка Валерии",
-    "simplified_chinese": "​线索：​薇​拉​莉​娅​的​驳船",
-    "traditional_chinese": "​線索：​薇​拉​莉​婭​的​駁船"
+    "english": "Lead: Stand-Off At Hippolytum",
+    "german": "Indiz: Aufruhr auf Hippolytum",
+    "spanish": "Pista: Conflicto en Hippolytum",
+    "french": "Piste : Affrontement à Hippolytum",
+    "italian": "Pista: Scontro a Hippolytum",
+    "japanese": "​手掛かり：​ヒッポリトゥム​で​の​対立",
+    "korean": "​단서: ​히폴리툼의 ​대치",
+    "polish": "Trop: Problemy w Hippolytum",
+    "brazilian": "Pista: impasse em Hippolytum",
+    "russian": "Зацепка: противостояние на Гипполитуме",
+    "simplified_chinese": "​线索：​希​波​吕​托​姆​对峙",
+    "traditional_chinese": "​線索：​希​波呂​托​斯​的​對峙"
    }
   },
   "174268": {
@@ -950308,18 +951555,18 @@
    "name": "Specialist FinalDecision (Main Story Reward)",
    "template": "ItemWithBoost",
    "loca": {
-    "english": "Hana Lector, Promulgator of Perspectives",
-    "german": "Hana Lector, Verkünderin von Perspektiven",
-    "spanish": "Hana Lector, promulgadora de perspectivas",
-    "french": "Hana Lector, propagatrice de perspectives",
-    "italian": "Hana Lector, promulgatrice di prospettive",
-    "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-    "korean": "​하나 ​렉터, ​관점의 ​전파자",
-    "polish": "Hana Lector, Głosicielka Poglądów",
-    "brazilian": "Hana Lector, promulgadora de perspectivas",
-    "russian": "Гана Лектор, Глас Объективности",
-    "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-    "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+    "english": "Hanus Lector, Promulgator of Perspectives",
+    "german": "Hanus Lector, Verkünder von Perspektiven",
+    "spanish": "Hanus Lector, promulgador de perspectivas",
+    "french": "Hanibus Lector, propagateur de perspectives",
+    "italian": "Hanus Lector, promulgatore di prospettive",
+    "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+    "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+    "polish": "Hanus Lector, Głosiciel Poglądów",
+    "brazilian": "Hanus Lector, promulgador de perspectivas",
+    "russian": "Ган Лектор, Глас Объективности",
+    "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+    "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
    },
    "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_48.png"
   },
@@ -950784,7 +952031,7 @@
    "template": "QuestObjectGeneric",
    "loca": {
     "english": "Raidable Tomb",
-    "german": "Plünderbares Grab",
+    "german": "Grabkammer (Angreifbar)",
     "spanish": "Tumba profanable",
     "french": "Tombeau pillable",
     "italian": "Tomba saccheggiabile",
@@ -950803,7 +952050,7 @@
    "template": "QuestObjectGeneric",
    "loca": {
     "english": "Raidable Tomb",
-    "german": "Plünderbares Grab",
+    "german": "Grabkammer (Angreifbar)",
     "spanish": "Tumba profanable",
     "french": "Tombeau pillable",
     "italian": "Tomba saccheggiabile",
@@ -950822,7 +952069,7 @@
    "template": "QuestObjectGeneric",
    "loca": {
     "english": "Raidable Tomb",
-    "german": "Plünderbares Grab",
+    "german": "Grabkammer (Angreifbar)",
     "spanish": "Tumba profanable",
     "french": "Tombeau pillable",
     "italian": "Tomba saccheggiabile",
@@ -950841,7 +952088,7 @@
    "template": "QuestObjectGeneric",
    "loca": {
     "english": "Raidable Tomb",
-    "german": "Plünderbares Grab",
+    "german": "Grabkammer (Angreifbar)",
     "spanish": "Tumba profanable",
     "french": "Tombeau pillable",
     "italian": "Tomba saccheggiabile",
@@ -950860,7 +952107,7 @@
    "template": "QuestObjectGeneric",
    "loca": {
     "english": "Raidable Tomb",
-    "german": "Plünderbares Grab",
+    "german": "Grabkammer (Angreifbar)",
     "spanish": "Tumba profanable",
     "french": "Tombeau pillable",
     "italian": "Tomba saccheggiabile",
@@ -951031,6 +952278,25 @@
   "180995": {
    "name": "Follow suspicious Ship 3",
    "template": "Objective"
+  },
+  "181024": {
+   "name": "DLC03 Captain Combat E Siege",
+   "template": "Item",
+   "loca": {
+    "english": "Antipater, Nabatu Chief Conspirator",
+    "german": "Antipater, der oberste Verschwörer der Nabatu",
+    "spanish": "Antipater, jefe conspirador de los nabateos",
+    "french": "Antipater, principal conspirateur des Nabatu",
+    "italian": "Antipater, capo cospiratore dei Nabatu",
+    "japanese": "​アンティパテル、​ナバテア​の​首謀者",
+    "korean": "​안티파테르, ​나바투족 ​최고 ​공모자",
+    "polish": "Antipater, główny konspirator Nabatu",
+    "brazilian": "Antipater, Chefe Conspirador Nabateu",
+    "russian": "Антипатер, главный набатейский заговорщик",
+    "simplified_chinese": "​安​提​帕​特，​纳​巴​泰​主​谋",
+    "traditional_chinese": "​「納​巴​圖​首席​陰謀​家」​安​提​帕​特"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_10.png"
   },
   "181035": {
    "name": "DLC03 QuestEntry PirateRaid",
@@ -951362,6 +952628,158 @@
   "182281": {
    "name": "Fake: Work on Sector Project 2",
    "template": "Objective"
+  },
+  "182468": {
+   "name": "HoF Ornament Egyptian 1x1 Excavation",
+   "template": "OrnamentalBuilding",
+   "loca": {
+    "english": "Secret Stash",
+    "german": "Geheimer Vorrat",
+    "spanish": "Alijo secreto",
+    "french": "Réserve secrète",
+    "italian": "Nascondiglio segreto",
+    "japanese": "​秘密​の​隠し場所",
+    "korean": "​비밀 ​은닉처",
+    "polish": "Tajna skrytka",
+    "brazilian": "Esconderijo Secreto",
+    "russian": "Тайник",
+    "simplified_chinese": "​秘藏​美酒",
+    "traditional_chinese": "​祕密​藏​貨"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_grave.png"
+  },
+  "182469": {
+   "name": "HoF Ornament Egyptian 1x1 Chariots",
+   "template": "OrnamentalBuilding",
+   "loca": {
+    "english": "Chariots of Conquest",
+    "german": "Streitwagen der Eroberung",
+    "spanish": "Carros de conquista",
+    "french": "Chars de la conquête",
+    "italian": "Carri da conquista",
+    "japanese": "​征服者​の​戦車",
+    "korean": "​정복의 ​전차",
+    "polish": "Rydwany podboju",
+    "brazilian": "Bigas da Conquista",
+    "russian": "Завоевания на колесницах",
+    "simplified_chinese": "​征服​战车",
+    "traditional_chinese": "​征服​戰車"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_statue_chariot_race_left.png"
+  },
+  "182470": {
+   "name": "HoF Ornament Egyptian 1x1 Obelisk",
+   "template": "OrnamentalBuilding",
+   "loca": {
+    "english": "Obelisk",
+    "german": "Obelisk",
+    "spanish": "Obelisco",
+    "french": "Obélisque",
+    "italian": "Obelisco",
+    "japanese": "​オベリスク​号",
+    "korean": "​오벨리스크",
+    "polish": "Obelisk",
+    "brazilian": "Obelisco",
+    "russian": "«Обелиск»",
+    "simplified_chinese": "​方尖碑",
+    "traditional_chinese": "​方尖碑"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_obelisk_01.png"
+  },
+  "182471": {
+   "name": "HoF Ornament Egyptian 3x3 Pharao",
+   "template": "OrnamentalBuilding",
+   "loca": {
+    "english": "Statue of a Pharao",
+    "german": "Statue eines Pharaos",
+    "spanish": "Estatua de faraón",
+    "french": "Statue de pharaon",
+    "italian": "Statua di un faraone",
+    "japanese": "​ファ​ラオ​の​像",
+    "korean": "​파라오의 ​동상",
+    "polish": "Pomnik faraona",
+    "brazilian": "Estátua de um Faraó",
+    "russian": "Статуя фараона",
+    "simplified_chinese": "​法老​雕像",
+    "traditional_chinese": "​法老​雕像"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_statue_pharaoh_01.png"
+  },
+  "182472": {
+   "name": "HoF Ornament Egyptian 3x3 Holytree",
+   "template": "OrnamentalBuilding",
+   "loca": {
+    "english": "Baobab",
+    "german": "Baobab",
+    "spanish": "Baobab",
+    "french": "Baobab",
+    "italian": "Baobab",
+    "japanese": "​バオバブ",
+    "korean": "​바오밥",
+    "polish": "Baobab",
+    "brazilian": "Baobá",
+    "russian": "Баобаб",
+    "simplified_chinese": "​猴​面包树",
+    "traditional_chinese": "​猢猻​木"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_tree_baobab.png"
+  },
+  "182473": {
+   "name": "HoF Ornament Egyptian 3x3 Sphinx",
+   "template": "OrnamentalBuilding",
+   "loca": {
+    "english": "Aegyptian Sphinx",
+    "german": "Aegyptische Sphinx",
+    "spanish": "Esfinge egipciana",
+    "french": "Sphinx égyptien",
+    "italian": "Sfinge dell'Aegyptus",
+    "japanese": "​アイギュプト​の​スフィンクス",
+    "korean": "​아이깁투스 ​스핑크스",
+    "polish": "Egipski sfinks",
+    "brazilian": "Esfinge Aegypcia",
+    "russian": "Эгиптский сфинкс",
+    "simplified_chinese": "​埃及​狮身​人​面​像",
+    "traditional_chinese": "​埃及​斯​芬​克斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_statue_sphinx.png"
+  },
+  "182485": {
+   "name": "HoF Ornament Egyptian 3x3 AnnoGate",
+   "template": "OrnamentalBuilding",
+   "loca": {
+    "english": "Strange Gate",
+    "german": "Merkwürdiges Tor",
+    "spanish": "Puerta extraña",
+    "french": "Porte étrange",
+    "italian": "Strano cancello",
+    "japanese": "​奇妙​な​門",
+    "korean": "​기이한 ​문",
+    "polish": "Dziwna brama",
+    "brazilian": "Portão Estranho",
+    "russian": "Странные ворота",
+    "simplified_chinese": "​奇异​之​门",
+    "traditional_chinese": "​奇異​大門"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_portal.png"
+  },
+  "182486": {
+   "name": "HoF Ornament Egyptian 1x1 SnakeGuardian",
+   "template": "OrnamentalBuilding",
+   "loca": {
+    "english": "Guardian of Nehebkau",
+    "german": "Hüter des Nehebkau",
+    "spanish": "Guardián de Nehebkau",
+    "french": "Gardien de Nehebkau",
+    "italian": "Guardiano di Nehebkau",
+    "japanese": "​ネヘブカウ​の​守護者",
+    "korean": "​네헤브카우의 ​수호자",
+    "polish": "Strażnik Nehebkau",
+    "brazilian": "Guardião de Nehebkau",
+    "russian": "Страж Нехебкау",
+    "simplified_chinese": "​内​赫​布​考​守护者",
+    "traditional_chinese": "​奈​赫​布​考​守護者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_statue_pharaoh_02.png"
   },
   "182532": {
    "name": "Fallback Auditor Deletion Trigger",
@@ -953221,6 +954639,63 @@
    "name": "No road connection? 10min Aegyptus",
    "template": "StateChecker"
   },
+  "184191": {
+   "name": "HoF Ornament Egyptian 1x1 Market Stall Small",
+   "template": "OrnamentalBuilding",
+   "loca": {
+    "english": "Common Market Stall",
+    "german": "Gewöhnliche Marktbude",
+    "spanish": "Puesto de mercado común",
+    "french": "Étal de marché commun",
+    "italian": "Bancarella del mercato comune",
+    "japanese": "​市場​の​露店",
+    "korean": "​일반 ​시장 ​노점",
+    "polish": "Pospolity stragan",
+    "brazilian": "Barraca de Mercado Comum",
+    "russian": "Обычный рыночный прилавок",
+    "simplified_chinese": "​普通​集​市​摊​位",
+    "traditional_chinese": "​一般​市場​攤位"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_market_1x1_01.png"
+  },
+  "184192": {
+   "name": "HoF Ornament Egyptian 2x1 Market Stall Medium",
+   "template": "OrnamentalBuilding",
+   "loca": {
+    "english": "Common Market Stall",
+    "german": "Gewöhnliche Marktbude",
+    "spanish": "Puesto de mercado común",
+    "french": "Étal de marché commun",
+    "italian": "Bancarella del mercato comune",
+    "japanese": "​市場​の​露店",
+    "korean": "​일반 ​시장 ​노점",
+    "polish": "Pospolity stragan",
+    "brazilian": "Barraca de Mercado Comum",
+    "russian": "Обычный рыночный прилавок",
+    "simplified_chinese": "​普通​集​市​摊​位",
+    "traditional_chinese": "​一般​市場​攤位"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_market_2x1_01.png"
+  },
+  "184193": {
+   "name": "HoF Ornament Egyptian 2x2 Market Stall Medium",
+   "template": "OrnamentalBuilding",
+   "loca": {
+    "english": "Common Market Stall",
+    "german": "Gewöhnliche Marktbude",
+    "spanish": "Puesto de mercado común",
+    "french": "Étal de marché commun",
+    "italian": "Bancarella del mercato comune",
+    "japanese": "​市場​の​露店",
+    "korean": "​일반 ​시장 ​노점",
+    "polish": "Pospolity stragan",
+    "brazilian": "Barraca de Mercado Comum",
+    "russian": "Обычный рыночный прилавок",
+    "simplified_chinese": "​普通​集​市​摊​位",
+    "traditional_chinese": "​一般​市場​攤位"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_market_2x2_03.png"
+  },
   "184196": {
    "name": "Tutorial Bubble Processing Time Infotip 2",
    "template": "Objective"
@@ -953641,6 +955116,25 @@
   "184671": {
    "name": "PirateSpawnPoet",
    "template": "ContextAndLocationPreset"
+  },
+  "184727": {
+   "name": "HoF Ornament Egyptian 1x1 PalmTree",
+   "template": "OrnamentalBuilding",
+   "loca": {
+    "english": "Date Palms",
+    "german": "Dattelpalmen",
+    "spanish": "Palmas datileras",
+    "french": "Dattiers",
+    "italian": "Palme di datteri",
+    "japanese": "​ナツメヤシ",
+    "korean": "​대추야자",
+    "polish": "Palmy daktylowe",
+    "brazilian": "Tamareiras",
+    "russian": "Финиковые пальмы",
+    "simplified_chinese": "​椰​枣树",
+    "traditional_chinese": "​椰棗​樹"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_tree_palm_01.png"
   },
   "184792": {
    "name": "Fake: Wait for inspection to be over",

@@ -90,7 +90,9 @@ def parse_exchange(text: str) -> Json:
     generator = data.get("generator")
     if not isinstance(generator, dict) or not isinstance(generator.get("name"), str) or not generator["name"]:
         raise ExchangeError("noGenerator")
-    islands = data.get("islands", [])
+    if "islands" not in data:
+        raise ExchangeError("noIslands")
+    islands = data["islands"]
     if not isinstance(islands, list):
         raise ExchangeError("badIslands")
     seen: set[str] = set()
@@ -100,7 +102,44 @@ def parse_exchange(text: str) -> Json:
         if island["id"] in seen:
             raise ExchangeError("duplicateIsland", island=island["id"])
         seen.add(island["id"])
+        for building, entry in (island.get("buildings") or {}).items() if isinstance(island.get("buildings"), dict) else []:
+            built = entry.get("built") if isinstance(entry, dict) else None
+            if built is not None and (isinstance(built, bool) or not isinstance(built, int) or built < 0):
+                raise ExchangeError("badBuildingCount", island=island["id"], building=building)
+    _check_item_records(data)
     return data
+
+
+def _item_records(data: Json) -> list[tuple[str, Any]]:
+    """Every item record of the file (R56) with the island it belongs to ("" for the account and unlocated items)."""
+    records: list[tuple[str, Any]] = []
+    for island in data.get("islands") or []:
+        name = str(island.get("id"))
+        records += [(name, r) for r in island.get("itemStorage") or [] if isinstance(island.get("itemStorage"), list)]
+        for holder in island.get("itemHolders") or [] if isinstance(island.get("itemHolders"), list) else []:
+            if isinstance(holder, dict):
+                for key in ("items", "carried"):
+                    if isinstance(holder.get(key), list):
+                        records += [(name, r) for r in holder[key]]
+    account = data.get("account")
+    if isinstance(account, dict) and isinstance(account.get("items"), list):
+        records += [("", r) for r in account["items"]]
+    if isinstance(data.get("unlocatedItems"), list):
+        records += [("", r) for r in data["unlocatedItems"]]
+    return records
+
+
+def _check_item_records(data: Json) -> None:
+    """An item record names its item; an item instance id occurs once in the file (R56)."""
+    instances: set[Any] = set()
+    for island, record in _item_records(data):
+        if not isinstance(record, dict) or isinstance(record.get("item"), bool) or not isinstance(record.get("item"), int):
+            raise ExchangeError("itemWithoutItem", island=island or "–")
+        instance = record.get("instance")
+        if instance is not None:
+            if instance in instances:
+                raise ExchangeError("duplicateInstance", instance=str(instance))
+            instances.add(instance)
 
 
 def as_int(value: Any) -> int | None:
@@ -154,9 +193,10 @@ def normalize_island(record: Json) -> Json:
             if "sourceKind" in entry and "source" not in entry:
                 entry["source"] = entry.pop("sourceKind")
     harbour = record.get("harbour")
-    if isinstance(harbour, dict) and "tradingSpots" in harbour:
-        spots = harbour.pop("tradingSpots")
-        harbour.setdefault("spots", spots)
+    if isinstance(harbour, dict) and "spots" in harbour:
+        # "spots" until the schema of 2026-11-17 (now "tradingSpots")
+        spots = harbour.pop("spots")
+        harbour.setdefault("tradingSpots", spots)
     for entry in (record.get("factories") or {}).values() if isinstance(record.get("factories"), dict) else []:
         if isinstance(entry, dict) and isinstance(entry.get("modules"), list):
             entry["modules"] = {str(m): True for m in entry["modules"] if as_int(m) is not None}

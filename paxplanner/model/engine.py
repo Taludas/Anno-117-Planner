@@ -92,6 +92,40 @@ class EffectSource:
     guid: int | None
 
 
+def blocked_buffs(data: Any, buff: int) -> list[int]:
+    """The buffs this buff switches off on the same building (``Buff.BlocksOtherBuffs``: since game 3.0.1 a larger
+    Aegyptus granary blocks the smaller ones' buffs, so granaries in range no longer stack)."""
+    entries = (((data.buffs.get(buff) or {}).get("properties") or {}).get("Buff") or {}).get("BlocksOtherBuffs") or []
+    return [int(e["BlockedBuff"]) for e in entries if isinstance(e, dict) and e.get("BlockedBuff")]
+
+
+def apply_blocks(data: Any, sources: list[EffectSource]) -> list[EffectSource]:
+    """Sources with their blocked buffs counted only for the buildings the blocking buff does not reach: a blocked
+    buff's scale shrinks by the scales of the sources that block it (a large granary reaching half of the farms leaves
+    the medium granary's buff for the other half)."""
+    blockers: dict[int, float] = defaultdict(float)
+    for source in sources:
+        for buff in set(source.buffs):
+            for blocked in blocked_buffs(data, buff):
+                blockers[blocked] += source.scale
+    if not blockers:
+        return sources
+    result: list[EffectSource] = []
+    for source in sources:
+        hit = [b for b in source.buffs if b in blockers]
+        if not hit:
+            result.append(source)
+            continue
+        kept = [b for b in source.buffs if b not in blockers]
+        if kept:
+            result.append(replace(source, buffs=kept))
+        for buff in hit:
+            scale = max(0.0, source.scale - min(blockers[buff], 1.0))
+            if scale > 0:
+                result.append(replace(source, buffs=[buff], scale=scale))
+    return result
+
+
 # ---------------------------------------------------------------------- results
 
 
@@ -516,12 +550,11 @@ class Engine:
                 sources.append(src)
         for slot in island.island_items:
             sources.extend(self.item_sources(slot))
-        # villa / officium items: their radius reaches only part of the residences
-        villa = self.villa_share(island)
+        # villa / officium items: their radius reaches only part of the residences (per tier: residence_boost)
         for slot in island.residence_items:
-            for src in self.item_sources(slot):
+            for src in self.item_sources(slot, "villa"):
                 if src.source != "heroic":
-                    src.scale *= villa
+                    src.scale *= self.item_share(island, slot.item, None)
                 sources.append(src)
         # Heroic (island-wide) effects of items placed for single factories reach the whole island.
         for settings in island.factories.values():
@@ -534,7 +567,7 @@ class Engine:
     ) -> list[EffectSource]:
         sources = [s for s in self.island_sources(island, cycles) if factory.guid in s.targets]
         if settings is None:
-            return sources
+            return apply_blocks(self.data, sources)
         # each scaled with the share of the factory's buildings it reaches (measured by a savegame import)
         for slot in settings.items:
             share = settings.share(f"item:{slot.item}")
@@ -562,7 +595,7 @@ class Engine:
             if boost and factory.guid in boost["effect"]["targets"]:
                 share = settings.share(f"building:{effect}")
                 sources.append(EffectSource(boost["effect"]["buffs"], {factory.guid}, share, "area", boost["emitters"][0]))
-        return sources
+        return apply_blocks(self.data, sources)
 
     def available_area_boosts(self, island: IslandPlan) -> set[int]:
         """Area effects whose granting buff is active on the island (a building in range can get them)."""
@@ -736,13 +769,17 @@ class Engine:
             if area and guid in available and percent > 0:
                 effect = area["effect"]
                 result.append(EffectSource(effect["buffs"], set(effect["targets"]), min(percent, 100.0) / 100.0, "area", guid))
-        return result
+        return apply_blocks(self.data, result)
 
     def residence_boost(self, island: IslandPlan | None, residence_guid: int) -> ResidenceBoost:
         result = ResidenceBoost()
+        level = (self.data.residences.get(residence_guid) or {}).get("populationLevel")
         for source in [*self.island_sources(island), *self.residence_area_sources(island, residence_guid)]:
             if residence_guid not in source.targets:
                 continue
+            if source.source == "villa":
+                # the share of this tier's residences in the item's radius
+                source = replace(source, scale=self.item_share(island, source.guid, level))
             for buff_guid in source.buffs:
                 buff = self.data.buffs.get(buff_guid)
                 if not buff or not buff["calc"]:
@@ -1078,9 +1115,9 @@ class Engine:
         self, island: IslandPlan | None, region: str | None, levels: list[LevelResult], lines: dict[int, ProductionLine]
     ) -> dict[str, float]:
         """Attributes of the production buildings (e.g. -Happiness of a tannery), attribute buffs on them (e.g. the
-        splendour of an Amphitheatre in range) and the attribute buffs public buildings give to the buildings in their
-        street range (residences of tiers that do not have the building's need, production buildings, ...), for the
-        island's public building coverage (wonders reach everything)."""
+        splendour of an Amphitheatre in range), the attribute buffs public buildings give to the residences in their
+        street range (tiers that do not have the building's need; the tier's public building coverage) and what the
+        player put in range of each production building type (its Area effects tab; wonders reach everything)."""
         result: dict[str, float] = defaultdict(float)
         counts: dict[int, float] = defaultdict(float)
         for guid, count in self.built_counts(lines).items():
@@ -1097,16 +1134,27 @@ class Engine:
                 for attribute, value in ((self.data.buffs.get(buff_guid) or {}).get("calc") or {}).get("attributes", {}).items():
                     if attribute != "Population":  # residents live in residences only
                         result[attribute] += source.scale * value * sum(count for _, count in targeted)
-        for effect, reach in self._public_area_effects(island, region, levels):
+        # a tier's public building coverage is that of its residences; production buildings get public buildings from
+        # their own Area effects tab below, only the wonders reach them everywhere
+        for service, effect, reach in self._public_area_effects_by_service(island, region, levels):
             targets = set(effect["targets"])
             covered = sum(
                 lvl.houses * reach(lvl.level)
                 for lvl in levels
                 if (self.data.residence_by_level.get(lvl.level) or {}).get("guid") in targets
-            ) + sum(c * reach(self._building_tier(guid)) for guid, c in counts.items() if guid in targets)
+            )
+            if service in self.data.wonders:
+                covered += sum(c for guid, c in counts.items() if guid in targets)
             for attribute, value in effect["attributes"].items():
                 if attribute != "Population":  # residents of residences in range are part of the residents (see solve_island)
                     result[attribute] += value * covered
+        # what the player put in range of each production building type (its Area effects tab)
+        chosen = {guid: self.factory_area(island, guid) for guid in counts} if island is not None else {}
+        for guid, picked in chosen.items():
+            for _, attributes, share in picked:
+                for attribute, value in attributes.items():
+                    if attribute != "Population":  # inhabitants count per tier (_add_building_residents)
+                        result[attribute] += value * share * counts[guid]
         return dict(result)
 
     def _public_area_effects(
@@ -1114,12 +1162,18 @@ class Engine:
     ) -> list[tuple[dict[str, Any], Callable[[int | None], float]]]:
         """Attribute effects of the island's public buildings (one per supplied service), each with the share it reaches
         of a tier's buildings."""
+        return [(effect, reach) for _, effect, reach in self._public_area_effects_by_service(island, region, levels)]
+
+    def _public_area_effects_by_service(
+        self, island: IslandPlan | None, region: str | None, levels: list[LevelResult]
+    ) -> list[tuple[int, dict[str, Any], Callable[[int | None], float]]]:
+        """``_public_area_effects`` with the public building of each effect."""
         supplied_public = {need for lvl in levels for need in lvl.public_needs}
-        result: list[tuple[dict[str, Any], Callable[[int | None], float]]] = []
+        result: list[tuple[int, dict[str, Any], Callable[[int | None], float]]] = []
         for service in self._public_buildings(island, region, levels):
             needed = bool(set(service.get("providedNeeds") or []) & supplied_public)
             reach = partial(self._public_reach, island, service["guid"], needed)
-            result.extend((effect, reach) for effect in service.get("attributeEffects") or [])
+            result.extend((service["guid"], effect, reach) for effect in service.get("attributeEffects") or [])
         return result
 
     def _public_buildings(self, island: IslandPlan | None, region: str | None, levels: list[LevelResult]) -> list[dict[str, Any]]:
@@ -1173,24 +1227,40 @@ class Engine:
     ) -> None:
         """Production and public buildings get Population from public buildings in range, splendour, items, ...:
         inhabitants of the building's tier (AttributeProvider.Population). Not for residences (handled per house)."""
-        buildings: list[tuple[int, float, int | None, dict[str, float]]] = []  # guid, count, tier, own attributes
+        # guid, count, tier, own attributes, is a production building
+        buildings: list[tuple[int, float, int | None, dict[str, float], bool]] = []
         for guid, count in self.built_counts(lines).items():
             factory = self.data.factories[guid]
-            buildings.append((guid, count, factory.raw.get("populationLevel"), factory.raw.get("attributes") or {}))
-        for service in self._public_buildings(island, region, levels):
-            buildings.append((service["guid"], 1.0, service.get("populationLevel"), service.get("attributes") or {}))
-        if not buildings:
+            buildings.append((guid, count, factory.raw.get("populationLevel"), factory.raw.get("attributes") or {}, True))
+        measured_others = bool(island.other_inhabitants)
+        if not measured_others:
+            for service in self._public_buildings(island, region, levels):
+                buildings.append((service["guid"], 1.0, service.get("populationLevel"), service.get("attributes") or {}, False))
+        added: dict[int, float] = defaultdict(float)
+        for tier, amount in island.other_inhabitants.items():
+            added[tier] += amount  # warehouses, institutions, public buildings, ... as the savegame measured them
+        if not buildings and not added:
             return
         area = self._public_area_effects(island, region, levels)
+        wonders = [e for e in self._public_area_effects_by_service(island, region, levels) if e[0] in self.data.wonders]
         sources = self.island_sources(island)
-        added: dict[int, float] = defaultdict(float)
-        for guid, count, tier, own in buildings:
+        for guid, count, tier, own, production in buildings:
             if tier is None or count <= 0:
                 continue
+            if production and guid in island.building_inhabitants:
+                # measured: all sources together, per building of this type
+                added[tier] += island.building_inhabitants[guid] * count
+                continue
             population = own.get("Population", 0.0)
-            population += sum(
-                effect["attributes"].get("Population", 0.0) * reach(tier) for effect, reach in area if guid in effect["targets"]
-            )
+            if production:
+                # production buildings mostly stand outside the city: what the player put in range of this type, and
+                # the wonders, which reach the whole island
+                population += sum(value * share for _, value, share in self.factory_residents(island, guid))
+                population += sum(effect["attributes"].get("Population", 0.0) for _, effect, _ in wonders if guid in effect["targets"])
+            else:
+                population += sum(
+                    effect["attributes"].get("Population", 0.0) * reach(tier) for effect, reach in area if guid in effect["targets"]
+                )
             for source in sources:
                 if guid in source.targets:
                     for buff in source.buffs:
@@ -1212,6 +1282,72 @@ class Engine:
             lvl.residents += amount
             lvl.attributes["Population"] = lvl.attributes.get("Population", 0.0) + amount
             lvl.workforce_supply = self._workforce_supply(lvl)
+
+    def area_sources(self, island: IslandPlan | None, factory: int) -> list[tuple[int, dict[str, float], bool]]:
+        """What reaches a production building with attributes on the island: public buildings of the region and area
+        effects (shrines, workshops nearby, the Porridge research around Porridge Kitchens, item specialists): (public
+        building or area effect, attributes per building in range - Population are residents of its tier, the others
+        count for the island like those of residences -, available on the island)."""
+        region = self.data.session_region(island.session) if island is not None else None
+        result: list[tuple[int, dict[str, float], bool]] = []
+        for service in self.data.infrastructure.get("publicServices", []):
+            if region and region not in (service.get("regions") or [region]):
+                continue
+            if service["guid"] in self.data.wonders:
+                continue  # wonders reach every building of the island (_building_attributes)
+            attributes: dict[str, float] = defaultdict(float)
+            for effect in service.get("attributeEffects") or []:
+                if factory in effect["targets"]:
+                    for attribute, value in (effect.get("attributes") or {}).items():
+                        attributes[attribute] += value
+            if any(attributes.values()):
+                result.append((service["guid"], {a: v for a, v in attributes.items() if v}, True))
+        available = self.available_residence_effects(island)
+        for guid, area in self.data.residence_area_effects.items():
+            effect = area["effect"]
+            if factory not in effect["targets"] or (area.get("item") and guid not in available):
+                continue  # items' effects only while the item is used on the island
+            if area["emitters"] and region and not any(self._in_region(e, region) for e in area["emitters"]):
+                continue
+            attributes = defaultdict(float)
+            for buff in effect["buffs"]:
+                for attribute, value in (((self.data.buffs.get(buff) or {}).get("calc") or {}).get("attributes") or {}).items():
+                    attributes[attribute] += value
+            if any(attributes.values()):
+                result.append((guid, {a: v for a, v in attributes.items() if v}, guid in available))
+        return result
+
+    def resident_sources(self, island: IslandPlan | None, factory: int) -> list[tuple[int, float, bool]]:
+        """``area_sources`` that give residents: (source, Population per building in range, available)."""
+        return [(g, a["Population"], available) for g, a, available in self.area_sources(island, factory) if a.get("Population")]
+
+    def _in_region(self, building: int, region: str) -> bool:
+        raw = self.data.factories[building].raw if building in self.data.factories else self.data.buildings.get(building) or {}
+        return region in (raw.get("regions") or [region])
+
+    def factory_residents(self, island: IslandPlan, factory: int) -> list[tuple[int, float, float]]:
+        """``factory_area`` that gives residents: (source, Population per building in range, share in range)."""
+        return [(g, a["Population"], share) for g, a, share in self.factory_area(island, factory) if a.get("Population")]
+
+    def factory_area(self, island: IslandPlan, factory: int) -> list[tuple[int, dict[str, float], float]]:
+        """What the player put in range of the factory's buildings (FactorySettings.residents) and is available:
+        (source, attributes per building in range, share of the buildings in range)."""
+        chosen = (island.factories.get(factory) or FactorySettings()).residents
+        if not chosen:
+            return []
+        picked = [
+            (guid, attributes, min(max(chosen[guid], 0.0), 100.0) / 100.0)
+            for guid, attributes, available in self.area_sources(island, factory)
+            if available and guid in chosen
+        ]
+        # granaries in range block each other's buffs (game 3.0.1): the blocked share drops out
+        areas = self.data.residence_area_effects
+        sources = [EffectSource(list(areas[g]["effect"]["buffs"]), set(), share, "area", g) for g, _, share in picked if g in areas]
+        scales: dict[int, float] = defaultdict(float)
+        for source in apply_blocks(self.data, sources):
+            if source.guid is not None:
+                scales[source.guid] = max(scales[source.guid], source.scale)
+        return [(g, value, scales.get(g, 0.0) if g in areas else share) for g, value, share in picked if g not in areas or scales.get(g)]
 
     def _add_public_residents(self, island: IslandPlan | None, region: str | None, levels: list[LevelResult]) -> None:
         """Public buildings give +Population to residences in range whose tier does not have their need (e.g. Temple
@@ -1318,6 +1454,18 @@ class Engine:
     @staticmethod
     def villa_share(island: IslandPlan | None) -> float:
         return max(0.0, min(100.0, island.villa_coverage)) / 100.0 if island is not None else 1.0
+
+    @staticmethod
+    def item_share(island: IslandPlan | None, item: int | None, level: int | None) -> float:
+        """The share of a tier's residences in range of a villa / officium item (its own value, else the island's)."""
+        if island is None:
+            return 1.0
+        tiers = island.item_coverage.get(item) if item is not None else None
+        if tiers:
+            value = tiers.get(level) if level is not None else max(tiers.values())
+            if value is not None:
+                return max(0.0, min(100.0, value)) / 100.0
+        return max(0.0, min(100.0, island.villa_coverage)) / 100.0
 
     def negative_attribute_factor(self, attribute: str) -> float:
         factors = self.difficulty_values("NegativeCityStatusAttributes").get("AttributeFactorPerAttributeType", {})

@@ -31,11 +31,12 @@ from PySide6.QtWidgets import (
 )
 
 from paxplanner.context import AppContext
-from paxplanner.live.protocol import AreaStatistics, ProductionEntry
+from paxplanner.live.protocol import AreaStatistics, Message, MessageType, ProductionEntry
 from paxplanner.live.sources import PipeSource, ReplaySource, Source, SseSource
 from paxplanner.live.store import StatisticsStore
 from paxplanner.paths import REPLAY_DIR
 from paxplanner.ui import theme
+from paxplanner.ui.live_trade import ItemOffersView, TradeRoutesView
 from paxplanner.ui.widgets import Icons, LineChart, Panel, TabStrip, fmt, label, paint_ratio_bar, remember_splitter
 
 ROW_HEIGHT = 56
@@ -60,6 +61,7 @@ class LiveController(QObject):
     areaReceived = Signal(object)
     statusChanged = Signal(str, str, str)  # source, state, detail
     sessionChanged = Signal(object)
+    dataReceived = Signal(object)  # protocol 3: trade routes, item offers
 
     def __init__(self, ctx: AppContext):
         super().__init__()
@@ -68,11 +70,12 @@ class LiveController(QObject):
         self.states: dict[str, str] = {}
         self.details: dict[str, str] = {}  # pipe: why it is not connected yet (missing / busy / denied)
 
-    def _callbacks(self, name: str) -> tuple[Any, Any, Any]:
+    def _callbacks(self, name: str) -> tuple[Any, Any, Any, Any]:
         return (
             lambda area: self._emit(self.areaReceived, area),
             lambda state, detail: self._status(name, state, detail),
             lambda session: self._emit(self.sessionChanged, session),
+            lambda message: self._emit(self.dataReceived, message),
         )
 
     @staticmethod
@@ -240,6 +243,7 @@ class StatisticsTab(QWidget):
         self.live.areaReceived.connect(self._on_area)
         self.live.statusChanged.connect(self._on_status)
         self.live.sessionChanged.connect(self._on_session)
+        self.live.dataReceived.connect(self._on_data)
 
         root = QVBoxLayout(self)
         root.setContentsMargins(10, 8, 10, 8)
@@ -263,8 +267,18 @@ class StatisticsTab(QWidget):
         bar.addWidget(self.replay_button)
         root.addLayout(bar)
 
+        # pages: production (the islands' statistics), and with pipe protocol 3 the trade routes and item offers
+        self.page_strip = TabStrip(["", "", ""], stretch=False)
+        root.addWidget(self.page_strip)
+        self.pages = QStackedWidget()
+        root.addWidget(self.pages, 1)
+        self.page_strip.currentChanged.connect(self.pages.setCurrentIndex)
         splitter = QSplitter(Qt.Orientation.Horizontal)
-        root.addWidget(splitter, 1)
+        self.pages.addWidget(splitter)
+        self.routes_view = TradeRoutesView(ctx, icons, self.store)
+        self.pages.addWidget(self.routes_view)
+        self.offers_view = ItemOffersView(ctx, icons, self.store)
+        self.pages.addWidget(self.offers_view)
 
         # left: islands
         left = QWidget()
@@ -400,6 +414,9 @@ class StatisticsTab(QWidget):
 
     def retranslate(self) -> None:
         t = self.ctx.t
+        self.page_strip.set_labels([t("live.production"), t("live.tradeRoutes"), t("live.itemOffers")])
+        self.routes_view.retranslate()
+        self.offers_view.retranslate()
         self.islands_title.setText(t("game.yourIslands"))
         self.search.setPlaceholderText(t("stats.search"))
         self.detail_tabs.set_labels([t("game.productionOverTime"), t("game.buildings")])
@@ -482,7 +499,15 @@ class StatisticsTab(QWidget):
             self.store.clear()
             self.checked.clear()
             self._tree_dirty = True
+            self.routes_view.refresh()
+            self.offers_view.refresh()
         self.store.session_name = session if isinstance(session, str) else None
+
+    def _on_data(self, message: object) -> None:
+        """Protocol 3: the trade routes or the item offers replace the previous ones."""
+        if isinstance(message, Message):
+            self.store.add_data(message)
+            (self.routes_view if message.type == MessageType.TRADE_ROUTES else self.offers_view).refresh()
 
     def _update_status(self) -> None:
         t = self.ctx.t
@@ -518,7 +543,27 @@ class StatisticsTab(QWidget):
         tree = self.island_tree
         tree.blockSignals(True)
         tree.clear()
-        for session_guid, areas in sorted(self.store.sessions().items()):
+        sessions = sorted(self.store.sessions().items())
+        every = [a.key for _, areas in sessions for a in areas]
+        if every:
+            # one entry above the regions: the islands of all regions together
+            master = QTreeWidgetItem([self.ctx.t("stats.allIslands")])
+            master.setData(0, Qt.ItemDataRole.UserRole, ("all", every))
+            master.setToolTip(0, self.ctx.t("stats.allIslandsTip"))
+            font = master.font(0)
+            font.setBold(True)
+            master.setFont(0, font)
+            selected_all = [k in self.checked for k in every]
+            master.setCheckState(
+                0,
+                Qt.CheckState.Checked
+                if all(selected_all)
+                else Qt.CheckState.PartiallyChecked
+                if any(selected_all)
+                else Qt.CheckState.Unchecked,
+            )
+            tree.addTopLevelItem(master)
+        for session_guid, areas in sessions:
             session = self.ctx.data.sessions.get(session_guid)
             parent = QTreeWidgetItem([self.ctx.i18n.loca(session) if session else str(session_guid)])
             if session:

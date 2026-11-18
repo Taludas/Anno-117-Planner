@@ -4,6 +4,7 @@ whole import of a real savegame."""
 import os
 import time
 from pathlib import Path
+from typing import ClassVar
 
 import pytest
 
@@ -195,12 +196,28 @@ def test_residence_coverage_from_the_effect_records(data: GameData) -> None:
             {"guid": service, "scope": SCOPE_RADIUS, "source": "mkt", "distance": 20, "owner": None},
         ],
     }
-    effects, public, villa = derive_residences(area, data)
+    effects, public, villa, item_coverage = derive_residences(area, data)
     assert effects == {LIBERTI: {effect: 50.0}}  # two of the four houses within 10 tiles
     assert public[LIBERTI][market["guid"]] == 50.0  # 30 and 40 are within 20 tiles of x = 45
     # public buildings of the tier's needs without a house in range are stored at 0 % (not the plan's default 100 %)
     assert all(v == 0.0 for g, v in public[LIBERTI].items() if g != market["guid"]) and len(public[LIBERTI]) > 1
-    assert villa is None
+    assert villa is None and item_coverage == {}
+    # an item in a Governor's Villa (radius 36) and one in an Officium (24): the share of each tier's residences in range
+    villa_item, officium_item = [g for g, i in data.items.items() if i.get("allocation") == "Villa" and peasants in i["effect"]["targets"]][
+        :2
+    ]
+    holders = [
+        {"id": "villa", "building": 31032, "x": 0.0, "z": 0.0, "angle": 0.0, "water": 0},
+        {"id": "officium", "building": 87351, "x": 0.0, "z": 0.0, "angle": 0.0, "water": 0},
+    ]
+    area["placed"] = houses + sources + holders
+    area["sockets"] = [
+        {"building": 31032, "id": "villa", "items": [{"item": villa_item, "ref": None}]},
+        {"building": 87351, "id": "officium", "items": [{"item": officium_item, "ref": None}]},
+    ]
+    _, _, villa, item_coverage = derive_residences(area, data)
+    assert item_coverage == {villa_item: {LIBERTI: 75.0}, officium_item: {LIBERTI: 50.0}}  # x 5, 6, 30 / x 5, 6
+    assert villa == 75.0
 
 
 def test_newest_autosave(tmp_path: Path) -> None:
@@ -224,6 +241,182 @@ def test_tool_paths_from_the_settings(tmp_path: Path) -> None:
     exe = tmp_path / "MyRda.exe"
     exe.write_bytes(b"")
     assert find_tool("RdaConsole", {TOOLS["RdaConsole"]["setting"]: str(exe)}) == exe
+
+
+def _fake_github(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, members: list[str]) -> list[str]:
+    """Serve a release with RdaConsole.zip holding ``members``; returns the URLs asked for."""
+    import io
+    import json
+    import zipfile
+
+    from paxplanner.savegame import tools
+
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as zipped:
+        for name in members:
+            zipped.writestr(name, b"MZ")
+    asked: list[str] = []
+
+    class Response(io.BytesIO):
+        headers: ClassVar[dict[str, str]] = {}
+
+    def urlopen(request, timeout=0):
+        asked.append(request.full_url)
+        if request.full_url.startswith("https://api.github.com/"):
+            assets = [{"name": "RdaConsole.zip", "browser_download_url": "https://example.invalid/RdaConsole.zip"}]
+            return Response(json.dumps({"assets": assets}).encode())
+        return Response(buffer.getvalue())
+
+    monkeypatch.setattr(tools.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(tools, "tools_dir", lambda: tmp_path / "tools")
+    return asked
+
+
+def test_rda_console_download_from_anno_mods(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """RdaConsole comes from anno-mods/RdaConsole (RDAExplorer's releases only hold the GUI); its zip keeps it in build/."""
+    from paxplanner.savegame.tools import download_tool
+
+    asked = _fake_github(monkeypatch, tmp_path, ["build/RdaConsole.exe"])
+    settings: dict = {}
+    exe = download_tool("RdaConsole", settings)
+    assert asked[0] == "https://api.github.com/repos/anno-mods/RdaConsole/releases/latest"
+    assert exe == tmp_path / "tools" / "RdaConsole" / "build" / "RdaConsole.exe"
+    assert settings[TOOLS["RdaConsole"]["setting"]] == str(exe)
+    assert find_tool("RdaConsole", {}) == exe  # found again without the setting
+
+
+def test_tools_run_on_newer_dotnet(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """FileDBReader is built for .NET 6; with only .NET 8 / 11 installed it must roll forward to the newer runtime."""
+    import subprocess
+
+    from paxplanner.savegame import decode
+    from paxplanner.savegame.tools import tool_env
+
+    monkeypatch.delenv("DOTNET_ROLL_FORWARD", raising=False)
+    assert tool_env()["DOTNET_ROLL_FORWARD"] == "Major"
+    monkeypatch.setenv("DOTNET_ROLL_FORWARD", "LatestMajor")
+    assert tool_env()["DOTNET_ROLL_FORWARD"] == "LatestMajor"  # the user's own choice stays
+
+    calls: list[dict] = []
+    monkeypatch.setattr(decode.subprocess, "run", lambda *a, **k: calls.append(k) or subprocess.CompletedProcess(a, 0, "", ""))
+    decode._rda_extract(Path("RdaConsole.exe"), tmp_path / "x.a8s", tmp_path / "out")
+    with pytest.raises(decode.ParseError):
+        decode._filedb_to_xml(Path("FileDBReader.exe"), tmp_path / "data.bin")
+    assert len(calls) == 2
+    assert all(call["env"]["DOTNET_ROLL_FORWARD"] == "LatestMajor" for call in calls)
+
+
+def test_save_with_missing_elements(tmp_path: Path) -> None:
+    """Saves leave elements out (an unnamed trade route, an empty cargo slot, a station without owner, an effect
+    without GUID): the reader skips or zeroes them instead of failing with 'NoneType' object has no attribute 'text'."""
+    from paxplanner.savegame.convert import read_empire, read_session
+
+    human = "29000000"  # participant 41
+    outer = tmp_path / "outer.xml"
+    outer.write_text(
+        "\n".join(
+            [
+                "<Content>",
+                "<RouteMap>",
+                "<None>01000000</None>",
+                "<None>",
+                f"<Owner>{human}</Owner>",
+                "<ID>07000000</ID>",
+                "<Stations>",
+                "<None>",
+                "<AreaID>05000000</AreaID>",
+                "<GoodInfos>",
+                "<None>",
+                "<Amount>0A000000</Amount>",
+                "</None>",
+                "<None>",
+                "<ProductGUID>20080000</ProductGUID>",
+                "<Amount>0A000000</Amount>",
+                "</None>",
+                "</GoodInfos>",
+                "</None>",
+                "<None />",
+                "</Stations>",
+                "</None>",
+                "</RouteMap>",
+                "<MetaTechHandler>",
+                "<TechProgress>",
+                "<None>01</None>",
+                "</TechProgress>",
+                "</MetaTechHandler>",
+                "</Content>",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    empire = read_empire(outer)
+    assert empire["techs"] == [] and empire["queue"] == []
+    route = empire["routes"][7]
+    assert route["name"] == ""
+    assert route["stations"][0] == {"area": 5, "owner": 0, "slots": [{"product": 2080, "amount": 10, "load": True, "index": 0}]}
+    assert route["stations"][1]["slots"] == []
+
+    session = tmp_path / "session.xml"
+    session.write_text(
+        "\n".join(
+            [
+                "<Content>",
+                "<A>",
+                "<AreaInfo>",
+                "<None>05000000</None>",
+                "<None>",
+                f"<OwnerProfile>{human}</OwnerProfile>",
+                "</None>",
+                "</AreaInfo>",
+                "<B>",
+                "<AreaManager_5>",
+                "<AreaEffectManager>",
+                "<Effects>",
+                "<None>",
+                "<Distance>01000000</Distance>",
+                "</None>",
+                "<None>",
+                "<Guid>E8030000</Guid>",
+                "</None>",
+                "</Effects>",
+                "</AreaEffectManager>",
+                "</AreaManager_5>",
+                "</B>",
+                "</A>",
+                "</Content>",
+            ]
+        ),
+        encoding="utf-8",
+    )
+    areas = read_session(session)
+    assert [e["guid"] for e in areas[0]["effects"]] == [1000]
+
+
+def test_unexpected_import_error_names_its_place(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    from paxplanner.savegame.decode import ParseError
+    from paxplanner.ui import savegame_import
+
+    monkeypatch.setattr(savegame_import, "user_dir", lambda: tmp_path)
+    assert savegame_import.error_report(ParseError("RdaConsole failed")) == "RdaConsole failed"
+    text = ""
+    try:
+        from paxplanner.savegame.convert import leaf
+
+        leaf(None, "Name").upper()  # type: ignore[union-attr]
+    except AttributeError as error:
+        text = savegame_import.error_report(error)
+    assert text.startswith("AttributeError: 'NoneType' object has no attribute 'upper' (test_savegame.py:")
+    assert str(tmp_path / "savegame_import.log") in text
+    assert "Traceback" in (tmp_path / "savegame_import.log").read_text(encoding="utf-8")
+
+
+def test_download_without_the_program_cleans_up(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    from paxplanner.savegame.tools import download_tool
+
+    _fake_github(monkeypatch, tmp_path, ["RDAExplorerGUI.exe"])
+    with pytest.raises(OSError, match="holds no RdaConsole.exe"):
+        download_tool("RdaConsole", {})
+    assert not (tmp_path / "tools" / "RdaConsole").exists()
 
 
 def test_city_names_from_the_game(data: GameData) -> None:

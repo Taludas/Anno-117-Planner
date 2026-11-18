@@ -131454,7 +131454,7 @@
     },
     "scope": "Radius",
     "targets": [
-     152866
+     179648
     ],
     "buffs": [
      {
@@ -134023,7 +134023,7 @@
    "exclusiveGroup": "None",
    "tradePrice": 2500.0,
    "neededPrestige": 0.0,
-   "dlc": null,
+   "dlc": "DLC03",
    "description": {
     "english": "A picky fellow.",
     "german": "Ein wählerischer Kerl.",
@@ -135500,7 +135500,7 @@
    "exclusiveGroup": "None",
    "tradePrice": 3000.0,
    "neededPrestige": 0.0,
-   "dlc": null,
+   "dlc": "DLC03",
    "description": {
     "english": "Loads and unloads heavy cargo with ease.",
     "german": "Be- und entlädt schwere Fracht mit Leichtigkeit.",
@@ -135631,7 +135631,7 @@
    "exclusiveGroup": "None",
    "tradePrice": 2250.0,
    "neededPrestige": 0.0,
-   "dlc": null,
+   "dlc": "DLC03",
    "description": {
     "english": "Sticks to shallow waters, where the papyrus does not part for prying eyes.",
     "german": "Bleibt in flachen Gewässern, wo der Papyrus neugierige Blicke fernhält.",
@@ -135798,7 +135798,7 @@
    "exclusiveGroup": "None",
    "tradePrice": 110000.0,
    "neededPrestige": 0.0,
-   "dlc": null,
+   "dlc": "DLC03",
    "description": {
     "english": "Nobody expects the Nabatu and their lasting antipathy.",
     "german": "Niemand rechnet mit den Nabatu und ihrer anhaltenden Abneigung.",
@@ -135956,6 +135956,10 @@
      "owner": 153069,
      "pool": 174410,
      "chance": 0.0012857142857142856
+    },
+    {
+     "kind": "quest",
+     "owner": 153669
     }
    ]
   },
@@ -142342,63 +142346,44 @@
        },
        "scope": "Radius",
        "targets": [
-        53358
+        43097
        ],
        "buffs": [
         {
-         "guid": 155781,
+         "guid": 166526,
          "loca": {
-          "english": "Taxing Telones",
-          "german": "Besteuernder Telones",
-          "spanish": "Tasador",
-          "french": "Telones taxateur",
-          "italian": "Talentus Valentus",
-          "japanese": "​徴税​請負人",
-          "korean": "​까다로운 ​세관원",
-          "polish": "Trudny Telones",
-          "brazilian": "Telones Tributador",
-          "russian": "Утомительный телон",
-          "simplified_chinese": "​税吏",
-          "traditional_chinese": "​苛刻​稅吏"
+          "english": "Scorpio Africanus Minor, Legally Distinct General",
+          "german": "Scorpio Africanus Minor, unabhängiger General ",
+          "spanish": "Scorpio Africanus Minor, general de jurisdicción propia",
+          "french": "Scorpio Africanus Minor, général juridiquement distinct",
+          "italian": "Scorpio Africanus Minor, generale giuridicamente distinto",
+          "japanese": "​小​スコルピオ・​アフリカヌス、​法​的​に​別人​の​将軍",
+          "korean": "​스코르피오 ​아프리카누스 ​마이너, ​법적으로 ​구별되는 ​장군",
+          "polish": "Scorpio Africanus Mniejszy, oficjalnie wyróżniony",
+          "brazilian": "Scorpio Africanus Minor, General Legalmente Distinto",
+          "russian": "Скорпион Африкан Младший, легально независимый генерал",
+          "simplified_chinese": "​非洲​征服者​小西​庇​奥，​此​将军​并非​彼​将军",
+          "traditional_chinese": "​「依法​有​別​的​將領」​小​亞​非​利加​努​斯​天蠍"
          },
          "lines": [
           {
            "text": {
-            "english": "Income",
-            "german": "Einkommen",
-            "spanish": "Ingresos",
-            "french": "Revenus",
-            "italian": "Entrate",
-            "japanese": "​収入",
-            "korean": "​수입",
-            "polish": "Przychody",
-            "brazilian": "Rendimento",
-            "russian": "Доход",
-            "simplified_chinese": "​收入",
-            "traditional_chinese": "​收入"
+            "english": "Troop Recruitment Speed",
+            "german": "Truppen-Rekrutierungsgeschwindigkeit",
+            "spanish": "Velocidad de reclutamiento de tropas",
+            "french": "Vitesse de recrutement des troupes",
+            "italian": "Velocità reclutamento truppe",
+            "japanese": "​兵士​の​募集​速度",
+            "korean": "​부대 ​모집 ​속도",
+            "polish": "Tempo zwerbowania oddziału",
+            "brazilian": "Velocidade de Recrutamento de Tropas",
+            "russian": "Скорость найма отряда",
+            "simplified_chinese": "​军队​招募​速度",
+            "traditional_chinese": "​軍隊​招募​速度"
            },
-           "value": "+2",
-           "kind": "Attribute.Money",
-           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_income.png"
-          },
-          {
-           "text": {
-            "english": "Prestige",
-            "german": "Ansehen",
-            "spanish": "Prestigio",
-            "french": "Prestige",
-            "italian": "Prestigio",
-            "japanese": "​名声",
-            "korean": "​명성",
-            "polish": "Prestiż",
-            "brazilian": "Prestígio",
-            "russian": "Престиж",
-            "simplified_chinese": "​声望",
-            "traditional_chinese": "​名望"
-           },
-           "value": "+1",
-           "kind": "Attribute.Prestige",
-           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
+           "value": "+75%",
+           "kind": "BuffConstructionSpeed",
+           "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_remaining_time.png"
           }
          ]
         }
@@ -142494,7 +142479,7 @@
        },
        "scope": "Radius",
        "targets": [
-        53358
+        43097
        ],
        "buffs": [
         {
@@ -169589,7 +169574,7 @@
     },
     "scope": "ObjectsInArea",
     "targets": [
-     2698
+     180729
     ],
     "buffs": [
      {
@@ -186722,7 +186707,7 @@
    "exclusiveGroup": "None",
    "tradePrice": 550000.0,
    "neededPrestige": 0.0,
-   "dlc": null,
+   "dlc": "DLC03",
    "description": {
     "english": "Keeps the beat even: keeps the beatings to a minimum. Rumour says his leniency displeased Decimus.",
     "german": "Sorgt für einen gleichmäßigen Takt und weniger Prügel für die Mannschaft. Gerüchten zufolge missfiel Decimus sein milder Umgangston.",
@@ -187035,7 +187020,7 @@
      "simplified_chinese": "​缪​特，​水鸟​之​灾",
      "traditional_chinese": "​水鳥​的​噩夢​繆​特​貓"
     },
-    "scope": "Local",
+    "scope": "Radius",
     "targets": [
      160476
     ],
@@ -187400,88 +187385,46 @@
         "value": "+10%",
         "kind": "Attribute.Population",
         "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
-       }
-      ],
-      "functional": {
-       "guid": 156182,
-       "loca": {
-        "english": "Decimus, Deposed Tyrannus of the Delta",
-        "german": "Decimus, der abgesetzte Tyrann des Deltas",
-        "spanish": "Decimus, tirano derrocado del Delta",
-        "french": "Decimus, Tyrannus déchu du Delta",
-        "italian": "Decimus, tiranno deposto del Delta",
-        "japanese": "​デキムス、​解任​さ​れ​た​デルタ​の​暴君",
-        "korean": "​데키무스, ​삼각주에서 ​쫓겨난 ​폭군",
-        "polish": "Decimus, obalony tyran Delty",
-        "brazilian": "Decimus, Tirano Deposto do Delta",
-        "russian": "Децим, свергнутый тиран Дельты",
-        "simplified_chinese": "​德​西​穆​斯，​被​废黜​的​三角洲​僭主",
-        "traditional_chinese": "​「被​廢黜​的​三角洲​暴君」​德​西​穆​斯"
        },
-       "scope": "Radius",
-       "targets": [
-        43097
-       ],
-       "buffs": [
-        {
-         "guid": 156183,
-         "loca": {
-          "english": "Decimus, Deposed Tyrannus of the Delta",
-          "german": "Decimus, der abgesetzte Tyrann des Deltas",
-          "spanish": "Decimus, tirano derrocado del Delta",
-          "french": "Decimus, Tyrannus déchu du Delta",
-          "italian": "Decimus, tiranno deposto del Delta",
-          "japanese": "​デキムス、​解任​さ​れ​た​デルタ​の​暴君",
-          "korean": "​데키무스, ​삼각주에서 ​쫓겨난 ​폭군",
-          "polish": "Decimus, obalony tyran Delty",
-          "brazilian": "Decimus, Tirano Deposto do Delta",
-          "russian": "Децим, свергнутый тиран Дельты",
-          "simplified_chinese": "​德​西​穆​斯，​被​废黜​的​三角洲​僭主",
-          "traditional_chinese": "​「被​廢黜​的​三角洲​暴君」​德​西​穆​斯"
-         },
-         "lines": [
-          {
-           "text": {
-            "english": "Income",
-            "german": "Einkommen",
-            "spanish": "Ingresos",
-            "french": "Revenus",
-            "italian": "Entrate",
-            "japanese": "​収入",
-            "korean": "​수입",
-            "polish": "Przychody",
-            "brazilian": "Rendimento",
-            "russian": "Доход",
-            "simplified_chinese": "​收入",
-            "traditional_chinese": "​收入"
-           },
-           "value": "+2",
-           "kind": "Attribute.Money",
-           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_income.png"
-          },
-          {
-           "text": {
-            "english": "Prestige",
-            "german": "Ansehen",
-            "spanish": "Prestigio",
-            "french": "Prestige",
-            "italian": "Prestigio",
-            "japanese": "​名声",
-            "korean": "​명성",
-            "polish": "Prestiż",
-            "brazilian": "Prestígio",
-            "russian": "Престиж",
-            "simplified_chinese": "​声望",
-            "traditional_chinese": "​名望"
-           },
-           "value": "+2",
-           "kind": "Attribute.Prestige",
-           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
-          }
-         ]
-        }
-       ]
-      }
+       {
+        "text": {
+         "english": "Income",
+         "german": "Einkommen",
+         "spanish": "Ingresos",
+         "french": "Revenus",
+         "italian": "Entrate",
+         "japanese": "​収入",
+         "korean": "​수입",
+         "polish": "Przychody",
+         "brazilian": "Rendimento",
+         "russian": "Доход",
+         "simplified_chinese": "​收入",
+         "traditional_chinese": "​收入"
+        },
+        "value": "+15%",
+        "kind": "Attribute.Money",
+        "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_income.png"
+       },
+       {
+        "text": {
+         "english": "Prestige",
+         "german": "Ansehen",
+         "spanish": "Prestigio",
+         "french": "Prestige",
+         "italian": "Prestigio",
+         "japanese": "​名声",
+         "korean": "​명성",
+         "polish": "Prestiż",
+         "brazilian": "Prestígio",
+         "russian": "Престиж",
+         "simplified_chinese": "​声望",
+         "traditional_chinese": "​名望"
+        },
+        "value": "+20%",
+        "kind": "Attribute.Prestige",
+        "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
+       }
+      ]
      }
     ]
    },
@@ -187579,88 +187522,46 @@
         "value": "+15%",
         "kind": "Attribute.Population",
         "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
-       }
-      ],
-      "functional": {
-       "guid": 156184,
-       "loca": {
-        "english": "Decimus, Deposed Tyrannus of the Delta",
-        "german": "Decimus, der abgesetzte Tyrann des Deltas",
-        "spanish": "Decimus, tirano derrocado del Delta",
-        "french": "Decimus, Tyrannus déchu du Delta",
-        "italian": "Decimus, tiranno deposto del Delta",
-        "japanese": "​デキムス、​解任​さ​れ​た​デルタ​の​暴君",
-        "korean": "​데키무스, ​삼각주에서 ​쫓겨난 ​폭군",
-        "polish": "Decimus, obalony tyran Delty",
-        "brazilian": "Decimus, Tirano Deposto do Delta",
-        "russian": "Децим, свергнутый тиран Дельты",
-        "simplified_chinese": "​德​西​穆​斯，​被​废黜​的​三角洲​僭主",
-        "traditional_chinese": "​「被​廢黜​的​三角洲​暴君」​德​西​穆​斯"
        },
-       "scope": "Radius",
-       "targets": [
-        43097
-       ],
-       "buffs": [
-        {
-         "guid": 156185,
-         "loca": {
-          "english": "Decimus, Deposed Tyrannus of the Delta",
-          "german": "Decimus, der abgesetzte Tyrann des Deltas",
-          "spanish": "Decimus, tirano derrocado del Delta",
-          "french": "Decimus, Tyrannus déchu du Delta",
-          "italian": "Decimus, tiranno deposto del Delta",
-          "japanese": "​デキムス、​解任​さ​れ​た​デルタ​の​暴君",
-          "korean": "​데키무스, ​삼각주에서 ​쫓겨난 ​폭군",
-          "polish": "Decimus, obalony tyran Delty",
-          "brazilian": "Decimus, Tirano Deposto do Delta",
-          "russian": "Децим, свергнутый тиран Дельты",
-          "simplified_chinese": "​德​西​穆​斯，​被​废黜​的​三角洲​僭主",
-          "traditional_chinese": "​「被​廢黜​的​三角洲​暴君」​德​西​穆​斯"
-         },
-         "lines": [
-          {
-           "text": {
-            "english": "Income",
-            "german": "Einkommen",
-            "spanish": "Ingresos",
-            "french": "Revenus",
-            "italian": "Entrate",
-            "japanese": "​収入",
-            "korean": "​수입",
-            "polish": "Przychody",
-            "brazilian": "Rendimento",
-            "russian": "Доход",
-            "simplified_chinese": "​收入",
-            "traditional_chinese": "​收入"
-           },
-           "value": "+4",
-           "kind": "Attribute.Money",
-           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_income.png"
-          },
-          {
-           "text": {
-            "english": "Prestige",
-            "german": "Ansehen",
-            "spanish": "Prestigio",
-            "french": "Prestige",
-            "italian": "Prestigio",
-            "japanese": "​名声",
-            "korean": "​명성",
-            "polish": "Prestiż",
-            "brazilian": "Prestígio",
-            "russian": "Престиж",
-            "simplified_chinese": "​声望",
-            "traditional_chinese": "​名望"
-           },
-           "value": "+4",
-           "kind": "Attribute.Prestige",
-           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
-          }
-         ]
-        }
-       ]
-      }
+       {
+        "text": {
+         "english": "Income",
+         "german": "Einkommen",
+         "spanish": "Ingresos",
+         "french": "Revenus",
+         "italian": "Entrate",
+         "japanese": "​収入",
+         "korean": "​수입",
+         "polish": "Przychody",
+         "brazilian": "Rendimento",
+         "russian": "Доход",
+         "simplified_chinese": "​收入",
+         "traditional_chinese": "​收入"
+        },
+        "value": "+20%",
+        "kind": "Attribute.Money",
+        "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_income.png"
+       },
+       {
+        "text": {
+         "english": "Prestige",
+         "german": "Ansehen",
+         "spanish": "Prestigio",
+         "french": "Prestige",
+         "italian": "Prestigio",
+         "japanese": "​名声",
+         "korean": "​명성",
+         "polish": "Prestiż",
+         "brazilian": "Prestígio",
+         "russian": "Престиж",
+         "simplified_chinese": "​声望",
+         "traditional_chinese": "​名望"
+        },
+        "value": "+20%",
+        "kind": "Attribute.Prestige",
+        "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
+       }
+      ]
      }
     ]
    }
@@ -188043,18 +187944,18 @@
    "guid": 175090,
    "name": "Specialist FinalDecision (Main Story Reward)",
    "loca": {
-    "english": "Hana Lector, Promulgator of Perspectives",
-    "german": "Hana Lector, Verkünderin von Perspektiven",
-    "spanish": "Hana Lector, promulgadora de perspectivas",
-    "french": "Hana Lector, propagatrice de perspectives",
-    "italian": "Hana Lector, promulgatrice di prospettive",
-    "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-    "korean": "​하나 ​렉터, ​관점의 ​전파자",
-    "polish": "Hana Lector, Głosicielka Poglądów",
-    "brazilian": "Hana Lector, promulgadora de perspectivas",
-    "russian": "Гана Лектор, Глас Объективности",
-    "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-    "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+    "english": "Hanus Lector, Promulgator of Perspectives",
+    "german": "Hanus Lector, Verkünder von Perspektiven",
+    "spanish": "Hanus Lector, promulgador de perspectivas",
+    "french": "Hanibus Lector, propagateur de perspectives",
+    "italian": "Hanus Lector, promulgatore di prospettive",
+    "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+    "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+    "polish": "Hanus Lector, Głosiciel Poglądów",
+    "brazilian": "Hanus Lector, promulgador de perspectivas",
+    "russian": "Ган Лектор, Глас Объективности",
+    "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+    "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
    },
    "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_48.png",
    "template": "ItemWithBoost",
@@ -188068,7 +187969,7 @@
    "dlc": "DLC03",
    "description": {
     "english": "A specialist who came into your service when you decided whether or not to publish the truth about Nymphaeus's death.",
-    "german": "Diese Spezialistin trat in deinen Dienst, als du entschieden hattest, ob du die Wahrheit über Nymphaeus‘ Tod veröffentlichst.",
+    "german": "Dieser Spezialist trat in deinen Dienst, als du dich entscheiden musstest, ob du die Wahrheit über Nymphaeus‘ Tod veröffentlichst.",
     "spanish": "Un especialista que acata tus órdenes desde que te debatiste entre publicar o no la verdad sobre la muerte de Nymphaeus.",
     "french": "Une Spécialiste entrée à votre service après que vous avez décidé de révéler ou non la vérité sur la mort de Nymphée.",
     "italian": "Uno specialista entrato al tuo servizio dopo che hai deciso se rivelare o meno la verità sulla morte di Ninfeo.",
@@ -188083,18 +187984,18 @@
    "effect": {
     "guid": 175090,
     "loca": {
-     "english": "Hana Lector, Promulgator of Perspectives",
-     "german": "Hana Lector, Verkünderin von Perspektiven",
-     "spanish": "Hana Lector, promulgadora de perspectivas",
-     "french": "Hana Lector, propagatrice de perspectives",
-     "italian": "Hana Lector, promulgatrice di prospettive",
-     "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-     "korean": "​하나 ​렉터, ​관점의 ​전파자",
-     "polish": "Hana Lector, Głosicielka Poglądów",
-     "brazilian": "Hana Lector, promulgadora de perspectivas",
-     "russian": "Гана Лектор, Глас Объективности",
-     "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-     "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+     "english": "Hanus Lector, Promulgator of Perspectives",
+     "german": "Hanus Lector, Verkünder von Perspektiven",
+     "spanish": "Hanus Lector, promulgador de perspectivas",
+     "french": "Hanibus Lector, propagateur de perspectives",
+     "italian": "Hanus Lector, promulgatore di prospettive",
+     "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+     "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+     "polish": "Hanus Lector, Głosiciel Poglądów",
+     "brazilian": "Hanus Lector, promulgador de perspectivas",
+     "russian": "Ган Лектор, Глас Объективности",
+     "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+     "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
     },
     "scope": "Radius",
     "targets": [
@@ -188104,18 +188005,18 @@
      {
       "guid": 175093,
       "loca": {
-       "english": "Hana Lector, Promulgator of Perspectives",
-       "german": "Hana Lector, Verkünderin von Perspektiven",
-       "spanish": "Hana Lector, promulgadora de perspectivas",
-       "french": "Hana Lector, propagatrice de perspectives",
-       "italian": "Hana Lector, promulgatrice di prospettive",
-       "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-       "korean": "​하나 ​렉터, ​관점의 ​전파자",
-       "polish": "Hana Lector, Głosicielka Poglądów",
-       "brazilian": "Hana Lector, promulgadora de perspectivas",
-       "russian": "Гана Лектор, Глас Объективности",
-       "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-       "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+       "english": "Hanus Lector, Promulgator of Perspectives",
+       "german": "Hanus Lector, Verkünder von Perspektiven",
+       "spanish": "Hanus Lector, promulgador de perspectivas",
+       "french": "Hanibus Lector, propagateur de perspectives",
+       "italian": "Hanus Lector, promulgatore di prospettive",
+       "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+       "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+       "polish": "Hanus Lector, Głosiciel Poglądów",
+       "brazilian": "Hanus Lector, promulgador de perspectivas",
+       "russian": "Ган Лектор, Глас Объективности",
+       "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+       "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
       },
       "lines": [
        {
@@ -188332,18 +188233,18 @@
      {
       "guid": 175095,
       "loca": {
-       "english": "Hana Lector, Promulgator of Perspectives",
-       "german": "Hana Lector, Verkünderin von Perspektiven",
-       "spanish": "Hana Lector, promulgadora de perspectivas",
-       "french": "Hana Lector, propagatrice de perspectives",
-       "italian": "Hana Lector, promulgatrice di prospettive",
-       "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-       "korean": "​하나 ​렉터, ​관점의 ​전파자",
-       "polish": "Hana Lector, Głosicielka Poglądów",
-       "brazilian": "Hana Lector, promulgadora de perspectivas",
-       "russian": "Гана Лектор, Глас Объективности",
-       "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-       "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+       "english": "Hanus Lector, Promulgator of Perspectives",
+       "german": "Hanus Lector, Verkünder von Perspektiven",
+       "spanish": "Hanus Lector, promulgador de perspectivas",
+       "french": "Hanibus Lector, propagateur de perspectives",
+       "italian": "Hanus Lector, promulgatore di prospettive",
+       "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+       "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+       "polish": "Hanus Lector, Głosiciel Poglądów",
+       "brazilian": "Hanus Lector, promulgador de perspectivas",
+       "russian": "Ган Лектор, Глас Объективности",
+       "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+       "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
       },
       "lines": [
        {
@@ -188620,7 +188521,7 @@
     },
     "scope": "Radius",
     "targets": [
-     43099
+     50226
     ],
     "buffs": [
      {
@@ -188840,7 +188741,7 @@
     },
     "scope": "Radius",
     "targets": [
-     71161
+     38994
     ],
     "buffs": [
      {
@@ -189702,7 +189603,7 @@
    "exclusiveGroup": "None",
    "tradePrice": 600000.0,
    "neededPrestige": 0.0,
-   "dlc": null,
+   "dlc": "DLC03",
    "description": {
     "english": "The line of pharaohs was never severed. They just started walking sideways.",
     "german": "Die Thronfolger der Pharaonen weilen immer noch unter uns. Sie tanzen nur etwas aus der Reihe.",
@@ -190695,18 +190596,18 @@
    "neededPrestige": 12000.0,
    "dlc": "DLC03",
    "description": {
-    "english": "\"All humanity saved by her dates, and that hematite beer: for the high priestess of Hathor was in a very, very foul mood.\" - A Chorus girl",
-    "german": "„Die gesamte Menschheit verdankt ihr Überleben Huys Datteln und ihrem roten Bier, denn die Hohepriesterin der Hathor hatte vor dem Umtrunk wirklich sehr, sehr schlechte Laune.“ – Ein Mädchen aus dem Chor",
-    "spanish": "«Toda la humanidad se salvó gracias a sus dátiles y a aquella cerveza de hematita: la suma sacerdotisa de Hathor estaba de un humor de lo más avieso». - Una chica del coro",
-    "french": "« L'humanité tout entière fut sauvée par ses dattes et cette bière à l'hématite, car la grande prêtresse d'Hathor était d'une humeur massacrante. » - Une choriste",
-    "italian": "\"Tutta l'umanità è stata salvata dai suoi datteri e dalla sua birra. La somma sacerdotessa di Hathor era di pessimo umore.\" - Corista",
-    "japanese": "​「彼女​の​デーツ​と​ヘマタイト​の​ビール​の​おかげ​で、​全​人類​は​救​われ​ま​した。​ハトホル​の​女​司祭​は​と​てつ​も​なく​機嫌​が​悪​か​っ​た​ので」 ​- ​合唱​団​の​女性",
-    "korean": "​\"그녀의 ​대추야자와 ​다크 ​맥주가 ​인류를 ​구했습니다. ​하토르의 ​대제사장이 ​매우, ​매우 ​불쾌한 ​기분이었거든요.\" ​- ​코러스 ​여성 ​단원",
-    "polish": "„Całą ludzkość ocaliły jej daktyle i tamto piwo z hematytem, bo arcykapłanka Hathor była w naprawdę, naprawdę paskudnym nastroju.” - Chórzystka",
-    "brazilian": "\"Toda a humanidade salva pelas tâmaras dela e por aquela cerveja de hematita: pois a alta sacerdotisa de Hator estava de mau humor, muito, muito mau humor.\" - Uma corista",
-    "russian": "«Ее финики и пиво цвета кровавика спасли все человечество, ведь у верховной жрицы Хатхор было очень, очень скверное настроение» (певчая).",
-    "simplified_chinese": "​“幸亏​有了​她的​椰​枣​和​赤​铁​色​的​啤酒，​全​人类​才能​得救：​毕竟​哈​索尔​的​大祭司​那天​脾气​简直​糟糕​透​顶。”​—— ​合唱​团​女孩",
-    "traditional_chinese": "​「她的​椰棗​拯救​了​全​人類，​還有​那​款​赤鐵礦​啤酒​也是，​因為​哈​索爾​的​大祭司​當時​心情​可說是​非常、​非常​糟糕。」​——​某位​合唱團​女孩"
+    "english": "She is known to invest in vestments: in fact, some suspect that it is her income that keeps all of the empire's hardworking tailors clothed.",
+    "german": "Sie ist dafür bekannt, ihr Geld genauso gut anzulegen wie ihre maßgeschneiderten Gewänder. Die Höhe ihrer Ausgaben sorgt jedenfalls bei allen Schneidern des Reiches für ausreichend Gesprächsstoff.",
+    "spanish": "Se la conoce por el dinero que invierte en ir bien vestida. Es más, se sospecha que gracias a ella tienen trabajo los sastres de todo el Imperio.",
+    "french": "Elle est connue pour investir dans ses atours. Certains soupçonnent même que ses dépenses suffisent à faire vivre tous les vaillants tailleurs de l'empire.",
+    "italian": "È nota per investire in paramenti sacri: alcuni sospettano che sia grazie ai suoi guadagni che tutti gli instancabili sarti dell'impero possono coprirsi.",
+    "japanese": "​彼女​は​衣装​に​投資​する​こと​で​知​ら​れ​て​いる。​実際、​帝国​の​勤勉​な​仕立て屋​の​衣服​を​支え​て​いる​の​は​彼女​の​収入​だ​と​噂​さ​れ​て​いる。",
+    "korean": "​의복에 ​투자하는 ​것으로 ​유명한 ​여인입니다. ​실제로 ​몇 ​사람은 ​그녀의 ​수입으로 ​제국의 ​부지런한 ​재단사들을 ​먹여 ​살리고 ​있다고 ​의심합니다.",
+    "polish": "Słynie z zamiłowania do szat. Niektórzy podejrzewają wręcz, że to jej dochody pozwalają chodzić w ubraniach wszystkim ciężko pracującym krawcom cesarstwa.",
+    "brazilian": "Ela é conhecida por investir em vestimentas. Na verdade, alguns suspeitam que é o dinheiro dela que mantém todos os alfaiates trabalhadores do império vestidos.",
+    "russian": "У нее вся надежда на одежду – только туда и вкладывается. Кое-кто подозревает, что с ее доходов обуваются и одеваются все работящие портные империи.",
+    "simplified_chinese": "​她​出了​名​地​喜欢​在​华​服​上​花钱：​甚至​有人​觉得，​正是​她的​消费​养活​了​全​帝国​辛勤​工作​的​裁缝。",
+    "traditional_chinese": "​她​以​投資​華​服​聞​名。​事實上，​有些人​懷疑，​正是​她的​收入​讓​整個​帝國​勤奮​工作​的​裁縫​們​都有​衣​可穿。"
    },
    "effect": {
     "guid": 185162,
@@ -190730,20 +190631,20 @@
     ],
     "buffs": [
      {
-      "guid": 185130,
+      "guid": 185163,
       "loca": {
-       "english": "Huy, Who Speaks to the Harvest",
-       "german": "Huy, Die zur Ernte spricht",
-       "spanish": "Huy, quien habla a la cosecha",
-       "french": "Huy, qui parle aux moissons",
-       "italian": "Huy, colui che parla al raccolto",
-       "japanese": "​収穫​の​声​を​聴く​者​フーイ",
-       "korean": "​수확에 ​말을 ​거는 ​자, ​후이",
-       "polish": "Huy, Który Przemawia do Plonów",
-       "brazilian": "Huy, A Voz da Colheita",
-       "russian": "Та, Что Взывает К Урожаю",
-       "simplified_chinese": "​惠，​与​作物​对话​之​人",
-       "traditional_chinese": "​「與​收穫​對話​者」​胡​伊"
+       "english": "Consentia Stolata, Coveter of Fine Apparel",
+       "german": "Consentia Stolata, Gewandt und Gut Gewandet",
+       "spanish": "Consentia Stolata, amante del buen vestir",
+       "french": "Consentia Stolata, amatrice de beaux atours",
+       "italian": "Consentia Stolata, avida di abiti eleganti",
+       "japanese": "​コンセンティア・​スト​ラ​ータ、​上​等​な​衣服​を​渇望​する​者",
+       "korean": "​콘센티아 ​스톨라타, ​고급 ​의복의 ​탐욕자",
+       "polish": "Consentia Stolata, Pożądająca Wykwintnych Strojów",
+       "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
+       "russian": "Консенция Столата, жаждущая изысканных одеяний",
+       "simplified_chinese": "​康​森​提​亚​·​斯托​拉​塔，​华​服​痴迷​者",
+       "traditional_chinese": "​「貪求​華​服​者」​康​森​提​亞．​斯托​拉​塔"
       },
       "lines": [
        {
@@ -190761,28 +190662,9 @@
          "simplified_chinese": "​生产​力",
          "traditional_chinese": "​生產​效率"
         },
-        "value": "+35%",
+        "value": "+50%",
         "kind": "BuffProductivity",
         "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
-       },
-       {
-        "text": {
-         "english": "Upkeep Cost",
-         "german": "Unterhaltskosten",
-         "spanish": "Coste de sostenimiento",
-         "french": "Coût d'entretien",
-         "italian": "Costo manutenzione",
-         "japanese": "​維持​費",
-         "korean": "​유지비",
-         "polish": "Koszt utrzymania",
-         "brazilian": "Custo de Manutenção",
-         "russian": "Стоимость обслуживания",
-         "simplified_chinese": "​维护​成本",
-         "traditional_chinese": "​維護​費​成本"
-        },
-        "value": "-50%",
-        "kind": "BuffMaintenance",
-        "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_buy_sell.png"
        },
        {
         "text": {
@@ -190799,91 +190681,11 @@
          "simplified_chinese": "​劳动​力​需求",
          "traditional_chinese": "​所需​勞動力"
         },
-        "value": "+35%",
+        "value": "+50%",
         "kind": "BuffWorkforceAmount",
         "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
        }
-      ],
-      "functional": {
-       "guid": 185134,
-       "loca": {
-        "english": "Huy, Who Speaks to the Harvest",
-        "german": "Huy, Die zur Ernte spricht",
-        "spanish": "Huy, quien habla a la cosecha",
-        "french": "Huy, qui parle aux moissons",
-        "italian": "Huy, colui che parla al raccolto",
-        "japanese": "​収穫​の​声​を​聴く​者​フーイ",
-        "korean": "​수확에 ​말을 ​거는 ​자, ​후이",
-        "polish": "Huy, Który Przemawia do Plonów",
-        "brazilian": "Huy, A Voz da Colheita",
-        "russian": "Та, Что Взывает К Урожаю",
-        "simplified_chinese": "​惠，​与​作物​对话​之​人",
-        "traditional_chinese": "​「與​收穫​對話​者」​胡​伊"
-       },
-       "scope": "Radius",
-       "targets": [
-        43097
-       ],
-       "buffs": [
-        {
-         "guid": 185135,
-         "loca": {
-          "english": "Huy, Who Speaks to the Harvest",
-          "german": "Huy, Die zur Ernte spricht",
-          "spanish": "Huy, quien habla a la cosecha",
-          "french": "Huy, qui parle aux moissons",
-          "italian": "Huy, colui che parla al raccolto",
-          "japanese": "​収穫​の​声​を​聴く​者​フーイ",
-          "korean": "​수확에 ​말을 ​거는 ​자, ​후이",
-          "polish": "Huy, Który Przemawia do Plonów",
-          "brazilian": "Huy, A Voz da Colheita",
-          "russian": "Та, Что Взывает К Урожаю",
-          "simplified_chinese": "​惠，​与​作物​对话​之​人",
-          "traditional_chinese": "​「與​收穫​對話​者」​胡​伊"
-         },
-         "lines": [
-          {
-           "text": {
-            "english": "Population",
-            "german": "Bevölkerung",
-            "spanish": "Población",
-            "french": "Population",
-            "italian": "Popolazione",
-            "japanese": "​人々",
-            "korean": "​인구",
-            "polish": "Populacja",
-            "brazilian": "População",
-            "russian": "Население",
-            "simplified_chinese": "​人口",
-            "traditional_chinese": "​人口"
-           },
-           "value": "+1",
-           "kind": "Attribute.Population",
-           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
-          },
-          {
-           "text": {
-            "english": "Health",
-            "german": "Gesundheit",
-            "spanish": "Salud",
-            "french": "Santé",
-            "italian": "Salute",
-            "japanese": "​健康",
-            "korean": "​보건",
-            "polish": "Zdrowie",
-            "brazilian": "Vida",
-            "russian": "Здоровье",
-            "simplified_chinese": "​健康​度",
-            "traditional_chinese": "​健康​度"
-           },
-           "value": "+1",
-           "kind": "Attribute.Health",
-           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_health.png"
-          }
-         ]
-        }
-       ]
-      }
+      ]
      }
     ]
    },
@@ -191727,7 +191529,7 @@
    "exclusiveGroup": "None",
    "tradePrice": 1000.0,
    "neededPrestige": 14000.0,
-   "dlc": null,
+   "dlc": "DLC03",
    "description": {
     "english": "\"There he was, ankle-deep in infested waters, and they didn't even stir. I swear they know he feeds them.\" — unknown fisherman",
     "german": "„Da stand er nun bis zu den Knöcheln im krokodilverseuchten Wasser, und sie rührten sich nicht. Ich schwöre, sie wissen, dass er sie füttert.“ – Ein einfacher Fischer",
@@ -192087,7 +191889,7 @@
    "exclusiveGroup": "None",
    "tradePrice": 1000.0,
    "neededPrestige": 16000.0,
-   "dlc": null,
+   "dlc": "DLC03",
    "description": {
     "english": "\"Iberian cinnabar, Parthavan lazulite, malachite from Biau. So many colours. Why should the Tyrians have all the fun?\" -- Polychromic manifesto",
     "german": "„Iberischer Zinnober, parthischer Lazulit, Malachit aus Biau. So viele Farben. Warum sollten nur die Tyrer den ganzen Spaß haben?“ – Polychromes Manifest",
@@ -198320,7 +198122,7 @@
    "name": "Production Food Egyptian Stuffed Goose",
    "loca": {
     "english": "Farcer",
-    "german": "Gänsebräter",
+    "german": "Garküche",
     "spanish": "Obrador de farsa",
     "french": "Charcutier",
     "italian": "Farcitore",
@@ -204098,16 +203900,16 @@
   "51977": {
    "name": "Asset Pool All Production Raw Field Flax",
    "loca": {
-    "english": "Flax Farms",
-    "german": "Flachshöfe",
-    "spanish": "Granjas de lino",
-    "french": "Fermes de lin",
-    "italian": "Fattorie di lino",
+    "english": "Flax Farm",
+    "german": "Flachshof",
+    "spanish": "Granja de lino",
+    "french": "Ferme de lin",
+    "italian": "Fattoria di lino",
     "japanese": "​亜麻​農場",
     "korean": "​아마 ​농장",
-    "polish": "Uprawy lnu",
-    "brazilian": "Fazendas de linho",
-    "russian": "Хозяйства (лен)",
+    "polish": "Uprawa lnu",
+    "brazilian": "Fazenda de Linho",
+    "russian": "Хозяйство (лен)",
     "simplified_chinese": "​亚麻​农场",
     "traditional_chinese": "​亞麻​農場"
    },
@@ -204169,20 +203971,20 @@
   "180729": {
    "name": "Asset Pool All Production Raw Field Lavender",
    "loca": {
-    "english": "Flax Farms",
-    "german": "Flachshöfe",
-    "spanish": "Granjas de lino",
-    "french": "Fermes de lin",
-    "italian": "Fattorie di lino",
-    "japanese": "​亜麻​農場",
-    "korean": "​아마 ​농장",
-    "polish": "Uprawy lnu",
-    "brazilian": "Fazendas de linho",
-    "russian": "Хозяйства (лен)",
-    "simplified_chinese": "​亚麻​农场",
-    "traditional_chinese": "​亞麻​農場"
+    "english": "Lavender Grower",
+    "german": "Lavandulahof",
+    "spanish": "Vivero de lavanda",
+    "french": "Cultivateur de lavande",
+    "italian": "Coltivatore di lavanda",
+    "japanese": "​ラベンダー​農家",
+    "korean": "​라벤더 ​재배지",
+    "polish": "Hodowca lawendy",
+    "brazilian": "Cultivador de Lavanda",
+    "russian": "Хозяйство (лаванда)",
+    "simplified_chinese": "​薰​衣​草​种植​园",
+    "traditional_chinese": "​薰​衣​草​種植園"
    },
-   "icon": null,
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_lavender_goods.png",
    "template": "AssetPool",
    "members": [
     2698,
@@ -204192,18 +203994,18 @@
   "180730": {
    "name": "Asset Pool All Production Raw Minerals",
    "loca": {
-    "english": "Flax Farms",
-    "german": "Flachshöfe",
-    "spanish": "Granjas de lino",
-    "french": "Fermes de lin",
-    "italian": "Fattorie di lino",
-    "japanese": "​亜麻​農場",
-    "korean": "​아마 ​농장",
-    "polish": "Uprawy lnu",
-    "brazilian": "Fazendas de linho",
-    "russian": "Хозяйства (лен)",
-    "simplified_chinese": "​亚麻​农场",
-    "traditional_chinese": "​亞麻​農場"
+    "english": "Mineral Quarry",
+    "german": "Mineral­steinbruch",
+    "spanish": "Cantera de minerales",
+    "french": "Carrière de minéraux",
+    "italian": "Cava di minerali",
+    "japanese": "​鉱物​の​採石場",
+    "korean": "​광물 ​채석장",
+    "polish": "Kamieniołom minerałów",
+    "brazilian": "Pedreira Mineral",
+    "russian": "Минеральный карьер",
+    "simplified_chinese": "​矿物​采石场",
+    "traditional_chinese": "​礦物​採石場"
    },
    "icon": null,
    "template": "AssetPool",
@@ -204215,18 +204017,18 @@
   "180732": {
    "name": "Asset Pool All Production Raw Copper",
    "loca": {
-    "english": "Flax Farms",
-    "german": "Flachshöfe",
-    "spanish": "Granjas de lino",
-    "french": "Fermes de lin",
-    "italian": "Fattorie di lino",
-    "japanese": "​亜麻​農場",
-    "korean": "​아마 ​농장",
-    "polish": "Uprawy lnu",
-    "brazilian": "Fazendas de linho",
-    "russian": "Хозяйства (лен)",
-    "simplified_chinese": "​亚麻​农场",
-    "traditional_chinese": "​亞麻​農場"
+    "english": "Copper Mine",
+    "german": "Kupfermine",
+    "spanish": "Mina de cobre",
+    "french": "Mine de cuivre",
+    "italian": "Miniera di rame",
+    "japanese": "​銅鉱",
+    "korean": "​구리 ​광산",
+    "polish": "Kopalnia miedzi",
+    "brazilian": "Mina de Cobre",
+    "russian": "Медный рудник",
+    "simplified_chinese": "​铜​矿场",
+    "traditional_chinese": "​銅礦"
    },
    "icon": null,
    "template": "AssetPool",
@@ -204386,7 +204188,7 @@
    "icon": "data/ui/fhd/dlc01/icon_content/production_goods/icon_3d_idol_goods.png",
    "template": "AssetPool",
    "members": [
-    3138,
+    2954,
     145229
    ]
   },
@@ -204632,24 +204434,31 @@
     155407
    ]
   },
-  "152866": {
-   "name": "Production Chain Egyptian Lotus Tea",
+  "179648": {
+   "name": "Asset Pool Lotus Tea Chain",
    "loca": {
-    "english": "Blue Lotus Tea",
-    "german": "Lotusblütentee",
-    "spanish": "Té de loto azul",
-    "french": "Thé au lotus bleu",
-    "italian": "Tè di loto blu",
-    "japanese": "​青​スイレン​茶",
-    "korean": "​푸른 ​연꽃 ​차",
-    "polish": "Herbata z błękitnego lotosu",
-    "brazilian": "Chá de lótus azul",
-    "russian": "Чай из голубого лотоса",
-    "simplified_chinese": "​蓝​莲花​茶",
-    "traditional_chinese": "​藍​蓮花​茶"
+    "english": "Lotus Tea Chain",
+    "german": "Kette: Lotusblütentee",
+    "spanish": "Cadena de té de loto",
+    "french": "Chaîne de thé au lotus",
+    "italian": "Catena di tè di loto",
+    "japanese": "​ハス​の​茶​の​生産​チェーン",
+    "korean": "​연꽃 ​차 ​생산 ​체인",
+    "polish": "Łańcuch herbaty z lotosu",
+    "brazilian": "Cadeia de chá de lótus",
+    "russian": "Цепочка (лотосовый чай)",
+    "simplified_chinese": "​莲花​茶​生产​链",
+    "traditional_chinese": "​蓮花​茶​生產​鏈"
    },
    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_lotus_tea_goods.png",
-   "template": "ProductionChain"
+   "template": "AssetPool",
+   "members": [
+    2795,
+    8427,
+    152107,
+    152279,
+    152437
+   ]
   },
   "155100": {
    "name": "Asset Pool Collars Chain",
@@ -204758,7 +204567,7 @@
     152203,
     152332,
     152361,
-    152648,
+    152650,
     155405
    ]
   },
@@ -204999,6 +204808,12 @@
   },
   "158458": {
    "name": "DLC3_Pirate_03 The Tax Fleet",
+   "loca": null,
+   "icon": null,
+   "template": "StoryLine"
+  },
+  "153669": {
+   "name": "DLC03_Rival_06_Deserters",
    "loca": null,
    "icon": null,
    "template": "StoryLine"
@@ -207029,18 +206844,18 @@
   "180731": {
    "name": "Asset Pool All Production Raw Field Barley",
    "loca": {
-    "english": "Flax Farms",
-    "german": "Flachshöfe",
-    "spanish": "Granjas de lino",
-    "french": "Fermes de lin",
-    "italian": "Fattorie di lino",
-    "japanese": "​亜麻​農場",
-    "korean": "​아마 ​농장",
-    "polish": "Uprawy lnu",
-    "brazilian": "Fazendas de linho",
-    "russian": "Хозяйства (лен)",
-    "simplified_chinese": "​亚麻​农场",
-    "traditional_chinese": "​亞麻​農場"
+    "english": "Barley Farm",
+    "german": "Gerstenhof",
+    "spanish": "Granja de cebada",
+    "french": "Ferme d'orge",
+    "italian": "Fattoria d'orzo",
+    "japanese": "​大麦​農場",
+    "korean": "​보리 ​농장",
+    "polish": "Uprawa jęczmienia",
+    "brazilian": "Fazenda de Cevada",
+    "russian": "Хозяйство (ячмень)",
+    "simplified_chinese": "​大麦​农场",
+    "traditional_chinese": "​大麥​農場"
    },
    "icon": null,
    "template": "AssetPool",
@@ -207254,6 +207069,1027 @@
    "loca": null,
    "icon": null,
    "template": "StoryLine"
+  },
+  "38994": {
+   "name": "Asset Pool All Troops",
+   "loca": {
+    "english": "Troops",
+    "german": "Truppen",
+    "spanish": "Tropas",
+    "french": "Troupes",
+    "italian": "Truppe",
+    "japanese": "​部隊",
+    "korean": "​부대",
+    "polish": "Oddziały",
+    "brazilian": "Tropas",
+    "russian": "Войска",
+    "simplified_chinese": "​部队",
+    "traditional_chinese": "​部隊"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_military_category_all_classes.png",
+   "template": "AssetPool",
+   "members": [
+    30456,
+    31818,
+    31821,
+    37475,
+    37481,
+    37483,
+    37485,
+    37500,
+    37501,
+    37552,
+    37553,
+    37554,
+    37555,
+    37556,
+    42286,
+    42328,
+    43664,
+    44463,
+    55050,
+    55052,
+    55053,
+    55120,
+    68188,
+    68190,
+    90955,
+    92904,
+    92911,
+    94990,
+    94991,
+    94992,
+    94993,
+    94994,
+    94995,
+    109628,
+    109629,
+    109630,
+    153410,
+    153411,
+    153412,
+    153413,
+    153414,
+    153415,
+    153416,
+    153417,
+    153418,
+    172234,
+    172237,
+    174563,
+    174565,
+    174566
+   ]
+  },
+  "30456": {
+   "name": "Troop Roman Legionary",
+   "loca": {
+    "english": "Legionaries",
+    "german": "Legionäre",
+    "spanish": "Legionarios",
+    "french": "Légionnaires",
+    "italian": "Legionari",
+    "japanese": "​ローマ​軍団​兵",
+    "korean": "​군단병",
+    "polish": "Legioniści",
+    "brazilian": "Legionários",
+    "russian": "Легионеры",
+    "simplified_chinese": "​军团​兵",
+    "traditional_chinese": "​軍團​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
+   "template": "LandUnit"
+  },
+  "31818": {
+   "name": "Troop Roman Slinger",
+   "loca": {
+    "english": "Slingers",
+    "german": "Steinschleuderer",
+    "spanish": "Honderos",
+    "french": "Frondeurs",
+    "italian": "Frombolieri",
+    "japanese": "​投石​兵",
+    "korean": "​슬링어",
+    "polish": "Procarze",
+    "brazilian": "Fundeiros",
+    "russian": "Пращники",
+    "simplified_chinese": "​甩​石​兵",
+    "traditional_chinese": "​甩​石​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_slinger.png",
+   "template": "LandUnit"
+  },
+  "31821": {
+   "name": "Troop Roman Onager",
+   "loca": {
+    "english": "Onagers",
+    "german": "Onager",
+    "spanish": "Onagros",
+    "french": "Onagres",
+    "italian": "Onagri",
+    "japanese": "​カタパルト",
+    "korean": "​투석기",
+    "polish": "Onagery",
+    "brazilian": "Onagros",
+    "russian": "Онагры",
+    "simplified_chinese": "​野​驴​炮",
+    "traditional_chinese": "​野​驢​砲"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_catapult.png",
+   "template": "LandUnit"
+  },
+  "37475": {
+   "name": "Troop Roman Auxilia",
+   "loca": {
+    "english": "Auxilia",
+    "german": "Auxilia",
+    "spanish": "Auxiliares",
+    "french": "Auxilia",
+    "italian": "Auxilia",
+    "japanese": "​アウクシリア",
+    "korean": "​보조병",
+    "polish": "Auxilia",
+    "brazilian": "Auxilia",
+    "russian": "Ауксиларии",
+    "simplified_chinese": "​后​备​兵",
+    "traditional_chinese": "​後備​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
+   "template": "LandUnit"
+  },
+  "37481": {
+   "name": "Troop Roman Scorpion",
+   "loca": {
+    "english": "Scorpios",
+    "german": "Scorpios",
+    "spanish": "Escorpiones",
+    "french": "Scorpions",
+    "italian": "Scorpioni",
+    "japanese": "​バリスタ",
+    "korean": "​스콜피오",
+    "polish": "Skorpiony",
+    "brazilian": "Scorpios",
+    "russian": "Скорпионы",
+    "simplified_chinese": "​蝎​弩",
+    "traditional_chinese": "​蠍​式​弩​砲"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_ballista.png",
+   "template": "LandUnit"
+  },
+  "37483": {
+   "name": "Troop Roman Equites Cavalry",
+   "loca": {
+    "english": "Equestrian Cavalry",
+    "german": "Equiteskavallerie",
+    "spanish": "Caballería équite",
+    "french": "Cavalerie équestre",
+    "italian": "Cavalleria equestre",
+    "japanese": "​騎兵隊",
+    "korean": "​기사 ​기병대",
+    "polish": "Konnica ekwicka",
+    "brazilian": "Cavalaria Equestre",
+    "russian": "Конница эквитов",
+    "simplified_chinese": "​轻​骑兵",
+    "traditional_chinese": "​輕騎兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_equites.png",
+   "template": "LandUnit"
+  },
+  "37485": {
+   "name": "Troop Roman Pretorian Cavalry",
+   "loca": {
+    "english": "Praetorian Cavalry",
+    "german": "Praetorianische Kavallerie",
+    "spanish": "Caballería pretoriana",
+    "french": "Cavalerie prétorienne",
+    "italian": "Cavalleria pretoriana",
+    "japanese": "​近衛​騎兵",
+    "korean": "​근위대 ​기병",
+    "polish": "Konnica pretoriańska",
+    "brazilian": "Cavalaria Pretoriana",
+    "russian": "Конница преторианцев",
+    "simplified_chinese": "​禁​卫​骑兵",
+    "traditional_chinese": "​禁衛​騎兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_pretorian.png",
+   "template": "LandUnit"
+  },
+  "37500": {
+   "name": "Troop Celtic Axe Infantry",
+   "loca": {
+    "english": "Axe-Bearers",
+    "german": "Axtträger",
+    "spanish": "Hacheros",
+    "french": "Porte-haches",
+    "italian": "Soldati con ascia",
+    "japanese": "​斧​兵",
+    "korean": "​도끼병",
+    "polish": "Topornicy",
+    "brazilian": "Machadeiros",
+    "russian": "Воины с топорами",
+    "simplified_chinese": "​斧​兵",
+    "traditional_chinese": "​斧​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_axe_infantry.png",
+   "template": "LandUnit"
+  },
+  "37501": {
+   "name": "Troop Celtic Chariot",
+   "loca": {
+    "english": "Chariots",
+    "german": "Streitwagen",
+    "spanish": "Carros",
+    "french": "Chars",
+    "italian": "Carri",
+    "japanese": "​戦車",
+    "korean": "​전차",
+    "polish": "Rydwany",
+    "brazilian": "Bigas",
+    "russian": "Колесницы",
+    "simplified_chinese": "​战车",
+    "traditional_chinese": "​戰車"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_chariot.png",
+   "template": "LandUnit"
+  },
+  "37552": {
+   "name": "Troop Roman Celtic Slinger",
+   "loca": {
+    "english": "Slingers",
+    "german": "Steinschleuderer",
+    "spanish": "Honderos",
+    "french": "Frondeurs",
+    "italian": "Frombolieri",
+    "japanese": "​投石​兵",
+    "korean": "​슬링어",
+    "polish": "Procarze",
+    "brazilian": "Fundeiros",
+    "russian": "Пращники",
+    "simplified_chinese": "​甩​石​兵",
+    "traditional_chinese": "​甩​石​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_slinger.png",
+   "template": "LandUnit"
+  },
+  "37553": {
+   "name": "Troop Roman Celtic Auxilia",
+   "loca": {
+    "english": "Auxilia",
+    "german": "Auxilia",
+    "spanish": "Auxiliares",
+    "french": "Auxilia",
+    "italian": "Auxilia",
+    "japanese": "​アウクシリア",
+    "korean": "​보조병",
+    "polish": "Auxilia",
+    "brazilian": "Auxilia",
+    "russian": "Ауксиларии",
+    "simplified_chinese": "​后​备​兵",
+    "traditional_chinese": "​後備​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
+   "template": "LandUnit"
+  },
+  "37554": {
+   "name": "Troop Roman Celtic Onager",
+   "loca": {
+    "english": "Onagers",
+    "german": "Onager",
+    "spanish": "Onagros",
+    "french": "Onagres",
+    "italian": "Onagri",
+    "japanese": "​カタパルト",
+    "korean": "​투석기",
+    "polish": "Onagery",
+    "brazilian": "Onagros",
+    "russian": "Онагры",
+    "simplified_chinese": "​野​驴​炮",
+    "traditional_chinese": "​野​驢​砲"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_catapult.png",
+   "template": "LandUnit"
+  },
+  "37555": {
+   "name": "Troop Roman Celtic Scorpion",
+   "loca": {
+    "english": "Scorpios",
+    "german": "Scorpios",
+    "spanish": "Escorpiones",
+    "french": "Scorpions",
+    "italian": "Scorpioni",
+    "japanese": "​バリスタ",
+    "korean": "​스콜피오",
+    "polish": "Skorpiony",
+    "brazilian": "Scorpios",
+    "russian": "Скорпионы",
+    "simplified_chinese": "​蝎​弩",
+    "traditional_chinese": "​蠍​式​弩​砲"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_ballista.png",
+   "template": "LandUnit"
+  },
+  "37556": {
+   "name": "Troop Roman Celtic Equites Cavalry",
+   "loca": {
+    "english": "Equestrian Cavalry",
+    "german": "Equiteskavallerie",
+    "spanish": "Caballería équite",
+    "french": "Cavalerie équestre",
+    "italian": "Cavalleria equestre",
+    "japanese": "​騎兵隊",
+    "korean": "​기사 ​기병대",
+    "polish": "Konnica ekwicka",
+    "brazilian": "Cavalaria Equestre",
+    "russian": "Конница эквитов",
+    "simplified_chinese": "​轻​骑兵",
+    "traditional_chinese": "​輕騎兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_equites.png",
+   "template": "LandUnit"
+  },
+  "42286": {
+   "name": "Troop Roman Rioter",
+   "loca": {
+    "english": "Mob",
+    "german": "Meute",
+    "spanish": "Turba",
+    "french": "Foule",
+    "italian": "Folla",
+    "japanese": "​群衆",
+    "korean": "​폭도",
+    "polish": "Ciżba",
+    "brazilian": "Turba",
+    "russian": "Толпа",
+    "simplified_chinese": "​暴民",
+    "traditional_chinese": "​暴民"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_rioter.png",
+   "template": "LandUnit"
+  },
+  "42328": {
+   "name": "Troop Roman Celtic Rioter",
+   "loca": {
+    "english": "Mob",
+    "german": "Meute",
+    "spanish": "Turba",
+    "french": "Foule",
+    "italian": "Folla",
+    "japanese": "​群衆",
+    "korean": "​폭도",
+    "polish": "Ciżba",
+    "brazilian": "Turba",
+    "russian": "Толпа",
+    "simplified_chinese": "​暴民",
+    "traditional_chinese": "​暴民"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_rioter_celtic.png",
+   "template": "LandUnit"
+  },
+  "43664": {
+   "name": "Troop Roman Murmillo Gladiator",
+   "loca": {
+    "english": "Gladiators",
+    "german": "Gladiatoren",
+    "spanish": "Gladiadores",
+    "french": "Gladiateurs",
+    "italian": "Gladiatori",
+    "japanese": "​剣​闘士",
+    "korean": "​검투사",
+    "polish": "Gladiatorzy",
+    "brazilian": "Gladiadores",
+    "russian": "Гладиаторы",
+    "simplified_chinese": "​角​斗士",
+    "traditional_chinese": "​角​鬥士"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_murmillo.png",
+   "template": "LandUnit"
+  },
+  "44463": {
+   "name": "Pirate Mercenary Troop Celtic Axe infantry",
+   "loca": {
+    "english": "Voada's Ax Exiles",
+    "german": "Voadas Axtkrieger",
+    "spanish": "Exiliados hacheros de Voada",
+    "french": "Exilés de la Hache de Voada",
+    "italian": "Portatori d'ascia esuli di Voada",
+    "japanese": "​ウォアダ​の​斧​使い​の​追放​者",
+    "korean": "​보아다의 ​도끼 ​추방자",
+    "polish": "Ax Exiles Voady",
+    "brazilian": "Exilados do Machado de Voada",
+    "russian": "Изгнанники Воады с топорами",
+    "simplified_chinese": "​沃​阿​妲​的​战​斧​流亡​者",
+    "traditional_chinese": "​沃​達​的​放逐​斧​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_axe_infantry.png",
+   "template": "LandUnit"
+  },
+  "55050": {
+   "name": "Pirate Raid Troop Celtic Axe infantry Early",
+   "loca": {
+    "english": "Voada's Axe Raiders",
+    "german": "Voadas Axträuber",
+    "spanish": "Bandidos hacheros de Voada",
+    "french": "Pillards à la hache de Voada",
+    "italian": "Predoni con ascia di Voada",
+    "japanese": "​ウォアダ​の​斧​使い",
+    "korean": "​보아다의 ​도끼 ​약탈자",
+    "polish": "Łupieżcy z toporami Voady",
+    "brazilian": "Saqueadores de Machado de Voada",
+    "russian": "Разбойники Воады с топорами",
+    "simplified_chinese": "​沃​阿​妲​的​战​斧​劫掠​者",
+    "traditional_chinese": "​沃​達​的​斧​刃​劫掠​者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_axe_infantry.png",
+   "template": "LandUnit"
+  },
+  "55052": {
+   "name": "Pirate Raid Troop Celtic Axe infantry Mid",
+   "loca": {
+    "english": "Voada's Axe Raiders",
+    "german": "Voadas Axträuber",
+    "spanish": "Bandidos hacheros de Voada",
+    "french": "Pillards à la hache de Voada",
+    "italian": "Predoni con ascia di Voada",
+    "japanese": "​ウォアダ​の​斧​使い",
+    "korean": "​보아다의 ​도끼 ​약탈자",
+    "polish": "Łupieżcy z toporami Voady",
+    "brazilian": "Saqueadores de Machado de Voada",
+    "russian": "Разбойники Воады с топорами",
+    "simplified_chinese": "​沃​阿​妲​的​战​斧​劫掠​者",
+    "traditional_chinese": "​沃​達​的​斧​刃​劫掠​者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_axe_infantry.png",
+   "template": "LandUnit"
+  },
+  "55053": {
+   "name": "Pirate Raid Troop Celtic Axe infantry Late",
+   "loca": {
+    "english": "Voada's Axe Raiders",
+    "german": "Voadas Axträuber",
+    "spanish": "Bandidos hacheros de Voada",
+    "french": "Pillards à la hache de Voada",
+    "italian": "Predoni con ascia di Voada",
+    "japanese": "​ウォアダ​の​斧​使い",
+    "korean": "​보아다의 ​도끼 ​약탈자",
+    "polish": "Łupieżcy z toporami Voady",
+    "brazilian": "Saqueadores de Machado de Voada",
+    "russian": "Разбойники Воады с топорами",
+    "simplified_chinese": "​沃​阿​妲​的​战​斧​劫掠​者",
+    "traditional_chinese": "​沃​達​的​斧​刃​劫掠​者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_axe_infantry.png",
+   "template": "LandUnit"
+  },
+  "55120": {
+   "name": "Pirate Raid Troop Celtic Chariot",
+   "loca": {
+    "english": "Chariots",
+    "german": "Streitwagen",
+    "spanish": "Carros",
+    "french": "Chars",
+    "italian": "Carri",
+    "japanese": "​戦車",
+    "korean": "​전차",
+    "polish": "Rydwany",
+    "brazilian": "Bigas",
+    "russian": "Колесницы",
+    "simplified_chinese": "​战车",
+    "traditional_chinese": "​戰車"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_chariot.png",
+   "template": "LandUnit"
+  },
+  "68188": {
+   "name": "Troop Roman Slinger VillaRecruitment",
+   "loca": {
+    "english": "Slingers",
+    "german": "Steinschleuderer",
+    "spanish": "Honderos",
+    "french": "Frondeurs",
+    "italian": "Frombolieri",
+    "japanese": "​投石​兵",
+    "korean": "​슬링어",
+    "polish": "Procarze",
+    "brazilian": "Fundeiros",
+    "russian": "Пращники",
+    "simplified_chinese": "​甩​石​兵",
+    "traditional_chinese": "​甩​石​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_slinger.png",
+   "template": "LandUnit"
+  },
+  "68190": {
+   "name": "Troop Roman Celtic Slinger VillaRecruitment",
+   "loca": {
+    "english": "Slingers",
+    "german": "Steinschleuderer",
+    "spanish": "Honderos",
+    "french": "Frondeurs",
+    "italian": "Frombolieri",
+    "japanese": "​投石​兵",
+    "korean": "​슬링어",
+    "polish": "Procarze",
+    "brazilian": "Fundeiros",
+    "russian": "Пращники",
+    "simplified_chinese": "​甩​石​兵",
+    "traditional_chinese": "​甩​石​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_slinger.png",
+   "template": "LandUnit"
+  },
+  "90955": {
+   "name": "Troop Roman Auxilia IncidentGift",
+   "loca": {
+    "english": "Garrison",
+    "german": "Reserven",
+    "spanish": "Guarnición",
+    "french": "Garnison",
+    "italian": "Guarnigione",
+    "japanese": "​警備隊",
+    "korean": "​수비대",
+    "polish": "Garnizon",
+    "brazilian": "Guarnição",
+    "russian": "Гарнизон",
+    "simplified_chinese": "​驻军",
+    "traditional_chinese": "​駐軍"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
+   "template": "LandUnit"
+  },
+  "92904": {
+   "name": "Troop Roman Archer",
+   "loca": {
+    "english": "Archers",
+    "german": "Bogenschützen",
+    "spanish": "Arqueros",
+    "french": "Archers",
+    "italian": "Arcieri",
+    "japanese": "​弓​兵",
+    "korean": "​궁수",
+    "polish": "Łucznicy",
+    "brazilian": "Arqueiros",
+    "russian": "Лучники",
+    "simplified_chinese": "​弓箭​手",
+    "traditional_chinese": "​弓箭​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_archer.png",
+   "template": "LandUnit"
+  },
+  "92911": {
+   "name": "Troop Roman Celtic Archer",
+   "loca": {
+    "english": "Archers",
+    "german": "Bogenschützen",
+    "spanish": "Arqueros",
+    "french": "Archers",
+    "italian": "Arcieri",
+    "japanese": "​弓​兵",
+    "korean": "​궁수",
+    "polish": "Łucznicy",
+    "brazilian": "Arqueiros",
+    "russian": "Лучники",
+    "simplified_chinese": "​弓箭​手",
+    "traditional_chinese": "​弓箭​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_archer.png",
+   "template": "LandUnit"
+  },
+  "94990": {
+   "name": "Troop Roman Celtic Auxilia VillaRecruitment",
+   "loca": {
+    "english": "Auxilia",
+    "german": "Auxilia",
+    "spanish": "Auxiliares",
+    "french": "Auxilia",
+    "italian": "Auxilia",
+    "japanese": "​アウクシリア",
+    "korean": "​보조병",
+    "polish": "Auxilia",
+    "brazilian": "Auxilia",
+    "russian": "Ауксиларии",
+    "simplified_chinese": "​后​备​兵",
+    "traditional_chinese": "​後備​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
+   "template": "LandUnit"
+  },
+  "94991": {
+   "name": "Troop Roman Celtic Archer VillaRecruitment",
+   "loca": {
+    "english": "Archers",
+    "german": "Bogenschützen",
+    "spanish": "Arqueros",
+    "french": "Archers",
+    "italian": "Arcieri",
+    "japanese": "​弓​兵",
+    "korean": "​궁수",
+    "polish": "Łucznicy",
+    "brazilian": "Arqueiros",
+    "russian": "Лучники",
+    "simplified_chinese": "​弓箭​手",
+    "traditional_chinese": "​弓箭​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_archer.png",
+   "template": "LandUnit"
+  },
+  "94992": {
+   "name": "Troop Roman Celtic Equites Cavalry VillaRecruitment",
+   "loca": {
+    "english": "Equestrian Cavalry",
+    "german": "Equiteskavallerie",
+    "spanish": "Caballería équite",
+    "french": "Cavalerie équestre",
+    "italian": "Cavalleria equestre",
+    "japanese": "​騎兵隊",
+    "korean": "​기사 ​기병대",
+    "polish": "Konnica ekwicka",
+    "brazilian": "Cavalaria Equestre",
+    "russian": "Конница эквитов",
+    "simplified_chinese": "​轻​骑兵",
+    "traditional_chinese": "​輕騎兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_equites.png",
+   "template": "LandUnit"
+  },
+  "94993": {
+   "name": "Troop Roman Auxilia VillaRecruitment",
+   "loca": {
+    "english": "Auxilia",
+    "german": "Auxilia",
+    "spanish": "Auxiliares",
+    "french": "Auxilia",
+    "italian": "Auxilia",
+    "japanese": "​アウクシリア",
+    "korean": "​보조병",
+    "polish": "Auxilia",
+    "brazilian": "Auxilia",
+    "russian": "Ауксиларии",
+    "simplified_chinese": "​后​备​兵",
+    "traditional_chinese": "​後備​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
+   "template": "LandUnit"
+  },
+  "94994": {
+   "name": "Troop Roman Equites Cavalry VillaRecruitment",
+   "loca": {
+    "english": "Equestrian Cavalry",
+    "german": "Equiteskavallerie",
+    "spanish": "Caballería équite",
+    "french": "Cavalerie équestre",
+    "italian": "Cavalleria equestre",
+    "japanese": "​騎兵隊",
+    "korean": "​기사 ​기병대",
+    "polish": "Konnica ekwicka",
+    "brazilian": "Cavalaria Equestre",
+    "russian": "Конница эквитов",
+    "simplified_chinese": "​轻​骑兵",
+    "traditional_chinese": "​輕騎兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_equites.png",
+   "template": "LandUnit"
+  },
+  "94995": {
+   "name": "Troop Roman Archer VillaRecruitment",
+   "loca": {
+    "english": "Archers",
+    "german": "Bogenschützen",
+    "spanish": "Arqueros",
+    "french": "Archers",
+    "italian": "Arcieri",
+    "japanese": "​弓​兵",
+    "korean": "​궁수",
+    "polish": "Łucznicy",
+    "brazilian": "Arqueiros",
+    "russian": "Лучники",
+    "simplified_chinese": "​弓箭​手",
+    "traditional_chinese": "​弓箭​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_archer.png",
+   "template": "LandUnit"
+  },
+  "109628": {
+   "name": "Troop Villa Auxilia",
+   "loca": {
+    "english": "Garrison Auxilia",
+    "german": "Auxiliareserve",
+    "spanish": "Auxiliar de guarnición",
+    "french": "Auxilia de garnison",
+    "italian": "Auxilia della guarnigione",
+    "japanese": "​警備​アウクシリア",
+    "korean": "​수비대 ​보조병",
+    "polish": "Garnizon auxilliów",
+    "brazilian": "Auxilia da Guarnição",
+    "russian": "Гарнизонные ауксиларии",
+    "simplified_chinese": "​驻军​后​备​兵",
+    "traditional_chinese": "​駐防​後備​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
+   "template": "LandUnit"
+  },
+  "109629": {
+   "name": "Troop Villa Archer",
+   "loca": {
+    "english": "Garrison Archer",
+    "german": "Bogenschützenreserve",
+    "spanish": "Arquero de guarnición",
+    "french": "Archers de garnison",
+    "italian": "Arciere della guarnigione",
+    "japanese": "​警備​弓​兵",
+    "korean": "​수비대 ​궁수",
+    "polish": "Garnizon łuczników",
+    "brazilian": "Arqueiro da Guarnição",
+    "russian": "Гарнизонные лучники",
+    "simplified_chinese": "​驻军​弓箭​手",
+    "traditional_chinese": "​駐防​弓箭​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_archer.png",
+   "template": "LandUnit"
+  },
+  "109630": {
+   "name": "Troop Villa Equites Cavalry",
+   "loca": {
+    "english": "Garrison Cavalry",
+    "german": "Kavalleriereserve",
+    "spanish": "Caballería de guarnición",
+    "french": "Cavaliers de garnison",
+    "italian": "Cavalleria della guarnigione",
+    "japanese": "​警備​騎兵",
+    "korean": "​수비대 ​기병",
+    "polish": "Garnizon konnicy",
+    "brazilian": "Cavalaria da Guarnição",
+    "russian": "Гарнизонные всадники",
+    "simplified_chinese": "​驻军​骑兵",
+    "traditional_chinese": "​駐防​騎兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_pretorian.png",
+   "template": "LandUnit"
+  },
+  "153410": {
+   "name": "Troop Greco Roman Auxilia",
+   "loca": {
+    "english": "Auxilia",
+    "german": "Auxilia",
+    "spanish": "Auxiliares",
+    "french": "Auxilia",
+    "italian": "Auxilia",
+    "japanese": "​アウクシリア",
+    "korean": "​보조병",
+    "polish": "Auxilia",
+    "brazilian": "Auxilia",
+    "russian": "Ауксиларии",
+    "simplified_chinese": "​后​备​兵",
+    "traditional_chinese": "​後備​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
+   "template": "LandUnit"
+  },
+  "153411": {
+   "name": "Troop Greco Roman Onager",
+   "loca": {
+    "english": "Onagers",
+    "german": "Onager",
+    "spanish": "Onagros",
+    "french": "Onagres",
+    "italian": "Onagri",
+    "japanese": "​カタパルト",
+    "korean": "​투석기",
+    "polish": "Onagery",
+    "brazilian": "Onagros",
+    "russian": "Онагры",
+    "simplified_chinese": "​野​驴​炮",
+    "traditional_chinese": "​野​驢​砲"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_catapult.png",
+   "template": "LandUnit"
+  },
+  "153412": {
+   "name": "Troop Greco Roman Scorpion",
+   "loca": {
+    "english": "Scorpios",
+    "german": "Scorpios",
+    "spanish": "Escorpiones",
+    "french": "Scorpions",
+    "italian": "Scorpioni",
+    "japanese": "​バリスタ",
+    "korean": "​스콜피오",
+    "polish": "Skorpiony",
+    "brazilian": "Scorpios",
+    "russian": "Скорпионы",
+    "simplified_chinese": "​蝎​弩",
+    "traditional_chinese": "​蠍​式​弩​砲"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_ballista.png",
+   "template": "LandUnit"
+  },
+  "153413": {
+   "name": "Troop Greco Roman Equites Cavalry",
+   "loca": {
+    "english": "Equestrian Cavalry",
+    "german": "Equiteskavallerie",
+    "spanish": "Caballería équite",
+    "french": "Cavalerie équestre",
+    "italian": "Cavalleria equestre",
+    "japanese": "​騎兵隊",
+    "korean": "​기사 ​기병대",
+    "polish": "Konnica ekwicka",
+    "brazilian": "Cavalaria Equestre",
+    "russian": "Конница эквитов",
+    "simplified_chinese": "​轻​骑兵",
+    "traditional_chinese": "​輕騎兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_equites.png",
+   "template": "LandUnit"
+  },
+  "153414": {
+   "name": "Troop Greco Roman Slinger",
+   "loca": {
+    "english": "Slingers",
+    "german": "Steinschleuderer",
+    "spanish": "Honderos",
+    "french": "Frondeurs",
+    "italian": "Frombolieri",
+    "japanese": "​投石​兵",
+    "korean": "​슬링어",
+    "polish": "Procarze",
+    "brazilian": "Fundeiros",
+    "russian": "Пращники",
+    "simplified_chinese": "​甩​石​兵",
+    "traditional_chinese": "​甩​石​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_slinger.png",
+   "template": "LandUnit"
+  },
+  "153415": {
+   "name": "Troop Greco Roman Rioter",
+   "loca": {
+    "english": "Mob",
+    "german": "Meute",
+    "spanish": "Turba",
+    "french": "Foule",
+    "italian": "Folla",
+    "japanese": "​群衆",
+    "korean": "​폭도",
+    "polish": "Ciżba",
+    "brazilian": "Turba",
+    "russian": "Толпа",
+    "simplified_chinese": "​暴民",
+    "traditional_chinese": "​暴民"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/military/icon_3d_unit_egypt_rioters.png",
+   "template": "LandUnit"
+  },
+  "153416": {
+   "name": "Troop Greco Roman Archer",
+   "loca": {
+    "english": "Archers",
+    "german": "Bogenschützen",
+    "spanish": "Arqueros",
+    "french": "Archers",
+    "italian": "Arcieri",
+    "japanese": "​弓​兵",
+    "korean": "​궁수",
+    "polish": "Łucznicy",
+    "brazilian": "Arqueiros",
+    "russian": "Лучники",
+    "simplified_chinese": "​弓箭​手",
+    "traditional_chinese": "​弓箭​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_archer.png",
+   "template": "LandUnit"
+  },
+  "153417": {
+   "name": "Troop Egyptian Dromedarii",
+   "loca": {
+    "english": "Dromedarii",
+    "german": "Dromedarii",
+    "spanish": "Dromedarios",
+    "french": "Dromedarii",
+    "italian": "Dromedari",
+    "japanese": "​ラクダ​騎兵​部隊",
+    "korean": "​드로메다리",
+    "polish": "Dromedarii",
+    "brazilian": "Dromedarii",
+    "russian": "Дромедарии",
+    "simplified_chinese": "​骆驼​骑兵",
+    "traditional_chinese": "​駱駝​騎兵"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/military/icon_3d_unit_dromidarii.png",
+   "template": "LandUnit"
+  },
+  "153418": {
+   "name": "Troop Egyptian Elite Archers",
+   "loca": {
+    "english": "Kumatic Archers",
+    "german": "Kumatische Bogenschützen",
+    "spanish": "Arqueros kumáticos",
+    "french": "Archers kumatiques",
+    "italian": "Arcieri kumatici",
+    "japanese": "​ク​マト​の​弓​兵",
+    "korean": "​쿠마트 ​궁수",
+    "polish": "Łucznicy z Kumatu",
+    "brazilian": "Arqueiros Kumati",
+    "russian": "Куматские лучники",
+    "simplified_chinese": "​库​马​特​弓箭​手",
+    "traditional_chinese": "​庫​馬​特​弓箭​手"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/military/icon_3d_unit_elite_archers.png",
+   "template": "LandUnit"
+  },
+  "172234": {
+   "name": "Troop Celtic Legionary",
+   "loca": {
+    "english": "Legionaries",
+    "german": "Legionäre",
+    "spanish": "Legionarios",
+    "french": "Légionnaires",
+    "italian": "Legionari",
+    "japanese": "​ローマ​軍団​兵",
+    "korean": "​군단병",
+    "polish": "Legioniści",
+    "brazilian": "Legionários",
+    "russian": "Легионеры",
+    "simplified_chinese": "​军团​兵",
+    "traditional_chinese": "​軍團​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
+   "template": "LandUnit"
+  },
+  "172237": {
+   "name": "Troop Egyptian Legionary",
+   "loca": {
+    "english": "Legionaries",
+    "german": "Legionäre",
+    "spanish": "Legionarios",
+    "french": "Légionnaires",
+    "italian": "Legionari",
+    "japanese": "​ローマ​軍団​兵",
+    "korean": "​군단병",
+    "polish": "Legioniści",
+    "brazilian": "Legionários",
+    "russian": "Легионеры",
+    "simplified_chinese": "​军团​兵",
+    "traditional_chinese": "​軍團​兵"
+   },
+   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
+   "template": "LandUnit"
+  },
+  "174563": {
+   "name": "Troop Egpytian Raider Spearmen",
+   "loca": {
+    "english": "Auxilia",
+    "german": "Auxilia",
+    "spanish": "Auxiliares",
+    "french": "Auxilia",
+    "italian": "Auxilia",
+    "japanese": "​アウクシリア",
+    "korean": "​보조병",
+    "polish": "Auxilia",
+    "brazilian": "Auxilia",
+    "russian": "Ауксиларии",
+    "simplified_chinese": "​后​备​兵",
+    "traditional_chinese": "​後備​兵"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/military/icon_3d_unit_raider_spearman.png",
+   "template": "LandUnit"
+  },
+  "174565": {
+   "name": "Troop Egyptian Raider Dromedarii",
+   "loca": {
+    "english": "Dromedarii",
+    "german": "Dromedarii",
+    "spanish": "Dromedarios",
+    "french": "Dromedarii",
+    "italian": "Dromedari",
+    "japanese": "​ラクダ​騎兵​部隊",
+    "korean": "​드로메다리",
+    "polish": "Dromedarii",
+    "brazilian": "Dromedarii",
+    "russian": "Дромедарии",
+    "simplified_chinese": "​骆驼​骑兵",
+    "traditional_chinese": "​駱駝​騎兵"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/military/icon_3d_unit_dromidarii.png",
+   "template": "LandUnit"
+  },
+  "174566": {
+   "name": "Troop Egyptian Raider Elite Archers",
+   "loca": {
+    "english": "Kumatic Archers",
+    "german": "Kumatische Bogenschützen",
+    "spanish": "Arqueros kumáticos",
+    "french": "Archers kumatiques",
+    "italian": "Arcieri kumatici",
+    "japanese": "​ク​マト​の​弓​兵",
+    "korean": "​쿠마트 ​궁수",
+    "polish": "Łucznicy z Kumatu",
+    "brazilian": "Arqueiros Kumati",
+    "russian": "Куматские лучники",
+    "simplified_chinese": "​库​马​特​弓箭​手",
+    "traditional_chinese": "​庫​馬​特​弓箭​手"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/military/icon_3d_unit_elite_archers.png",
+   "template": "LandUnit"
   },
   "163804": {
    "name": "DLC03 Decision ROM",
@@ -217621,18 +218457,18 @@
   "175090": {
    "name": "Specialist FinalDecision (Main Story Reward)",
    "loca": {
-    "english": "Hana Lector, Promulgator of Perspectives",
-    "german": "Hana Lector, Verkünderin von Perspektiven",
-    "spanish": "Hana Lector, promulgadora de perspectivas",
-    "french": "Hana Lector, propagatrice de perspectives",
-    "italian": "Hana Lector, promulgatrice di prospettive",
-    "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-    "korean": "​하나 ​렉터, ​관점의 ​전파자",
-    "polish": "Hana Lector, Głosicielka Poglądów",
-    "brazilian": "Hana Lector, promulgadora de perspectivas",
-    "russian": "Гана Лектор, Глас Объективности",
-    "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-    "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+    "english": "Hanus Lector, Promulgator of Perspectives",
+    "german": "Hanus Lector, Verkünder von Perspektiven",
+    "spanish": "Hanus Lector, promulgador de perspectivas",
+    "french": "Hanibus Lector, propagateur de perspectives",
+    "italian": "Hanus Lector, promulgatore di prospettive",
+    "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+    "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+    "polish": "Hanus Lector, Głosiciel Poglądów",
+    "brazilian": "Hanus Lector, promulgador de perspectivas",
+    "russian": "Ган Лектор, Глас Объективности",
+    "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+    "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
    },
    "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_48.png",
    "template": "ItemWithBoost"
@@ -218306,31 +219142,79 @@
    "name": "Captain Combat L Archers Buff Boosted Matcher",
    "loca": null,
    "icon": "data/ui/fhd/base/icon_content/items_specialist/other_female/icon_3d_other_female_007.png",
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionShipConfiguration",
+     "MatcherCriterionShipConfiguration": {
+      "RequiredMilitaryModuleCount": 2
+     }
+    }
+   }
   },
   "144684": {
    "name": "Captain Combat L SelfHeal Buff Boosted Matcher",
    "loca": null,
    "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_023.png",
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionShipConfiguration",
+     "MatcherCriterionShipConfiguration": {
+      "RequiredMilitaryModuleCount": 2
+     }
+    }
+   }
   },
   "144685": {
    "name": "Captain Nautics L Workforce Buff Boosted Matcher",
    "loca": null,
    "icon": "data/ui/fhd/base/icon_content/items_specialist/roman_male/icon_3d_roman_male_65.png",
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionShipConfiguration",
+     "MatcherCriterionShipConfiguration": {
+      "RequiredModuleCount": 3
+     }
+    }
+   }
   },
   "144682": {
    "name": "Captain Transfer L Upkeep Buff Boosted Matcher",
    "loca": null,
    "icon": "data/ui/fhd/base/icon_content/items_specialist/unique/icon_3d_unique_022_paullus_julius_frigoris.png",
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionShipConfiguration",
+     "MatcherCriterionShipConfiguration": {
+      "ShipConfiguration": {
+       "$ref": 52097
+      }
+     }
+    }
+   }
+  },
+  "52097": {
+   "name": "Trireme - Flagship - Roman",
+   "loca": null,
+   "icon": null,
+   "template": "ShipConfiguration"
   },
   "144688": {
    "name": "Captain Transfer L Hitpoints Buff Boosted Matcher",
    "loca": null,
    "icon": "data/ui/fhd/base/icon_content/items_specialist/other_male/icon_3d_other_male_027.png",
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionShipConfiguration",
+     "MatcherCriterionShipConfiguration": {
+      "RequiredMilitaryModuleCount": 2
+     }
+    }
+   }
   },
   "80562": {
    "name": "PatronMars",
@@ -218632,7 +219516,15 @@
    "name": "DLC03 Captain Combat L SelfHeal Buff Boosted Matcher",
    "loca": null,
    "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_49.png",
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionShipConfiguration",
+     "MatcherCriterionShipConfiguration": {
+      "RequiredMilitaryModuleCount": 2
+     }
+    }
+   }
   },
   "1010017": {
    "name": "Money",
@@ -218734,25 +219626,6 @@
    },
    "icon": "data/ui/fhd/dlc03/icon_content/religion/icon_2d_deity_isis.png",
    "template": "Patron"
-  },
-  "37485": {
-   "name": "Troop Roman Pretorian Cavalry",
-   "loca": {
-    "english": "Praetorian Cavalry",
-    "german": "Praetorianische Kavallerie",
-    "spanish": "Caballería pretoriana",
-    "french": "Cavalerie prétorienne",
-    "italian": "Cavalleria pretoriana",
-    "japanese": "​近衛​騎兵",
-    "korean": "​근위대 ​기병",
-    "polish": "Konnica pretoriańska",
-    "brazilian": "Cavalaria Pretoriana",
-    "russian": "Конница преторианцев",
-    "simplified_chinese": "​禁​卫​骑兵",
-    "traditional_chinese": "​禁衛​騎兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_pretorian.png",
-   "template": "LandUnit"
   },
   "40562": {
    "name": "Small Colosseum Games",
@@ -218864,614 +219737,6 @@
     172237
    ]
   },
-  "30456": {
-   "name": "Troop Roman Legionary",
-   "loca": {
-    "english": "Legionaries",
-    "german": "Legionäre",
-    "spanish": "Legionarios",
-    "french": "Légionnaires",
-    "italian": "Legionari",
-    "japanese": "​ローマ​軍団​兵",
-    "korean": "​군단병",
-    "polish": "Legioniści",
-    "brazilian": "Legionários",
-    "russian": "Легионеры",
-    "simplified_chinese": "​军团​兵",
-    "traditional_chinese": "​軍團​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
-   "template": "LandUnit"
-  },
-  "31818": {
-   "name": "Troop Roman Slinger",
-   "loca": {
-    "english": "Slingers",
-    "german": "Steinschleuderer",
-    "spanish": "Honderos",
-    "french": "Frondeurs",
-    "italian": "Frombolieri",
-    "japanese": "​投石​兵",
-    "korean": "​슬링어",
-    "polish": "Procarze",
-    "brazilian": "Fundeiros",
-    "russian": "Пращники",
-    "simplified_chinese": "​甩​石​兵",
-    "traditional_chinese": "​甩​石​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_slinger.png",
-   "template": "LandUnit"
-  },
-  "37475": {
-   "name": "Troop Roman Auxilia",
-   "loca": {
-    "english": "Auxilia",
-    "german": "Auxilia",
-    "spanish": "Auxiliares",
-    "french": "Auxilia",
-    "italian": "Auxilia",
-    "japanese": "​アウクシリア",
-    "korean": "​보조병",
-    "polish": "Auxilia",
-    "brazilian": "Auxilia",
-    "russian": "Ауксиларии",
-    "simplified_chinese": "​后​备​兵",
-    "traditional_chinese": "​後備​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
-   "template": "LandUnit"
-  },
-  "37500": {
-   "name": "Troop Celtic Axe Infantry",
-   "loca": {
-    "english": "Axe-Bearers",
-    "german": "Axtträger",
-    "spanish": "Hacheros",
-    "french": "Porte-haches",
-    "italian": "Soldati con ascia",
-    "japanese": "​斧​兵",
-    "korean": "​도끼병",
-    "polish": "Topornicy",
-    "brazilian": "Machadeiros",
-    "russian": "Воины с топорами",
-    "simplified_chinese": "​斧​兵",
-    "traditional_chinese": "​斧​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_axe_infantry.png",
-   "template": "LandUnit"
-  },
-  "37552": {
-   "name": "Troop Roman Celtic Slinger",
-   "loca": {
-    "english": "Slingers",
-    "german": "Steinschleuderer",
-    "spanish": "Honderos",
-    "french": "Frondeurs",
-    "italian": "Frombolieri",
-    "japanese": "​投石​兵",
-    "korean": "​슬링어",
-    "polish": "Procarze",
-    "brazilian": "Fundeiros",
-    "russian": "Пращники",
-    "simplified_chinese": "​甩​石​兵",
-    "traditional_chinese": "​甩​石​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_slinger.png",
-   "template": "LandUnit"
-  },
-  "37553": {
-   "name": "Troop Roman Celtic Auxilia",
-   "loca": {
-    "english": "Auxilia",
-    "german": "Auxilia",
-    "spanish": "Auxiliares",
-    "french": "Auxilia",
-    "italian": "Auxilia",
-    "japanese": "​アウクシリア",
-    "korean": "​보조병",
-    "polish": "Auxilia",
-    "brazilian": "Auxilia",
-    "russian": "Ауксиларии",
-    "simplified_chinese": "​后​备​兵",
-    "traditional_chinese": "​後備​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
-   "template": "LandUnit"
-  },
-  "42286": {
-   "name": "Troop Roman Rioter",
-   "loca": {
-    "english": "Mob",
-    "german": "Meute",
-    "spanish": "Turba",
-    "french": "Foule",
-    "italian": "Folla",
-    "japanese": "​群衆",
-    "korean": "​폭도",
-    "polish": "Ciżba",
-    "brazilian": "Turba",
-    "russian": "Толпа",
-    "simplified_chinese": "​暴民",
-    "traditional_chinese": "​暴民"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_rioter.png",
-   "template": "LandUnit"
-  },
-  "42328": {
-   "name": "Troop Roman Celtic Rioter",
-   "loca": {
-    "english": "Mob",
-    "german": "Meute",
-    "spanish": "Turba",
-    "french": "Foule",
-    "italian": "Folla",
-    "japanese": "​群衆",
-    "korean": "​폭도",
-    "polish": "Ciżba",
-    "brazilian": "Turba",
-    "russian": "Толпа",
-    "simplified_chinese": "​暴民",
-    "traditional_chinese": "​暴民"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_rioter_celtic.png",
-   "template": "LandUnit"
-  },
-  "43664": {
-   "name": "Troop Roman Murmillo Gladiator",
-   "loca": {
-    "english": "Gladiators",
-    "german": "Gladiatoren",
-    "spanish": "Gladiadores",
-    "french": "Gladiateurs",
-    "italian": "Gladiatori",
-    "japanese": "​剣​闘士",
-    "korean": "​검투사",
-    "polish": "Gladiatorzy",
-    "brazilian": "Gladiadores",
-    "russian": "Гладиаторы",
-    "simplified_chinese": "​角​斗士",
-    "traditional_chinese": "​角​鬥士"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_murmillo.png",
-   "template": "LandUnit"
-  },
-  "44463": {
-   "name": "Pirate Mercenary Troop Celtic Axe infantry",
-   "loca": {
-    "english": "Voada's Ax Exiles",
-    "german": "Voadas Axtkrieger",
-    "spanish": "Exiliados hacheros de Voada",
-    "french": "Exilés de la Hache de Voada",
-    "italian": "Portatori d'ascia esuli di Voada",
-    "japanese": "​ウォアダ​の​斧​使い​の​追放​者",
-    "korean": "​보아다의 ​도끼 ​추방자",
-    "polish": "Ax Exiles Voady",
-    "brazilian": "Exilados do Machado de Voada",
-    "russian": "Изгнанники Воады с топорами",
-    "simplified_chinese": "​沃​阿​妲​的​战​斧​流亡​者",
-    "traditional_chinese": "​沃​達​的​放逐​斧​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_axe_infantry.png",
-   "template": "LandUnit"
-  },
-  "55050": {
-   "name": "Pirate Raid Troop Celtic Axe infantry Early",
-   "loca": {
-    "english": "Voada's Axe Raiders",
-    "german": "Voadas Axträuber",
-    "spanish": "Bandidos hacheros de Voada",
-    "french": "Pillards à la hache de Voada",
-    "italian": "Predoni con ascia di Voada",
-    "japanese": "​ウォアダ​の​斧​使い",
-    "korean": "​보아다의 ​도끼 ​약탈자",
-    "polish": "Łupieżcy z toporami Voady",
-    "brazilian": "Saqueadores de Machado de Voada",
-    "russian": "Разбойники Воады с топорами",
-    "simplified_chinese": "​沃​阿​妲​的​战​斧​劫掠​者",
-    "traditional_chinese": "​沃​達​的​斧​刃​劫掠​者"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_axe_infantry.png",
-   "template": "LandUnit"
-  },
-  "55052": {
-   "name": "Pirate Raid Troop Celtic Axe infantry Mid",
-   "loca": {
-    "english": "Voada's Axe Raiders",
-    "german": "Voadas Axträuber",
-    "spanish": "Bandidos hacheros de Voada",
-    "french": "Pillards à la hache de Voada",
-    "italian": "Predoni con ascia di Voada",
-    "japanese": "​ウォアダ​の​斧​使い",
-    "korean": "​보아다의 ​도끼 ​약탈자",
-    "polish": "Łupieżcy z toporami Voady",
-    "brazilian": "Saqueadores de Machado de Voada",
-    "russian": "Разбойники Воады с топорами",
-    "simplified_chinese": "​沃​阿​妲​的​战​斧​劫掠​者",
-    "traditional_chinese": "​沃​達​的​斧​刃​劫掠​者"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_axe_infantry.png",
-   "template": "LandUnit"
-  },
-  "55053": {
-   "name": "Pirate Raid Troop Celtic Axe infantry Late",
-   "loca": {
-    "english": "Voada's Axe Raiders",
-    "german": "Voadas Axträuber",
-    "spanish": "Bandidos hacheros de Voada",
-    "french": "Pillards à la hache de Voada",
-    "italian": "Predoni con ascia di Voada",
-    "japanese": "​ウォアダ​の​斧​使い",
-    "korean": "​보아다의 ​도끼 ​약탈자",
-    "polish": "Łupieżcy z toporami Voady",
-    "brazilian": "Saqueadores de Machado de Voada",
-    "russian": "Разбойники Воады с топорами",
-    "simplified_chinese": "​沃​阿​妲​的​战​斧​劫掠​者",
-    "traditional_chinese": "​沃​達​的​斧​刃​劫掠​者"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_axe_infantry.png",
-   "template": "LandUnit"
-  },
-  "68188": {
-   "name": "Troop Roman Slinger VillaRecruitment",
-   "loca": {
-    "english": "Slingers",
-    "german": "Steinschleuderer",
-    "spanish": "Honderos",
-    "french": "Frondeurs",
-    "italian": "Frombolieri",
-    "japanese": "​投石​兵",
-    "korean": "​슬링어",
-    "polish": "Procarze",
-    "brazilian": "Fundeiros",
-    "russian": "Пращники",
-    "simplified_chinese": "​甩​石​兵",
-    "traditional_chinese": "​甩​石​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_slinger.png",
-   "template": "LandUnit"
-  },
-  "68190": {
-   "name": "Troop Roman Celtic Slinger VillaRecruitment",
-   "loca": {
-    "english": "Slingers",
-    "german": "Steinschleuderer",
-    "spanish": "Honderos",
-    "french": "Frondeurs",
-    "italian": "Frombolieri",
-    "japanese": "​投石​兵",
-    "korean": "​슬링어",
-    "polish": "Procarze",
-    "brazilian": "Fundeiros",
-    "russian": "Пращники",
-    "simplified_chinese": "​甩​石​兵",
-    "traditional_chinese": "​甩​石​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_slinger.png",
-   "template": "LandUnit"
-  },
-  "90955": {
-   "name": "Troop Roman Auxilia IncidentGift",
-   "loca": {
-    "english": "Garrison",
-    "german": "Reserven",
-    "spanish": "Guarnición",
-    "french": "Garnison",
-    "italian": "Guarnigione",
-    "japanese": "​警備隊",
-    "korean": "​수비대",
-    "polish": "Garnizon",
-    "brazilian": "Guarnição",
-    "russian": "Гарнизон",
-    "simplified_chinese": "​驻军",
-    "traditional_chinese": "​駐軍"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
-   "template": "LandUnit"
-  },
-  "92904": {
-   "name": "Troop Roman Archer",
-   "loca": {
-    "english": "Archers",
-    "german": "Bogenschützen",
-    "spanish": "Arqueros",
-    "french": "Archers",
-    "italian": "Arcieri",
-    "japanese": "​弓​兵",
-    "korean": "​궁수",
-    "polish": "Łucznicy",
-    "brazilian": "Arqueiros",
-    "russian": "Лучники",
-    "simplified_chinese": "​弓箭​手",
-    "traditional_chinese": "​弓箭​手"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_archer.png",
-   "template": "LandUnit"
-  },
-  "92911": {
-   "name": "Troop Roman Celtic Archer",
-   "loca": {
-    "english": "Archers",
-    "german": "Bogenschützen",
-    "spanish": "Arqueros",
-    "french": "Archers",
-    "italian": "Arcieri",
-    "japanese": "​弓​兵",
-    "korean": "​궁수",
-    "polish": "Łucznicy",
-    "brazilian": "Arqueiros",
-    "russian": "Лучники",
-    "simplified_chinese": "​弓箭​手",
-    "traditional_chinese": "​弓箭​手"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_archer.png",
-   "template": "LandUnit"
-  },
-  "94990": {
-   "name": "Troop Roman Celtic Auxilia VillaRecruitment",
-   "loca": {
-    "english": "Auxilia",
-    "german": "Auxilia",
-    "spanish": "Auxiliares",
-    "french": "Auxilia",
-    "italian": "Auxilia",
-    "japanese": "​アウクシリア",
-    "korean": "​보조병",
-    "polish": "Auxilia",
-    "brazilian": "Auxilia",
-    "russian": "Ауксиларии",
-    "simplified_chinese": "​后​备​兵",
-    "traditional_chinese": "​後備​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
-   "template": "LandUnit"
-  },
-  "94991": {
-   "name": "Troop Roman Celtic Archer VillaRecruitment",
-   "loca": {
-    "english": "Archers",
-    "german": "Bogenschützen",
-    "spanish": "Arqueros",
-    "french": "Archers",
-    "italian": "Arcieri",
-    "japanese": "​弓​兵",
-    "korean": "​궁수",
-    "polish": "Łucznicy",
-    "brazilian": "Arqueiros",
-    "russian": "Лучники",
-    "simplified_chinese": "​弓箭​手",
-    "traditional_chinese": "​弓箭​手"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_archer.png",
-   "template": "LandUnit"
-  },
-  "94992": {
-   "name": "Troop Roman Celtic Equites Cavalry VillaRecruitment",
-   "loca": {
-    "english": "Equestrian Cavalry",
-    "german": "Equiteskavallerie",
-    "spanish": "Caballería équite",
-    "french": "Cavalerie équestre",
-    "italian": "Cavalleria equestre",
-    "japanese": "​騎兵隊",
-    "korean": "​기사 ​기병대",
-    "polish": "Konnica ekwicka",
-    "brazilian": "Cavalaria Equestre",
-    "russian": "Конница эквитов",
-    "simplified_chinese": "​轻​骑兵",
-    "traditional_chinese": "​輕騎兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_equites.png",
-   "template": "LandUnit"
-  },
-  "94993": {
-   "name": "Troop Roman Auxilia VillaRecruitment",
-   "loca": {
-    "english": "Auxilia",
-    "german": "Auxilia",
-    "spanish": "Auxiliares",
-    "french": "Auxilia",
-    "italian": "Auxilia",
-    "japanese": "​アウクシリア",
-    "korean": "​보조병",
-    "polish": "Auxilia",
-    "brazilian": "Auxilia",
-    "russian": "Ауксиларии",
-    "simplified_chinese": "​后​备​兵",
-    "traditional_chinese": "​後備​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
-   "template": "LandUnit"
-  },
-  "94994": {
-   "name": "Troop Roman Equites Cavalry VillaRecruitment",
-   "loca": {
-    "english": "Equestrian Cavalry",
-    "german": "Equiteskavallerie",
-    "spanish": "Caballería équite",
-    "french": "Cavalerie équestre",
-    "italian": "Cavalleria equestre",
-    "japanese": "​騎兵隊",
-    "korean": "​기사 ​기병대",
-    "polish": "Konnica ekwicka",
-    "brazilian": "Cavalaria Equestre",
-    "russian": "Конница эквитов",
-    "simplified_chinese": "​轻​骑兵",
-    "traditional_chinese": "​輕騎兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_equites.png",
-   "template": "LandUnit"
-  },
-  "94995": {
-   "name": "Troop Roman Archer VillaRecruitment",
-   "loca": {
-    "english": "Archers",
-    "german": "Bogenschützen",
-    "spanish": "Arqueros",
-    "french": "Archers",
-    "italian": "Arcieri",
-    "japanese": "​弓​兵",
-    "korean": "​궁수",
-    "polish": "Łucznicy",
-    "brazilian": "Arqueiros",
-    "russian": "Лучники",
-    "simplified_chinese": "​弓箭​手",
-    "traditional_chinese": "​弓箭​手"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_archer.png",
-   "template": "LandUnit"
-  },
-  "109628": {
-   "name": "Troop Villa Auxilia",
-   "loca": {
-    "english": "Garrison Auxilia",
-    "german": "Auxiliareserve",
-    "spanish": "Auxiliar de guarnición",
-    "french": "Auxilia de garnison",
-    "italian": "Auxilia della guarnigione",
-    "japanese": "​警備​アウクシリア",
-    "korean": "​수비대 ​보조병",
-    "polish": "Garnizon auxilliów",
-    "brazilian": "Auxilia da Guarnição",
-    "russian": "Гарнизонные ауксиларии",
-    "simplified_chinese": "​驻军​后​备​兵",
-    "traditional_chinese": "​駐防​後備​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
-   "template": "LandUnit"
-  },
-  "109629": {
-   "name": "Troop Villa Archer",
-   "loca": {
-    "english": "Garrison Archer",
-    "german": "Bogenschützenreserve",
-    "spanish": "Arquero de guarnición",
-    "french": "Archers de garnison",
-    "italian": "Arciere della guarnigione",
-    "japanese": "​警備​弓​兵",
-    "korean": "​수비대 ​궁수",
-    "polish": "Garnizon łuczników",
-    "brazilian": "Arqueiro da Guarnição",
-    "russian": "Гарнизонные лучники",
-    "simplified_chinese": "​驻军​弓箭​手",
-    "traditional_chinese": "​駐防​弓箭​手"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_archer.png",
-   "template": "LandUnit"
-  },
-  "153410": {
-   "name": "Troop Greco Roman Auxilia",
-   "loca": {
-    "english": "Auxilia",
-    "german": "Auxilia",
-    "spanish": "Auxiliares",
-    "french": "Auxilia",
-    "italian": "Auxilia",
-    "japanese": "​アウクシリア",
-    "korean": "​보조병",
-    "polish": "Auxilia",
-    "brazilian": "Auxilia",
-    "russian": "Ауксиларии",
-    "simplified_chinese": "​后​备​兵",
-    "traditional_chinese": "​後備​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_auxilia.png",
-   "template": "LandUnit"
-  },
-  "153414": {
-   "name": "Troop Greco Roman Slinger",
-   "loca": {
-    "english": "Slingers",
-    "german": "Steinschleuderer",
-    "spanish": "Honderos",
-    "french": "Frondeurs",
-    "italian": "Frombolieri",
-    "japanese": "​投石​兵",
-    "korean": "​슬링어",
-    "polish": "Procarze",
-    "brazilian": "Fundeiros",
-    "russian": "Пращники",
-    "simplified_chinese": "​甩​石​兵",
-    "traditional_chinese": "​甩​石​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_slinger.png",
-   "template": "LandUnit"
-  },
-  "153416": {
-   "name": "Troop Greco Roman Archer",
-   "loca": {
-    "english": "Archers",
-    "german": "Bogenschützen",
-    "spanish": "Arqueros",
-    "french": "Archers",
-    "italian": "Arcieri",
-    "japanese": "​弓​兵",
-    "korean": "​궁수",
-    "polish": "Łucznicy",
-    "brazilian": "Arqueiros",
-    "russian": "Лучники",
-    "simplified_chinese": "​弓箭​手",
-    "traditional_chinese": "​弓箭​手"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_archer.png",
-   "template": "LandUnit"
-  },
-  "153418": {
-   "name": "Troop Egyptian Elite Archers",
-   "loca": {
-    "english": "Kumatic Archers",
-    "german": "Kumatische Bogenschützen",
-    "spanish": "Arqueros kumáticos",
-    "french": "Archers kumatiques",
-    "italian": "Arcieri kumatici",
-    "japanese": "​ク​マト​の​弓​兵",
-    "korean": "​쿠마트 ​궁수",
-    "polish": "Łucznicy z Kumatu",
-    "brazilian": "Arqueiros Kumati",
-    "russian": "Куматские лучники",
-    "simplified_chinese": "​库​马​特​弓箭​手",
-    "traditional_chinese": "​庫​馬​特​弓箭​手"
-   },
-   "icon": "data/ui/fhd/dlc03/icon_content/military/icon_3d_unit_elite_archers.png",
-   "template": "LandUnit"
-  },
-  "172234": {
-   "name": "Troop Celtic Legionary",
-   "loca": {
-    "english": "Legionaries",
-    "german": "Legionäre",
-    "spanish": "Legionarios",
-    "french": "Légionnaires",
-    "italian": "Legionari",
-    "japanese": "​ローマ​軍団​兵",
-    "korean": "​군단병",
-    "polish": "Legioniści",
-    "brazilian": "Legionários",
-    "russian": "Легионеры",
-    "simplified_chinese": "​军团​兵",
-    "traditional_chinese": "​軍團​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
-   "template": "LandUnit"
-  },
-  "172237": {
-   "name": "Troop Egyptian Legionary",
-   "loca": {
-    "english": "Legionaries",
-    "german": "Legionäre",
-    "spanish": "Legionarios",
-    "french": "Légionnaires",
-    "italian": "Legionari",
-    "japanese": "​ローマ​軍団​兵",
-    "korean": "​군단병",
-    "polish": "Legioniści",
-    "brazilian": "Legionários",
-    "russian": "Легионеры",
-    "simplified_chinese": "​军团​兵",
-    "traditional_chinese": "​軍團​兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_legionnaire.png",
-   "template": "LandUnit"
-  },
   "71163": {
    "name": "Asset Pool All Troops Cavalry",
    "loca": {
@@ -219500,139 +219765,6 @@
     153413,
     153417
    ]
-  },
-  "37483": {
-   "name": "Troop Roman Equites Cavalry",
-   "loca": {
-    "english": "Equestrian Cavalry",
-    "german": "Equiteskavallerie",
-    "spanish": "Caballería équite",
-    "french": "Cavalerie équestre",
-    "italian": "Cavalleria equestre",
-    "japanese": "​騎兵隊",
-    "korean": "​기사 ​기병대",
-    "polish": "Konnica ekwicka",
-    "brazilian": "Cavalaria Equestre",
-    "russian": "Конница эквитов",
-    "simplified_chinese": "​轻​骑兵",
-    "traditional_chinese": "​輕騎兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_equites.png",
-   "template": "LandUnit"
-  },
-  "37501": {
-   "name": "Troop Celtic Chariot",
-   "loca": {
-    "english": "Chariots",
-    "german": "Streitwagen",
-    "spanish": "Carros",
-    "french": "Chars",
-    "italian": "Carri",
-    "japanese": "​戦車",
-    "korean": "​전차",
-    "polish": "Rydwany",
-    "brazilian": "Bigas",
-    "russian": "Колесницы",
-    "simplified_chinese": "​战车",
-    "traditional_chinese": "​戰車"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_chariot.png",
-   "template": "LandUnit"
-  },
-  "37556": {
-   "name": "Troop Roman Celtic Equites Cavalry",
-   "loca": {
-    "english": "Equestrian Cavalry",
-    "german": "Equiteskavallerie",
-    "spanish": "Caballería équite",
-    "french": "Cavalerie équestre",
-    "italian": "Cavalleria equestre",
-    "japanese": "​騎兵隊",
-    "korean": "​기사 ​기병대",
-    "polish": "Konnica ekwicka",
-    "brazilian": "Cavalaria Equestre",
-    "russian": "Конница эквитов",
-    "simplified_chinese": "​轻​骑兵",
-    "traditional_chinese": "​輕騎兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_equites.png",
-   "template": "LandUnit"
-  },
-  "55120": {
-   "name": "Pirate Raid Troop Celtic Chariot",
-   "loca": {
-    "english": "Chariots",
-    "german": "Streitwagen",
-    "spanish": "Carros",
-    "french": "Chars",
-    "italian": "Carri",
-    "japanese": "​戦車",
-    "korean": "​전차",
-    "polish": "Rydwany",
-    "brazilian": "Bigas",
-    "russian": "Колесницы",
-    "simplified_chinese": "​战车",
-    "traditional_chinese": "​戰車"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_chariot.png",
-   "template": "LandUnit"
-  },
-  "109630": {
-   "name": "Troop Villa Equites Cavalry",
-   "loca": {
-    "english": "Garrison Cavalry",
-    "german": "Kavalleriereserve",
-    "spanish": "Caballería de guarnición",
-    "french": "Cavaliers de garnison",
-    "italian": "Cavalleria della guarnigione",
-    "japanese": "​警備​騎兵",
-    "korean": "​수비대 ​기병",
-    "polish": "Garnizon konnicy",
-    "brazilian": "Cavalaria da Guarnição",
-    "russian": "Гарнизонные всадники",
-    "simplified_chinese": "​驻军​骑兵",
-    "traditional_chinese": "​駐防​騎兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_pretorian.png",
-   "template": "LandUnit"
-  },
-  "153413": {
-   "name": "Troop Greco Roman Equites Cavalry",
-   "loca": {
-    "english": "Equestrian Cavalry",
-    "german": "Equiteskavallerie",
-    "spanish": "Caballería équite",
-    "french": "Cavalerie équestre",
-    "italian": "Cavalleria equestre",
-    "japanese": "​騎兵隊",
-    "korean": "​기사 ​기병대",
-    "polish": "Konnica ekwicka",
-    "brazilian": "Cavalaria Equestre",
-    "russian": "Конница эквитов",
-    "simplified_chinese": "​轻​骑兵",
-    "traditional_chinese": "​輕騎兵"
-   },
-   "icon": "data/ui/fhd/base/icon_content/military/icon_3d_unit_equites.png",
-   "template": "LandUnit"
-  },
-  "153417": {
-   "name": "Troop Egyptian Dromedarii",
-   "loca": {
-    "english": "Dromedarii",
-    "german": "Dromedarii",
-    "spanish": "Dromedarios",
-    "french": "Dromedarii",
-    "italian": "Dromedari",
-    "japanese": "​ラクダ​騎兵​部隊",
-    "korean": "​드로메다리",
-    "polish": "Dromedarii",
-    "brazilian": "Dromedarii",
-    "russian": "Дромедарии",
-    "simplified_chinese": "​骆驼​骑兵",
-    "traditional_chinese": "​駱駝​騎兵"
-   },
-   "icon": "data/ui/fhd/dlc03/icon_content/military/icon_3d_unit_dromidarii.png",
-   "template": "LandUnit"
   }
  },
  "conditionTexts": {},

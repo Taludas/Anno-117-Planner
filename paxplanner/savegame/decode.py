@@ -14,6 +14,8 @@ import zlib
 from collections.abc import Callable
 from pathlib import Path
 
+from paxplanner.savegame.tools import tool_env
+
 
 class ParseError(Exception):
     """A savegame could not be decoded (tool failure, missing data)."""
@@ -31,6 +33,7 @@ def _rda_extract(rda_exe: Path, a8s_path: Path, out_dir: Path) -> None:
         text=True,
         timeout=90,
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),  # no console window from the windowed exe
+        env=tool_env(),  # FileDBReader (.NET 6) also runs on a newer .NET
     )
     if result.returncode != 0:
         raise ParseError(f"RdaConsole failed (exit {result.returncode}):\n{result.stderr[:500]}")
@@ -44,6 +47,7 @@ def _filedb_to_xml(fdb_exe: Path, input_path: Path, timeout: int = 300) -> Path:
         text=True,
         timeout=timeout,
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),  # no console window from the windowed exe
+        env=tool_env(),  # FileDBReader (.NET 6) also runs on a newer .NET
         cwd=str(input_path.parent),
     )
     xml_path = input_path.with_suffix(".xml")

@@ -3320,15 +3320,15 @@
     304
    ],
    "auto": {
-    "dry": 10795,
+    "dry": 10770,
     "marsh": 0,
     "fertile": 7089,
     "riverbank": 6948,
-    "harbour": 992,
+    "harbour": 987,
     "river": 0,
-    "rock": 19800,
+    "rock": 19743,
     "coasts": 2,
-    "coastLine": 68,
+    "coastLine": 54,
     "slots": {
      "mountain": {
       "fixed": 5,
@@ -3365,15 +3365,15 @@
     304
    ],
    "auto": {
-    "dry": 6634,
+    "dry": 6607,
     "marsh": 0,
     "fertile": 4783,
     "riverbank": 3542,
-    "harbour": 992,
+    "harbour": 991,
     "river": 0,
-    "rock": 30067,
+    "rock": 30472,
     "coasts": 2,
-    "coastLine": 67,
+    "coastLine": 51,
     "slots": {
      "mountain": {
       "fixed": 3,
@@ -3409,15 +3409,15 @@
     408
    ],
    "auto": {
-    "dry": 12228,
+    "dry": 12187,
     "marsh": 0,
     "fertile": 7802,
     "riverbank": 5131,
     "harbour": 1437,
     "river": 0,
-    "rock": 41758,
+    "rock": 41813,
     "coasts": 2,
-    "coastLine": 108,
+    "coastLine": 86,
     "slots": {
      "mountain": {
       "fixed": 5,
@@ -3454,15 +3454,15 @@
     408
    ],
    "auto": {
-    "dry": 4682,
+    "dry": 4641,
     "marsh": 0,
     "fertile": 6855,
     "riverbank": 2762,
     "harbour": 1437,
     "river": 0,
-    "rock": 52579,
+    "rock": 52697,
     "coasts": 2,
-    "coastLine": 108,
+    "coastLine": 86,
     "slots": {
      "mountain": {
       "fixed": 4,
@@ -3498,15 +3498,15 @@
     216
    ],
    "auto": {
-    "dry": 8050,
+    "dry": 7985,
     "marsh": 0,
     "fertile": 10368,
     "riverbank": 9206,
-    "harbour": 1020,
+    "harbour": 1029,
     "river": 0,
-    "rock": 40153,
+    "rock": 39922,
     "coasts": 2,
-    "coastLine": 118,
+    "coastLine": 88,
     "slots": {
      "mountain": {
       "fixed": 6,
@@ -3543,15 +3543,15 @@
     216
    ],
    "auto": {
-    "dry": 7168,
+    "dry": 7103,
     "marsh": 0,
     "fertile": 4977,
     "riverbank": 3373,
-    "harbour": 1020,
+    "harbour": 1029,
     "river": 0,
-    "rock": 52277,
+    "rock": 52046,
     "coasts": 2,
-    "coastLine": 118,
+    "coastLine": 88,
     "slots": {
      "mountain": {
       "fixed": 6,
@@ -3587,15 +3587,15 @@
     264
    ],
    "auto": {
-    "dry": 10229,
+    "dry": 10167,
     "marsh": 0,
     "fertile": 8832,
     "riverbank": 7396,
-    "harbour": 1030,
+    "harbour": 1053,
     "river": 0,
-    "rock": 22810,
+    "rock": 22843,
     "coasts": 2,
-    "coastLine": 111,
+    "coastLine": 86,
     "slots": {
      "mountain": {
       "fixed": 6,
@@ -3631,15 +3631,15 @@
     432
    ],
    "auto": {
-    "dry": 13403,
+    "dry": 13323,
     "marsh": 0,
     "fertile": 8097,
     "riverbank": 5816,
-    "harbour": 543,
+    "harbour": 579,
     "river": 0,
-    "rock": 62444,
+    "rock": 62470,
     "coasts": 2,
-    "coastLine": 76,
+    "coastLine": 46,
     "slots": {
      "mountain": {
       "fixed": 6,
@@ -3676,15 +3676,15 @@
     432
    ],
    "auto": {
-    "dry": 4972,
+    "dry": 4891,
     "marsh": 0,
     "fertile": 6005,
     "riverbank": 3278,
-    "harbour": 543,
+    "harbour": 579,
     "river": 0,
-    "rock": 75519,
+    "rock": 75715,
     "coasts": 2,
-    "coastLine": 76,
+    "coastLine": 46,
     "slots": {
      "mountain": {
       "fixed": 6,
@@ -3720,15 +3720,15 @@
     272
    ],
    "auto": {
-    "dry": 16415,
+    "dry": 16413,
     "marsh": 0,
     "fertile": 6541,
-    "riverbank": 7300,
+    "riverbank": 7298,
     "harbour": 631,
     "river": 0,
-    "rock": 45384,
+    "rock": 45385,
     "coasts": 1,
-    "coastLine": 50,
+    "coastLine": 46,
     "slots": {
      "mountain": {
       "fixed": 6,
@@ -3765,15 +3765,15 @@
     272
    ],
    "auto": {
-    "dry": 6120,
+    "dry": 6118,
     "marsh": 0,
     "fertile": 5185,
-    "riverbank": 2990,
+    "riverbank": 2988,
     "harbour": 631,
     "river": 0,
-    "rock": 61798,
+    "rock": 61804,
     "coasts": 1,
-    "coastLine": 50,
+    "coastLine": 46,
     "slots": {
      "mountain": {
       "fixed": 4,
@@ -3809,15 +3809,15 @@
     512
    ],
    "auto": {
-    "dry": 13954,
+    "dry": 13928,
     "marsh": 0,
     "fertile": 8457,
-    "riverbank": 6906,
-    "harbour": 1050,
+    "riverbank": 6900,
+    "harbour": 1049,
     "river": 0,
-    "rock": 23125,
+    "rock": 22993,
     "coasts": 2,
-    "coastLine": 89,
+    "coastLine": 70,
     "slots": {
      "mountain": {
       "fixed": 12,
@@ -3854,15 +3854,15 @@
     512
    ],
    "auto": {
-    "dry": 7399,
+    "dry": 7373,
     "marsh": 0,
     "fertile": 4375,
-    "riverbank": 3213,
-    "harbour": 1050,
+    "riverbank": 3207,
+    "harbour": 1049,
     "river": 0,
-    "rock": 37533,
+    "rock": 37426,
     "coasts": 2,
-    "coastLine": 89,
+    "coastLine": 70,
     "slots": {
      "mountain": {
       "fixed": 11,
@@ -3898,15 +3898,15 @@
     408
    ],
    "auto": {
-    "dry": 8420,
+    "dry": 8410,
     "marsh": 0,
     "fertile": 8852,
     "riverbank": 8665,
     "harbour": 896,
     "river": 0,
-    "rock": 33157,
+    "rock": 33167,
     "coasts": 2,
-    "coastLine": 64,
+    "coastLine": 56,
     "slots": {
      "mountain": {
       "fixed": 5,
@@ -3943,15 +3943,15 @@
     408
    ],
    "auto": {
-    "dry": 4847,
+    "dry": 4837,
     "marsh": 0,
     "fertile": 5420,
     "riverbank": 5167,
     "harbour": 896,
     "river": 0,
-    "rock": 43660,
+    "rock": 44050,
     "coasts": 2,
-    "coastLine": 64,
+    "coastLine": 56,
     "slots": {
      "mountain": {
       "fixed": 4,
@@ -3987,15 +3987,15 @@
     576
    ],
    "auto": {
-    "dry": 9752,
+    "dry": 9739,
     "marsh": 0,
     "fertile": 7567,
     "riverbank": 10519,
     "harbour": 638,
     "river": 0,
-    "rock": 51273,
+    "rock": 51296,
     "coasts": 1,
-    "coastLine": 50,
+    "coastLine": 42,
     "slots": {
      "mountain": {
       "fixed": 5,
@@ -4031,15 +4031,15 @@
     448
    ],
    "auto": {
-    "dry": 10955,
+    "dry": 10942,
     "marsh": 0,
     "fertile": 6333,
     "riverbank": 5133,
-    "harbour": 653,
+    "harbour": 651,
     "river": 0,
-    "rock": 94714,
+    "rock": 94933,
     "coasts": 1,
-    "coastLine": 53,
+    "coastLine": 44,
     "slots": {
      "mountain": {
       "fixed": 5,
@@ -4076,15 +4076,15 @@
     448
    ],
    "auto": {
-    "dry": 5559,
+    "dry": 5546,
     "marsh": 0,
     "fertile": 5025,
     "riverbank": 3072,
-    "harbour": 653,
+    "harbour": 651,
     "river": 0,
-    "rock": 103479,
+    "rock": 103780,
     "coasts": 1,
-    "coastLine": 53,
+    "coastLine": 44,
     "slots": {
      "mountain": {
       "fixed": 4,
@@ -4120,15 +4120,15 @@
     504
    ],
    "auto": {
-    "dry": 4951,
+    "dry": 4938,
     "marsh": 0,
     "fertile": 3429,
     "riverbank": 1853,
-    "harbour": 505,
+    "harbour": 501,
     "river": 0,
-    "rock": 33325,
+    "rock": 33342,
     "coasts": 1,
-    "coastLine": 33,
+    "coastLine": 26,
     "slots": {
      "mountain": {
       "fixed": 5,
@@ -4165,15 +4165,15 @@
     504
    ],
    "auto": {
-    "dry": 1779,
+    "dry": 1766,
     "marsh": 0,
     "fertile": 1392,
     "riverbank": 1216,
-    "harbour": 505,
+    "harbour": 501,
     "river": 0,
-    "rock": 39214,
+    "rock": 39384,
     "coasts": 1,
-    "coastLine": 33,
+    "coastLine": 26,
     "slots": {
      "mountain": {
       "fixed": 3,
@@ -4209,15 +4209,15 @@
     512
    ],
    "auto": {
-    "dry": 6325,
+    "dry": 7129,
     "marsh": 0,
-    "fertile": 3702,
+    "fertile": 5058,
     "riverbank": 2736,
-    "harbour": 274,
+    "harbour": 1314,
     "river": 0,
-    "rock": 45478,
-    "coasts": 1,
-    "coastLine": 32,
+    "rock": 42338,
+    "coasts": 2,
+    "coastLine": 107,
     "slots": {
      "mountain": {
       "fixed": 3,
@@ -4254,15 +4254,15 @@
     512
    ],
    "auto": {
-    "dry": 1339,
+    "dry": 1672,
     "marsh": 0,
-    "fertile": 1891,
-    "riverbank": 1772,
-    "harbour": 274,
+    "fertile": 2480,
+    "riverbank": 1780,
+    "harbour": 1157,
     "river": 0,
-    "rock": 53113,
-    "coasts": 1,
-    "coastLine": 32,
+    "rock": 48393,
+    "coasts": 2,
+    "coastLine": 97,
     "slots": {
      "mountain": {
       "fixed": 3,
@@ -4298,15 +4298,15 @@
     392
    ],
    "auto": {
-    "dry": 6575,
+    "dry": 6547,
     "marsh": 0,
     "fertile": 4957,
     "riverbank": 2611,
-    "harbour": 1063,
+    "harbour": 1065,
     "river": 0,
-    "rock": 35866,
+    "rock": 35916,
     "coasts": 2,
-    "coastLine": 102,
+    "coastLine": 85,
     "slots": {
      "mountain": {
       "fixed": 8,
@@ -4343,15 +4343,15 @@
     392
    ],
    "auto": {
-    "dry": 3569,
+    "dry": 3542,
     "marsh": 0,
     "fertile": 2978,
     "riverbank": 989,
-    "harbour": 1063,
+    "harbour": 1065,
     "river": 0,
-    "rock": 42475,
+    "rock": 42514,
     "coasts": 2,
-    "coastLine": 101,
+    "coastLine": 85,
     "slots": {
      "mountain": {
       "fixed": 4,
@@ -4387,15 +4387,15 @@
     512
    ],
    "auto": {
-    "dry": 5430,
+    "dry": 5427,
     "marsh": 0,
     "fertile": 4392,
-    "riverbank": 4675,
-    "harbour": 466,
+    "riverbank": 4671,
+    "harbour": 460,
     "river": 0,
-    "rock": 56327,
+    "rock": 56340,
     "coasts": 1,
-    "coastLine": 32,
+    "coastLine": 28,
     "slots": {
      "mountain": {
       "fixed": 3,
@@ -4432,15 +4432,15 @@
     512
    ],
    "auto": {
-    "dry": 2166,
+    "dry": 2163,
     "marsh": 0,
     "fertile": 2455,
     "riverbank": 2366,
-    "harbour": 466,
+    "harbour": 460,
     "river": 0,
-    "rock": 63845,
+    "rock": 64215,
     "coasts": 1,
-    "coastLine": 32,
+    "coastLine": 28,
     "slots": {
      "mountain": {
       "fixed": 3,
@@ -4476,15 +4476,15 @@
     496
    ],
    "auto": {
-    "dry": 1785,
+    "dry": 1729,
     "marsh": 0,
     "fertile": 1324,
     "riverbank": 1604,
-    "harbour": 494,
+    "harbour": 495,
     "river": 0,
-    "rock": 62414,
+    "rock": 62469,
     "coasts": 1,
-    "coastLine": 42,
+    "coastLine": 28,
     "slots": {
      "mountain": {
       "fixed": 0,
@@ -4520,15 +4520,15 @@
     312
    ],
    "auto": {
-    "dry": 2243,
+    "dry": 2091,
     "marsh": 0,
-    "fertile": 1481,
+    "fertile": 1920,
     "riverbank": 654,
-    "harbour": 538,
+    "harbour": 890,
     "river": 0,
-    "rock": 28771,
-    "coasts": 1,
-    "coastLine": 36,
+    "rock": 26788,
+    "coasts": 2,
+    "coastLine": 58,
     "slots": {
      "mountain": {
       "fixed": 2,
@@ -4564,15 +4564,15 @@
     336
    ],
    "auto": {
-    "dry": 2837,
+    "dry": 2824,
     "marsh": 0,
     "fertile": 2070,
     "riverbank": 1371,
     "harbour": 672,
     "river": 0,
-    "rock": 88777,
+    "rock": 88774,
     "coasts": 1,
-    "coastLine": 52,
+    "coastLine": 42,
     "slots": {
      "mountain": {
       "fixed": 6,
@@ -4608,15 +4608,15 @@
     448
    ],
    "auto": {
-    "dry": 2704,
+    "dry": 3133,
     "marsh": 0,
-    "fertile": 2327,
+    "fertile": 2504,
     "riverbank": 1616,
-    "harbour": 739,
+    "harbour": 1509,
     "river": 0,
-    "rock": 21274,
-    "coasts": 1,
-    "coastLine": 65,
+    "rock": 20025,
+    "coasts": 2,
+    "coastLine": 100,
     "slots": {
      "mountain": {
       "fixed": 4,
@@ -4635,6 +4635,51 @@
     "tiles": "islands/egypt_dlc_03_valley_small_04_tiles.png",
     "art": "islands/egypt_dlc_03_valley_small_04_art.png",
     "artFull": "islands/full/egypt_dlc_03_valley_small_04_art.png"
+   }
+  },
+  {
+   "file": "egypt_dlc_03_valley_small_04_layer01",
+   "region": "Egyptian",
+   "size": "Small",
+   "starter": false,
+   "dlc": "DLC03",
+   "variantOf": "egypt_dlc_03_valley_small_04",
+   "key": "egypt_dlc_03_valley_small_04_layer01",
+   "short": "small_04_layer01",
+   "rect": [
+    24,
+    48,
+    448,
+    448
+   ],
+   "auto": {
+    "dry": 3158,
+    "marsh": 0,
+    "fertile": 2506,
+    "riverbank": 1616,
+    "harbour": 1508,
+    "river": 0,
+    "rock": 19999,
+    "coasts": 2,
+    "coastLine": 117,
+    "slots": {
+     "mountain": {
+      "fixed": 4,
+      "random": 0
+     }
+    }
+   },
+   "manual": {
+    "grades": [
+     "A",
+     "A"
+    ]
+   },
+   "ratings": null,
+   "images": {
+    "tiles": "islands/egypt_dlc_03_valley_small_04_layer01_tiles.png",
+    "art": "islands/egypt_dlc_03_valley_small_04_layer01_art.png",
+    "artFull": "islands/full/egypt_dlc_03_valley_small_04_layer01_art.png"
    }
   }
  ],
@@ -14416,8 +14461,8 @@
      ],
      "role": "medium",
      "label": [
-      1160.4313249236072,
-      1650.5687534278775
+      1165.9510152114185,
+      1659.6712457280707
      ]
     },
     {
@@ -14437,8 +14482,8 @@
      ],
      "role": "large",
      "label": [
-      788.4279600570613,
-      421.4639703897907
+      788.4313264164771,
+      421.4685848729124
      ]
     },
     {
@@ -14458,8 +14503,8 @@
      ],
      "role": "small",
      "label": [
-      1533.9641388761993,
-      1263.5847418912745
+      1535.081243301179,
+      1267.9837084673097
      ]
     },
     {
@@ -14500,8 +14545,8 @@
      ],
      "role": "medium",
      "label": [
-      630.5997102848866,
-      791.1105056218528
+      630.5831608005522,
+      791.0828847481021
      ]
     },
     {
@@ -14521,8 +14566,8 @@
      ],
      "role": "large",
      "label": [
-      645.7632732236511,
-      554.1163517494073
+      645.7690206648697,
+      554.144474393531
      ]
     },
     {
@@ -14578,8 +14623,8 @@
      ],
      "role": "small",
      "label": [
-      1646.5531818865654,
-      799.1095230931247
+      1650.33131118158,
+      801.394319591893
      ]
     },
     {
@@ -14620,8 +14665,8 @@
      ],
      "role": "medium",
      "label": [
-      1548.6262461995334,
-      674.9796365693276
+      1548.6434289762665,
+      675.0233085370173
      ]
     },
     {
@@ -14641,8 +14686,8 @@
      ],
      "role": "large",
      "label": [
-      1362.9149981239555,
-      849.492512876488
+      1362.8654942803482,
+      849.493938876558
      ]
     },
     {
@@ -14680,8 +14725,8 @@
      ],
      "role": "small",
      "label": [
-      1225.5068493150684,
-      642.7827333545715
+      1225.4453312051078,
+      642.7267358339984
      ]
     },
     {
@@ -14701,8 +14746,8 @@
      ],
      "role": "large",
      "label": [
-      1343.9696919619248,
-      340.749405076679
+      1343.9706796244877,
+      340.7393230199656
      ]
     },
     {
@@ -14776,8 +14821,8 @@
      ],
      "role": "pirate",
      "label": [
-      532.8175519630486,
-      135.68604054400822
+      532.6944730077121,
+      135.46580976863754
      ]
     },
     {
@@ -14839,8 +14884,8 @@
      ],
      "role": "large",
      "label": [
-      242.37397975112617,
-      735.3009678426475
+      242.345590860407,
+      735.3145305248125
      ]
     },
     {
@@ -14899,8 +14944,8 @@
      ],
      "role": "large",
      "label": [
-      1142.8067052197907,
-      1280.4007257058624
+      1142.9696533434362,
+      1280.3890130706573
      ]
     },
     {
@@ -14920,8 +14965,8 @@
      ],
      "role": "large",
      "label": [
-      1252.0712061975094,
-      1062.4920359108023
+      1252.061758409231,
+      1062.5800283029137
      ]
     },
     {
@@ -14941,8 +14986,8 @@
      ],
      "role": "large",
      "label": [
-      1195.669461121687,
-      1464.3889295650902
+      1195.8985166691143,
+      1464.4206564840651
      ]
     },
     {
@@ -15034,8 +15079,8 @@
      ],
      "role": "large",
      "label": [
-      703.4542525773196,
-      1083.020618556701
+      703.3813036642883,
+      1083.007659128472
      ]
     },
     {
@@ -15055,8 +15100,8 @@
      ],
      "role": "large",
      "label": [
-      437.7338341083423,
-      1159.4758952346886
+      437.6560111464968,
+      1159.5113853503185
      ]
     },
     {
@@ -15076,8 +15121,8 @@
      ],
      "role": "medium",
      "label": [
-      687.8503860060589,
-      1349.168963158409
+      687.7793542074364,
+      1349.1859099804306
      ]
     },
     {
@@ -15097,8 +15142,8 @@
      ],
      "role": "small",
      "label": [
-      716.815828559304,
-      1557.1824740080629
+      716.9615632381361,
+      1557.5499248443205
      ]
     },
     {
@@ -15139,8 +15184,8 @@
      ],
      "role": "sector",
      "label": [
-      222.8488637987709,
-      1426.6793625839646
+      222.83927678124778,
+      1426.6665475594941
      ]
     },
     {

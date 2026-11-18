@@ -1,7 +1,8 @@
 """The two external tools the savegame import needs, found or downloaded as in the Anno 117 Layout Tool
 (``tool_manager.py``):
 
-- RdaConsole (RDAExplorer): extracts the files of the .a8s archive
+- RdaConsole (anno-mods): extracts the files of the .a8s archive. The Layout Tool downloads it from
+  lysanntranvouez/RDAExplorer, whose releases only hold the GUI; the console comes from anno-mods/RdaConsole.
 - FileDBReader (anno-mods): turns the game's FileDB binaries into XML
 
 Both are small .NET programs and need the .NET runtime (6 or newer). The paths are kept in the app's settings; the
@@ -31,10 +32,10 @@ USER_AGENT = "Anno117Planner"
 TOOLS: dict[str, dict[str, Any]] = {
     "RdaConsole": {
         "setting": "savegame_rda_console",
-        "api": "https://api.github.com/repos/lysanntranvouez/RDAExplorer/releases/latest",
-        "asset": None,
+        "api": "https://api.github.com/repos/anno-mods/RdaConsole/releases/latest",
+        "asset": "RdaConsole.zip",
         "exes": ["RdaConsole.exe", "RDAConsole.exe", "RdaConsole"],
-        "subdir": "RDAExplorer",
+        "subdir": "RdaConsole",
     },
     "FileDBReader": {
         "setting": "savegame_filedb_reader",
@@ -55,8 +56,12 @@ def _search_dirs() -> list[Path]:
     """Our tools folder, then where the Layout Tool or a manual install keeps them."""
     appdata = Path(os.environ.get("APPDATA") or Path.home())
     layout = appdata / "Anno 117 Layout Tool" / "tools"
-    dirs = [tools_dir() / info["subdir"] for info in TOOLS.values()] + [tools_dir()]
-    dirs += [layout / info["subdir"] for info in TOOLS.values()] + [layout]
+    # RDAExplorer: where the Layout Tool and older manual installs keep RdaConsole
+    subdirs = [info["subdir"] for info in TOOLS.values()] + ["RDAExplorer"]
+    # the release zips keep the programs one folder deeper: RdaConsole/build/, FileDBReader/FileDBReader/
+    nested = [tools_dir() / "RdaConsole" / "build", tools_dir() / "FileDBReader" / "FileDBReader"]
+    dirs = [tools_dir() / subdir for subdir in subdirs] + nested + [tools_dir()]
+    dirs += [layout / subdir for subdir in subdirs] + [layout]
     dirs += [Path("C:/tools"), Path("C:/tools/RDAExplorer"), Path("C:/tools/FileDBReader")]
     program_files = os.environ.get("PROGRAMFILES")
     if program_files:
@@ -110,6 +115,15 @@ def dotnet_ok() -> bool:
     return False
 
 
+def tool_env() -> dict[str, str]:
+    """The environment to start the tools in. FileDBReader is built for .NET 6 and by default only rolls forward to a
+    newer 6.x, so with only .NET 8 or 11 installed it asks for 6.0; Major lets it run on the next newer major runtime
+    (6 is still preferred when installed). A roll-forward the user set is kept."""
+    env = dict(os.environ)
+    env.setdefault("DOTNET_ROLL_FORWARD", "Major")
+    return env
+
+
 def _download_url(info: dict[str, Any]) -> str | None:
     request = urllib.request.Request(info["api"], headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
     with urllib.request.urlopen(request, timeout=15) as response:
@@ -146,6 +160,7 @@ def download_tool(key: str, settings: dict[str, Any], progress: Callable[[int, i
     archive.unlink(missing_ok=True)
     found = next((p for name in info["exes"] for p in target.rglob(name) if p.is_file()), None)
     if found is None:
+        shutil.rmtree(target, ignore_errors=True)
         raise OSError(f"{key}: the download holds no {info['exes'][0]}")
     if sys.platform != "win32":
         found.chmod(found.stat().st_mode | 0o111)

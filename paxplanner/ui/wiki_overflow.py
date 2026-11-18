@@ -6,11 +6,13 @@ levels per difficulty, the storages, what lowers the risk and how the game calcu
 from __future__ import annotations
 
 import html
+from dataclasses import dataclass
 from typing import Any
 
 from PySide6.QtCore import QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import (
+    QCheckBox,
     QFrame,
     QGridLayout,
     QHBoxLayout,
@@ -264,6 +266,29 @@ class GranaryRow(QWidget):
         return total
 
 
+@dataclass
+class DominantStorage:
+    """A patron's dominant effect that raises the Kontors' storage (Ceres, "Conditor's Grace")."""
+
+    patron: int
+    amount: float  # tons per good
+    title: Json | None  # the effect's name in the game
+
+
+def dominant_storage(ctx: AppContext, kontors: set[int]) -> DominantStorage | None:
+    """The dominant effect whose buff raises the storage of the Kontors (``WarehouseUpgrade.StorageCapacityModifier``)."""
+    data = ctx.data
+    for guid, patron in data.patrons.items():
+        for entry in patron.get("dominantEffects") or []:
+            effect = data.effects.get(int(entry.get("effect") or 0)) or {}
+            if not kontors & set(effect.get("targets") or []):
+                continue
+            amount = sum(float((data.buffs.get(b) or {}).get("calc", {}).get("storageCapacity") or 0) for b in effect.get("buffs") or [])
+            if amount:
+                return DominantStorage(guid, amount, entry.get("title"))
+    return None
+
+
 class OverflowView(QWidget):
     def __init__(self, ctx: AppContext, icons: Icons, data: Json):
         super().__init__()
@@ -315,7 +340,16 @@ class OverflowView(QWidget):
         for kontor in self.kontors:
             self.kontor.addItem(icons.icon(kontor.get("icon"), 22), "", kontor["guid"])
         inputs.addWidget(self.kontor_label, 0, 0)
-        inputs.addWidget(self.kontor, 0, 1)
+        kontor_box = QVBoxLayout()
+        kontor_box.setSpacing(2)
+        kontor_box.addWidget(self.kontor)
+        # the dominant patron raising the Kontors' storage (Ceres: +300 t), so less counts as overflow
+        self.dominant = dominant_storage(ctx, {k["guid"] for k in self.kontors})
+        self.dominant_box = QCheckBox()
+        self.dominant_box.setVisible(self.dominant is not None)
+        self.dominant_box.toggled.connect(lambda _: self.inputs_changed())
+        kontor_box.addWidget(self.dominant_box)
+        inputs.addLayout(kontor_box, 0, 1)
         self.depot_label = label("")
         self.depots = NoWheelSpinBox()
         self.depots.setRange(0, 50)
@@ -473,8 +507,10 @@ class OverflowView(QWidget):
         return next((s for s in self.granaries if s["guid"] == guid), None)
 
     def kontor_storage(self) -> float:
+        """The Kontor's storage per good, with the dominant patron's bonus when ticked."""
         kontor = next((k for k in self.kontors if k["guid"] == self.kontor.currentData()), None)
-        return float(kontor["storage"]) if kontor else 0.0
+        bonus = self.dominant.amount if self.dominant is not None and self.dominant_box.isChecked() else 0.0
+        return float(kontor["storage"]) + bonus if kontor else 0.0
 
     def levels(self, difficulty: str | None = None) -> list[Json]:
         entry = (self.data.get("difficulties") or {}).get(difficulty or self.difficulty.currentData() or "") or {}
@@ -507,6 +543,7 @@ class OverflowView(QWidget):
         stocks = dict(zip((str(g) for g in self.goods), EXAMPLE_STOCKS))
         return {
             "kontor": self.kontors[-1]["guid"] if self.kontors else None,
+            "dominant": self.dominant is not None and self.ctx.plan.dominant_patron == self.dominant.patron,
             "depots": 1,
             "groups": [{"storage": self.granaries[-1]["guid"], "count": EXAMPLE_GRANARIES}] if self.granaries else [],
             "research": self._plan_research(),
@@ -519,6 +556,7 @@ class OverflowView(QWidget):
         stored = state or self.ctx.settings.get(SETTINGS_KEY) or self._example_state()
         self._loading = True
         self.kontor.setCurrentIndex(max(0, self.kontor.findData(stored.get("kontor"))))
+        self.dominant_box.setChecked(bool(stored.get("dominant")) and self.dominant is not None)
         self.depots.setValue(int(stored.get("depots", 0)))
         self.research.setValue(int(stored.get("research", 0)))
         self._fill_difficulty(stored.get("difficulty"), stored.get("removal"))
@@ -548,6 +586,7 @@ class OverflowView(QWidget):
     def state(self) -> Json:
         return {
             "kontor": self.kontor.currentData(),
+            "dominant": self.dominant_box.isChecked(),
             "depots": self.depots.value(),
             "groups": [row.state() for row in self.rows],
             "research": self.research.value(),
@@ -752,6 +791,11 @@ class OverflowView(QWidget):
             self.kontor.setItemText(index, f"{self.loca(kontor)} ({fmt(kontor['storage'], 0)} t)")
         self.kontor_label.setText(t("overflow.kontor"))
         self.kontor.setToolTip(t("overflow.kontorTip"))
+        if self.dominant is not None:
+            patron = self.ctx.i18n.loca(self.ctx.data.patrons.get(self.dominant.patron, {}).get("loca"), "?")
+            effect = self.ctx.i18n.loca(self.dominant.title, "")
+            self.dominant_box.setText(t("overflow.dominant", patron=patron, amount=fmt(self.dominant.amount, 0)))
+            self.dominant_box.setToolTip(t("overflow.dominantTip", patron=patron, effect=effect, amount=fmt(self.dominant.amount, 0)))
         depot_name = self.loca(self.depot) if self.depot else "?"
         self.depot_label.setText(t("overflow.depots", name=depot_name))
         self.depots.setToolTip(t("overflow.depotsTip"))

@@ -500,18 +500,25 @@ def test_items_dialog_shows_the_inspector_effects() -> None:
 
     _ctx, _hub, tiles = _tiles_view()
     dialog = ResidentItemsDialog(tiles, {155327: (True, False)})
-    assert len(dialog.use) == len(tiles.items_index().all_items())
+    assert len(dialog.cards) == len(tiles.items_index().all_items())
     assert dialog.chosen() == {155327: (True, False)}
     # Gabrias: his residents (Standing Lyres) come from his heroic effect, which gets its own tick
     gabrias = 160093
-    assert gabrias in dialog.heroic and gabrias not in tiles.items_index().supplied_bonus(
+    assert dialog.cards[gabrias].heroic_box is not None and gabrias not in tiles.items_index().supplied_bonus(
         _residence(tiles, "Patrician Residence"), 2166, {gabrias: (False, False)}
     )
     assert tiles.items_index().supplied_bonus(_residence(tiles, "Patrician Residence"), 2166, {gabrias: (False, True)}) == {gabrias: 2.0}
-    texts = " ".join(label.text() for label in dialog.use[160507].parent().findChildren(QLabel))
+    card = dialog.cards[160507]
+    texts = " ".join(label.text() for label in card.findChildren(QLabel))
     assert "Population" in texts and "+1" in texts
-    dialog.use[160507].setChecked(True)
+    # the tick sits in the title row, in front of the item's icon
+    assert card.use_box is not None and card.box.itemAt(1).layout().itemAt(0).widget() is card.use_box
+    assert card.boost_box is not None and not card.boost_box.isEnabled()  # only while the item is used
+    card.use_box.setChecked(True)
+    assert card.boost_box.isEnabled()
     assert dialog.chosen() == {155327: (True, False), 160507: (False, False)}
+    # the boost: the game's hint and what it checks
+    assert "The game checks:" in " ".join(label.text() for label in dialog.cards[155327].findChildren(QLabel))
 
 
 def _residence(tiles, name: str) -> int:

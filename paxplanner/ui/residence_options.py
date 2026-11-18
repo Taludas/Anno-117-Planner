@@ -8,7 +8,7 @@ from collections.abc import Collection
 from dataclasses import dataclass, field
 from typing import Any
 
-from PySide6.QtCore import QSize, Qt
+from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QShowEvent
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -226,28 +226,30 @@ def area_chip(ctx: AppContext, group: AreaGroup) -> QLabel:
     return chip
 
 
-class AreaEffectsDialog(QDialog):
-    """Which buildings the tier's residences are in range of: by category, one line per building with all its
-    effects, a filter. ``shares``: the share of the residences in range per effect (Calculator) - a spin box per
-    line; without it every ticked building reaches every residence (Building sandbox)."""
+class AreaEffectsPanel(QWidget):
+    """Which buildings are in range: by category, one line per building with all its effects, a filter. ``shares``:
+    the share of the buildings in range per effect (Calculator) - a spin box per line; without it every ticked building
+    reaches every residence (Building sandbox). ``public``-only groups (public buildings) keep their share under the
+    public building's GUID. Used for a tier's residences and for a production building's residents."""
+
+    changed = Signal()
 
     def __init__(
         self,
         ctx: AppContext,
         icons: Icons,
-        title: str,
         groups: list[AreaGroup],
         effects: Collection[int],
         public: Collection[int] = (),
         shares: dict[int, float] | None = None,
         parent: QWidget | None = None,
+        hint: str | None = None,
     ):
         super().__init__(parent)
         self.groups = groups
-        self.setWindowTitle(ctx.t("sandbox.areaTitle", tier=title))
-        self.resize(1000 if shares is not None else 940, 700)
         layout = QVBoxLayout(self)
-        layout.addWidget(label(ctx.t("sandbox.areaHint"), "dim", wrap=True))
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(label(hint if hint is not None else ctx.t("sandbox.areaHint"), "dim", wrap=True))
         self.search = QLineEdit()
         self.search.setPlaceholderText(ctx.t("sandbox.areaSearch"))
         self.search.textChanged.connect(self._filter)
@@ -264,7 +266,7 @@ class AreaEffectsDialog(QDialog):
         self.tree.setIconSize(QSize(28, 28))
         self.tree.setColumnWidth(0, 320)
         if shares is not None:
-            self.tree.setColumnWidth(1, 90)
+            self.tree.setColumnWidth(1, 120)
         self.tree.setWordWrap(True)
         self.rows: list[tuple[QTreeWidgetItem, AreaGroup, QSpinBox | None]] = []
         self.effect_labels: list[tuple[QTreeWidgetItem, QLabel]] = []
@@ -294,7 +296,8 @@ class AreaEffectsDialog(QDialog):
                     share = QSpinBox()
                     share.setRange(0, 100)
                     share.setSuffix(" %")
-                    share.setValue(round(next((shares[g] for g in group.effects if g in shares), 100.0)))
+                    share.setValue(round(next((shares[g] for g in [*group.effects, *group.public] if g in shares), 100.0)))
+                    share.valueChanged.connect(lambda _: self.changed.emit())
                     share.setToolTip(ctx.t("calc.areaShare"))
                     share.setEnabled(group.available)
                     # centred at its normal height in rows that grow with their effects
@@ -315,12 +318,7 @@ class AreaEffectsDialog(QDialog):
                 self.rows.append((row, group, share))
             node.setExpanded(True)
         layout.addWidget(self.tree, 1)
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
-        buttons.button(QDialogButtonBox.StandardButton.Ok).setText(ctx.t("game.apply"))
-        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(ctx.t("game.cancel"))
-        buttons.accepted.connect(self.accept)
-        buttons.rejected.connect(self.reject)
-        layout.addWidget(buttons)
+        self.tree.itemChanged.connect(lambda *_: self.changed.emit())
 
     def showEvent(self, event) -> None:
         super().showEvent(event)
@@ -359,13 +357,48 @@ class AreaEffectsDialog(QDialog):
         return effects, public
 
     def shares(self) -> dict[int, float]:
-        """Ticked area effects with the share of the residences in range."""
+        """Ticked area effects (and public buildings) with the share of the buildings in range."""
         result: dict[int, float] = {}
         for row, group, share in self.rows:
             if row.checkState(0) == Qt.CheckState.Checked and not row.isDisabled():
-                for guid in group.effects:
+                for guid in [*group.effects, *group.public]:
                     result[guid] = float(share.value()) if share is not None else 100.0
         return result
+
+
+class AreaEffectsDialog(QDialog):
+    """Which buildings the tier's residences are in range of (AreaEffectsPanel in a dialog)."""
+
+    def __init__(
+        self,
+        ctx: AppContext,
+        icons: Icons,
+        title: str,
+        groups: list[AreaGroup],
+        effects: Collection[int],
+        public: Collection[int] = (),
+        shares: dict[int, float] | None = None,
+        parent: QWidget | None = None,
+    ):
+        super().__init__(parent)
+        self.setWindowTitle(ctx.t("sandbox.areaTitle", tier=title))
+        self.resize(1000 if shares is not None else 940, 700)
+        layout = QVBoxLayout(self)
+        self.panel = AreaEffectsPanel(ctx, icons, groups, effects, public, shares, self)
+        self.groups, self.tree, self.rows = groups, self.panel.tree, self.panel.rows
+        layout.addWidget(self.panel, 1)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.button(QDialogButtonBox.StandardButton.Ok).setText(ctx.t("game.apply"))
+        buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(ctx.t("game.cancel"))
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+
+    def chosen(self) -> tuple[list[int], list[int]]:
+        return self.panel.chosen()
+
+    def shares(self) -> dict[int, float]:
+        return self.panel.shares()
 
 
 ATTRIBUTES_COLUMN = 2

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import html
 from collections.abc import Callable
-from dataclasses import replace
 from typing import Any
 
 from PySide6.QtCore import QSize, Qt
@@ -24,6 +24,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QSpinBox,
+    QSplitter,
     QTabWidget,
     QToolButton,
     QTreeWidget,
@@ -33,12 +34,16 @@ from PySide6.QtWidgets import (
 )
 
 from paxplanner.context import AppContext
+from paxplanner.i18n import sort_key
 from paxplanner.model.gamedata import DLCS, Factory
 from paxplanner.model.project import FactorySettings, IslandPlan, ItemSlot
 from paxplanner.model.sandbox import BuildingSetups, Setup, is_real_item
 from paxplanner.ui import theme
 from paxplanner.ui.describe import TECH_KEYS, effect_lines, target_summary
+from paxplanner.ui.island_items import IslandItemsPanel
+from paxplanner.ui.item_card import ItemCard, item_pools
 from paxplanner.ui.patron_view import PatronOverview
+from paxplanner.ui.residence_options import AreaEffectsPanel, AreaGroup, area_groups, attribute_name
 from paxplanner.ui.season_view import SeasonPanel
 from paxplanner.ui.volcano_view import VolcanoPanel
 from paxplanner.ui.widgets import Icons, NoWheelSpinBox, centered, child_items, fmt, label, research_button, top_items
@@ -283,12 +288,13 @@ class FactoryBoostDialog(QDialog):
             effects=list(original.effects),
             building_effects=list(original.building_effects),
             shares=dict(original.shares),
+            residents=dict(original.residents),
         )
         # share (%) of the factory's buildings each item / effect reaches (a savegame import measures it)
         self.share_spins: dict[str, QDoubleSpinBox] = {}
         self.setWindowTitle(ctx.t("boost.title", factory=ctx.name(factory.guid)))
-        self.resize(900, 700)
-        layout = QVBoxLayout(self)
+        self.resize(900, 760)
+        outer = QVBoxLayout(self)
 
         head = QHBoxLayout()
         icon = QLabel()
@@ -298,7 +304,13 @@ class FactoryBoostDialog(QDialog):
         head.addStretch(1)
         self.preview = label("", "subtitle")
         head.addWidget(self.preview)
-        layout.addLayout(head)
+        outer.addLayout(head)
+        # productivity (items, modules, buildings in range) and the residents of the factory's buildings
+        self.tabs = QTabWidget()
+        outer.addWidget(self.tabs, 1)
+        page = QWidget()
+        layout = QVBoxLayout(page)
+        self.tabs.addTab(page, ctx.t("boost.tabProductivity"))
 
         options = QHBoxLayout()
         raw = factory.raw
@@ -407,67 +419,57 @@ class FactoryBoostDialog(QDialog):
         self.search.textChanged.connect(self._filter)
         layout.addWidget(self.search)
 
-        self.items = QTreeWidget()
-        self.items.setHeaderLabels([ctx.t("game.items"), ctx.t("boost.boosted"), ctx.t("boost.share"), ctx.t("game.effects")])
-        self.items.setIconSize(QSize(36, 36))
-        self.items.setColumnWidth(0, 300)
-        self.items.setColumnWidth(1, 90)
-        self.items.setColumnWidth(2, 110)
-        header_item = self.items.headerItem()
-        header_item.setToolTip(2, ctx.t("boost.shareTip"))
-        self.items.setRootIsDecorated(False)
-        self.items.setWordWrap(True)
+        # the items whose effect changes production (productivity, extra goods, inputs, workforce, maintenance), as in
+        # the Item Inspector; the ticked ones first
         selected = {s.item: s for s in self.settings.items}
-        # only items whose effect changes production (productivity, extra goods, inputs, workforce, maintenance)
-        self._item_lines: dict[int, tuple[list[str], list[str], list[str]]] = {}
+        pools = item_pools(ctx, self)
         candidates = []
         for i in ctx.data.items.values():
             if factory.guid not in i["effect"]["targets"] or not is_real_item(i):
                 continue
             normal = effect_lines(ctx, i["effect"]["buffs"], production_only=True)
             boosted = effect_lines(ctx, (i.get("boost") or {}).get("buffs") or [], production_only=True)
-            heroic = i.get("heroicEffect") or {}
-            heroic_lines = effect_lines(ctx, heroic.get("buffs") or [], production_only=True)
-            if heroic_lines:
-                heroic_lines = [
-                    "★ " + ctx.t("boost.heroic") + ": " + "; ".join(heroic_lines) + f" ({target_summary(ctx, heroic['targets'], 3)})"
-                ]
             if normal or boosted or i["guid"] in selected:
                 candidates.append(i)
-                self._item_lines[i["guid"]] = (normal, boosted, heroic_lines)
-        candidates.sort(key=lambda i: (i["guid"] not in selected, ctx.i18n.loca(i)))
-        self._item_rows: dict[int, tuple[QTreeWidgetItem, QCheckBox]] = {}
+        collate = sort_key(ctx.i18n.language)
+        candidates.sort(key=lambda i: (i["guid"] not in selected, collate(ctx.i18n.loca(i))))
+        body = QWidget()
+        body.setObjectName("clear")
+        cards = QVBoxLayout(body)
+        cards.setContentsMargins(0, 0, 0, 0)
+        cards.setSpacing(6)
+        self._item_cards: dict[int, ItemCard] = {}
         for item in candidates:
-            row = QTreeWidgetItem([ctx.i18n.loca(item), "", "", ""])
-            row.setIcon(0, icons.icon(item.get("icon"), 36))
-            row.setForeground(0, _rarity_color(item.get("rarity")))
-            row.setFlags(row.flags() | Qt.ItemFlag.ItemIsUserCheckable)
-            row.setCheckState(0, Qt.CheckState.Checked if item["guid"] in selected else Qt.CheckState.Unchecked)
-            row.setData(0, Qt.ItemDataRole.UserRole, item["guid"])
-            boost = item.get("boost") or {}
-            if boost.get("hint"):
-                # the game's hint and the condition it checks
-                from paxplanner.ui.wiki_items import boost_condition  # (the Item Inspector imports the Workshop, which imports this)
-
-                checked = boost_condition(ctx, item["guid"])
-                hint = ctx.i18n.loca(boost["hint"])
-                row.setToolTip(1, ctx.t("boost.hint", hint=f"{hint} ({checked})" if checked else hint))
-            self.items.addTopLevelItem(row)
-            boosted = QCheckBox()
-            boosted.setEnabled(bool(boost.get("buffs")))
-            boosted.setChecked(bool(selected.get(item["guid"]) and selected[item["guid"]].boosted))
-            boosted.toggled.connect(lambda _=False, g=item["guid"]: (self._update_item_text(g), self._changed()))
-            self.items.setItemWidget(row, 1, boosted)
-            self.items.setItemWidget(row, 2, self._share_spin(f"item:{item['guid']}"))
-            self._item_rows[item["guid"]] = (row, boosted)
-            self._update_item_text(item["guid"])
-        self.items.itemChanged.connect(lambda *_: self._changed())
-        layout.addWidget(self.items, 1)
+            guid = item["guid"]
+            slot = selected.get(guid)
+            card = ItemCard(
+                ctx,
+                guid,
+                pools,
+                use=slot is not None,
+                boosted=bool(slot and slot.boosted) if (item.get("boost") or {}).get("buffs") else None,
+                controls=[label(ctx.t("boost.share")), self._share_spin(f"item:{guid}")],
+                parts=("effect", "boost"),
+            )
+            card.changed.connect(self._changed)
+            cards.addWidget(card)
+            self._item_cards[guid] = card
+        cards.addStretch(1)
+        self.items = QScrollArea()
+        self.items.setWidgetResizable(True)
+        self.items.setWidget(body)
+        self.items.setMinimumHeight(240)  # at least one and a half item cards
+        # the item list, the heroic effects and the active effects share the height; the list gets most of it, the
+        # handles between them move
+        splitter = QSplitter(Qt.Orientation.Vertical)
+        splitter.setChildrenCollapsible(False)
+        splitter.addWidget(self.items)
+        layout.addWidget(splitter, 1)
 
         # heroic (island-wide) effects of items that reach this building - also those whose regular effect does not
-        self.heroic: dict[int, QCheckBox] = {}
+        self.heroic: dict[int, ItemCard] = {}
         placed = self._placed_heroic_effects()
-        heroic_rows: list[tuple[str, QCheckBox]] = []
+        heroic_cards: list[tuple[str, ItemCard]] = []
         for item in ctx.data.items.values():
             heroic = item.get("heroicEffect") or {}
             if not heroic.get("buffs") or factory.guid not in heroic.get("targets", []) or not is_real_item(item):
@@ -475,42 +477,137 @@ class FactoryBoostDialog(QDialog):
             lines = effect_lines(ctx, heroic["buffs"], production_only=True)
             if not lines or heroic["guid"] in self.heroic:
                 continue
-            box = QCheckBox(f"{ctx.i18n.loca(item)}: {'; '.join(lines)} ({target_summary(ctx, heroic['targets'], 3)})")
-            box.setIcon(icons.icon(item.get("icon"), 24))
             if heroic["guid"] in placed:
                 # the item already sits in another building of the island: its heroic effect counts anyway
-                box.setChecked(True)
-                box.setEnabled(False)
-                box.setToolTip(ctx.t("boost.heroicPlaced", building=ctx.name(placed[heroic["guid"]])))
+                note = html.escape(ctx.t("boost.heroicPlaced", building=ctx.name(placed[heroic["guid"]])))
+                card = ItemCard(ctx, item["guid"], pools, use=True, parts=("heroic",), note=note)
+                if card.use_box is not None:
+                    card.use_box.setEnabled(False)
             else:
-                box.setChecked(heroic["guid"] in island.island_effects)
-                box.setToolTip(ctx.t("boost.heroicTip"))
-                box.toggled.connect(self._changed)
-            self.heroic[heroic["guid"]] = box
-            heroic_rows.append((ctx.i18n.loca(item), box))
-        if heroic_rows:
-            layout.addWidget(label(ctx.t("boost.heroicReaching"), "section"))
+                card = ItemCard(ctx, item["guid"], pools, use=heroic["guid"] in island.island_effects, parts=("heroic",))
+                if card.use_box is not None:
+                    card.use_box.setToolTip(ctx.t("boost.heroicTip"))
+                card.changed.connect(self._changed)
+            self.heroic[heroic["guid"]] = card
+            heroic_cards.append((ctx.i18n.loca(item), card))
+        sizes = [560]
+        if heroic_cards:
+            section = QWidget()
+            section_column = QVBoxLayout(section)
+            section_column.setContentsMargins(0, 4, 0, 0)
+            section_column.addWidget(label(ctx.t("boost.heroicReaching"), "section"))
             holder = QWidget()
+            holder.setObjectName("clear")
             column = QVBoxLayout(holder)
             column.setContentsMargins(0, 0, 0, 0)
-            for _, box in sorted(heroic_rows, key=lambda r: r[0]):
-                column.addWidget(box)
+            column.setSpacing(6)
+            for _, card in sorted(heroic_cards, key=lambda r: collate(r[0])):
+                column.addWidget(card)
+            column.addStretch(1)
             heroic_scroll = QScrollArea()
             heroic_scroll.setWidgetResizable(True)
             heroic_scroll.setWidget(holder)
-            heroic_scroll.setMaximumHeight(140)
-            layout.addWidget(heroic_scroll)
+            heroic_scroll.setMinimumHeight(60)
+            section_column.addWidget(heroic_scroll, 1)
+            splitter.addWidget(section)
+            sizes.append(130)
 
-        layout.addWidget(label(ctx.t("boost.active"), "section"))
+        section = QWidget()
+        section_column = QVBoxLayout(section)
+        section_column.setContentsMargins(0, 4, 0, 0)
+        section_column.addWidget(label(ctx.t("boost.active"), "section"))
         self.active = label("", wrap=True)
         self.active.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
         scroll.setWidget(self.active)
-        scroll.setMaximumHeight(150)
-        layout.addWidget(scroll)
-        layout.addWidget(_buttons(self, ctx))
+        scroll.setMinimumHeight(60)
+        section_column.addWidget(scroll, 1)
+        splitter.addWidget(section)
+        sizes.append(120)
+        splitter.setSizes(sizes)
+        for index in range(len(sizes)):
+            splitter.setStretchFactor(index, 4 if index == 0 else 1)
+        self.residents: AreaEffectsPanel | None = None
+        self._residents_tab(icons)
+        outer.addWidget(_buttons(self, ctx))
         self._changed()
+
+    def _residents_tab(self, icons: Icons) -> None:
+        """What reaches the factory's buildings with attributes (residents of its tier, happiness, health, prestige,
+        ...): public buildings and area effects, each with the share of the buildings in its range, as for a tier's
+        residences."""
+        ctx, factory, island = self.ctx, self.factory, self.island
+        tier = factory.raw.get("populationLevel")
+        engine = ctx.engine()
+        sources = {guid: (attributes, available) for guid, attributes, available in engine.area_sources(island, factory.guid)}
+        if not sources:
+            return
+        region = ctx.data.session_region(island.session) or ""
+        chosen = self.settings.residents
+        services = {s["guid"] for s in ctx.data.infrastructure.get("publicServices", [])}
+        groups: list[AreaGroup] = []
+        for group in area_groups(
+            ctx, {"guid": factory.guid, "needs": []}, region, set(engine.available_residence_effects(island)), set(chosen), items=True
+        ):
+            effects = [e for e in group.effects if e in sources]
+            if not effects:
+                continue
+            group.effects = effects
+            group.available = any(sources[e][1] or e in chosen for e in effects)
+            groups.append(group)
+        for service in ctx.data.infrastructure.get("publicServices", []):
+            if service["guid"] in sources:
+                lines: list[tuple[str, bool | None]] = [
+                    (f"{ctx.t('game.residents') if a == 'Population' else attribute_name(ctx, a)} {fmt(v, 1, sign=True)}", v > 0)
+                    for a, v in sources[service["guid"]][0].items()
+                ]
+                groups.append(AreaGroup(ctx.i18n.loca(service), service["guid"], [], lines, True, "public", [service["guid"]]))
+        groups.sort(key=lambda g: g.name)
+        page = QWidget()
+        column = QVBoxLayout(page)
+        self.residents_summary = label("", "subtitle", wrap=True)
+        column.addWidget(self.residents_summary)
+        measured = island.building_inhabitants.get(factory.guid)
+        if measured is not None and tier is not None:
+            note = ctx.t("boost.residentsMeasured", residents=fmt(measured, 1), tier=ctx.name(tier))
+            column.addWidget(label(note, "positive", wrap=True))
+        self.residents = AreaEffectsPanel(
+            ctx,
+            icons,
+            groups,
+            [g for g in chosen if g not in services],
+            [g for g in chosen if g in services],
+            shares=chosen,
+            hint=ctx.t("boost.residentsHint", tier=ctx.name(tier) if tier is not None else "–"),
+        )
+        self.residents.changed.connect(self._residents_changed)
+        column.addWidget(self.residents, 1)
+        self.tabs.addTab(page, icons.icon(tier if tier is not None else factory.guid, 20), ctx.t("boost.tabResidents"))
+        self._residents_changed()
+
+    def _residents_changed(self) -> None:
+        if self.residents is None:
+            return
+        self.settings.residents = self.residents.shares()
+        if self.factory.raw.get("populationLevel") is None:
+            self.residents_summary.setVisible(False)
+            return
+        engine = self.ctx.engine()
+        saved = self.island.factories.get(self.factory.guid)
+        self.island.factories[self.factory.guid] = self.settings
+        try:
+            per_building = sum(value * share for _, value, share in engine.factory_residents(self.island, self.factory.guid))
+        finally:
+            if saved is None:
+                self.island.factories.pop(self.factory.guid, None)
+            else:
+                self.island.factories[self.factory.guid] = saved
+        own = (self.factory.raw.get("attributes") or {}).get("Population", 0.0)
+        tier = self.factory.raw.get("populationLevel")
+        self.residents_summary.setText(
+            self.ctx.t("boost.residentsPerBuilding", residents=fmt(own + per_building, 2), tier=self.ctx.name(tier))
+        )
 
     def _share_spin(self, key: str) -> QDoubleSpinBox:
         """The share (%) of the factory's buildings an item / effect reaches."""
@@ -538,17 +635,9 @@ class FactoryBoostDialog(QDialog):
         return result
 
     def _island_effects(self) -> list[int]:
-        """The island's effects with the heroic effects as chosen in this dialog."""
-        chosen = [g for g, box in self.heroic.items() if box.isEnabled() and box.isChecked()]
+        """The island's effects with the heroic effects as chosen in this dialog (those placed elsewhere count anyway)."""
+        chosen = [g for g, card in self.heroic.items() if card.use_box is not None and card.use_box.isEnabled() and card.used]
         return [e for e in self.island.island_effects if e not in self.heroic] + chosen
-
-    def _update_item_text(self, guid: int) -> None:
-        """Show the regular or the boosted effect, depending on the "boosted" checkbox."""
-        row, boosted = self._item_rows[guid]
-        normal, boosted_lines, heroic = self._item_lines.get(guid, ([], [], []))
-        lines = (boosted_lines if boosted.isChecked() and boosted_lines else normal) + heroic
-        row.setText(3, "\n".join(lines))
-        row.setToolTip(3, "\n".join(lines))
 
     def _apply_preset(self, index: int) -> None:
         """A Workshop setup: its items (and nothing else ticked), its aqueduct, module and buildings in range."""
@@ -556,14 +645,10 @@ class FactoryBoostDialog(QDialog):
             return
         setup, setups = self._preset_setups[index - 1][1], workshop_setups(self.ctx, self.factory.guid)
         wanted = {slot.item: slot.boosted for slot in setup.items}
-        self.items.blockSignals(True)
-        for guid, (row, boosted) in self._item_rows.items():
-            row.setCheckState(0, Qt.CheckState.Checked if guid in wanted else Qt.CheckState.Unchecked)
-            boosted.blockSignals(True)
-            boosted.setChecked(bool(wanted.get(guid)) and boosted.isEnabled())
-            boosted.blockSignals(False)
-            self._update_item_text(guid)
-        self.items.blockSignals(False)
+        for guid, card in self._item_cards.items():
+            card.blockSignals(True)
+            card.set_state(use=guid in wanted, boosted=bool(wanted.get(guid)))
+            card.blockSignals(False)
         if setups is not None:
             for box, value in ((self.aqueduct, setups.aqueduct), (self.silo, setups.silo)):
                 if not box.isHidden() and box.isEnabled():
@@ -582,9 +667,8 @@ class FactoryBoostDialog(QDialog):
         self._changed()
 
     def _filter(self, text: str) -> None:
-        text = text.lower()
-        for row, _ in self._item_rows.values():
-            row.setHidden(bool(text) and text not in row.text(0).lower() and text not in row.text(3).lower())
+        for card in self._item_cards.values():
+            card.setHidden(not card.matches(text.strip()))
 
     def _collect(self) -> None:
         self.settings.aqueduct = self.aqueduct.isChecked()
@@ -593,13 +677,11 @@ class FactoryBoostDialog(QDialog):
         others = [e for e in self.settings.effects if e not in self.area]
         self.settings.effects = others + [guid for guid, box in self.area.items() if box.isChecked()]
         self.settings.building_effects = [guid for guid, check in self.buildings.items() if check.isChecked()]
-        self.settings.items = [
-            ItemSlot(guid, boosted.isChecked())
-            for guid, (row, boosted) in self._item_rows.items()
-            if row.checkState(0) == Qt.CheckState.Checked
-        ]
+        self.settings.items = [ItemSlot(guid, card.boosted) for guid, card in self._item_cards.items() if card.used]
         others = {k: v for k, v in self.settings.shares.items() if k not in self.share_spins}
         self.settings.shares = others | {k: spin.value() for k, spin in self.share_spins.items() if spin.value() < 100.0}
+        if getattr(self, "residents", None) is not None:
+            self.settings.residents = self.residents.shares()  # type: ignore[union-attr]
 
     def _changed(self, *_: Any) -> None:
         self._collect()
@@ -646,7 +728,7 @@ class FactoryBoostDialog(QDialog):
         self._collect()
         self.island.island_effects = self._island_effects()
         s = self.settings
-        if not (s.items or s.aqueduct or s.silo or s.manual_productivity or s.effects or s.building_effects):
+        if not (s.items or s.aqueduct or s.silo or s.manual_productivity or s.effects or s.building_effects or s.residents):
             self.island.factories.pop(self.factory.guid, None)
         else:
             self.island.factories[self.factory.guid] = s
@@ -655,7 +737,15 @@ class FactoryBoostDialog(QDialog):
 class IslandEffectsDialog(QDialog):
     """Patron + devotion, heroic island-wide effects and festivals for one island."""
 
-    def __init__(self, ctx: AppContext, icons: Icons, island: IslandPlan, parent: QWidget | None = None, show_patron: bool = True):
+    def __init__(
+        self,
+        ctx: AppContext,
+        icons: Icons,
+        island: IslandPlan,
+        parent: QWidget | None = None,
+        show_patron: bool = True,
+        items: bool = True,
+    ):
         super().__init__(parent)
         self.ctx = ctx
         self.island = island
@@ -695,46 +785,26 @@ class IslandEffectsDialog(QDialog):
             self.island_size.setToolTip(ctx.t("island.sizeTip", good=ctx.name(lode_configs[0]["lode"]["product"])))
             pl.addWidget(label(ctx.t("island.size")), 2, 0)
             pl.addWidget(self.island_size, 2, 1)
-        # Albion, Aegyptus: the romanization blends the city status values (as the game shows it, or estimated)
-        self.romanization = QSpinBox()
-        self.romanization.setRange(0, 100)
-        self.romanization.setSuffix(" %")
-        self.own_romanization = QCheckBox(ctx.t("islandEffects.romanization"))
-        if show_patron and ctx.data.session_region(island.session) not in (None, "Roman"):
-            # the estimate from the island's residences and patron (without the entered value)
-            estimate = round(ctx.engine().solve_island(replace(island, romanization=None)).romanization * 100)
-            self.own_romanization.setChecked(island.romanization is not None)
-            self.romanization.setValue(round(island.romanization) if island.romanization is not None else estimate)
-            self.romanization.setEnabled(island.romanization is not None)
-            self.own_romanization.toggled.connect(self.romanization.setEnabled)
-            tip = ctx.t("islandEffects.romanizationTip", estimate=estimate)
-            self.own_romanization.setToolTip(tip)
-            self.romanization.setToolTip(tip)
-            pl.addWidget(self.own_romanization, 3, 0, 1, 2)
-            pl.addWidget(self.romanization, 3, 2)
-        else:
-            self.own_romanization.setVisible(False)
-            self.romanization.setVisible(False)
         self.patron.currentIndexChanged.connect(self._patron_info)
         self.devotion.valueChanged.connect(self._patron_info)
         layout.addWidget(patron_box)
         patron_box.setVisible(show_patron)
 
         self.search = QLineEdit()
-        self.search.setPlaceholderText(ctx.t("boost.searchItems"))
-        layout.addWidget(self.search)
+        self.search.setPlaceholderText(ctx.t("islandEffects.searchFestivals"))
         tabs = QTabWidget()
-        self.heroic = self._effect_tree(icons, self._heroic_effects(), set(island.island_effects))
         self.festivals = self._effect_tree(icons, self._festival_effects(), set(island.island_effects))
-        self.villa = self._effect_tree(icons, self._villa_items(), {slot.item for slot in island.residence_items})
-        tabs.addTab(self.heroic, ctx.t("islandEffects.heroic"))
-        tabs.addTab(self.festivals, ctx.t("islandEffects.festivals"))
-        villa_page = QWidget()
-        vl = QVBoxLayout(villa_page)
-        vl.setContentsMargins(0, 4, 0, 0)
-        vl.addWidget(label(ctx.t("islandEffects.villaHint"), "dim", wrap=True))
-        vl.addWidget(self.villa, 1)
-        tabs.addTab(villa_page, ctx.t("islandEffects.villa"))
+        festival_page = QWidget()
+        fl = QVBoxLayout(festival_page)
+        fl.setContentsMargins(0, 4, 0, 0)
+        fl.addWidget(self.search)
+        fl.addWidget(self.festivals, 1)
+        tabs.addTab(festival_page, ctx.t("islandEffects.festivals"))
+        # the island's items (villa / officium, heroic effects) as cards; the calculator has them in their own window
+        self.items_panel: IslandItemsPanel | None = None
+        if items:
+            self.items_panel = IslandItemsPanel(ctx, icons, island)
+            tabs.addTab(self.items_panel, ctx.t("islandEffects.items"))
         self.wonders = WonderPanel(ctx, icons, island)
         wonder_scroll = QScrollArea()
         wonder_scroll.setWidgetResizable(True)
@@ -745,32 +815,6 @@ class IslandEffectsDialog(QDialog):
         layout.addWidget(label(ctx.t("islandEffects.hint"), "dim", wrap=True))
         layout.addWidget(_buttons(self, ctx))
         self._patron_info()
-
-    def _heroic_effects(self) -> list[tuple[int, str, Any, list[str], str]]:
-        result = []
-        for item in self.ctx.data.items.values():
-            if not is_real_item(item):
-                continue
-            heroic = item.get("heroicEffect")
-            if not heroic or not heroic.get("buffs"):
-                continue
-            lines = effect_lines(self.ctx, heroic["buffs"])
-            result.append((heroic["guid"], self.ctx.i18n.loca(item), item.get("icon"), lines, target_summary(self.ctx, heroic["targets"])))
-        return sorted(result, key=lambda r: r[1])
-
-    def _villa_items(self) -> list[tuple[int, str, Any, list[str], str]]:
-        """Items placed in a villa / officium whose radius effect reaches residences."""
-        residences = {r["guid"] for r in self.ctx.data.residences.values()}
-        result = []
-        for item in self.ctx.data.items.values():
-            if not is_real_item(item) or item.get("allocation") != "Villa":
-                continue
-            effect = item["effect"]
-            if not effect.get("buffs") or not residences & set(effect["targets"]):
-                continue
-            lines = effect_lines(self.ctx, effect["buffs"])
-            result.append((item["guid"], self.ctx.i18n.loca(item), item.get("icon"), lines, target_summary(self.ctx, effect["targets"])))
-        return sorted(result, key=lambda r: r[1])
 
     def _festival_effects(self) -> list[tuple[int, str, Any, list[str], str]]:
         result = []
@@ -807,9 +851,8 @@ class IslandEffectsDialog(QDialog):
 
     def _filter(self, text: str) -> None:
         text = text.lower()
-        for tree in (self.heroic, self.festivals, self.villa):
-            for row in top_items(tree):
-                row.setHidden(bool(text) and all(text not in row.text(c).lower() for c in range(3)))
+        for row in top_items(self.festivals):
+            row.setHidden(bool(text) and all(text not in row.text(c).lower() for c in range(3)))
 
     def _patron_info(self) -> None:
         guid = self.patron.currentData()
@@ -821,20 +864,15 @@ class IslandEffectsDialog(QDialog):
             self.island.devotion = self.devotion.value()
         if self.island_size.count():
             self.island.island_size = self.island_size.currentData()
-        if self.romanization.isVisibleTo(self):
-            self.island.romanization = float(self.romanization.value()) if self.own_romanization.isChecked() else None
-        effects: list[int] = []
-        for tree in (self.heroic, self.festivals):
-            for row in top_items(tree):
-                if row.checkState(0) == Qt.CheckState.Checked:
-                    effects.append(int(row.data(0, Qt.ItemDataRole.UserRole)))
-        self.island.island_effects = effects
-        boosted = {slot.item: slot.boosted for slot in self.island.residence_items}
-        self.island.residence_items = [
-            ItemSlot(int(row.data(0, Qt.ItemDataRole.UserRole)), boosted.get(int(row.data(0, Qt.ItemDataRole.UserRole)), False))
-            for row in top_items(self.villa)
-            if row.checkState(0) == Qt.CheckState.Checked
+        # the festivals ticked here; the other island effects (heroic) stay or come from the items tab
+        festivals = {int(row.data(0, Qt.ItemDataRole.UserRole)) for row in top_items(self.festivals)}
+        effects = [e for e in self.island.island_effects if e not in festivals]
+        effects += [
+            int(row.data(0, Qt.ItemDataRole.UserRole)) for row in top_items(self.festivals) if row.checkState(0) == Qt.CheckState.Checked
         ]
+        self.island.island_effects = effects
+        if self.items_panel is not None:
+            self.items_panel.apply()
         self.wonders.apply(self.island)
 
 

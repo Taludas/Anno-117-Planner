@@ -21773,38 +21773,6 @@
    }
   }
  },
- "166526": {
-  "guid": 166526,
-  "name": "DLC03 HoF Specialist Military General L FunctionalEffect Buff",
-  "loca": {
-   "english": "Scorpio Africanus Minor, Legally Distinct General",
-   "german": "Scorpio Africanus Minor, unabhängiger General ",
-   "spanish": "Scorpio Africanus Minor, general de jurisdicción propia",
-   "french": "Scorpio Africanus Minor, général juridiquement distinct",
-   "italian": "Scorpio Africanus Minor, generale giuridicamente distinto",
-   "japanese": "​小​スコルピオ・​アフリカヌス、​法​的​に​別人​の​将軍",
-   "korean": "​스코르피오 ​아프리카누스 ​마이너, ​법적으로 ​구별되는 ​장군",
-   "polish": "Scorpio Africanus Mniejszy, oficjalnie wyróżniony",
-   "brazilian": "Scorpio Africanus Minor, General Legalmente Distinto",
-   "russian": "Скорпион Африкан Младший, легально независимый генерал",
-   "simplified_chinese": "​非洲​征服者​小西​庇​奥，​此​将军​并非​彼​将军",
-   "traditional_chinese": "​「依法​有​別​的​將領」​小​亞​非​利加​努​斯​天蠍"
-  },
-  "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_01.png",
-  "template": "BuildingBuff",
-  "sourceCategory": "Adjacency",
-  "stackable": false,
-  "description": null,
-  "calc": {},
-  "properties": {
-   "Buff": {
-    "SourceCategory": "Adjacency"
-   },
-   "RecruitmentUpgrade": {
-    "RecruitmentSpeedInPercent": 75
-   }
-  }
- },
  "166531": {
   "guid": 166531,
   "name": "DLC03 HoF Specialist Military General L Buff Boosted",
@@ -21843,6 +21811,38 @@
      "value": 100.0,
      "percental": false
     }
+   }
+  }
+ },
+ "166526": {
+  "guid": 166526,
+  "name": "DLC03 HoF Specialist Military General L FunctionalEffect Buff",
+  "loca": {
+   "english": "Scorpio Africanus Minor, Legally Distinct General",
+   "german": "Scorpio Africanus Minor, unabhängiger General ",
+   "spanish": "Scorpio Africanus Minor, general de jurisdicción propia",
+   "french": "Scorpio Africanus Minor, général juridiquement distinct",
+   "italian": "Scorpio Africanus Minor, generale giuridicamente distinto",
+   "japanese": "​小​スコルピオ・​アフリカヌス、​法​的​に​別人​の​将軍",
+   "korean": "​스코르피오 ​아프리카누스 ​마이너, ​법적으로 ​구별되는 ​장군",
+   "polish": "Scorpio Africanus Mniejszy, oficjalnie wyróżniony",
+   "brazilian": "Scorpio Africanus Minor, General Legalmente Distinto",
+   "russian": "Скорпион Африкан Младший, легально независимый генерал",
+   "simplified_chinese": "​非洲​征服者​小西​庇​奥，​此​将军​并非​彼​将军",
+   "traditional_chinese": "​「依法​有​別​的​將領」​小​亞​非​利加​努​斯​天蠍"
+  },
+  "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_01.png",
+  "template": "BuildingBuff",
+  "sourceCategory": "Adjacency",
+  "stackable": false,
+  "description": null,
+  "calc": {},
+  "properties": {
+   "Buff": {
+    "SourceCategory": "Adjacency"
+   },
+   "RecruitmentUpgrade": {
+    "RecruitmentSpeedInPercent": 75
    }
   }
  },
@@ -60502,7 +60502,12 @@
   },
   "properties": {
    "Buff": {
-    "SourceCategory": "Adjacency"
+    "SourceCategory": "Adjacency",
+    "BlocksOtherBuffs": [
+     {
+      "BlockedBuff": 158335
+     }
+    ]
    },
    "FactoryUpgrade": {
     "ProductivityUpgrade": {
@@ -60548,7 +60553,12 @@
     }
    },
    "Buff": {
-    "SourceCategory": "Adjacency"
+    "SourceCategory": "Adjacency",
+    "BlocksOtherBuffs": [
+     {
+      "BlockedBuff": 184288
+     }
+    ]
    }
   }
  },
@@ -60579,7 +60589,15 @@
   },
   "properties": {
    "Buff": {
-    "SourceCategory": "Adjacency"
+    "SourceCategory": "Adjacency",
+    "BlocksOtherBuffs": [
+     {
+      "BlockedBuff": 158335
+     },
+     {
+      "BlockedBuff": 158338
+     }
+    ]
    },
    "FactoryUpgrade": {
     "ProductivityUpgrade": {
@@ -60625,7 +60643,15 @@
     }
    },
    "Buff": {
-    "SourceCategory": "Adjacency"
+    "SourceCategory": "Adjacency",
+    "BlocksOtherBuffs": [
+     {
+      "BlockedBuff": 184288
+     },
+     {
+      "BlockedBuff": 184289
+     }
+    ]
    }
   }
  },
@@ -61641,17 +61667,17 @@
   "stackable": false,
   "description": {
    "english": "Dovecotes are optional modules that increase the output of farms in Aegyptus once supplied with additional input goods.",
-   "german": "Taubenschläge sind optionale Module, die den Ertrag des zugehörigen Hofgebäudes erhöhen, sobald sie mit zusätzlichen Eingangswaren versorgt werden.",
-   "spanish": "Los palomares son módulos opcionales que aumentan la expedición de la granja si se le proporcionan productos de recepción adicionales.",
-   "french": "Les colombiers sont des modules facultatifs qui augmentent la production de leur bâtiment agricole lorsqu'ils sont alimentés en marchandises supplémentaires.",
-   "italian": "I colombai sono moduli opzionali che aumentano la produzione delle fattorie non appena vengono riforniti di ulteriori merci.",
-   "japanese": "​鳩​小屋​は、​追加​の​品物​を​投入​する​こと​で、​その​農業​施設​の​生産​量​を​増やす​こと​が​できる​オプション​の​モジュール​だ。",
-   "korean": "​비둘기장은 ​추가 ​자원을 ​공급받으면 ​농장 ​건물의 ​생산량을 ​늘려주는 ​선택적 ​모듈입니다.",
-   "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych, o ile zostaną wyposażone w dodatkowe towary.",
-   "brazilian": "Pombais são módulos opcionais que aumentam a produção da sua construção de fazenda, após receber mercadorias adicionais.",
-   "russian": "Голубятни – необязательные модули, которые при поставке дополнительного сырья повышают производительность хозяйственной постройки.",
-   "simplified_chinese": "​鸽​舍​是​可​选​的​模​块，​一旦​为​其​供应​了​额外​的​投入​物资，​就​能​提高​其​对应​农场​建筑​的​产量。",
-   "traditional_chinese": "​鴿​舍​是​可​選​的​建築​模組，​只要​供應​額外​的​原​物料，​即可​提高​所屬​農場​的​產量。"
+   "german": "Taubenschläge sind optionale Module, die den Ertrag der Farmen und Höfe in Aegyptus erhöhen, sobald sie mit zusätzlichen Eingangswaren versorgt werden.",
+   "spanish": "Los palomares son módulos opcionales que aumentan la expedición de las granjas en Egipto si se les proporcionan productos de recepción adicionales.",
+   "french": "Les colombiers sont des modules facultatifs qui augmentent la production des fermes d'Égypte lorsqu'ils sont alimentés en marchandises supplémentaires.",
+   "italian": "Le colombaie sono moduli opzionali che aumentano la produzione delle fattorie nell'Aegyptus non appena vengono rifornite di ulteriori merci.",
+   "japanese": "​鳩​小屋​は、​追加​の​品物​を​投入​する​こと​で、​アイギュプト​に​ある​農場​の​生産​量​を​増やす​こと​が​できる​オプション​の​モジュール​だ。",
+   "korean": "​비둘기장은 ​추가 ​자원을 ​공급받으면 ​아이깁투스 ​농장의 ​생산량을 ​늘려주는 ​선택적 ​모듈입니다.",
+   "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych w Egipcie, o ile zostaną wyposażone w dodatkowe towary.",
+   "brazilian": "Pombais são módulos opcionais que aumentam a produção das fazendas no Aegyptus, após receberem mercadorias adicionais.",
+   "russian": "Голубятни – необязательные модули, которые при поставке дополнительного сырья повышают производительность хозяйств в Эгипте.",
+   "simplified_chinese": "​鸽​舍​是​可​选​的​模​块，​一旦​为​其​供应​了​额外​的​投入​物资，​就​能​提高​埃​古​普​托​斯​农场​的​产量。",
+   "traditional_chinese": "​鴿​舍​是非​強制​的​建築​模組，​只要​供應​額外​的​原​物料，​即可​提升​埃及​農場​的​產量。"
   },
   "calc": {
    "productivity": 50.0,
@@ -62201,18 +62227,18 @@
   "guid": 159010,
   "name": "TechEffect DesertOasis Buff",
   "loca": {
-   "english": "Underground Pithoi",
-   "german": "Unterirdische Pithoi",
-   "spanish": "Tinaja enterrada",
-   "french": "Pithoi souterrains",
-   "italian": "Pithoi sotterranei",
-   "japanese": "​地下​の​ピトス",
-   "korean": "​지하 ​피토이",
-   "polish": "Podziemne pitosy",
-   "brazilian": "Pitos subterrâneos",
-   "russian": "Подземные пифосы",
-   "simplified_chinese": "​地下​的​陶​罐",
-   "traditional_chinese": "​地下​雙​耳​陶​甕"
+   "english": "Water-Saving Measures",
+   "german": "Wassersparende Maßnahmen",
+   "spanish": "Medidas de ahorro de agua",
+   "french": "Mesures d'économie d'eau",
+   "italian": "Misure di risparmio idrico",
+   "japanese": "​節水​施策",
+   "korean": "​절수 ​조치",
+   "polish": "Oszczędzanie wody",
+   "brazilian": "Medidas de economia de água",
+   "russian": "Меры экономии воды",
+   "simplified_chinese": "​省​水​措施",
+   "traditional_chinese": "​省​水​措施"
   },
   "icon": "data/ui/fhd/dlc03/icon_content/tech_tree/icon_3d_techtree_subsurface_jars.png",
   "template": "BuildingBuff",
@@ -68006,17 +68032,23 @@
   "stackable": false,
   "description": null,
   "calc": {
-   "functionalEffect": 156182,
    "attributesPercent": {
-    "Population": 10.0
+    "Population": 10.0,
+    "Money": 15.0,
+    "Prestige": 20.0
    }
   },
   "properties": {
    "BuildingUpgrade": {
-    "AdditionalFunctionalEffect": 156182,
     "AdditionalAttributes": {
      "Population": {
       "AmountOrPercent": 10.0
+     },
+     "Money": {
+      "AmountOrPercent": 15.0
+     },
+     "Prestige": {
+      "AmountOrPercent": 20.0
      }
     }
    },
@@ -68092,17 +68124,23 @@
   "stackable": false,
   "description": null,
   "calc": {
-   "functionalEffect": 156184,
    "attributesPercent": {
-    "Population": 15.0
+    "Population": 15.0,
+    "Money": 20.0,
+    "Prestige": 20.0
    }
   },
   "properties": {
    "BuildingUpgrade": {
-    "AdditionalFunctionalEffect": 156184,
     "AdditionalAttributes": {
      "Population": {
       "AmountOrPercent": 15.0
+     },
+     "Money": {
+      "AmountOrPercent": 20.0
+     },
+     "Prestige": {
+      "AmountOrPercent": 20.0
      }
     }
    },
@@ -68349,18 +68387,18 @@
   "guid": 175093,
   "name": "Specialist FinalDecision (Main Story Reward) Buff",
   "loca": {
-   "english": "Hana Lector, Promulgator of Perspectives",
-   "german": "Hana Lector, Verkünderin von Perspektiven",
-   "spanish": "Hana Lector, promulgadora de perspectivas",
-   "french": "Hana Lector, propagatrice de perspectives",
-   "italian": "Hana Lector, promulgatrice di prospettive",
-   "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-   "korean": "​하나 ​렉터, ​관점의 ​전파자",
-   "polish": "Hana Lector, Głosicielka Poglądów",
-   "brazilian": "Hana Lector, promulgadora de perspectivas",
-   "russian": "Гана Лектор, Глас Объективности",
-   "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-   "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+   "english": "Hanus Lector, Promulgator of Perspectives",
+   "german": "Hanus Lector, Verkünder von Perspektiven",
+   "spanish": "Hanus Lector, promulgador de perspectivas",
+   "french": "Hanibus Lector, propagateur de perspectives",
+   "italian": "Hanus Lector, promulgatore di prospettive",
+   "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+   "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+   "polish": "Hanus Lector, Głosiciel Poglądów",
+   "brazilian": "Hanus Lector, promulgador de perspectivas",
+   "russian": "Ган Лектор, Глас Объективности",
+   "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+   "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
   },
   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_48.png",
   "template": "BuildingBuff",
@@ -68409,18 +68447,18 @@
   "guid": 175095,
   "name": "Specialist FinalDecision (Main Story Reward) Buff Boosted",
   "loca": {
-   "english": "Hana Lector, Promulgator of Perspectives",
-   "german": "Hana Lector, Verkünderin von Perspektiven",
-   "spanish": "Hana Lector, promulgadora de perspectivas",
-   "french": "Hana Lector, propagatrice de perspectives",
-   "italian": "Hana Lector, promulgatrice di prospettive",
-   "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-   "korean": "​하나 ​렉터, ​관점의 ​전파자",
-   "polish": "Hana Lector, Głosicielka Poglądów",
-   "brazilian": "Hana Lector, promulgadora de perspectivas",
-   "russian": "Гана Лектор, Глас Объективности",
-   "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-   "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+   "english": "Hanus Lector, Promulgator of Perspectives",
+   "german": "Hanus Lector, Verkünder von Perspektiven",
+   "spanish": "Hanus Lector, promulgador de perspectivas",
+   "french": "Hanibus Lector, propagateur de perspectives",
+   "italian": "Hanus Lector, promulgatore di prospettive",
+   "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+   "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+   "polish": "Hanus Lector, Głosiciel Poglądów",
+   "brazilian": "Hanus Lector, promulgador de perspectivas",
+   "russian": "Ган Лектор, Глас Объективности",
+   "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+   "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
   },
   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_48.png",
   "template": "BuildingBuff",
@@ -68945,76 +68983,6 @@
    },
    "Buff": {
     "SourceCategory": "Adjacency"
-   }
-  }
- },
- "183251": {
-  "guid": 183251,
-  "name": "DLC03 Specialist DecisionReward L Roman Buff",
-  "loca": {
-   "english": "Gaius Romanus Gaisos, Ardent Imperialist",
-   "german": "Gaius Romanus Gaisos, leidenschaftlicher Imperialist",
-   "spanish": "Gaius Romanus Gaisos, imperialista acérrimo",
-   "french": "Gaius Romanus Gaisos, impérialiste fervent",
-   "italian": "Gaius Romanus Gaisos, ardente imperialista",
-   "japanese": "​ガイウス・​ロマーヌス・​ガイソス、​熱烈​な​帝国​主義​者",
-   "korean": "​가이우스 ​로마누스 ​가이소스, ​열렬한 ​제국주의자",
-   "polish": "Gajus Romanus Gaisos, zagorzały imperialista",
-   "brazilian": "Gaius Romanus Gaisos, Imperialista Ardente",
-   "russian": "Гай Роман Гайсос, неуемный империалист",
-   "simplified_chinese": "​盖​乌​斯​·​罗​曼​努​斯​·​盖​索​斯，​狂热​的​帝国​主义​者",
-   "traditional_chinese": "​「熱血​帝國主義​者」​蓋​烏​斯．​羅馬​努​斯．​蓋​索​斯"
-  },
-  "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_42.png",
-  "template": "BuildingBuff",
-  "sourceCategory": "Item",
-  "stackable": false,
-  "description": null,
-  "calc": {},
-  "properties": {
-   "HealthUpgrade": {
-    "EncampedUnitSelfHealMultiplierUpgrade": {
-     "value": 150.0,
-     "percental": true
-    }
-   },
-   "Buff": {
-    "SourceCategory": "Item"
-   }
-  }
- },
- "183252": {
-  "guid": 183252,
-  "name": "DLC03 Specialist DecisionReward L Roman Buff Boosted",
-  "loca": {
-   "english": "Gaius Romanus Gaisos, Ardent Imperialist",
-   "german": "Gaius Romanus Gaisos, leidenschaftlicher Imperialist",
-   "spanish": "Gaius Romanus Gaisos, imperialista acérrimo",
-   "french": "Gaius Romanus Gaisos, impérialiste fervent",
-   "italian": "Gaius Romanus Gaisos, ardente imperialista",
-   "japanese": "​ガイウス・​ロマーヌス・​ガイソス、​熱烈​な​帝国​主義​者",
-   "korean": "​가이우스 ​로마누스 ​가이소스, ​열렬한 ​제국주의자",
-   "polish": "Gajus Romanus Gaisos, zagorzały imperialista",
-   "brazilian": "Gaius Romanus Gaisos, Imperialista Ardente",
-   "russian": "Гай Роман Гайсос, неуемный империалист",
-   "simplified_chinese": "​盖​乌​斯​·​罗​曼​努​斯​·​盖​索​斯，​狂热​的​帝国​主义​者",
-   "traditional_chinese": "​「熱血​帝國主義​者」​蓋​烏​斯．​羅馬​努​斯．​蓋​索​斯"
-  },
-  "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_42.png",
-  "template": "BuildingBuff",
-  "sourceCategory": "Item",
-  "stackable": false,
-  "description": null,
-  "calc": {},
-  "properties": {
-   "HealthUpgrade": {
-    "EncampedUnitSelfHealMultiplierUpgrade": {
-     "value": 200.0,
-     "percental": true
-    }
-   },
-   "Buff": {
-    "SourceCategory": "Item"
    }
   }
  },

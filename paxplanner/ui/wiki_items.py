@@ -33,9 +33,10 @@ from paxplanner.context import AppContext
 from paxplanner.i18n import fold, number_separators
 from paxplanner.model import quests as Q
 from paxplanner.model.gamedata import MONEY
-from paxplanner.model.wiki import ConditionLine, Describer, WikiData, zone_text
+from paxplanner.model.wiki import Describer, WikiData, zone_text
 from paxplanner.ui import theme
 from paxplanner.ui.hub_tab import SortableItem, setup_table
+from paxplanner.ui.item_card import boost_condition, condition_inline, item_catalog  # noqa: F401 - re-exported
 from paxplanner.ui.widgets import Icons, clear_layout, fmt, icon_html, label, remember_splitter
 from paxplanner.ui.wiki_common import FALLBACK_ICONS, PoolHover, Section, icon_row, line_html, rich, separator
 
@@ -687,7 +688,15 @@ class ItemInspector(QWidget):
         return zone_text(self.ctx.t, self.ui_texts.get("reputationZones") or {}, literal, self.ctx.i18n.loca)
 
     def describer(self) -> Describer:
-        return Describer(self.ctx.t, self.name, self.members, self._condition_text, attribute=self.attribute_name, zone=self.zone_name)
+        return Describer(
+            self.ctx.t,
+            self.name,
+            self.members,
+            self._condition_text,
+            attribute=self.attribute_name,
+            zone=self.zone_name,
+            asset=lambda guid: self.assets.get(str(guid)) or {},
+        )
 
     def origin_name(self, origin: str) -> str:
         """'DLC01' -> the DLC's name in the game ("base": the game's "Base Game")."""
@@ -930,21 +939,6 @@ class ItemInspector(QWidget):
             self.show_item(self.by_guid.get(self.current))
 
 
-def condition_inline(lines: list[ConditionLine]) -> str:
-    """The condition lines in one line: parts joined by "; ", the members of a "one of" group by " / "."""
-    parts: list[str] = []
-    index = 0
-    while index < len(lines):
-        line = lines[index]
-        members: list[str] = []
-        while index + 1 < len(lines) and lines[index + 1].depth > line.depth:
-            index += 1
-            members.append(lines[index].text)
-        parts.append(f"{line.text} {' / '.join(members)}" if members else line.text)
-        index += 1
-    return "; ".join(parts)
-
-
 def _line_key(line: dict[str, Any]) -> str:
     return f"{(line.get('text') or {}).get('english', '')}|{line.get('value')}|{line.get('icon')}"
 
@@ -959,15 +953,7 @@ def percent_text(chance: float) -> str:
     return f"{value:.2g} %".replace(".", number_separators()[1])
 
 
-_CATALOGS: dict[str, WikiData] = {}
-
-
-def _catalog(ctx: AppContext) -> WikiData:
-    """The item catalogue, read once per data folder."""
-    key = str(ctx.data.directory)
-    if key not in _CATALOGS:
-        _CATALOGS[key] = WikiData(ctx.data.directory)
-    return _CATALOGS[key]
+_catalog = item_catalog
 
 
 def origin_logo(ctx: AppContext, origin: str) -> tuple[Any, str]:
@@ -975,36 +961,3 @@ def origin_logo(ctx: AppContext, origin: str) -> tuple[Any, str]:
     entry = ((_catalog(ctx).items.get("uiTexts") or {}).get("origins") or {}).get(origin) or {}
     icon = ctx.data.ui_icons.get("baseGame") if origin == "base" else entry.get("icon")
     return icon, ctx.i18n.loca(entry["loca"], origin) if entry.get("loca") else origin
-
-
-def boost_condition(ctx: AppContext, item: int) -> str:
-    """The condition the game checks for an item's boost, in one line (the Item Inspector's wording); "" if unknown.
-    The item catalogue is read once per data folder."""
-    data = _catalog(ctx).items
-    entry = next((i for i in data.get("items", []) if i.get("guid") == item), None)
-    condition = ((entry or {}).get("boost") or {}).get("condition")
-    if not condition:
-        return ""
-    assets: dict[str, Any] = data.get("assets", {})
-
-    def name(guid: int) -> str:
-        found = assets.get(str(guid)) or {}
-        return ctx.i18n.loca(found["loca"], str(guid)) if found.get("loca") else ctx.name(guid)
-
-    def members(guid: int) -> list[int]:
-        return list((assets.get(str(guid)) or {}).get("members") or [])
-
-    def text(text_id: int) -> str:
-        values = (data.get("conditionTexts") or {}).get(str(text_id)) or {}
-        return ctx.i18n.loca(values, "") if values else ""
-
-    zones = (data.get("uiTexts") or {}).get("reputationZones") or {}
-    describer = Describer(
-        ctx.t,
-        name,
-        members,
-        text,
-        attribute=lambda literal: ctx.i18n.loca(ctx.data.need_attributes.get(literal), literal),
-        zone=lambda literal: zone_text(ctx.t, zones, literal, ctx.i18n.loca),
-    )
-    return condition_inline(describer.lines(condition))

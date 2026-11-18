@@ -264,5 +264,10 @@ def _update_island(
         target.public_coverages[level] = dict(source.public_coverages.get(level) or {})
     target.residence_items = list(source.residence_items)
     target.villa_coverage = source.villa_coverage
+    target.item_coverage = {item: dict(tiers) for item, tiers in source.item_coverage.items()}
+    # the people living in non-residences as the game registered them (a save without them keeps the plan's)
+    if source.building_inhabitants or source.other_inhabitants:
+        target.building_inhabitants = dict(source.building_inhabitants)
+        target.other_inhabitants = dict(source.other_inhabitants)
     if not protected:
         target.residences = dict(source.residences)

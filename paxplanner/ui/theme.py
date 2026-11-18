@@ -95,6 +95,7 @@ QFrame#panel, QWidget#panel {{
     border: 1px solid #3a5070;
     border-radius: 3px;
 }}
+QFrame#panel[used="true"] {{ border: 1px solid {GOLD_SOFT}; }}
 QLabel {{ background: transparent; }}
 QLabel#title {{ font-family: "{TITLE_FONT}", {_FALLBACK_CSS}; font-size: 20pt; color: {FG_MAIN}; }}
 QLabel#subtitle {{ font-family: "{TITLE_FONT}", {_FALLBACK_CSS}; font-size: 14pt; color: {GOLD_SOFT}; }}

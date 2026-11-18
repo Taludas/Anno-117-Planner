@@ -2804,17 +2804,17 @@
    },
    "wonderDescription": {
     "english": "Enables you to build Dovecotes. <b>N.B. Dovecotes, like e.g. fields, can only be built from the menu of a given Plantation in Aegyptus, boosting its productivity.</b>",
-    "german": "Ermöglicht dir, Taubenschläge zu bauen. <b>Hinweis: Taubenschläge, so wie auch Felder, können nur über das Menü der jeweiligen Plantage gebaut werden, um deren Produktivität zu stärken.</b>",
-    "spanish": "Te permite construir palomares. <b>Nota: Los palomares, al igual que los campos, solo pueden construirse desde el menú de una plantación determinada e incrementan su productividad.</b>",
-    "french": "Permet de construire des colombiers. <b>Remarque : à l'instar des champs, les colombiers ne peuvent être construits que depuis le menu d'une plantation donnée, dont ils augmentent la productivité.</b>",
-    "italian": "Ti permette di costruire colombai. <b>N.B. I colombai, come i campi, possono essere costruiti solo dal menu di una data piantagione, aumentandone la produttività.</b>",
-    "japanese": "​鳩​小屋​を​建設​できる​よう​に​なる。<b>​なお​鳩​小屋​は、​例えば​畑​の​よう​に​特定​の​農園​メニュー​から​のみ​建設​する​こと​が​でき、​その​生産​性​を​向上​させる。</b>",
-    "korean": "​비둘기장을 ​건설할 ​수 ​있습니다. <b>​참고: ​비둘기장은 ​밭 ​등과 ​마찬가지로 ​특정 ​농장의 ​메뉴에서만 ​건설할 ​수 ​있으며, ​해당 ​농장의 ​생산성을 ​향상시킵니다.</b>",
-    "polish": "Umożliwia budowę gołębników. <b>Uwaga: gołębniki, podobnie jak np. pola, można budować wyłącznie z poziomu menu danej plantacji, zwiększając jej produktywność.</b>",
-    "brazilian": "Permite construir Pombais. <b>Pombais, assim como campos, só podem ser construídos no menu de uma determinada Plantação, aumentando sua produtividade.</b>",
-    "russian": "Позволяет строить голубятни.<b>Примечание: голубятни, как и, скажем, поля, можно выбирать только из меню плантации, чтобы повысить продуктивность.</b>",
-    "simplified_chinese": "​允许​建造​鸽​舍。<b>​注：​与​农田​类似，​鸽​舍​只能​通过​特定​种植​园​的​菜单​进行​建造，​用​来​提升​其​生产​效率。</b>",
-    "traditional_chinese": "​讓​你​能夠​建造​「鴿​舍」。<b>​請​注意：​鴿​舍​和​「田地」​等​設施​一樣，​只能​透過​特定​「農園」​的​選單​建造，​並可​提升​其​生產​效率。</b>"
+    "german": "Ermöglicht dir, Taubenschläge zu bauen. <b>Hinweis: Taubenschläge, so wie auch Felder, können nur über das Menü der jeweiligen Plantage in Aegyptus gebaut werden, um deren Produktivität zu stärken.</b>",
+    "spanish": "Te permite construir palomares. <b>Nota: Los palomares, al igual que los campos, solo pueden construirse desde el menú de una plantación determinada en Egipto e incrementan su productividad.</b>",
+    "french": "Permet de construire des colombiers. <b>Remarque : à l'instar des champs, les colombiers ne peuvent être construits que depuis le menu d'une plantation en Égypte, dont ils augmentent la productivité.</b>",
+    "italian": "Ti permette di costruire colombaie. <b>N.B. Le colombaie, come i campi, possono essere costruite solo dal menu di una data piantagione dell'Aegyptus, aumentandone la produttività.</b>",
+    "japanese": "​鳩​小屋​を​建設​できる​よう​に​なる。<b>​なお​鳩​小屋​は、​例えば​畑​の​よう​に​アイギュプト​の​特定​の​農園​メニュー​から​のみ​建設​する​こと​が​でき、​その​生産​性​を​向上​させる。</b>",
+    "korean": "​비둘기장을 ​건설할 ​수 ​있습니다. <b>​참고: ​비둘기장은 ​밭 ​등과 ​마찬가지로 ​아이깁투스 ​내 ​특정 ​농장의 ​메뉴에서만 ​건설할 ​수 ​있으며, ​해당 ​농장의 ​생산성을 ​향상시킵니다.</b>",
+    "polish": "Umożliwia budowę gołębników. <b>Uwaga: gołębniki, podobnie jak np. pola, można budować wyłącznie z poziomu menu danej plantacji w Egipcie, zwiększając jej produktywność.</b>",
+    "brazilian": "Permite construir Pombais. <b>Pombais, assim como campos, só podem ser construídos no menu de uma determinada Plantação no Aegyptus, aumentando sua produtividade.</b>",
+    "russian": "Позволяет строить голубятни. <b>Примечание: голубятни, как и, скажем, поля, можно выбирать только из меню эгиптской плантации, чтобы повысить продуктивность.</b>",
+    "simplified_chinese": "​允许​建造​鸽​舍。<b>​注：​与​农田​类似，​鸽​舍​只能​通过​埃​古​普​托​斯​指定​种植​园​的​菜单​进行​建造，​用​来​提升​其​生产​效率。</b>",
+    "traditional_chinese": "​解​鎖​鴿​舍​的​建造​功能。<b>​注意：​鴿​舍​與​田地​等​設施​相同，​只能​從​埃及​農園​的​選單​中​建造，​並可​提高​該​農園​的​生產​效率。</b>"
    },
    "description": {
     "english": "Grinning Sobek, king of the river bank, lurks unseen. All that comes he consumes, and yet has a stomach that can never be filled. As demand scales, so does his unremitting appetite for more.",
@@ -3102,7 +3102,7 @@
     153781
    ],
    "artwork": "data/ui/fhd/dlc03/features/religion/artwork_deity_thoth_1248.png",
-   "romanization": "Roman",
+   "romanization": "None",
    "romanizationPerDevotion": 0.0
   }
  ],

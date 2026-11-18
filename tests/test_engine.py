@@ -816,6 +816,21 @@ def test_granaries_boost_farms_in_range(data: GameData) -> None:
     assert Plan.from_json(raw).islands[0].factories[EGYPT_BARLEY_FIELD].building_effects == [by_emitter[153060]]
 
 
+def test_granaries_in_range_do_not_stack(data: GameData) -> None:
+    """Since game 3.0.1 a larger granary blocks the smaller ones' buffs (BlocksOtherBuffs): farms in range of several
+    granaries get the largest one; with shares the smaller one counts for the farms the larger does not reach."""
+    by_emitter = {b["emitters"][0]: g for g, b in data.building_boosts.items()}
+    farm = data.factories[EGYPT_BARLEY_FIELD]
+    island = IslandPlan("A", _session(data, "Egyptian"))
+    engine = Engine(data, Plan(islands=[island]), round_buildings=False)
+    base = engine.boost(island, farm).productivity
+    every = FactorySettings(building_effects=[by_emitter[g] for g in GRANARY_FARMS])
+    assert engine.boost(island, farm, every).productivity == pytest.approx(base + 35.0)
+    large, medium = by_emitter[153060], by_emitter[153059]
+    half = FactorySettings(building_effects=[large, medium], shares={f"building:{large}": 50.0})
+    assert engine.boost(island, farm, half).productivity == pytest.approx(base + 0.5 * 35.0 + 0.5 * 25.0)
+
+
 def test_building_materials_add_end_buildings_and_their_chain(data: GameData) -> None:
     """The switch adds the wanted end buildings with their inputs, at the productivity set for each building; the
     "In game" comparison reads the same lines."""

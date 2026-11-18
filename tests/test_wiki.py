@@ -40,6 +40,28 @@ def test_item_catalogue(wiki: WikiData) -> None:
     assert {"trader", "contract", "festival", "shipDrop", "visitors", "research", "quest", "hallOfFame"} <= kinds
 
 
+def test_item_boost_conditions_on_the_holder_and_its_island(wiki: WikiData) -> None:
+    """Conditions on the item's holder (the ship it is in, via the matcher) and on its island (context objects)."""
+    data = wiki.items
+    assets = data["assets"]
+    describer = _describer(data)
+    describer.asset = lambda guid: assets.get(str(guid)) or {}
+    items = {i["guid"]: i for i in data["items"]}
+
+    def text(item: int) -> str:
+        return " | ".join(line.text for line in describer.lines(items[item]["boost"]["condition"]))
+
+    assert text(71550) == "cond.holderIs[('holder', 'Flagship')]"  # Paullus Julius Frigoris
+    assert text(42617) == "cond.holderModules[('count', '3')]"  # Connmhach
+    assert text(71585) == "cond.holderMilitaryModules[('count', '2')]"  # Calydon Deiranira
+    assert text(91417) == "cond.itemUsedWith[('amount', '4'), ('items', 'cond.anyItems[]')]"  # Arruns: any 4 items
+    # Ciara Tógáil: the three racing specialists, all of them on her island
+    ciara = text(156717)
+    assert ciara.startswith("cond.itemUsedAll") and ciara.endswith("cond.onItemIsland[]")
+    assert ciara.count(";") == 2 and "159708" not in ciara
+    assert text(41350).endswith("cond.onItemIsland[]")  # Dorian: Health on his island
+
+
 def test_achievement_conditions(wiki: WikiData) -> None:
     data = wiki.achievements
     assert len(data["sets"]) >= 14
@@ -761,7 +783,7 @@ def test_building_materials_reach_the_in_game_comparison() -> None:
 def test_atlas_ratings_of_the_rest_of_latium_and_aegyptus() -> None:
     from paxplanner.context import AppContext
     from paxplanner.model.wiki import WikiData
-    from paxplanner.ui.wiki_atlas import BAD, EGYPT_RATED, GOOD, MIDDLE, rated
+    from paxplanner.ui.wiki_atlas import BAD, EGYPT_RATED, GOOD, MIDDLE, rated, with_copies
 
     ctx = AppContext()
     by = {(i["region"], i["short"]): i for i in WikiData(ctx.data.directory).island_atlas["islands"]}
@@ -770,6 +792,9 @@ def test_atlas_ratings_of_the_rest_of_latium_and_aegyptus() -> None:
     assert rated(by[("Roman", "dlc01_continental_01")], "coast", BAD) == GOOD
     assert EGYPT_RATED["riverbank"]["egypt_dlc_03_valley_large_04"] == MIDDLE
     assert EGYPT_RATED["coast"]["egypt_dlc_03_valley_medium_04"] == BAD
+    assert EGYPT_RATED["coast"]["egypt_dlc_03_valley_medium_02"] == GOOD  # second coast since game update 3.0.1
+    small = {"egypt_dlc_03_valley_small_04": MIDDLE}
+    assert with_copies(small)["egypt_dlc_03_valley_small_04_layer01"] == MIDDLE
 
 
 def test_public_view_splendour_and_paved_roads() -> None:

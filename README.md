@@ -145,7 +145,7 @@ What a savegame brings: your islands with their names, the built buildings with 
 
 **Autosaves:** under **Settings → Savegame import**, tick **Merge new autosaves automatically**, choose your saves folder (`Documents\Anno 117 - Pax Romana\accounts\…`) and an interval. The planner then merges the newest autosave whenever the game has written a new one.
 
-**Tools:** decoding a save needs two free tools of the Anno modding community, RdaConsole (RDAExplorer) and FileDBReader, and the .NET runtime (version 6 or newer, e.g. .NET 8). The first time you import, the planner offers to download the tools from GitHub, or you choose where you keep them; their paths can be changed under **Settings → Savegame import**. A late-game save takes about half a minute. Islands get their names from the game: the ones you gave them, else the game's default names, also those of islands taken over from rivals.
+**Tools:** decoding a save needs two free tools of the Anno modding community, RdaConsole and FileDBReader, and the .NET runtime (version 6 or newer, e.g. .NET 8). The first time you import, the planner offers to download the tools from GitHub, or you choose where you keep them; their paths can be changed under **Settings → Savegame import**. A late-game save takes about half a minute. Islands get their names from the game: the ones you gave them, else the game's default names, also those of islands taken over from rivals.
 
 ---
 
@@ -210,11 +210,12 @@ If it doesn't connect, the status says why. Hover it for details:
 
 ### Reading the view
 
-* **Your islands:** click one to show it. Shift+click adds more, and clicking a region combines its islands.
+* **Your islands:** click one to show it. Shift+click adds more, clicking a region combines its islands, and **All islands** at the top sums every region.
 * **Goods list:** filter buttons pick a group, and the search box finds one good. Each row shows production and consumption bars, the balance (Δ t/min), productivity and income, plus production at 100 % productivity.
 * **Detail panel** for the selected good:
   * **Production over time:** a chart. Switch consumption, production and production at 100 % on and off.
   * **Buildings:** every building type with count, workforce and productivity. The game reports workforce per good, so the app splits it by each building's requirement.
+* **Trade routes** and **Item offers** (tabs at the top): from pipe protocol 3 on (a coming game update) the game sends your trade routes (problems, ships, lost ships, stations with their goods) and the items each trader offers. Until then the tabs say they are waiting.
 
 ### Comparing with your plan
 
@@ -243,10 +244,7 @@ The button at the top right opens the settings of the selected island:
 
 * **Patron and devotion:** local effects scale with the highest devotion milestone reached. When the devotion of all islands worshipping the deity adds up to the wonder's devotion, the wonder works on all islands, which also unlocks modules like silos.
 * **Island size** (Latium with volcano): how much the deposit holds after each eruption.
-* **Romanization** (Albion, Aegyptus): the value the game shows. Without it, the app estimates one from your residents and patron. It blends the city status values.
-* **Heroic items:** effects on the whole island. Items placed on a building add theirs automatically.
 * **Festivals:** tick the ones running.
-* **Villa / Officium:** items that act on residences. They count for the share set as villa coverage.
 * **Splendour:** the rank of the Amphitheatre and Hippodrome, and the share of buildings in their range.
 
 ### Building materials
@@ -260,16 +258,17 @@ Residents never need Timber or Concrete, so a normal plan leaves them out. To ad
 
 ### Residents and attributes
 
-Each resident tier has a tile. Enter the number of residences, and the tile shows residents and workforce. Two buttons sit on it:
+Each resident tier has a tile. Enter the number of residences, and the tile shows residents and workforce. Three buttons sit on it:
 
-* **Needs:** untick a need to stop supplying it. Its residents and attributes go too. **In range** sets, per public building, the share of this tier's residences it reaches: those outside get neither its need nor its residents, and this tier's production buildings count with the same share. A separate category lists public buildings the tier doesn't need but which still reach it, like a Temple for Liberti. They start at 100 % if another tier on the island needs them, otherwise at 0 %. Amphitheatre and Hippodrome reach the whole island.
+* **Needs:** untick a need to stop supplying it. Its residents and attributes go too. **In range** sets, per public building, the share of this tier's residences it reaches: those outside get neither its need nor its residents. Production buildings have their own (the Area effects tab of their boost dialog). A separate category lists public buildings the tier doesn't need but which still reach it, like a Temple for Liberti. They start at 100 % if another tier on the island needs them, otherwise at 0 %. Amphitheatre and Hippodrome reach the whole island.
 * **Area effects & specialists:** tick what reaches this tier's residences (shrines, Epicure of Water, porridge stands with Thermopolia, deity boons) and set the share in range. Effects from research, festivals or deities list under their own name. **Only effects available on this island** hides the rest.
+* **Items:** the island's items in the Governor's Villa (radius 36) and Officia (radius 24) and its heroic effects, each as a card like in the Item Inspector (tick in front of the icon, boost with the condition the game checks). For a villa item, set where it sits and the share of each tier's residences in its radius; items without a value use the share at the top. A savegame import fills in both. The button counts the items reaching this tier.
 
 The **panel on the right** shows:
 
 * the island's attributes and city status, with progress to the next status,
 * **Income**, **Maintenance**, **Passive trade** (if you sent any) and the resulting **Balance**,
-* **Villa / officium coverage:** the share of residences in range of villa items.
+* **Romanization** (Albion, Aegyptus): the value the game shows. Without it, the app estimates one from your residents and patron. It blends the city status values.
 
 **Below it**, a bar shows population, workforce needed against available per type, and the imports.
 
@@ -303,6 +302,8 @@ The **panel on the right** shows:
   * additional productivity by hand.
 
   Discoveries, patron, festivals, volcano and seasons apply automatically and are listed there.
+
+  The **Residents** tab: people live in production buildings too, when public buildings or area effects reach them (Market +1, Temple +2, a shrine, the Porridge Kitchen research's +1 around it; an Oat Farm gets Liberti). Tick what this building type stands in range of and set the share of its buildings in that range, as for a tier's radius effects. Nothing is ticked by default, since most farms and workshops stand outside the city. After a savegame import the plan uses the people the game counted in each building instead.
 * **Workforce:** own, or the whole chain when collapsed.
 * **Used by:** which needs, buildings or islands take the good.
 
@@ -327,7 +328,7 @@ Choose your **map template**, **size** and whether you play with **Prophecies of
 
 ### 3. Fleet
 
-A **ship template** is a ship with modules and a captain. Tick *boosted* if the captain's condition holds in your game.
+A **ship template** is a ship with modules and a captain. The captains are listed A to Z as cards with their effects, as in the Item Inspector: the tick in front of the icon picks one, and *Boost met* says whether the captain's condition holds in your game.
 
 **Ship values** compares your template with the bare ship, or, picked under **Compare with**, with the template as saved or another template of the fleet: speed by wind direction, fully loaded and on the Nile, cargo, loading, transfer times, upkeep and build cost. The **wind rose** shows where wind helps or hurts, and Aegyptus adds one for the river current. **Compare …** next to the fleet's buttons puts any two templates side by side. Hover a value for its calculation: a transfer time, for example, depends on speed and transfer buffs added together, so a captain with +15 % speed and +15 % transfer is as fast between the provinces as one with +30 % transfer.
 
@@ -392,7 +393,7 @@ Compare **item setups** side by side, for **Production buildings** and **Residen
 * **Net gain:** the residents the need adds per t/min minus the residents houses would hold on the chain's tiles instead. Green: the chain is worth its space.
 * **Residences to break even:** how many residences the chain, built in whole buildings, must supply before it adds more residents than those houses. "Never" where it doesn't per t/min, however big the chain.
 * **Balanced chain:** the net gain of the smallest chain you'd actually build: whole buildings with at least 90 % of its land in use (weighted by tiles, as a half-empty farm wastes more than a half-empty workshop; up to 40 end buildings, else the best used size). The tooltip lists its buildings per region, the residences it supplies and its tiles. The comparison window shows it for every variant too.
-* **Best possible:** the net gain per t/min with every boost the game offers each building, also selectable as **Boosts: Best possible**: every discovery, every patron wonder (Thoth's Library effect, the modules the wonders unlock), the Amphitheatre and Hippodrome at splendour rank X ("Chariot and Crew" near Horse Breeders in Latium), each building's best patron at full devotion, aqueduct, module, every granary in range (Aegyptus; they stack) and the best item setup for a villa with the most item slots. The tooltip lists every building's setup.
+* **Best possible:** the net gain per t/min with every boost the game offers each building, also selectable as **Boosts: Best possible**: every discovery, every patron wonder (Thoth's Library effect, the modules the wonders unlock), the Amphitheatre and Hippodrome at splendour rank X ("Chariot and Crew" near Horse Breeders in Latium), each building's best patron at full devotion, aqueduct, module, every granary in range (Aegyptus; since game 3.0.1 only the largest counts) and the best item setup for a villa with the most item slots. The tooltip lists every building's setup.
 * **Items in range…:** tick the items adding residents you actually place next to your residences (most are unique or heroic: one per game, often a small radius), whether their boost is met and whether their heroic effect is active (Gabrias: +2 residents with Standing Lyres while it is). Each item shows its effects as in the Item Inspector. With Best possible, ticked items for a good raise the chain's gain (Baker Augcrusta: +2 for Bread), ticked items for every residence in range raise the houses instead (Acerbas +1, Decimus +10 % / +15 %). With Production sandbox favourites the items of each tier's favourite residence setup count. A ✦ marks goods an item can provide without the good (named, not counted).
 * **Tooltips** show how every value is calculated, step by step. Hovering the next cell shows its tooltip at once; click a value to pin its tooltip (scrollable, text selectable) until you click elsewhere. Double-click a good to compare regions, a tier for its houses instead.
 
@@ -643,7 +644,7 @@ This app tries to be exact, but some values aren't in the game files. Here's eve
 * **Tiles of a house** include its share of the streets in blocks of the Public buildings page's block length (11 tiles at 7 houses per row). The goods' tiles use the street percentage set above.
 * **Fixed slots and the coast:** mines, quarries and river buildings (Clay Pit, Glass Smelter, Gold Washer, Grain Mill, Sturgeon Hatchery) and buildings the game only lets stand on the coast or in the water (Oyster Bed, Fishing Hut, Salt Ponds, Cockle Picker, …) and buildings on Aegyptus' floodplain (the riverbank farms, Wild Goose Chaser, …) cost no residents, as no house could stand there. Albion's marsh buildings count like other buildings: drained marsh holds houses.
 * **Mines and quarries** are assumed to have a free deposit, so the Coal Mine wins over the Charcoal Burner wherever coal is needed.
-* **Best possible** gives every building its own best patron and its own villa full of items, and puts every granary in range around it (their effects stack: +15, +25 and +35 %). Repeatable discoveries count once; festivals, city status and the dominant patron aren't included; volcano and seasons follow your plan.
+* **Best possible** gives every building its own best patron and its own villa full of items, and puts every granary in range around it (since game 3.0.1 only the largest counts: +35 %). Repeatable discoveries count once; festivals, city status and the dominant patron aren't included; volcano and seasons follow your plan.
 * **Items in range:** a ticked item counts as if every supplied residence and every house instead stood in its range.
 * **Patrons:** with sandbox favourites, every building gets its own best patron, as in the sandbox; on one island only one patron is worshipped.
 
@@ -759,7 +760,7 @@ App texts are in `paxplanner/data/i18n/<language>.json`, with `english.json` as 
 * [anno117-game-connector](https://github.com/anno-mods/anno117-game-connector), for the statistics pipe protocol.
 * [Anno 117 Seed Finder](https://github.com/Taludas/Anno-117-Seed-Finder), for the island positions of the map templates.
 * [Anno 117 savegame exchange format](https://github.com/anno-mods/anno-117-savegame-exchange-format) (MIT): the savegame reader and its conversion to a plan, and the specification of the exchange files.
-* Anno 117 Layout Tool: the savegame decoder. [RDAExplorer](https://github.com/lysanntranvouez/RDAExplorer) (RdaConsole) and [FileDBReader](https://github.com/anno-mods/FileDBReader), downloaded on request for the savegame import.
+* Anno 117 Layout Tool: the savegame decoder. [RdaConsole](https://github.com/anno-mods/RdaConsole) and [FileDBReader](https://github.com/anno-mods/FileDBReader), downloaded on request for the savegame import.
 * Fonts: Playfair Display SC and Marcellus (SIL Open Font License).
 
 Fan project, not affiliated with Ubisoft. Game data and icons © Ubisoft.

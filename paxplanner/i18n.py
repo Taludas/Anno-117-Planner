@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import unicodedata
+from collections.abc import Callable
 from typing import Any
 
 from paxplanner.model.gamedata import GameData
@@ -46,6 +47,33 @@ _separators = (",", ".")
 def fold(text: str) -> str:
     """Search form: lower case without accents, so "e" also finds "é" and "Muhle" finds "Mühle"."""
     return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).casefold()
+
+
+# the game's languages as locales (for sorting names the way the language sorts them)
+LOCALES = {
+    "english": "en_US",
+    "german": "de_DE",
+    "french": "fr_FR",
+    "spanish": "es_ES",
+    "italian": "it_IT",
+    "polish": "pl_PL",
+    "russian": "ru_RU",
+    "brazilian": "pt_BR",
+    "japanese": "ja_JP",
+    "korean": "ko_KR",
+    "simplified_chinese": "zh_CN",
+    "traditional_chinese": "zh_TW",
+}
+
+
+def sort_key(language: str) -> Callable[[str], Any]:
+    """A key that sorts texts A to Z as the language does (Ä with A in German, Ł after L in Polish, ...)."""
+    from PySide6.QtCore import QCollator, QLocale, Qt
+
+    collator = QCollator(QLocale(LOCALES.get(language, "en_US")))
+    collator.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+    collator.setNumericMode(True)
+    return lambda text: collator.sortKey(text.replace("\u200b", "").strip())
 
 
 def number_separators() -> tuple[str, str]:

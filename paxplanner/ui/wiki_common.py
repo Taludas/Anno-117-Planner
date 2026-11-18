@@ -264,17 +264,28 @@ class PoolHover:
 
 
 def effect_block(
-    ctx: AppContext, section: Section, effect: dict[str, Any], pools: PoolHover, ui_texts: dict[str, Any], depth: int = 0
+    ctx: AppContext,
+    section: Section,
+    effect: dict[str, Any],
+    pools: PoolHover,
+    ui_texts: dict[str, Any],
+    depth: int = 0,
+    ship: bool = False,
 ) -> None:
     """An effect as in the Item Inspector: its targets with the game's scope wording (hovering a pool lists its members),
-    then the infotip lines with icons and the area effects its buildings give."""
+    then the infotip lines with icons and the area effects its buildings give. ``ship`` (captains, ship items): the
+    targets plain with the ship symbol, no pool popup (its members are the many unnamed ships of other participants)."""
     parts: list[str] = []
+    ship_icon = ((ui_texts.get("ItemAllocation") or {}).get("Ship") or {}).get("icon")
     for guid in effect.get("targets") or []:
-        parts.append(pools.target_html(guid))
+        if ship:
+            parts.append(f"{icon_html(ctx.data.icon_path(ship_icon), 20)} {html.escape(pools.name(guid))}".strip())
+        else:
+            parts.append(pools.target_html(guid))
     if parts:
         scope = effect.get("scope")
         shown = "Radius" if scope == "Local" else scope
-        scope_entry = (ui_texts.get("Scope") or {}).get(shown or "")
+        scope_entry = (ui_texts.get("Scope") or {}).get(shown or "") if not ship else None
         scope_text = ctx.i18n.loca(scope_entry.get("loca"), "") if scope_entry else ""
         joined = ", ".join(parts)
         head = rich(f"<b>{joined} {html.escape(scope_text)}</b>" if scope_text else f"<b>{joined}:</b>")

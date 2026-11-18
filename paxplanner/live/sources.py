@@ -18,22 +18,24 @@ import urllib.request
 from collections.abc import Callable
 from pathlib import Path
 
-from paxplanner.live.protocol import MAX_MESSAGE_SIZE, PIPE_NAME, AreaStatistics, MessageType, decode_text, parse_message
+from paxplanner.live.protocol import MAX_MESSAGE_SIZE, PIPE_NAME, AreaStatistics, Message, MessageType, decode_text, parse_message
 
 DEFAULT_FEED_URL = "http://127.0.0.1:53117/statistics"
 
 StatusCallback = Callable[[str, str], None]  # (state, detail) state: waiting | connected | disconnected | error | stopped
 AreaCallback = Callable[[AreaStatistics], None]
 SessionCallback = Callable[[str | None], None]  # session name on start, None on end
+DataCallback = Callable[[Message], None]  # protocol 3: the player's trade routes, the traders' item offers
 
 
 class Source:
     name = "source"
 
-    def __init__(self, on_area: AreaCallback, on_status: StatusCallback, on_session: SessionCallback):
+    def __init__(self, on_area: AreaCallback, on_status: StatusCallback, on_session: SessionCallback, on_data: DataCallback | None = None):
         self.on_area = on_area
         self.on_status = on_status
         self.on_session = on_session
+        self.on_data = on_data
         self._stop = threading.Event()
         self._thread: threading.Thread | None = None
 
@@ -134,13 +136,22 @@ class PipeSource(Source):
             self.on_session(None)
         elif message.type == MessageType.AREA_PRODUCTION_STATISTICS and message.area:
             self.on_area(message.area)
+        elif message.type in (MessageType.TRADE_ROUTES, MessageType.ITEM_OFFERS) and self.on_data is not None:
+            self.on_data(message)
 
 
 class SseSource(Source):
     name = "sse"
 
-    def __init__(self, on_area: AreaCallback, on_status: StatusCallback, on_session: SessionCallback, url: str = DEFAULT_FEED_URL):
-        super().__init__(on_area, on_status, on_session)
+    def __init__(
+        self,
+        on_area: AreaCallback,
+        on_status: StatusCallback,
+        on_session: SessionCallback,
+        on_data: DataCallback | None = None,
+        url: str = DEFAULT_FEED_URL,
+    ):
+        super().__init__(on_area, on_status, on_session, on_data)
         self.url = url
 
     def run(self) -> None:
@@ -179,11 +190,12 @@ class ReplaySource(Source):
         on_area: AreaCallback,
         on_status: StatusCallback,
         on_session: SessionCallback,
-        path: Path,
+        on_data: DataCallback | None = None,
+        path: Path = Path(),
         interval: float = 2.0,
         loop: bool = True,
     ):
-        super().__init__(on_area, on_status, on_session)
+        super().__init__(on_area, on_status, on_session, on_data)
         self.path = path
         self.interval = interval
         self.loop = loop

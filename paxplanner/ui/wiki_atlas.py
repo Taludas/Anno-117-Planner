@@ -101,8 +101,16 @@ _EGYPT = "egypt_dlc_03_valley_"
 EGYPT_RATED = {
     "tiles": {f"{_EGYPT}large_03": MIDDLE, f"{_EGYPT}large_09": MIDDLE},
     "riverbank": {f"{_EGYPT}medium_02": MIDDLE, f"{_EGYPT}large_04": MIDDLE},
-    "coast": {f"{_EGYPT}medium_01": BAD, f"{_EGYPT}medium_02": BAD, f"{_EGYPT}medium_04": BAD},
+    "coast": {f"{_EGYPT}medium_01": BAD, f"{_EGYPT}medium_02": GOOD, f"{_EGYPT}medium_04": BAD},
 }
+# Aegyptus: smaller versions without a group of their own to rate against take the colours of their normal version
+# (small_04_layer01, since game update 3.0.1 the only small one; it differs little from small_04)
+EGYPT_COPIED = {f"{_EGYPT}small_04_layer01": f"{_EGYPT}small_04"}
+
+
+def with_copies(colours: dict[str, str]) -> dict[str, str]:
+    """The colours plus those of ``EGYPT_COPIED`` taken from the normal version."""
+    return {**colours, **{copy: colours[base] for copy, base in EGYPT_COPIED.items() if base in colours}}
 
 
 RATING_COLOURS = {"good": GOOD, "middle": MIDDLE, "bad": BAD}
@@ -480,12 +488,12 @@ class IslandAtlasPage(QWidget):
         self.image_mode = int(ctx.settings.get("atlas_image", 0) or 0)
         self._pixmaps: dict[str, QPixmap] = {}
         self.setStyleSheet(atlas_style())
-        self.tile_colours = {**terciles(self.islands, total_tiles), **EGYPT_RATED["tiles"]}
-        self.coast_colours = {**terciles(self.islands, coast_score), **EGYPT_RATED["coast"]}
+        self.tile_colours = with_copies({**terciles(self.islands, total_tiles), **EGYPT_RATED["tiles"]})
+        self.coast_colours = with_copies({**terciles(self.islands, coast_score), **EGYPT_RATED["coast"]})
         self.part_colours = {
-            "dry": terciles(self.islands, lambda i: float(i["auto"]["dry"])),
-            "fertile": terciles(self.islands, lambda i: float(i["auto"]["fertile"])),
-            "riverbank": {**terciles(self.islands, lambda i: float(i["auto"]["riverbank"])), **EGYPT_RATED["riverbank"]},
+            "dry": with_copies(terciles(self.islands, lambda i: float(i["auto"]["dry"]))),
+            "fertile": with_copies(terciles(self.islands, lambda i: float(i["auto"]["fertile"]))),
+            "riverbank": with_copies({**terciles(self.islands, lambda i: float(i["auto"]["riverbank"])), **EGYPT_RATED["riverbank"]}),
             "land": terciles(self.islands, lambda i: float((i.get("manual") or {}).get("land") or 0.0)),
             "swamp": terciles(self.islands, lambda i: float((i.get("manual") or {}).get("swamp") or 0.0)),
         }

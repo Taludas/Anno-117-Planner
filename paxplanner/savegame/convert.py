@@ -102,6 +102,18 @@ def stream(xml_path: Path, want: Callable[[list[str]], bool]) -> Iterator[tuple[
                 stack[-1].kids.append(Node(match.group(1), ""))
 
 
+def leaf(node: Node | None, tag: str) -> str | None:
+    """The text of the child ``tag``; None when the save leaves it out (saves differ by DLC and game version)."""
+    kid = node.get(tag) if node is not None else None
+    return kid.text if kid is not None else None
+
+
+def children(node: Node | None, tag: str) -> list[Node]:
+    """The children of the child ``tag``; empty when the save leaves it out."""
+    kid = node.get(tag) if node is not None else None
+    return kid.kids if kid is not None else []
+
+
 def pairs(node: Node) -> list[tuple[Node, Node]]:
     """FileDB maps are written as alternating key leaf / value element."""
     kids = node.kids
@@ -141,10 +153,10 @@ def read_empire(outer_xml: Path) -> dict[str, Any]:
     for _path, node in stream(outer_xml, lambda p: p[-1] == "MetaTechHandler"):
         progress = node.get("TechProgress")
         if progress is not None and progress.kids:
-            empire["techs"] = [u32(c.text) for c in node.get("TechCompleted").kids]
-            repeat = node.get("TechRepeatables").kids
+            empire["techs"] = [u32(c.text) for c in children(node, "TechCompleted")]
+            repeat = children(node, "TechRepeatables")
             empire["tech_counts"] = {u32(repeat[i].text): u32(repeat[i + 1].text) for i in range(0, len(repeat) - 1, 2)}
-            empire["queue"] = [u32(c.text) for c in node.get("ResearchQueue").kids]
+            empire["queue"] = [u32(c.text) for c in children(node, "ResearchQueue")]
             break
     # effects the meta layer applies to the human participant (decisions, quests, discoveries)
     empire["meta_effects"] = set()
@@ -172,25 +184,27 @@ def read_empire(outer_xml: Path) -> dict[str, Any]:
     empire["routes"] = {}
     for _path, node in stream(outer_xml, lambda p: p[-1] == "RouteMap"):
         for _key, rec in pairs(node):
-            if u32(rec.get("Owner").text) != HUMAN_PROFILE:
+            if u32(leaf(rec, "Owner")) != HUMAN_PROFILE:
                 continue
             stations = []
-            for station in rec.get("Stations").kids:
+            for station in children(rec, "Stations"):
                 slots = []
-                for info in station.get("GoodInfos").kids:
+                for info in children(station, "GoodInfos"):
                     amount, index, loading = info.get("Amount"), info.get("Index"), info.get("IsLoading")
+                    if not leaf(info, "ProductGUID"):
+                        continue  # a cargo slot without a good
                     slots.append(
                         {
-                            "product": u32(info.get("ProductGUID").text),
+                            "product": u32(leaf(info, "ProductGUID")),
                             "amount": u32(amount.text) if amount is not None else None,
                             "load": loading is None or loading.text not in ("00",),
                             "index": u32(index.text) if index is not None else 0,
                         }
                     )
-                stations.append({"area": u32(station.get("AreaID").text), "owner": u32(station.get("AreaOwner").text), "slots": slots})
+                stations.append({"area": u32(leaf(station, "AreaID")), "owner": u32(leaf(station, "AreaOwner")), "slots": slots})
             ships = rec.get("Ships")
-            empire["routes"][u32(rec.get("ID").text)] = {
-                "name": utf16(rec.get("Name").text),
+            empire["routes"][u32(leaf(rec, "ID"))] = {
+                "name": utf16(leaf(rec, "Name")),
                 "ships": len(ships.text) // 16 if ships is not None and ships.text else 0,
                 "stations": stations,
             }
@@ -300,7 +314,7 @@ def read_session(xml_path: Path, others: Collection[int] = ()) -> list[dict[str,
                 recorded: list[dict[str, Any]] = []  # every visit: trader, ship type, time, net goods (+ unloaded)
                 for route_key, entries in pairs(history) if history is not None else []:
                     visits[u32(route_key.text)] = sorted(
-                        {u32(e.get("ExecutionTime").text) for e in entries.kids if e.get("ExecutionTime") is not None}
+                        {u32(leaf(e, "ExecutionTime")) for e in entries.kids if e.get("ExecutionTime") is not None}
                     )
                     for entry in entries.kids:
                         time, trader, ship = entry.get("ExecutionTime"), entry.get("Trader"), entry.get("TraderShip")
@@ -363,7 +377,7 @@ def read_session(xml_path: Path, others: Collection[int] = ()) -> list[dict[str,
             for rec in edges.kids if edges is not None else []:
                 guid, edge = rec.get("guid"), rec.get("Edge")
                 low, high = (edge.get("PosMin"), edge.get("PosMax")) if edge is not None else (None, None)
-                if guid is not None and low is not None and high is not None and len(low.text) == 16 and len(high.text) == 16:
+                if guid is not None and low is not None and high is not None and len(low.text or "") == 16 and len(high.text or "") == 16:
                     area["roads"].append((u32(guid.text), u32(low.text[:8]), u32(low.text[8:]), u32(high.text[:8]), u32(high.text[8:])))
         elif node.tag == "AreaEffectManager":
             area = human[int(path[-1].split("_")[1])]
@@ -377,6 +391,8 @@ def read_session(xml_path: Path, others: Collection[int] = ()) -> list[dict[str,
                 if value.kids and u32(value.kids[-1].text)
             }
             for rec in effects.kids if effects is not None else []:
+                if not leaf(rec, "Guid"):
+                    continue
                 scope, source, distance, owner = (
                     rec.find("Scope/value/id"),
                     rec.find("Source/ObjectID"),
@@ -385,7 +401,7 @@ def read_session(xml_path: Path, others: Collection[int] = ()) -> list[dict[str,
                 )
                 area["effects"].append(
                     {
-                        "guid": u32(rec.get("Guid").text),
+                        "guid": u32(leaf(rec, "Guid")),
                         "scope": u32(scope.text) if scope is not None else None,
                         "source": source.text if source is not None else None,
                         "distance": u32(distance.text) if distance is not None and distance.text else None,
@@ -430,6 +446,11 @@ def read_session(xml_path: Path, others: Collection[int] = ()) -> list[dict[str,
                     residents = obj.find("Residence7/ResidentCount")
                     if residents is not None and residents.text:
                         placed[-1]["residents"] = f32(residents.text)
+                    # the workforce of the people living in a non-residence (inhabitants x the tier's workforce
+                    # factor): Population from public buildings, area effects and items in range
+                    workforce = obj.find("AttributeProvider/LastRegisteredWorkforceAmount")
+                    if workforce is not None and workforce.text:
+                        placed[-1]["workforce"] = f32(workforce.text)
                 socket_items = obj.find("ItemContainer/SocketContainer/SocketItems")
                 enabled = obj.find("ItemContainer/SocketContainer/CurrentlyEnabledItemSocketCount")
                 if socket_items is not None and socket_items.kids:
@@ -440,8 +461,8 @@ def read_session(xml_path: Path, others: Collection[int] = ()) -> list[dict[str,
                             "id": ident.text if ident is not None else None,
                             "items": [
                                 {
-                                    "item": u32(s.get("GUID").text),
-                                    "ref": (s.find("ItemReference/ID").text if s.find("ItemReference/ID") is not None else None),
+                                    "item": u32(leaf(s, "GUID")),
+                                    "ref": leaf(s.get("ItemReference"), "ID"),
                                 }
                                 for s in socket_items.kids
                                 if s.get("GUID") is not None
@@ -509,16 +530,16 @@ def read_session_extra(xml_path: Path) -> dict[str, Any]:
         owner = node.get("OwnerProfile")
         result["ships"].append(
             {
-                "type": u32(node.get("guid").text),
-                "route": u32(vehicle.get("TradeRouteID").text),
+                "type": u32(leaf(node, "guid")),
+                "route": u32(leaf(vehicle, "TradeRouteID")),
                 "owner": u32(owner.text) if owner is not None else HUMAN_PROFILE,
-                "modules": [u32(m.get("ShipModuleGuid").text) for m in modules.kids if m.get("ShipModuleGuid") is not None]
+                "modules": [u32(leaf(m, "ShipModuleGuid")) for m in modules.kids if m.get("ShipModuleGuid") is not None]
                 if modules is not None
                 else [],
                 "items": [
                     {
-                        "item": u32(s.get("GUID").text),
-                        "ref": (s.find("ItemReference/ID").text if s.find("ItemReference/ID") is not None else None),
+                        "item": u32(leaf(s, "GUID")),
+                        "ref": leaf(s.get("ItemReference"), "ID"),
                     }
                     for s in sockets.kids
                     if s.get("GUID") is not None
@@ -844,7 +865,7 @@ def derive_production(
 
 def derive_residences(
     area: dict[str, Any], data: Any, street_mode: str = "euclid"
-) -> tuple[dict[int, dict[int, float]], dict[int, dict[int, float]], float | None]:
+) -> tuple[dict[int, dict[int, float]], dict[int, dict[int, float]], float | None, dict[int, dict[int, float]]]:
     """Share (%) of each tier's residences in range of what reaches residences, measured like the production buildings'
     effects (circle / street distance from the save's AreaEffectManager records):
 
@@ -852,6 +873,8 @@ def derive_residences(
       building) -> ``residence_effects`` {level: {effect: %}}
     - public buildings (market, tavern, ...) -> ``public_coverages`` {level: {public building: %}}
     - villas and officia holding items for residences -> ``villa_coverage`` (% of all residences; None: no such items)
+      and per item the share of each tier's residences in the radius of its villa / officium -> ``item_coverage``
+      {item: {level: %}}
     """
     placed = area.get("placed", [])
     by_id = {p["id"]: p for p in placed}
@@ -861,7 +884,7 @@ def derive_residences(
         if level is not None:
             homes.setdefault(level, []).append(p)
     if not homes:
-        return {}, {}, None
+        return {}, {}, None, {}
     every_home = [p for objs in homes.values() for p in objs]
     public_dims = {s["guid"]: s for s in data.infrastructure.get("publicServices", [])}
     network: list[StreetNet] = []
@@ -934,23 +957,58 @@ def derive_residences(
 
     # villas and officia with items for residences: the residences in the radius of any of them
     villa_hits: set[str] = set()
+    item_hits: dict[int, set[str]] = {}
     holders = 0
     for socket in area.get("sockets", []):
         holder = by_id.get(socket["id"]) if socket.get("id") else None
         building = data.buildings.get(socket["building"]) or {}
         if holder is None or building.get("template") not in VILLA_TEMPLATES:
             continue
+        radius = radius_of.get(socket["id"]) or building.get("effectRadius")
+        counted = False
         for entry in socket["items"]:
             rec = data.items.get(entry["item"]) or {}
             if rec.get("allocation") != "Villa" or not residence_types & set((rec.get("effect") or {}).get("targets") or []):
                 continue
-            radius = radius_of.get(socket["id"]) or building.get("effectRadius")
             if radius:
-                villa_hits |= circle(holder, radius)
-                holders += 1
-            break
+                hits = circle(holder, radius)
+                item_hits.setdefault(entry["item"], set()).update(hits)
+                villa_hits |= hits
+                counted = True
+        holders += counted
     villa = round(100.0 * len(villa_hits) / len(every_home), 1) if holders else None
-    return shares(effect_hits), shares(public_hits, serving), villa
+    item_coverage = {
+        item: {level: round(100.0 * sum(1 for p in objs if p["id"] in hits) / len(objs), 1) for level, objs in homes.items()}
+        for item, hits in item_hits.items()
+    }
+    return shares(effect_hits), shares(public_hits, serving), villa, item_coverage
+
+
+def derive_inhabitants(area: dict[str, Any], data: Any) -> tuple[dict[int, float], dict[int, float]]:
+    """People living in the island's non-residences as the game registered them (``AttributeProvider``: their workforce
+    / the tier's workforce factor): per production building type the inhabitants per building (all of its buildings,
+    also those without anyone), per tier those of the other buildings (warehouses, institutions, public buildings)."""
+    per_type: dict[int, list[float]] = {}
+    others: dict[int, float] = {}
+    if not any("workforce" in obj for obj in area.get("placed", [])):
+        return {}, {}  # a save without the registered inhabitants: the plan estimates them
+    for obj in area.get("placed", []):
+        guid = obj["building"]
+        if guid in data.residences:
+            continue
+        factory = data.factories.get(guid)
+        tier = factory.raw.get("populationLevel") if factory is not None else (data.buildings.get(guid) or {}).get("populationLevel")
+        level = data.levels.get(tier) if tier is not None else None
+        if level is None:
+            continue
+        factor = level.get("populationToWorkforceFactor") or 0.0
+        inhabitants = obj.get("workforce", 0.0) / factor if factor else 0.0
+        if factory is not None:
+            per_type.setdefault(guid, []).append(inhabitants)
+        elif inhabitants and tier is not None:
+            others[int(tier)] = others.get(int(tier), 0.0) + inhabitants
+    building = {guid: round(sum(values) / len(values), 3) for guid, values in per_type.items()}
+    return building, {tier: round(value, 1) for tier, value in others.items()}
 
 
 def derive_heroic_effects(area: dict[str, Any], data: Any, residence_items: list[Any], factories: dict[int, Any]) -> list[int]:
@@ -1515,7 +1573,7 @@ def derive_trade(
         exchange_routes.append(
             {
                 "id": rid,
-                "name": route["name"],
+                **({"name": route["name"]} if route["name"] else {}),  # a route the player never renamed has none
                 "stations": stations_out,
                 "ships": [
                     {"type": t, **({"slots": ship_slots[t]} if ship_slots.get(t) is not None else {}), "count": n, "modules": list(m)}
@@ -1623,12 +1681,13 @@ def build_plan(
                         continue  # items acting on factories need building positions: not mapped
                     if set(data.residences) & set((rec.get("effect") or {}).get("targets") or []):
                         boosted = bool((area["itemMap"].get(entry["ref"]) or {}).get("boosted"))
-                        residence_items.append(ItemSlot(entry["item"], boosted))
+                        residence_items.append(ItemSlot(entry["item"], boosted, holder=socket["building"]))
             boosted_of = lambda ref, m=area["itemMap"]: bool((m.get(ref) or {}).get("boosted"))
             factories, decisions, notes = derive_production(area, data, boosted_of, street_mode)
             existing = {g: c for g, c in counts.items() if g in data.factories}
             harbour, piers, harbour_item = derive_harbour(area, data, region, boosted_of)
-            residence_effects, public_coverages, villa_coverage = derive_residences(area, data, street_mode)
+            residence_effects, public_coverages, villa_coverage, item_coverage = derive_residences(area, data, street_mode)
+            building_inhabitants, other_inhabitants = derive_inhabitants(area, data)
             island_effects = derive_heroic_effects(area, data, residence_items, factories)
             disabled = derive_disabled_needs(area, data)
             wonders = derive_wonders(area, data)
@@ -1652,6 +1711,9 @@ def build_plan(
                 residence_effects=residence_effects,
                 public_coverages=public_coverages,
                 villa_coverage=villa_coverage if villa_coverage is not None else 100.0,
+                item_coverage=item_coverage,
+                building_inhabitants=building_inhabitants,
+                other_inhabitants=other_inhabitants,
                 island_size=size,
                 map_slot=slot,
                 harbour=harbour,

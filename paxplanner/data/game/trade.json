@@ -4130,7 +4130,7 @@
     },
     {
      "product": 151700,
-     "priceMultiplier": 1.0,
+     "priceMultiplier": 1.5,
      "unlock": null
     },
     {
@@ -4149,8 +4149,8 @@
      "unlock": null
     },
     {
-     "product": 2150,
-     "priceMultiplier": 2.0,
+     "product": 151702,
+     "priceMultiplier": 1.5,
      "unlock": null
     }
    ],
@@ -15214,7 +15214,7 @@
     "simplified_chinese": "​诺​克拉​提​乌​斯​家族​的​族​长，​帝国​的​猎犬。",
     "traditional_chinese": "​諾​克拉​提​烏​斯​家族​的​族長，​也是​帝國​的​獵犬。"
    },
-   "allianceEffect": null,
+   "allianceEffect": 187858,
    "passiveTrades": {
     "EarlyGame": {
      "offers": [

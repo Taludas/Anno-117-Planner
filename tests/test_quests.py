@@ -157,7 +157,7 @@ def test_placeholders_from_the_objective_condition(data: Q.QuestData) -> None:
         for node in quest["nodes"]:
             if node["id"] in (154986, 126530, 31114, 140139):
                 titles[node["id"]] = data.node_title(node, "english", quest)
-    assert titles[154986] == "Build 0/50 Threshers"  # amount and context of the player counter
+    assert titles[154986] == "Build 0/25 Threshers"  # amount (50 until game 3.0.1) and context of the player counter
     assert titles[126530] == "Destroy 0/1 [VoadaForcesAxe]"  # one tagged object
     assert titles[31114] == "Rescue 0/3 Crates"
     assert titles[140139].startswith("Declare War on Dorian")

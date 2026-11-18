@@ -673,7 +673,7 @@
      "ConditionCityStatus": {
       "StatusComparisonOperator": "AtLeast",
       "TargetCityStatus": {
-       "$ref": 3573
+       "$ref": 186532
       }
      },
      "ConditionLocationFilter": {
@@ -705,12 +705,44 @@
            },
            {
             "RoadGUID": {
+             "$ref": 77948
+            },
+            "AddToPercentage": true
+           },
+           {
+            "RoadGUID": {
+             "$ref": 153326
+            },
+            "AddToPercentage": true
+           },
+           {
+            "RoadGUID": {
              "$ref": 23996
             }
            },
            {
             "RoadGUID": {
+             "$ref": 24357
+            }
+           },
+           {
+            "RoadGUID": {
+             "$ref": 153325
+            }
+           },
+           {
+            "RoadGUID": {
              "$ref": 8541
+            }
+           },
+           {
+            "RoadGUID": {
+             "$ref": 24355
+            }
+           },
+           {
+            "RoadGUID": {
+             "$ref": 150549
             }
            }
           ],
@@ -1647,6 +1679,120 @@
         ]
        }
       }
+     },
+     {
+      "SubTrigger": {
+       "$type": "AutoCreateTrigger",
+       "Trigger": {
+        "TriggerCondition": {
+         "$type": "ConditionAlwaysTrue"
+        },
+        "SubTriggers": [
+         {
+          "SubTrigger": {
+           "$type": "AutoCreateTrigger",
+           "Trigger": {
+            "TriggerCondition": {
+             "$type": "ConditionPlayerCounter",
+             "ConditionPlayerCounter": {
+              "PlayerCounter": "StreetConnection",
+              "Context": {
+               "$ref": 152270
+              },
+              "ComparisonOp": "AtLeast",
+              "CounterAmount": 1,
+              "CounterScope": "Global",
+              "CheckedProfile": {
+               "$ref": 41
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "SubTrigger": {
+           "$type": "AutoCreateTrigger",
+           "Trigger": {
+            "TriggerCondition": {
+             "$type": "ConditionPlayerCounter",
+             "ConditionPlayerCounter": {
+              "PlayerCounter": "StreetConnection",
+              "Context": {
+               "$ref": 152803
+              },
+              "ComparisonOp": "AtLeast",
+              "CounterAmount": 1,
+              "CounterScope": "Global",
+              "CheckedProfile": {
+               "$ref": 41
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "SubTrigger": {
+           "$type": "AutoCreateTrigger",
+           "Trigger": {
+            "TriggerCondition": {
+             "$type": "ConditionFactoryProductivity",
+             "ConditionFactoryProductivity": {
+              "ProductivityComparison": "AtLeast",
+              "ProductivityThreshold": 1
+             },
+             "ObjectFilter": {
+              "ObjectGUID": {
+               "$ref": 152270
+              },
+              "UseProcessingProfileForOwnerCheck": true,
+              "FilterObjectOwner": {
+               "$ref": 41
+              },
+              "ObjectStates": [
+               "GameLogic"
+              ],
+              "ObjectTypes": [
+               "GameObject"
+              ]
+             }
+            }
+           }
+          }
+         },
+         {
+          "SubTrigger": {
+           "$type": "AutoCreateTrigger",
+           "Trigger": {
+            "TriggerCondition": {
+             "$type": "ConditionFactoryProductivity",
+             "ConditionFactoryProductivity": {
+              "ProductivityComparison": "AtLeast",
+              "ProductivityThreshold": 1
+             },
+             "ObjectFilter": {
+              "ObjectGUID": {
+               "$ref": 152803
+              },
+              "UseProcessingProfileForOwnerCheck": true,
+              "FilterObjectOwner": {
+               "$ref": 41
+              },
+              "ObjectStates": [
+               "GameLogic"
+              ],
+              "ObjectTypes": [
+               "GameObject"
+              ]
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
      }
     ]
    }
@@ -2061,8 +2207,10 @@
          },
          "ObjectFilter": {
           "ObjectGUID": {
-           "$ref": 117962
+           "$ref": 92731
           },
+          "CheckObjectOwner": true,
+          "UseProcessingProfileForOwnerCheck": true,
           "FilterObjectOwner": {
            "$ref": 41
           },
@@ -2346,75 +2494,29 @@
    "hideProgress": true,
    "trigger": {
     "TriggerCondition": {
-     "$type": "ConditionAlwaysTrue",
-     "Condition": {
-      "SubConditionCompletionOrder": "MutuallyExclusive"
-     }
-    },
-    "SubTriggers": [
-     {
-      "SubTrigger": {
-       "$type": "AutoCreateTrigger",
-       "Trigger": {
-        "TriggerCondition": {
-         "$type": "ConditionObjectCount",
-         "ConditionObjectCount": {
-          "Amount": 1,
-          "ComparisonOp": "AtLeast"
-         },
-         "ObjectFilter": {
-          "ObjectGUID": {
-           "$ref": 37224
-          },
-          "FilterObjectOwner": {
-           "$ref": 41
-          },
-          "ObjectStates": [
-           "GameLogic"
-          ],
-          "ObjectTypes": [
-           "GameObject"
-          ],
-          "Matcher": {
-           "$ref": 93469
-          }
-         }
-        }
-       }
-      }
+     "$type": "ConditionObjectCount",
+     "ConditionObjectCount": {
+      "Amount": 1,
+      "ComparisonOp": "AtLeast"
      },
-     {
-      "SubTrigger": {
-       "$type": "AutoCreateTrigger",
-       "Trigger": {
-        "TriggerCondition": {
-         "$type": "ConditionObjectCount",
-         "ConditionObjectCount": {
-          "Amount": 1,
-          "ComparisonOp": "AtLeast"
-         },
-         "ObjectFilter": {
-          "ObjectGUID": {
-           "$ref": 39570
-          },
-          "FilterObjectOwner": {
-           "$ref": 41
-          },
-          "ObjectStates": [
-           "GameLogic"
-          ],
-          "ObjectTypes": [
-           "GameObject"
-          ],
-          "Matcher": {
-           "$ref": 93469
-          }
-         }
-        }
-       }
+     "ObjectFilter": {
+      "ObjectGUID": {
+       "$ref": 49878
+      },
+      "FilterObjectOwner": {
+       "$ref": 41
+      },
+      "ObjectStates": [
+       "GameLogic"
+      ],
+      "ObjectTypes": [
+       "GameObject"
+      ],
+      "Matcher": {
+       "$ref": 93469
       }
      }
-    ]
+    }
    }
   },
   {
@@ -3092,7 +3194,7 @@
      "ConditionCityStatus": {
       "StatusComparisonOperator": "AtLeast",
       "TargetCityStatus": {
-       "$ref": 3595
+       "$ref": 186531
       }
      },
      "ConditionLocationFilter": {
@@ -4586,7 +4688,7 @@
    },
    "icon": "data/ui/fhd/base/icon_content/achievements/achievement_set08_01.png",
    "difficulty": "Bronze",
-   "hideProgress": true,
+   "hideProgress": false,
    "trigger": {
     "TriggerCondition": {
      "$type": "ConditionNeedAttributeCounter",
@@ -4643,7 +4745,7 @@
    },
    "icon": "data/ui/fhd/base/icon_content/achievements/achievement_set08_02.png",
    "difficulty": "Bronze",
-   "hideProgress": true,
+   "hideProgress": false,
    "trigger": {
     "TriggerCondition": {
      "$type": "ConditionTechResearched",
@@ -5890,18 +5992,18 @@
     "traditional_chinese": "​改頭換面"
    },
    "description": {
-    "english": "Change a building's Skin with the Cosmetic Tool 9 times.",
-    "german": "Ändere den Skin eines Gebäudes mit dem Verschönerungswerkzeug 9 Mal.",
-    "spanish": "Cambia el aspecto de un edificio 9 veces con la herramienta Estética.",
-    "french": "Modifier la skin d'un bâtiment 9 fois à l'aide de l'outil Embellir.",
-    "italian": "Cambia la skin di un edificio con lo strumento Cosmetici 9 volte.",
-    "japanese": "​装飾​ツール​を​使用​し​て​建物​の​スキン​を​9​回​変更​する。",
-    "korean": "​장식 ​도구를 ​사용하여 ​건물의 ​스킨을 ​9​번 ​변경하세요.",
-    "polish": "Zmień skórkę budynku 9 razy, korzystając z narzędzia kosmetycznego.",
-    "brazilian": "Altere o Visual de uma construção com a Ferramenta Cosmética 9 vezes.",
-    "russian": "Измените облик постройки при помощи инструмента внешн. вида 9 раз.",
-    "simplified_chinese": "​使用​外观​工具​更改 ​9 ​次​建筑​外观。",
-    "traditional_chinese": "​使用​外觀​工具​變更​一座​建築​的​外觀 ​9 ​次。"
+    "english": "Use the Cosmetic Tool to change skins 9 times.",
+    "german": "Nutze das Verschönerungswerkzeug, um 9 Mal Skins zu ändern.",
+    "spanish": "Usa la herramienta Estética para cambiar de aspecto 9 veces.",
+    "french": "Utilisez l'outil Embellir pour modifier 9 fois l'apparence d'un bâtiment.",
+    "italian": "Usa lo strumento Cosmetici per cambiare skin nove volte.",
+    "japanese": "​装飾​ツール​を​使​って、​スキン​を​9​回​変更​する。",
+    "korean": "​장식 ​도구를 ​사용하여 ​스킨을 ​9​번 ​변경합니다.",
+    "polish": "Skorzystaj z narzędzia kosmetycznego, aby zmienić skórki 9 razy.",
+    "brazilian": "Use a Ferramenta Cosmética para alterar visuais 9 vezes.",
+    "russian": "Используйте инструмент внешнего вида, чтобы изменить облик 9 раз.",
+    "simplified_chinese": "​使用​外观​工具​更改​外观 ​9 ​次。",
+    "traditional_chinese": "​使用​外觀​工具​來​變更​外觀 ​9 ​次。"
    },
    "icon": "data/ui/fhd/base/icon_content/achievements/achievement_set9_04.png",
    "difficulty": "Bronze",
@@ -6233,6 +6335,72 @@
           "PlayerCounter": "PatronIslands",
           "Context": {
            "$ref": 144800
+          },
+          "ComparisonOp": "AtLeast",
+          "CounterAmount": 9,
+          "CounterScope": "Global",
+          "CheckedProfile": {
+           "$ref": 41
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "SubTrigger": {
+       "$type": "AutoCreateTrigger",
+       "Trigger": {
+        "TriggerCondition": {
+         "$type": "ConditionPlayerCounter",
+         "ConditionPlayerCounter": {
+          "PlayerCounter": "PatronIslands",
+          "Context": {
+           "$ref": 153578
+          },
+          "ComparisonOp": "AtLeast",
+          "CounterAmount": 9,
+          "CounterScope": "Global",
+          "CheckedProfile": {
+           "$ref": 41
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "SubTrigger": {
+       "$type": "AutoCreateTrigger",
+       "Trigger": {
+        "TriggerCondition": {
+         "$type": "ConditionPlayerCounter",
+         "ConditionPlayerCounter": {
+          "PlayerCounter": "PatronIslands",
+          "Context": {
+           "$ref": 153802
+          },
+          "ComparisonOp": "AtLeast",
+          "CounterAmount": 9,
+          "CounterScope": "Global",
+          "CheckedProfile": {
+           "$ref": 41
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "SubTrigger": {
+       "$type": "AutoCreateTrigger",
+       "Trigger": {
+        "TriggerCondition": {
+         "$type": "ConditionPlayerCounter",
+         "ConditionPlayerCounter": {
+          "PlayerCounter": "PatronIslands",
+          "Context": {
+           "$ref": 153803
           },
           "ComparisonOp": "AtLeast",
           "CounterAmount": 9,
@@ -7301,18 +7469,18 @@
     "traditional_chinese": "​放蕩​自由"
    },
    "description": {
-    "english": "Have at least 2700 excess Workforce.",
-    "german": "Besitze mindestens 2.700 überschüssige Arbeitskräfte.",
-    "spanish": "Ten un exceso de 2700 de mano de obra.",
-    "french": "Avoir au moins 2 700 de main-d'œuvre excédentaire.",
-    "italian": "Possiedi una manodopera in eccesso di almeno 2.700.",
-    "japanese": "​少なくとも​2700​の​余剰​労働​力​を​抱える。",
-    "korean": "​최소 ​2,700​의 ​초과 ​노동력을 ​달성하세요.",
-    "polish": "Posiadaj nadwyżkę siły roboczej liczącą 2700 robotników.",
-    "brazilian": "Tenha pelo menos 2.700 de mão de obra excedente.",
-    "russian": "Получите в свое распоряжение как минимум 2700 ед. нигде не задействованной рабочей силы.",
-    "simplified_chinese": "​拥有​至少 ​2,700 ​多余​劳动​力。",
-    "traditional_chinese": "​有​至少 ​2,700 ​多餘​的​勞動力。"
+    "english": "Have at least 2700 excess Liberti Workforce.",
+    "german": "Besitze mindestens 2.700 überschüssige Liberti-Arbeitskräfte.",
+    "spanish": "Ten un exceso de 2700 de mano de obra liberta.",
+    "french": "Avoir au moins 2 700 de main-d'œuvre de Liberti excédentaire.",
+    "italian": "Possiedi una manodopera dei Liberti in eccesso di almeno 2.700.",
+    "japanese": "​少なくとも​2700​の​余剰​リベルトゥス​労働​力​を​抱える。",
+    "korean": "​최소 ​2,700​의 ​자유민 ​초과 ​노동력을 ​달성하세요.",
+    "polish": "Posiadaj nadwyżkę siły roboczej liczącą 2700 wyzwoleńców.",
+    "brazilian": "Tenha pelo menos 2.700 de mão de obra dos liberti excedente.",
+    "russian": "Накопите не менее 2700 либертинов в виде незадействованной рабочей силы.",
+    "simplified_chinese": "​拥有​至少 ​2,700 ​多余​自由​民​劳动​力。",
+    "traditional_chinese": "​有​至少 ​2,700 ​多餘​的​自由​民​勞動力。"
    },
    "icon": "data/ui/fhd/base/icon_content/achievements/achievement_set10_08.png",
    "difficulty": "Bronze",
@@ -10380,7 +10548,7 @@
    "name": "Achievement_Set14_03_MightRites",
    "loca": {
     "english": "Might Makes Rites",
-    "german": "Macht macht Riten",
+    "german": "Der Zweck heiligt die Götter",
     "spanish": "Ley del más copioso",
     "french": "Tombeaux du ciel",
     "italian": "La potenza è il vero rito",
@@ -11269,25 +11437,6 @@
    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_gold_ore_river_goods.png",
    "template": "SlotFactoryBuilding7"
   },
-  "3595": {
-   "name": "City Status Roman 09",
-   "loca": {
-    "english": "City Status",
-    "german": "Stadtstatus",
-    "spanish": "Estatus urbano",
-    "french": "Rang de cité",
-    "italian": "Status città",
-    "japanese": "​街​の​状況",
-    "korean": "​도시 ​상태",
-    "polish": "Status miasta",
-    "brazilian": "Status da Cidade",
-    "russian": "Статус города",
-    "simplified_chinese": "​城市​等级",
-    "traditional_chinese": "​城市​等級"
-   },
-   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_09.png",
-   "template": "CityStatus"
-  },
   "31755": {
    "name": "Production Heavy Roman Gold",
    "loca": {
@@ -11350,6 +11499,25 @@
    "loca": null,
    "icon": null,
    "template": "Island"
+  },
+  "150549": {
+   "name": "Street Greco Roman Earthen Road",
+   "loca": {
+    "english": "Dirt Road",
+    "german": "Feldweg",
+    "spanish": "Calzada de barro",
+    "french": "Route de terre",
+    "italian": "Strada sterrata",
+    "japanese": "​砂利​道",
+    "korean": "​흙길",
+    "polish": "Polna droga",
+    "brazilian": "Estrada de Terra",
+    "russian": "Грунтовая дорога",
+    "simplified_chinese": "​泥​路",
+    "traditional_chinese": "​天然​道路"
+   },
+   "icon": "data/ui/fhd/base/icon_content/infrastructure/icon_3d_road_dirt.png",
+   "template": "Street"
   },
   "37910": {
    "name": "Tech Civic 0 12 Repeat Specialist Civic",
@@ -11583,6 +11751,90 @@
    },
    "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_villa.png",
    "template": "VillaUrban"
+  },
+  "92731": {
+   "name": "Asset Pool All Villas and Guesthouses",
+   "loca": {
+    "english": "Villas and Officia",
+    "german": "Villen und Officia",
+    "spanish": "Villas y oficinas",
+    "french": "Villas et officia",
+    "italian": "Ville e foresterie",
+    "japanese": "​ヴィラ​と​オフィキウム",
+    "korean": "​빌라와 ​집무실",
+    "polish": "Wille i oficja",
+    "brazilian": "Villas e Officias",
+    "russian": "Виллы и оффиции",
+    "simplified_chinese": "​别墅​和​官署",
+    "traditional_chinese": "​別墅​與​公務​所"
+   },
+   "icon": null,
+   "template": "AssetPool",
+   "members": [
+    31032,
+    31050,
+    87350,
+    87351,
+    149838,
+    149839
+   ]
+  },
+  "87350": {
+   "name": "Villa 01 Roman Celtic Guesthouse",
+   "loca": {
+    "english": "Officium",
+    "german": "Officium",
+    "spanish": "Oficina",
+    "french": "Officium",
+    "italian": "Foresteria",
+    "japanese": "​オフィキウム",
+    "korean": "​집무실",
+    "polish": "Oficjum",
+    "brazilian": "Officium",
+    "russian": "Оффиций",
+    "simplified_chinese": "​官署",
+    "traditional_chinese": "​公務​所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_guesthouse.png",
+   "template": "GuestHouse"
+  },
+  "87351": {
+   "name": "Villa 01 Roman Guesthouse",
+   "loca": {
+    "english": "Officium",
+    "german": "Officium",
+    "spanish": "Oficina",
+    "french": "Officium",
+    "italian": "Foresteria",
+    "japanese": "​オフィキウム",
+    "korean": "​집무실",
+    "polish": "Oficjum",
+    "brazilian": "Officium",
+    "russian": "Оффиций",
+    "simplified_chinese": "​官署",
+    "traditional_chinese": "​公務​所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_guesthouse.png",
+   "template": "GuestHouse"
+  },
+  "149839": {
+   "name": "Villa Greco-Roman Guesthouse",
+   "loca": {
+    "english": "Officium",
+    "german": "Officium",
+    "spanish": "Oficina",
+    "french": "Officium",
+    "italian": "Foresteria",
+    "japanese": "​オフィキウム",
+    "korean": "​집무실",
+    "polish": "Oficjum",
+    "brazilian": "Officium",
+    "russian": "Оффиций",
+    "simplified_chinese": "​官署",
+    "traditional_chinese": "​公務​所"
+   },
+   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_guesthouse.png",
+   "template": "GuestHouse"
   },
   "50236": {
    "name": "Asset Pool All Production Raw Forest Charcoal",
@@ -13545,6 +13797,25 @@
    "icon": "data/ui/fhd/base/icon_content/infrastructure/icon_3d_road_marble.png",
    "template": "Street"
   },
+  "77948": {
+   "name": "Street Roman Celtic Marble Road",
+   "loca": {
+    "english": "Marble Road",
+    "german": "Prachtstraße",
+    "spanish": "Calzada de mármol",
+    "french": "Route de marbre",
+    "italian": "Strada di marmo",
+    "japanese": "​大理石​の​道",
+    "korean": "​대리석 ​도로",
+    "polish": "Marmurowa droga",
+    "brazilian": "Estrada de Mármore",
+    "russian": "Мраморная дорога",
+    "simplified_chinese": "​大理石​路",
+    "traditional_chinese": "​大理石​道路"
+   },
+   "icon": "data/ui/fhd/base/icon_content/infrastructure/icon_3d_road_marble.png",
+   "template": "Street"
+  },
   "3198": {
    "name": "Production Household Roman Loungers",
    "loca": {
@@ -14345,25 +14616,6 @@
    "icon": "data/ui/fhd/dlc02/icon_content/hippodrome/icon_3d_construction_category_hippodrome.png",
    "template": "HippodromeBuilding"
   },
-  "39570": {
-   "name": "Celtic ModularShip Quinquireme",
-   "loca": {
-    "english": "Quinquireme",
-    "german": "Quinquereme",
-    "spanish": "Quinquerreme",
-    "french": "Quinquérème",
-    "italian": "Quinquereme",
-    "japanese": "​クィンクェレメ",
-    "korean": "​5​단 ​갤리선",
-    "polish": "Pentera",
-    "brazilian": "Quinquireme",
-    "russian": "Квинквирема",
-    "simplified_chinese": "​五​列​桨​船",
-    "traditional_chinese": "​五​列​槳​船"
-   },
-   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_civil.png",
-   "template": "NavalUnit"
-  },
   "82585": {
    "name": "Asset Pool All Ornaments",
    "loca": {
@@ -14492,7 +14744,19 @@
     180455,
     180457,
     180459,
-    180461
+    180461,
+    182468,
+    182469,
+    182470,
+    182471,
+    182472,
+    182473,
+    182485,
+    182486,
+    184191,
+    184192,
+    184193,
+    184727
    ]
   },
   "14191": {
@@ -15807,7 +16071,7 @@
    "template": "OrnamentalBuilding"
   },
   "149831": {
-   "name": "HoF Ornament Roman 7x8 Mausoleum",
+   "name": "Y2 Ornament Roman 7x8 Mausoleum",
    "loca": {
     "english": "Sylvan Mausoleum",
     "german": "Naturverbundenes Mausoleum",
@@ -16585,6 +16849,234 @@
    "icon": "data/ui/fhd/cdlc03/icon_3d_cdlc03_sisyphus_egypt.png",
    "template": "OrnamentalSlotBuilding"
   },
+  "182468": {
+   "name": "HoF Ornament Egyptian 1x1 Excavation",
+   "loca": {
+    "english": "Secret Stash",
+    "german": "Geheimer Vorrat",
+    "spanish": "Alijo secreto",
+    "french": "Réserve secrète",
+    "italian": "Nascondiglio segreto",
+    "japanese": "​秘密​の​隠し場所",
+    "korean": "​비밀 ​은닉처",
+    "polish": "Tajna skrytka",
+    "brazilian": "Esconderijo Secreto",
+    "russian": "Тайник",
+    "simplified_chinese": "​秘藏​美酒",
+    "traditional_chinese": "​祕密​藏​貨"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_grave.png",
+   "template": "OrnamentalBuilding"
+  },
+  "182469": {
+   "name": "HoF Ornament Egyptian 1x1 Chariots",
+   "loca": {
+    "english": "Chariots of Conquest",
+    "german": "Streitwagen der Eroberung",
+    "spanish": "Carros de conquista",
+    "french": "Chars de la conquête",
+    "italian": "Carri da conquista",
+    "japanese": "​征服者​の​戦車",
+    "korean": "​정복의 ​전차",
+    "polish": "Rydwany podboju",
+    "brazilian": "Bigas da Conquista",
+    "russian": "Завоевания на колесницах",
+    "simplified_chinese": "​征服​战车",
+    "traditional_chinese": "​征服​戰車"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_statue_chariot_race_left.png",
+   "template": "OrnamentalBuilding"
+  },
+  "182470": {
+   "name": "HoF Ornament Egyptian 1x1 Obelisk",
+   "loca": {
+    "english": "Obelisk",
+    "german": "Obelisk",
+    "spanish": "Obelisco",
+    "french": "Obélisque",
+    "italian": "Obelisco",
+    "japanese": "​オベリスク​号",
+    "korean": "​오벨리스크",
+    "polish": "Obelisk",
+    "brazilian": "Obelisco",
+    "russian": "«Обелиск»",
+    "simplified_chinese": "​方尖碑",
+    "traditional_chinese": "​方尖碑"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_obelisk_01.png",
+   "template": "OrnamentalBuilding"
+  },
+  "182471": {
+   "name": "HoF Ornament Egyptian 3x3 Pharao",
+   "loca": {
+    "english": "Statue of a Pharao",
+    "german": "Statue eines Pharaos",
+    "spanish": "Estatua de faraón",
+    "french": "Statue de pharaon",
+    "italian": "Statua di un faraone",
+    "japanese": "​ファ​ラオ​の​像",
+    "korean": "​파라오의 ​동상",
+    "polish": "Pomnik faraona",
+    "brazilian": "Estátua de um Faraó",
+    "russian": "Статуя фараона",
+    "simplified_chinese": "​法老​雕像",
+    "traditional_chinese": "​法老​雕像"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_statue_pharaoh_01.png",
+   "template": "OrnamentalBuilding"
+  },
+  "182472": {
+   "name": "HoF Ornament Egyptian 3x3 Holytree",
+   "loca": {
+    "english": "Baobab",
+    "german": "Baobab",
+    "spanish": "Baobab",
+    "french": "Baobab",
+    "italian": "Baobab",
+    "japanese": "​バオバブ",
+    "korean": "​바오밥",
+    "polish": "Baobab",
+    "brazilian": "Baobá",
+    "russian": "Баобаб",
+    "simplified_chinese": "​猴​面包树",
+    "traditional_chinese": "​猢猻​木"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_tree_baobab.png",
+   "template": "OrnamentalBuilding"
+  },
+  "182473": {
+   "name": "HoF Ornament Egyptian 3x3 Sphinx",
+   "loca": {
+    "english": "Aegyptian Sphinx",
+    "german": "Aegyptische Sphinx",
+    "spanish": "Esfinge egipciana",
+    "french": "Sphinx égyptien",
+    "italian": "Sfinge dell'Aegyptus",
+    "japanese": "​アイギュプト​の​スフィンクス",
+    "korean": "​아이깁투스 ​스핑크스",
+    "polish": "Egipski sfinks",
+    "brazilian": "Esfinge Aegypcia",
+    "russian": "Эгиптский сфинкс",
+    "simplified_chinese": "​埃及​狮身​人​面​像",
+    "traditional_chinese": "​埃及​斯​芬​克斯"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_statue_sphinx.png",
+   "template": "OrnamentalBuilding"
+  },
+  "182485": {
+   "name": "HoF Ornament Egyptian 3x3 AnnoGate",
+   "loca": {
+    "english": "Strange Gate",
+    "german": "Merkwürdiges Tor",
+    "spanish": "Puerta extraña",
+    "french": "Porte étrange",
+    "italian": "Strano cancello",
+    "japanese": "​奇妙​な​門",
+    "korean": "​기이한 ​문",
+    "polish": "Dziwna brama",
+    "brazilian": "Portão Estranho",
+    "russian": "Странные ворота",
+    "simplified_chinese": "​奇异​之​门",
+    "traditional_chinese": "​奇異​大門"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_portal.png",
+   "template": "OrnamentalBuilding"
+  },
+  "182486": {
+   "name": "HoF Ornament Egyptian 1x1 SnakeGuardian",
+   "loca": {
+    "english": "Guardian of Nehebkau",
+    "german": "Hüter des Nehebkau",
+    "spanish": "Guardián de Nehebkau",
+    "french": "Gardien de Nehebkau",
+    "italian": "Guardiano di Nehebkau",
+    "japanese": "​ネヘブカウ​の​守護者",
+    "korean": "​네헤브카우의 ​수호자",
+    "polish": "Strażnik Nehebkau",
+    "brazilian": "Guardião de Nehebkau",
+    "russian": "Страж Нехебкау",
+    "simplified_chinese": "​内​赫​布​考​守护者",
+    "traditional_chinese": "​奈​赫​布​考​守護者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_statue_pharaoh_02.png",
+   "template": "OrnamentalBuilding"
+  },
+  "184191": {
+   "name": "HoF Ornament Egyptian 1x1 Market Stall Small",
+   "loca": {
+    "english": "Common Market Stall",
+    "german": "Gewöhnliche Marktbude",
+    "spanish": "Puesto de mercado común",
+    "french": "Étal de marché commun",
+    "italian": "Bancarella del mercato comune",
+    "japanese": "​市場​の​露店",
+    "korean": "​일반 ​시장 ​노점",
+    "polish": "Pospolity stragan",
+    "brazilian": "Barraca de Mercado Comum",
+    "russian": "Обычный рыночный прилавок",
+    "simplified_chinese": "​普通​集​市​摊​位",
+    "traditional_chinese": "​一般​市場​攤位"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_market_1x1_01.png",
+   "template": "OrnamentalBuilding"
+  },
+  "184192": {
+   "name": "HoF Ornament Egyptian 2x1 Market Stall Medium",
+   "loca": {
+    "english": "Common Market Stall",
+    "german": "Gewöhnliche Marktbude",
+    "spanish": "Puesto de mercado común",
+    "french": "Étal de marché commun",
+    "italian": "Bancarella del mercato comune",
+    "japanese": "​市場​の​露店",
+    "korean": "​일반 ​시장 ​노점",
+    "polish": "Pospolity stragan",
+    "brazilian": "Barraca de Mercado Comum",
+    "russian": "Обычный рыночный прилавок",
+    "simplified_chinese": "​普通​集​市​摊​位",
+    "traditional_chinese": "​一般​市場​攤位"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_market_2x1_01.png",
+   "template": "OrnamentalBuilding"
+  },
+  "184193": {
+   "name": "HoF Ornament Egyptian 2x2 Market Stall Medium",
+   "loca": {
+    "english": "Common Market Stall",
+    "german": "Gewöhnliche Marktbude",
+    "spanish": "Puesto de mercado común",
+    "french": "Étal de marché commun",
+    "italian": "Bancarella del mercato comune",
+    "japanese": "​市場​の​露店",
+    "korean": "​일반 ​시장 ​노점",
+    "polish": "Pospolity stragan",
+    "brazilian": "Barraca de Mercado Comum",
+    "russian": "Обычный рыночный прилавок",
+    "simplified_chinese": "​普通​集​市​摊​位",
+    "traditional_chinese": "​一般​市場​攤位"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_market_2x2_03.png",
+   "template": "OrnamentalBuilding"
+  },
+  "184727": {
+   "name": "HoF Ornament Egyptian 1x1 PalmTree",
+   "loca": {
+    "english": "Date Palms",
+    "german": "Dattelpalmen",
+    "spanish": "Palmas datileras",
+    "french": "Dattiers",
+    "italian": "Palme di datteri",
+    "japanese": "​ナツメヤシ",
+    "korean": "​대추야자",
+    "polish": "Palmy daktylowe",
+    "brazilian": "Tamareiras",
+    "russian": "Финиковые пальмы",
+    "simplified_chinese": "​椰​枣树",
+    "traditional_chinese": "​椰棗​樹"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/aegyptus/icon_3d_tree_palm_01.png",
+   "template": "OrnamentalBuilding"
+  },
   "5278": {
    "name": "Production Coast Celtic Cockles",
    "loca": {
@@ -16603,6 +17095,142 @@
    },
    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_cockles_goods.png",
    "template": "Production"
+  },
+  "186531": {
+   "name": "All Level 9 City Status",
+   "loca": null,
+   "icon": null,
+   "template": "AssetPool",
+   "members": [
+    3595,
+    8511,
+    154827
+   ]
+  },
+  "3595": {
+   "name": "City Status Roman 09",
+   "loca": {
+    "english": "City Status",
+    "german": "Stadtstatus",
+    "spanish": "Estatus urbano",
+    "french": "Rang de cité",
+    "italian": "Status città",
+    "japanese": "​街​の​状況",
+    "korean": "​도시 ​상태",
+    "polish": "Status miasta",
+    "brazilian": "Status da Cidade",
+    "russian": "Статус города",
+    "simplified_chinese": "​城市​等级",
+    "traditional_chinese": "​城市​等級"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_09.png",
+   "template": "CityStatus"
+  },
+  "8511": {
+   "name": "City Status Celtic 09",
+   "loca": {
+    "english": "City Status",
+    "german": "Stadtstatus",
+    "spanish": "Estatus urbano",
+    "french": "Rang de cité",
+    "italian": "Status città",
+    "japanese": "​街​の​状況",
+    "korean": "​도시 ​상태",
+    "polish": "Status miasta",
+    "brazilian": "Status da Cidade",
+    "russian": "Статус города",
+    "simplified_chinese": "​城市​等级",
+    "traditional_chinese": "​城市​等級"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_09.png",
+   "template": "CityStatus"
+  },
+  "154827": {
+   "name": "City Status Egyptian 09",
+   "loca": {
+    "english": "City Status",
+    "german": "Stadtstatus",
+    "spanish": "Estatus urbano",
+    "french": "Rang de cité",
+    "italian": "Status città",
+    "japanese": "​街​の​状況",
+    "korean": "​도시 ​상태",
+    "polish": "Status miasta",
+    "brazilian": "Status da Cidade",
+    "russian": "Статус города",
+    "simplified_chinese": "​城市​等级",
+    "traditional_chinese": "​城市​等級"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_09.png",
+   "template": "CityStatus"
+  },
+  "186532": {
+   "name": "All Level 5 City Status",
+   "loca": null,
+   "icon": null,
+   "template": "AssetPool",
+   "members": [
+    3573,
+    8507,
+    154823
+   ]
+  },
+  "3573": {
+   "name": "City Status Roman 05",
+   "loca": {
+    "english": "City Status",
+    "german": "Stadtstatus",
+    "spanish": "Estatus urbano",
+    "french": "Rang de cité",
+    "italian": "Status città",
+    "japanese": "​街​の​状況",
+    "korean": "​도시 ​상태",
+    "polish": "Status miasta",
+    "brazilian": "Status da Cidade",
+    "russian": "Статус города",
+    "simplified_chinese": "​城市​等级",
+    "traditional_chinese": "​城市​等級"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_05.png",
+   "template": "CityStatus"
+  },
+  "8507": {
+   "name": "City Status Celtic 05",
+   "loca": {
+    "english": "City Status",
+    "german": "Stadtstatus",
+    "spanish": "Estatus urbano",
+    "french": "Rang de cité",
+    "italian": "Status città",
+    "japanese": "​街​の​状況",
+    "korean": "​도시 ​상태",
+    "polish": "Status miasta",
+    "brazilian": "Status da Cidade",
+    "russian": "Статус города",
+    "simplified_chinese": "​城市​等级",
+    "traditional_chinese": "​城市​等級"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_05.png",
+   "template": "CityStatus"
+  },
+  "154823": {
+   "name": "City Status Egyptian 05",
+   "loca": {
+    "english": "City Status",
+    "german": "Stadtstatus",
+    "spanish": "Estatus urbano",
+    "french": "Rang de cité",
+    "italian": "Status città",
+    "japanese": "​街​の​状況",
+    "korean": "​도시 ​상태",
+    "polish": "Status miasta",
+    "brazilian": "Status da Cidade",
+    "russian": "Статус города",
+    "simplified_chinese": "​城市​等级",
+    "traditional_chinese": "​城市​等級"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_05.png",
+   "template": "CityStatus"
   },
   "82598": {
    "name": "RewardList Specialist Items",
@@ -24475,18 +25103,18 @@
   "175090": {
    "name": "Specialist FinalDecision (Main Story Reward)",
    "loca": {
-    "english": "Hana Lector, Promulgator of Perspectives",
-    "german": "Hana Lector, Verkünderin von Perspektiven",
-    "spanish": "Hana Lector, promulgadora de perspectivas",
-    "french": "Hana Lector, propagatrice de perspectives",
-    "italian": "Hana Lector, promulgatrice di prospettive",
-    "japanese": "​ハナ・​レ​ク​ター、​視点​の​提唱​者",
-    "korean": "​하나 ​렉터, ​관점의 ​전파자",
-    "polish": "Hana Lector, Głosicielka Poglądów",
-    "brazilian": "Hana Lector, promulgadora de perspectivas",
-    "russian": "Гана Лектор, Глас Объективности",
-    "simplified_chinese": "​朗读​者​哈​娜，​观点​传播​者",
-    "traditional_chinese": "​「觀點​宣揚​者」​哈​娜．​萊​克​特"
+    "english": "Hanus Lector, Promulgator of Perspectives",
+    "german": "Hanus Lector, Verkünder von Perspektiven",
+    "spanish": "Hanus Lector, promulgador de perspectivas",
+    "french": "Hanibus Lector, propagateur de perspectives",
+    "italian": "Hanus Lector, promulgatore di prospettive",
+    "japanese": "​ハヌス・​レ​ク​ター、​視点​の​提唱​者",
+    "korean": "​하누스 ​렉터, ​관점의 ​전파자",
+    "polish": "Hanus Lector, Głosiciel Poglądów",
+    "brazilian": "Hanus Lector, promulgador de perspectivas",
+    "russian": "Ган Лектор, Глас Объективности",
+    "simplified_chinese": "​朗读​者​哈​努​斯，​观点​传播​者",
+    "traditional_chinese": "​「觀點​宣揚​者」​哈​努​斯．​萊​克​特"
    },
    "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_48.png",
    "template": "ItemWithBoost"
@@ -25288,6 +25916,25 @@
    "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_civil.png",
    "template": "NavalUnit"
   },
+  "39570": {
+   "name": "Celtic ModularShip Quinquireme",
+   "loca": {
+    "english": "Quinquireme",
+    "german": "Quinquereme",
+    "spanish": "Quinquerreme",
+    "french": "Quinquérème",
+    "italian": "Quinquereme",
+    "japanese": "​クィンクェレメ",
+    "korean": "​5​단 ​갤리선",
+    "polish": "Pentera",
+    "brazilian": "Quinquireme",
+    "russian": "Квинквирема",
+    "simplified_chinese": "​五​列​桨​船",
+    "traditional_chinese": "​五​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_civil.png",
+   "template": "NavalUnit"
+  },
   "39571": {
    "name": "Celtic ModularShip Trireme",
    "loca": {
@@ -25820,55 +26467,24 @@
    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_tongue_in_aspic_goods.png",
    "template": "Need"
   },
-  "117962": {
-   "name": "Achievement 2_08 Villa Guesthouse Pool",
-   "loca": null,
-   "icon": null,
-   "template": "AssetPool",
-   "members": [
-    31032,
-    31050,
-    87350,
-    87351
-   ]
-  },
-  "87350": {
-   "name": "Villa 01 Roman Celtic Guesthouse",
+  "153802": {
+   "name": "Patron Sobek",
    "loca": {
-    "english": "Officium",
-    "german": "Officium",
-    "spanish": "Oficina",
-    "french": "Officium",
-    "italian": "Foresteria",
-    "japanese": "​オフィキウム",
-    "korean": "​집무실",
-    "polish": "Oficjum",
-    "brazilian": "Officium",
-    "russian": "Оффиций",
-    "simplified_chinese": "​官署",
-    "traditional_chinese": "​公務​所"
+    "english": "Sobek",
+    "german": "Sobek",
+    "spanish": "Sobek",
+    "french": "Sobek",
+    "italian": "Sobek",
+    "japanese": "​セベク",
+    "korean": "​세베크",
+    "polish": "Sobek",
+    "brazilian": "Sobek",
+    "russian": "Себек",
+    "simplified_chinese": "​索​贝克",
+    "traditional_chinese": "​索​貝克"
    },
-   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_guesthouse.png",
-   "template": "GuestHouse"
-  },
-  "87351": {
-   "name": "Villa 01 Roman Guesthouse",
-   "loca": {
-    "english": "Officium",
-    "german": "Officium",
-    "spanish": "Oficina",
-    "french": "Officium",
-    "italian": "Foresteria",
-    "japanese": "​オフィキウム",
-    "korean": "​집무실",
-    "polish": "Oficjum",
-    "brazilian": "Officium",
-    "russian": "Оффиций",
-    "simplified_chinese": "​官署",
-    "traditional_chinese": "​公務​所"
-   },
-   "icon": "data/ui/fhd/base/icon_content/building/icon_3d_base_guesthouse.png",
-   "template": "GuestHouse"
+   "icon": "data/ui/fhd/dlc03/icon_content/religion/icon_2d_deity_sobek.png",
+   "template": "Patron"
   },
   "153803": {
    "name": "Patron Thoth",
@@ -25888,6 +26504,25 @@
    },
    "icon": "data/ui/fhd/dlc03/icon_content/religion/icon_2d_deity_thoth.png",
    "template": "Patron"
+  },
+  "152270": {
+   "name": "Production Forest Greco Roman Wood",
+   "loca": {
+    "english": "Woodcutter",
+    "german": "Holzfäller",
+    "spanish": "Talador",
+    "french": "Bûcheron",
+    "italian": "Taglialegna",
+    "japanese": "​木こり",
+    "korean": "​벌목장",
+    "polish": "Drwal",
+    "brazilian": "Lenhador",
+    "russian": "Лесорубы",
+    "simplified_chinese": "​伐木​场",
+    "traditional_chinese": "​伐木​場"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_wood_goods.png",
+   "template": "Production Area"
   },
   "145105": {
    "name": "Tech DLC01 Boardgames Chain",
@@ -25946,6 +26581,32 @@
    "icon": "data/ui/fhd/dlc01/icon_content/generic/icon_2d_currency_obsidian.png",
    "template": "Tech"
   },
+  "49878": {
+   "name": "Asset Pool All Quinquiremes",
+   "loca": {
+    "english": "Quinquireme",
+    "german": "Quinquereme",
+    "spanish": "Quinquerreme",
+    "french": "Quinquérème",
+    "italian": "Quinquereme",
+    "japanese": "​クィンクェレメ",
+    "korean": "​5​단 ​갤리선",
+    "polish": "Pentera",
+    "brazilian": "Quinquireme",
+    "russian": "Квинквирема",
+    "simplified_chinese": "​五​列​桨​船",
+    "traditional_chinese": "​五​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_civil.png",
+   "template": "AssetPool",
+   "members": [
+    37224,
+    39570,
+    90561,
+    90562,
+    150443
+   ]
+  },
   "24278": {
    "name": "Tech Civic 10 6 Repeat Buff Hitpoints Towers",
    "loca": {
@@ -25983,6 +26644,25 @@
    },
    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_sheep_goods.png",
    "template": "Production Field"
+  },
+  "152803": {
+   "name": "Production Construction Greco Roman Timber",
+   "loca": {
+    "english": "Sawmill",
+    "german": "Sägewerk",
+    "spanish": "Aserradero",
+    "french": "Scierie",
+    "italian": "Segheria",
+    "japanese": "​製材​所",
+    "korean": "​제재소",
+    "polish": "Tartak",
+    "brazilian": "Serraria",
+    "russian": "Лесопилка",
+    "simplified_chinese": "​锯木厂",
+    "traditional_chinese": "​鋸木廠"
+   },
+   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_timber_goods.png",
+   "template": "Production"
   },
   "157414": {
    "name": "Asset Pool All Rival Items",
@@ -26037,6 +26717,44 @@
    },
    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_pigs_goods.png",
    "template": "Production Field"
+  },
+  "153325": {
+   "name": "Street Greco Roman Paved Road",
+   "loca": {
+    "english": "Paved Road",
+    "german": "Steinstraße",
+    "spanish": "Calzada pavimentada",
+    "french": "Route pavée",
+    "italian": "Strada lastricata",
+    "japanese": "​舗装​道路",
+    "korean": "​포장도로",
+    "polish": "Brukowana droga",
+    "brazilian": "Estrada Pavimentada",
+    "russian": "Мощеная дорога",
+    "simplified_chinese": "​铺​石​路",
+    "traditional_chinese": "​鋪砌​道路"
+   },
+   "icon": "data/ui/fhd/base/icon_content/infrastructure/icon_3d_road_stone.png",
+   "template": "Street"
+  },
+  "153326": {
+   "name": "Street Greco Roman Marble Road",
+   "loca": {
+    "english": "Marble Road",
+    "german": "Prachtstraße",
+    "spanish": "Calzada de mármol",
+    "french": "Route de marbre",
+    "italian": "Strada di marmo",
+    "japanese": "​大理石​の​道",
+    "korean": "​대리석 ​도로",
+    "polish": "Marmurowa droga",
+    "brazilian": "Estrada de Mármore",
+    "russian": "Мраморная дорога",
+    "simplified_chinese": "​大理石​路",
+    "traditional_chinese": "​大理石​道路"
+   },
+   "icon": "data/ui/fhd/base/icon_content/infrastructure/icon_3d_road_marble.png",
+   "template": "Street"
   },
   "27899": {
    "name": "PatronNeptun",
@@ -26156,7 +26874,55 @@
    "name": "Matcher_ShipModule",
    "loca": null,
    "icon": null,
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionAnd",
+     "MatcherCriterionAnd": {
+      "CriterionOperandListAnd": [
+       {
+        "CriterionOperand": {
+         "$type": "MatcherCriterionOwner",
+         "MatcherCriterionOwner": {
+          "UseProcessingParticipant": true,
+          "OwnerProfileMatched": {
+           "$ref": 34
+          }
+         }
+        }
+       },
+       {
+        "CriterionOperand": {
+         "$type": "MatcherCriterionShipConfiguration",
+         "MatcherCriterionShipConfiguration": {
+          "RequiredModuleCount": 4,
+          "RequiredMilitaryModuleCount": 4
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "34": {
+   "name": "Neutral Player",
+   "loca": {
+    "english": "Vassal",
+    "german": "Vassal",
+    "spanish": "Vasallo",
+    "french": "Vassal",
+    "italian": "Sottomesso",
+    "japanese": "​臣下",
+    "korean": "​가신",
+    "polish": "Wasal",
+    "brazilian": "Vassalo",
+    "russian": "Вассал",
+    "simplified_chinese": "​附庸",
+    "traditional_chinese": "​附庸"
+   },
+   "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_mark_exclamation.png",
+   "template": "Participant 3rdParty NoTrader NoInteraction NoDiplomacy"
   },
   "6431": {
    "name": "Need Celtic Food Beer",
@@ -26176,6 +26942,44 @@
    },
    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_beer_goods.png",
    "template": "Need"
+  },
+  "24355": {
+   "name": "Street Roman Celtic Earthen Road",
+   "loca": {
+    "english": "Dirt Road",
+    "german": "Feldweg",
+    "spanish": "Calzada de barro",
+    "french": "Route de terre",
+    "italian": "Strada sterrata",
+    "japanese": "​砂利​道",
+    "korean": "​흙길",
+    "polish": "Polna droga",
+    "brazilian": "Estrada de Terra",
+    "russian": "Грунтовая дорога",
+    "simplified_chinese": "​泥​路",
+    "traditional_chinese": "​天然​道路"
+   },
+   "icon": "data/ui/fhd/base/icon_content/infrastructure/icon_3d_road_dirt.png",
+   "template": "Street"
+  },
+  "24357": {
+   "name": "Street Roman Celtic Paved Road",
+   "loca": {
+    "english": "Paved Road",
+    "german": "Steinstraße",
+    "spanish": "Calzada pavimentada",
+    "french": "Route pavée",
+    "italian": "Strada lastricata",
+    "japanese": "​舗装​道路",
+    "korean": "​포장도로",
+    "polish": "Brukowana droga",
+    "brazilian": "Estrada Pavimentada",
+    "russian": "Мощеная дорога",
+    "simplified_chinese": "​铺​石​路",
+    "traditional_chinese": "​鋪砌​道路"
+   },
+   "icon": "data/ui/fhd/base/icon_content/infrastructure/icon_3d_road_stone.png",
+   "template": "Street"
   },
   "38693": {
    "name": "Tech Military 5 9 Repeat Buff Hitpoints Walls",
@@ -27024,7 +27828,17 @@
    "name": "Matcher All Ships Diplomacy",
    "loca": null,
    "icon": null,
-   "template": "Matcher"
+   "template": "Matcher",
+   "criterion": {
+    "Criterion": {
+     "$type": "MatcherCriterionUnit",
+     "MatcherCriterionUnit": {
+      "Type": [
+       "Naval"
+      ]
+     }
+    }
+   }
   },
   "68016": {
    "name": "Asset Pool All Rivals",
@@ -27392,7 +28206,52 @@
     64435,
     64436,
     64437,
-    64438
+    64438,
+    172482,
+    172483,
+    172484,
+    172485,
+    172486,
+    172487,
+    172488,
+    172489,
+    172490,
+    172491,
+    172492,
+    172493,
+    172494,
+    172495,
+    172496,
+    172510,
+    172511,
+    172512,
+    172513,
+    172514,
+    172515,
+    172516,
+    172517,
+    172518,
+    172519,
+    172520,
+    172521,
+    172522,
+    172523,
+    172524,
+    172538,
+    172539,
+    172540,
+    172541,
+    172542,
+    172543,
+    172544,
+    172545,
+    172546,
+    172547,
+    172548,
+    172549,
+    172550,
+    172551,
+    172552
    ]
   },
   "23804": {
@@ -28990,6 +29849,861 @@
    },
    "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
    "template": "FireIncident"
+  },
+  "172482": {
+   "name": "Inferno Egyptian Medium Any",
+   "loca": {
+    "english": "Goose-Fat Fire",
+    "german": "Gänsefettbrand",
+    "spanish": "Incendio de grasa de oca",
+    "french": "Feu de graisse d'oie",
+    "italian": "Incendi di grasso",
+    "japanese": "​ガチョウ​の​脂​の​火",
+    "korean": "​거위 ​기름 ​화재",
+    "polish": "Pożar gęsiego tłuszczu",
+    "brazilian": "Fogo de Gordura de Ganso",
+    "russian": "Горящий гусиный жир",
+    "simplified_chinese": "​鹅​油​之​火",
+    "traditional_chinese": "​鵝​油​大火"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172483": {
+   "name": "Inferno Egyptian Medium Market",
+   "loca": {
+    "english": "Stalling Fires",
+    "german": "Brände eindämmen",
+    "spanish": "Incendios sofocados",
+    "french": "Étals en flammes",
+    "italian": "Incendi fra le bancarelle",
+    "japanese": "​露店​の​火災",
+    "korean": "​시장 ​화재",
+    "polish": "Pożary wśród stoisk",
+    "brazilian": "Incêndios Mercantis",
+    "russian": "Горящие продажи",
+    "simplified_chinese": "​摊​位​起火",
+    "traditional_chinese": "​攤位​大火"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172484": {
+   "name": "Inferno Egyptian Medium Firepit",
+   "loca": {
+    "english": "Firestarters",
+    "german": "Brandstifter",
+    "spanish": "Incendios inminentes",
+    "french": "Incendiaires",
+    "italian": "Piromani",
+    "japanese": "​放火​魔",
+    "korean": "​불쏘시개",
+    "polish": "Podpalacze",
+    "brazilian": "Incendiadores",
+    "russian": "Поджигатели",
+    "simplified_chinese": "​纵火​者",
+    "traditional_chinese": "​火災​隱患"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172485": {
+   "name": "Inferno Egyptian Medium Grammaticus",
+   "loca": {
+    "english": "Careless Students",
+    "german": "Unvorsichtige Schüler",
+    "spanish": "Estudiantes imprudentes",
+    "french": "Étudiants imprudents",
+    "italian": "Studenti sconsiderati",
+    "japanese": "​不注意​な​学生",
+    "korean": "​부주의한 ​학생들",
+    "polish": "Nieuważni studenci",
+    "brazilian": "Estudantes Descuidados",
+    "russian": "Беспечные ученики",
+    "simplified_chinese": "​粗心​的​学生",
+    "traditional_chinese": "​粗心​的​學生"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172486": {
+   "name": "Inferno Egyptian Medium Apothecary",
+   "loca": {
+    "english": "Alchemical Misfortune",
+    "german": "Alchemistisches Missgeschick",
+    "spanish": "Desgracia alquímica",
+    "french": "Mésaventure alchimique",
+    "italian": "Sventura alchemica",
+    "japanese": "​錬金術​の​事故",
+    "korean": "​연금술의 ​불운",
+    "polish": "Alchemiczny pech",
+    "brazilian": "Desgraça Alquímica",
+    "russian": "Алхимическая неудача",
+    "simplified_chinese": "​炼金​事故",
+    "traditional_chinese": "​煉金​失誤"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172487": {
+   "name": "Inferno Egyptian Large Any",
+   "loca": {
+    "english": "Rearing Cobras",
+    "german": "Sich aufbäumende Kobras",
+    "spanish": "Cobras erguidas",
+    "french": "Cobras dressés",
+    "italian": "Allevare cobra",
+    "japanese": "​立ち上がる​コブラ",
+    "korean": "​코브라의 ​위협",
+    "polish": "Kobry gotowe do ataku",
+    "brazilian": "Najas Ameaçadoras",
+    "russian": "Взвившиеся кобры",
+    "simplified_chinese": "​昂首​眼镜​蛇",
+    "traditional_chinese": "​昂首​眼鏡蛇"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172488": {
+   "name": "Inferno Egyptian Large Sanctuary",
+   "loca": {
+    "english": "Wrestling Apophis",
+    "german": "Ringen mit Apophis",
+    "spanish": "Lucha contra Apofis",
+    "french": "Lutte contre Apophis",
+    "italian": "La lotta con Apophis",
+    "japanese": "​アポピス​と​の​格闘",
+    "korean": "​아포피스와의 ​몸싸움",
+    "polish": "Walka z Apopisem",
+    "brazilian": "Apófis Lutador",
+    "russian": "Борьба с Апофисом",
+    "simplified_chinese": "​与​阿波​菲​斯​角力",
+    "traditional_chinese": "​對抗​阿​佩​普"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172489": {
+   "name": "Inferno Egyptian Large Tomb",
+   "loca": {
+    "english": "Torched Tombs",
+    "german": "Brennende Gräber",
+    "spanish": "Tumba calcinada",
+    "french": "Tombes incendiées",
+    "italian": "Tombe in fiamme",
+    "japanese": "​燃​え​上​が​っ​た​墓",
+    "korean": "​불타버린 ​무덤",
+    "polish": "Spalone grobowce",
+    "brazilian": "Tumbas Queimadas",
+    "russian": "Пылающие гробницы",
+    "simplified_chinese": "​陵墓​起火",
+    "traditional_chinese": "​被​燒毀​的​墓穴"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172490": {
+   "name": "Inferno Egyptian Large Gambling House",
+   "loca": {
+    "english": "Loser's Revenge",
+    "german": "Rache des Verlierers",
+    "spanish": "Venganza del perdedor",
+    "french": "Vengeance du perdant",
+    "italian": "La vendetta del perdente",
+    "japanese": "​敗者​の​復讐",
+    "korean": "​패자의 ​복수",
+    "polish": "Zemsta przegranego",
+    "brazilian": "Vingança do Perdedor",
+    "russian": "Месть неудачника",
+    "simplified_chinese": "​输​家​的​报复",
+    "traditional_chinese": "​輸家​的​復仇"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172491": {
+   "name": "Inferno Egyptian Giant Baths",
+   "loca": {
+    "english": "Lake Of Fire",
+    "german": "Feuersee",
+    "spanish": "Lago de fuego",
+    "french": "Lac de feu",
+    "italian": "Lago di fuoco",
+    "japanese": "​炎​の​湖",
+    "korean": "​불의 ​호수",
+    "polish": "Jezioro ognia",
+    "brazilian": "Lago de Fogo",
+    "russian": "Огненное озеро",
+    "simplified_chinese": "​火焰​之​湖",
+    "traditional_chinese": "​火海"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172492": {
+   "name": "Inferno Egyptian Giant Observatory",
+   "loca": {
+    "english": "Skies in Flames",
+    "german": "Himmel in Flammen",
+    "spanish": "Cielo en llamas",
+    "french": "Cieux en flammes",
+    "italian": "Cieli in fiamme",
+    "japanese": "​燃える​空",
+    "korean": "​불타는 ​하늘",
+    "polish": "Niebo w ogniu",
+    "brazilian": "Céus em Chamas",
+    "russian": "Небо в огне",
+    "simplified_chinese": "​烈焰​苍​穹",
+    "traditional_chinese": "​漫天​烈焰"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172493": {
+   "name": "Inferno Egyptian Giant Any",
+   "loca": {
+    "english": "Wrath of Ra",
+    "german": "Zorn des Ra",
+    "spanish": "Furia de Ra",
+    "french": "Colère de Rê",
+    "italian": "La furia di Ra",
+    "japanese": "​ラ​ー​の​怒り",
+    "korean": "​라의 ​분노",
+    "polish": "Gniew Ra",
+    "brazilian": "A Ira de Rá",
+    "russian": "Гнев Ра",
+    "simplified_chinese": "​太阳​神​之​怒",
+    "traditional_chinese": "​拉​神​之​怒"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172494": {
+   "name": "Inferno Egyptian Giant Library",
+   "loca": {
+    "english": "Burning of the Great Library",
+    "german": "Brand der großen Bibliothek",
+    "spanish": "El incendio de la gran biblioteca",
+    "french": "Incendie de la Grande Bibliothèque",
+    "italian": "L'incendio della Grande Biblioteca",
+    "japanese": "​大​図書館​の​炎上",
+    "korean": "​대도서관 ​화재",
+    "polish": "Pożar Wielkiej Biblioteki",
+    "brazilian": "Queima da Grande Biblioteca",
+    "russian": "Пожар в Великой библиотеке",
+    "simplified_chinese": "​燃烧​的​大​图书​馆",
+    "traditional_chinese": "​大​圖書館​的​大火"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172495": {
+   "name": "Inferno Egyptian Giant AqueductCistern",
+   "loca": {
+    "english": "Wadjet's Breath",
+    "german": "Wadjets Atem",
+    "spanish": "Aliento de Uadyet",
+    "french": "Souffle de Ouadjet",
+    "italian": "Il respiro di Wadjet",
+    "japanese": "​ワジェト​の​息吹",
+    "korean": "​와제트의 ​숨결",
+    "polish": "Oddech Uadżet",
+    "brazilian": "Sopro de Wadjet",
+    "russian": "Дыхание Уаджит",
+    "simplified_chinese": "​瓦​吉​特​之​息",
+    "traditional_chinese": "​瓦​吉​特​之​息"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172496": {
+   "name": "Inferno Egyptian Giant Temple",
+   "loca": {
+    "english": "Wadjet's Revenge",
+    "german": "Wadjets Rache",
+    "spanish": "Venganza de Uadyet",
+    "french": "Vengeance de Ouadjet",
+    "italian": "La vendetta di Wadjet",
+    "japanese": "​ワジェト​の​報復",
+    "korean": "​와제트의 ​복수",
+    "polish": "Zemsta Uadżet",
+    "brazilian": "A Vingança de Wadjet",
+    "russian": "Возмездие Уаджит",
+    "simplified_chinese": "​瓦​吉​特​的​复仇",
+    "traditional_chinese": "​瓦​吉​特​之​復仇"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_fire.png",
+   "template": "FireIncident"
+  },
+  "172510": {
+   "name": "Uprising Egyptian Medium Any",
+   "loca": {
+    "english": "Kumat Rebels",
+    "german": "Rebellen von Kumat",
+    "spanish": "Rebeldes kumáticos",
+    "french": "Rebelles de Kumat",
+    "italian": "I ribelli di Kumat",
+    "japanese": "​ク​マト​の​反乱",
+    "korean": "​쿠마트 ​반군",
+    "polish": "Kumaccy buntownicy",
+    "brazilian": "Rebeldes Kumati",
+    "russian": "Куматские мятежники",
+    "simplified_chinese": "​库​马​特​叛乱​者",
+    "traditional_chinese": "​庫​馬​特​反抗​者"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172511": {
+   "name": "Uprising Egyptian Medium Market",
+   "loca": {
+    "english": "Scheming Traders",
+    "german": "Hinterhältige Händler",
+    "spanish": "Comerciantes turbios",
+    "french": "Marchands comploteurs",
+    "italian": "Commercianti e macchinazioni",
+    "japanese": "​商人​たち​の​企​み",
+    "korean": "​음모를 ​꾸미는 ​상인들",
+    "polish": "Kupieckie knucia",
+    "brazilian": "Comerciantes Trambiqueiros",
+    "russian": "Козни торговцев",
+    "simplified_chinese": "​商​贩​密​谋",
+    "traditional_chinese": "​圖謀不軌​的​商人"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172512": {
+   "name": "Uprising Egyptian Medium Firepit",
+   "loca": {
+    "english": "Spark of Revolution",
+    "german": "Funke der Revolution",
+    "spanish": "Chispa de la revolución",
+    "french": "Étincelle de révolution",
+    "italian": "La scintilla della rivoluzione",
+    "japanese": "​革命​の​火種",
+    "korean": "​혁명의 ​불씨",
+    "polish": "Iskra rewolucji",
+    "brazilian": "Faísca da Revolução",
+    "russian": "Искра переворота",
+    "simplified_chinese": "​革命​火​种",
+    "traditional_chinese": "​革命​之​火"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172513": {
+   "name": "Uprising Egyptian Medium Grammaticus",
+   "loca": {
+    "english": "Learned Dispute",
+    "german": "Gelehrtenstreit",
+    "spanish": "Disputa culta",
+    "french": "Querelle savante",
+    "italian": "Disputa appresa",
+    "japanese": "​知識​を​巡る​対立",
+    "korean": "​배운 ​자의 ​분쟁",
+    "polish": "Spór uczonych",
+    "brazilian": "Disputa Estudada",
+    "russian": "Обучение спорам",
+    "simplified_chinese": "​文人​相​争",
+    "traditional_chinese": "​知識​之爭"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172514": {
+   "name": "Uprising Egyptian Medium Apothecary",
+   "loca": {
+    "english": "Hippocratic Oaf",
+    "german": "Hippokratischer Trottel",
+    "spanish": "Hipocrática necia",
+    "french": "Balourd hippocratique",
+    "italian": "Ippocratico babbeo",
+    "japanese": "​浅はか​な​薬剤師",
+    "korean": "​히포크라테스의 ​얼간이",
+    "polish": "Hipokretyn",
+    "brazilian": "Jumento Hipocrático",
+    "russian": "Врачебные «тайны»",
+    "simplified_chinese": "​惹​祸​庸医",
+    "traditional_chinese": "​希​波​克拉​底​愚人"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172515": {
+   "name": "Uprising Egyptian Large Any",
+   "loca": {
+    "english": "Culture War",
+    "german": "Kulturkampf",
+    "spanish": "Guerra cultural",
+    "french": "Guerre culturelle",
+    "italian": "Guerra culturale",
+    "japanese": "​文化​戦争",
+    "korean": "​문화 ​전쟁",
+    "polish": "Wojna kulturowa",
+    "brazilian": "Guerra Cultural",
+    "russian": "Культурные войны",
+    "simplified_chinese": "​文化​战争",
+    "traditional_chinese": "​文化​戰爭"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172516": {
+   "name": "Uprising Egyptian Large Sanctuary",
+   "loca": {
+    "english": "Rabble-Rousing Priest",
+    "german": "Hetzerischer Priester",
+    "spanish": "Sacerdote agitador",
+    "french": "Prêtre agitateur",
+    "italian": "Sacerdote sobillatore",
+    "japanese": "​扇動​者​の​祭司",
+    "korean": "​선동하는 ​사제",
+    "polish": "Podburzający kapłan",
+    "brazilian": "Sacerdócio da Bagunça",
+    "russian": "Жрец-подстрекатель",
+    "simplified_chinese": "​煽动​民心​的​祭司",
+    "traditional_chinese": "​煽動​民心​的​祭司"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172517": {
+   "name": "Uprising Egyptian Large Tomb",
+   "loca": {
+    "english": "The Rebel Dead",
+    "german": "Gefallene Rebellen",
+    "spanish": "El rebelde inerte",
+    "french": "Le Rebelle défunt",
+    "italian": "Il ribelle morto",
+    "japanese": "​死​せる​反逆​者",
+    "korean": "​반역자의 ​죽음",
+    "polish": "Martwy buntownik",
+    "brazilian": "Rebeldes dos Mortos",
+    "russian": "Мятежный мертвец",
+    "simplified_chinese": "​叛逆​之​魂",
+    "traditional_chinese": "​反叛​者​之​死"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172518": {
+   "name": "Uprising Egyptian Large Gambling House",
+   "loca": {
+    "english": "A Big Gamble",
+    "german": "Ein großes Risiko",
+    "spanish": "Una gran apuesta",
+    "french": "Pari risqué",
+    "italian": "Una grande scommessa",
+    "japanese": "​大​博打",
+    "korean": "​큰 ​도박",
+    "polish": "Wielkie ryzyko",
+    "brazilian": "Uma Grande Aposta",
+    "russian": "Большая игра",
+    "simplified_chinese": "​一​场​豪赌",
+    "traditional_chinese": "​豪賭"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172519": {
+   "name": "Uprising Egyptian Giant Baths",
+   "loca": {
+    "english": "Mass Bathe-In",
+    "german": "Badeblockade",
+    "spanish": "Baño colectivo",
+    "french": "Bain de protestation",
+    "italian": "Bagno di gruppo",
+    "japanese": "​浴場​で​の​集団​抗議",
+    "korean": "​집단 ​목욕 ​시위",
+    "polish": "Masowa kąpiel",
+    "brazilian": "Banho em Massa",
+    "russian": "Массовые купания",
+    "simplified_chinese": "​占领​浴场",
+    "traditional_chinese": "​集體​泡澡​抗議"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172520": {
+   "name": "Uprising Egyptian Giant Observatory",
+   "loca": {
+    "english": "Cosmic Shifts",
+    "german": "Kosmische Verschiebungen",
+    "spanish": "Cambios cósmicos",
+    "french": "Bouleversements cosmiques",
+    "italian": "Cambiamenti cosmici",
+    "japanese": "​宇宙​の​変動",
+    "korean": "​우주의 ​변화",
+    "polish": "Kosmiczne zmiany",
+    "brazilian": "Alternâncias Cósmicas",
+    "russian": "Возмущения космоса",
+    "simplified_chinese": "​星象​剧变",
+    "traditional_chinese": "​宇宙​巨變"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172521": {
+   "name": "Uprising Egyptian Giant Any",
+   "loca": {
+    "english": "Aegyptus In Turmoil",
+    "german": "Aegyptus in Aufruhr",
+    "spanish": "Tormenta para Egipto",
+    "french": "Égypte en ébullition",
+    "italian": "Caos in Aegyptus",
+    "japanese": "​混乱​の​アイギュプト",
+    "korean": "​혼란에 ​빠진 ​아이깁투스",
+    "polish": "Egipt w chaosie",
+    "brazilian": "Aegyptus em Tumulto",
+    "russian": "Беспокойный Эгипт",
+    "simplified_chinese": "​动荡​的​埃​古​普​托​斯",
+    "traditional_chinese": "​埃及​的​騷動"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172522": {
+   "name": "Uprising Egyptian Giant Library",
+   "loca": {
+    "english": "Torn Scrolls",
+    "german": "Zerrissene Schriftrollen",
+    "spanish": "Pergaminos rotos",
+    "french": "Rouleaux déchirés",
+    "italian": "Rotoli di pergamena",
+    "japanese": "​千切​ら​れ​た​巻物",
+    "korean": "​찢긴 ​두루마리",
+    "polish": "Podarte zwoje",
+    "brazilian": "Pergaminhos Rasgados",
+    "russian": "Разорванные свитки",
+    "simplified_chinese": "​被​撕毁​的​卷轴",
+    "traditional_chinese": "​撕裂​的​卷軸"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172523": {
+   "name": "Uprising Egyptian Giant AqueductCistern",
+   "loca": {
+    "english": "Water Hazard",
+    "german": "Wasser in Gefahr",
+    "spanish": "Peligro hídrico",
+    "french": "Péril hydraulique",
+    "italian": "Trappola idrica",
+    "japanese": "​危険​水域",
+    "korean": "​물 ​위기",
+    "polish": "Wodne zagrożenie",
+    "brazilian": "Águas Perigosas",
+    "russian": "Водяные волнения",
+    "simplified_chinese": "​供水​危机",
+    "traditional_chinese": "​水源​危機"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172524": {
+   "name": "Uprising Egyptian Giant Temple",
+   "loca": {
+    "english": "Sobek's Teeth",
+    "german": "Sobeks Zähne",
+    "spanish": "Diente de Sobek",
+    "french": "Dents de Sobek",
+    "italian": "I denti di Sobek",
+    "japanese": "​セベク​の​牙",
+    "korean": "​세베크의 ​이빨",
+    "polish": "Zęby Sobka",
+    "brazilian": "Dentes de Sobek",
+    "russian": "Зубы Себека",
+    "simplified_chinese": "​索​贝克​神​的​利​齿",
+    "traditional_chinese": "​索​貝克​之​牙"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_riot.png",
+   "template": "RiotIncident"
+  },
+  "172538": {
+   "name": "Plague Egyptian Medium Any",
+   "loca": {
+    "english": "Nile Fever",
+    "german": "Nilfieber",
+    "spanish": "Fiebre del Nilo",
+    "french": "Fièvre du Nil",
+    "italian": "La febbre del Nilo",
+    "japanese": "​ナイル​熱",
+    "korean": "​나일강 ​열병",
+    "polish": "Gorączka Nilu",
+    "brazilian": "Febre do Nilo",
+    "russian": "Нильская лихорадка",
+    "simplified_chinese": "​尼罗​河​热",
+    "traditional_chinese": "​尼​羅​熱"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172539": {
+   "name": "Plague Egyptian Medium Market",
+   "loca": {
+    "english": "Wazaar Illness",
+    "german": "Wasarkrankheit",
+    "spanish": "Enfermedad del bazar",
+    "french": "Maladie du Wazaar",
+    "italian": "La malattia dei bazaar",
+    "japanese": "​バザール​病",
+    "korean": "​와자르 ​질병",
+    "polish": "Choroba z bazaru",
+    "brazilian": "Doença de Wazaar",
+    "russian": "Вазарные хвори",
+    "simplified_chinese": "​巴​扎​恶​疾",
+    "traditional_chinese": "​市​集​疫病"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172540": {
+   "name": "Plague Egyptian Medium Firepit",
+   "loca": {
+    "english": "Firepit Cough",
+    "german": "Rauchhusten",
+    "spanish": "Tos de fogata",
+    "french": "Toux du foyer",
+    "italian": "Tosse divampante",
+    "japanese": "​焚き火​で​の​咳",
+    "korean": "​화덕 ​기침",
+    "polish": "Kaszel przy palenisku",
+    "brazilian": "Tosse da Fogueira",
+    "russian": "Костровой кашель",
+    "simplified_chinese": "​火坑​咳​声",
+    "traditional_chinese": "​火坑​咳"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172541": {
+   "name": "Plague Egyptian Medium Grammaticus",
+   "loca": {
+    "english": "Snotty Pupils",
+    "german": "Rotznäsige Schüler",
+    "spanish": "Aprendices mocosos",
+    "french": "Élèves morveux",
+    "italian": "Allievi mocciosi",
+    "japanese": "​鼻​垂れ​小僧",
+    "korean": "​콧물 ​흘리는 ​신병들",
+    "polish": "Zasmarkani uczniowie",
+    "brazilian": "Pupilos Ranhentos",
+    "russian": "Сопливые школьники",
+    "simplified_chinese": "​鼻涕​娃",
+    "traditional_chinese": "​鼻涕​學徒"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172542": {
+   "name": "Plague Egyptian Medium Apothecary",
+   "loca": {
+    "english": "Physician, Heal Thyself",
+    "german": "Arzt, heile dich selbst!",
+    "spanish": "Cúrate tú, médico",
+    "french": "Médecin, guéris-toi toi-même",
+    "italian": "Medico, cura te stesso",
+    "japanese": "​医者​よ、​己​を​癒​せ",
+    "korean": "​의사여, ​너 ​자신을 ​고쳐라",
+    "polish": "Medyku, lecz się sam",
+    "brazilian": "Médico, Curai a Ti",
+    "russian": "Врачу, исцелися сам",
+    "simplified_chinese": "​医者​自​医",
+    "traditional_chinese": "​醫者​自救"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172543": {
+   "name": "Plague Egyptian Large Any",
+   "loca": {
+    "english": "Wekhdu Outbreak",
+    "german": "Wekhdu-Ausbruch",
+    "spanish": "Brote de wekhdu",
+    "french": "Épidémie de Wekhdu",
+    "italian": "L'epidemia di Wekhdu",
+    "japanese": "​ウェクドゥ​の​感染​爆発",
+    "korean": "​웨크두 ​발생",
+    "polish": "Wybuch plagi wehdu",
+    "brazilian": "Surto de Wekhdu",
+    "russian": "Вспышка ухеду",
+    "simplified_chinese": "​瘟疫​暴发",
+    "traditional_chinese": "​韋​克​杜​爆發"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172544": {
+   "name": "Plague Egyptian Large Sanctuary",
+   "loca": {
+    "english": "No Sanctuary From Plague",
+    "german": "Keine Zuflucht vor der Pest",
+    "spanish": "Sin santuario contra la peste",
+    "french": "Aucun refuge contre le fléau",
+    "italian": "Nessun rifugio dalla peste",
+    "japanese": "​疫病​から​逃れる​聖域​は​無し",
+    "korean": "​역병을 ​피할 ​성소는 ​없다",
+    "polish": "Nie da się ukryć przed zarazą",
+    "brazilian": "Sem Santuário da Peste",
+    "russian": "И святилище для чумы не свято",
+    "simplified_chinese": "​无处​躲避​的​瘟疫",
+    "traditional_chinese": "​無處​可​躲​的​瘟疫"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172545": {
+   "name": "Plague Egyptian Large Tomb",
+   "loca": {
+    "english": "Cursed!",
+    "german": "Verflucht!",
+    "spanish": "¡Maldita!",
+    "french": "Maudits !",
+    "italian": "Maledizione!",
+    "japanese": "​呪​われ​た！",
+    "korean": "​저주받은 ​자들!",
+    "polish": "Przekleństwo!",
+    "brazilian": "Amaldiçoados!",
+    "russian": "Прокляты!",
+    "simplified_chinese": "​诅咒！",
+    "traditional_chinese": "​遭受​詛咒！"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172546": {
+   "name": "Plague Egyptian Large Gambling House",
+   "loca": {
+    "english": "Dicey Dice",
+    "german": "Pestpasch",
+    "spanish": "Dado dudoso",
+    "french": "Dés douteux",
+    "italian": "Dadi rischiosi",
+    "japanese": "​危険​な​賭け",
+    "korean": "​위험한 ​주사위",
+    "polish": "Podejrzane kości",
+    "brazilian": "Dados Sinistros",
+    "russian": "Рисковые кости",
+    "simplified_chinese": "​邪​门​骰子",
+    "traditional_chinese": "​危險​骰子"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172547": {
+   "name": "Plague Egyptian Giant Baths",
+   "loca": {
+    "english": "Thermic Miasma",
+    "german": "Thermisches Miasma",
+    "spanish": "Miasma térmico",
+    "french": "Miasmes thermaux",
+    "italian": "Fetore termico",
+    "japanese": "​熱​の​瘴気",
+    "korean": "​열성 ​독기",
+    "polish": "Termiczny miazmat",
+    "brazilian": "Miasma Térmico",
+    "russian": "Миазмы в термах",
+    "simplified_chinese": "​瘴​气​升​腾",
+    "traditional_chinese": "​熱氣​瘴​毒"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172548": {
+   "name": "Plague Egyptian Giant Observatory",
+   "loca": {
+    "english": "Astral Affliction",
+    "german": "Astrales Übel",
+    "spanish": "Afección astral",
+    "french": "Affliction astrale",
+    "italian": "Afflizione astrale",
+    "japanese": "​天​から​の​災い",
+    "korean": "​천체의 ​재앙",
+    "polish": "Astralna przypadłość",
+    "brazilian": "Aflição Astral",
+    "russian": "Звездный недуг",
+    "simplified_chinese": "​星​界​灾​疫",
+    "traditional_chinese": "​星​界​折磨"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172549": {
+   "name": "Plague Egyptian Giant Any",
+   "loca": {
+    "english": "Ten Plagues of Aegyptus",
+    "german": "Die zehn Plagen von Aegyptus",
+    "spanish": "Diez plagas de Egipto",
+    "french": "Dix plaies d'Égypte",
+    "italian": "Le Dieci piaghe d'Aegyptus",
+    "japanese": "​アイギュプト​の​十​の​災厄",
+    "korean": "​아이깁투스의 ​열 ​가지 ​역병",
+    "polish": "Dziesięć plag egipskich",
+    "brazilian": "Dez Pragas do Aegyptus",
+    "russian": "Десять казней эгиптских",
+    "simplified_chinese": "​埃​古​普​托​斯​十​灾",
+    "traditional_chinese": "​埃及​十​災"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172550": {
+   "name": "Plague Egyptian Giant Library",
+   "loca": {
+    "english": "Smeary Papers",
+    "german": "Verschmierte Schriftstücke",
+    "spanish": "Papeles manchados",
+    "french": "Papiers souillés",
+    "italian": "Carte luride",
+    "japanese": "​汚れ​て​べた​つい​た​紙",
+    "korean": "​더러운 ​문서",
+    "polish": "Rozmazane dokumenty",
+    "brazilian": "Papéis Borrados",
+    "russian": "Засаленная бумага",
+    "simplified_chinese": "​污​迹​斑斑​的​文书",
+    "traditional_chinese": "​汙​損​紙張"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172551": {
+   "name": "Plague Egyptian Giant AqueductCistern",
+   "loca": {
+    "english": "Slime-Slicked Cisterns",
+    "german": "Schleimige Zisternen",
+    "spanish": "Cisternas con lodo ponzoñoso",
+    "french": "Citernes visqueuses",
+    "italian": "Viscide cisterne",
+    "japanese": "​ヘドロ​まみれ​の​貯水池",
+    "korean": "​오염된 ​수조",
+    "polish": "Zbiorniki pokryte szlamem",
+    "brazilian": "Cisternas Lisas de Limo",
+    "russian": "Ослизлые цистерны",
+    "simplified_chinese": "​满​是​污泥​的​蓄水池",
+    "traditional_chinese": "​布滿​汙泥​的​蓄水池"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
+  },
+  "172552": {
+   "name": "Plague Egyptian Giant Temple",
+   "loca": {
+    "english": "Thoughts And Prayers",
+    "german": "Gedanken und Gebete",
+    "spanish": "Súplicas y plegarias",
+    "french": "Pensées et prières",
+    "italian": "Pensieri e preghiere",
+    "japanese": "​祈り​と​想い",
+    "korean": "​기도와 ​소망",
+    "polish": "Myśli i modlitwy",
+    "brazilian": "Reza a Lenda",
+    "russian": "Мысли и мольбы",
+    "simplified_chinese": "​念​想​与​祈祷",
+    "traditional_chinese": "​祈禱​與​祝福"
+   },
+   "icon": "data/ui/fhd/base/icon_content/city_incident/icon_2d_incident_major_illness.png",
+   "template": "IllnessIncident"
   },
   "1498": {
    "name": "Population Level Roman 04 Patricians",
@@ -31921,25 +33635,6 @@
    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_horses_goods.png",
    "template": "Production Field"
   },
-  "152270": {
-   "name": "Production Forest Greco Roman Wood",
-   "loca": {
-    "english": "Woodcutter",
-    "german": "Holzfäller",
-    "spanish": "Talador",
-    "french": "Bûcheron",
-    "italian": "Taglialegna",
-    "japanese": "​木こり",
-    "korean": "​벌목장",
-    "polish": "Drwal",
-    "brazilian": "Lenhador",
-    "russian": "Лесорубы",
-    "simplified_chinese": "​伐木​场",
-    "traditional_chinese": "​伐木​場"
-   },
-   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_wood_goods.png",
-   "template": "Production Area"
-  },
   "152272": {
    "name": "Production Forest Egyptian Dates",
    "loca": {
@@ -32324,7 +34019,7 @@
    "name": "Production Food Egyptian Stuffed Goose",
    "loca": {
     "english": "Farcer",
-    "german": "Gänsebräter",
+    "german": "Garküche",
     "spanish": "Obrador de farsa",
     "french": "Charcutier",
     "italian": "Farcitore",
@@ -32831,25 +34526,6 @@
     "traditional_chinese": "​鑲嵌​工​坊"
    },
    "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_mosaics_goods.png",
-   "template": "Production"
-  },
-  "152803": {
-   "name": "Production Construction Greco Roman Timber",
-   "loca": {
-    "english": "Sawmill",
-    "german": "Sägewerk",
-    "spanish": "Aserradero",
-    "french": "Scierie",
-    "italian": "Segheria",
-    "japanese": "​製材​所",
-    "korean": "​제재소",
-    "polish": "Tartak",
-    "brazilian": "Serraria",
-    "russian": "Лесопилка",
-    "simplified_chinese": "​锯木厂",
-    "traditional_chinese": "​鋸木廠"
-   },
-   "icon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_timber_goods.png",
    "template": "Production"
   },
   "6627": {
@@ -33389,6 +35065,25 @@
    "icon": "data/ui/fhd/dlc01/icon_content/techtree/icon_3d_techtree_export_boardgames.png",
    "template": "Tech"
   },
+  "153578": {
+   "name": "Patron Isis Bubastis",
+   "loca": {
+    "english": "Isis-Bastet",
+    "german": "Isis-Bastet",
+    "spanish": "Isis-Bastet",
+    "french": "Isis-Bastet",
+    "italian": "Iside-Bastet",
+    "japanese": "​イシス・​バステト",
+    "korean": "​이시스-​바스테트",
+    "polish": "Izyda-Bastet",
+    "brazilian": "Ísis-Bastet",
+    "russian": "Исида-Баст",
+    "simplified_chinese": "​伊​西斯​·​芭​丝​特",
+    "traditional_chinese": "​伊​西斯​芭​絲​特"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/religion/icon_2d_deity_isis.png",
+   "template": "Patron"
+  },
   "145383": {
    "name": "Tech DLC01 Boardgame Area",
    "loca": {
@@ -33455,25 +35150,6 @@
     31105,
     180643
    ]
-  },
-  "3573": {
-   "name": "City Status Roman 05",
-   "loca": {
-    "english": "City Status",
-    "german": "Stadtstatus",
-    "spanish": "Estatus urbano",
-    "french": "Rang de cité",
-    "italian": "Status città",
-    "japanese": "​街​の​状況",
-    "korean": "​도시 ​상태",
-    "polish": "Status miasta",
-    "brazilian": "Status da Cidade",
-    "russian": "Статус города",
-    "simplified_chinese": "​城市​等级",
-    "traditional_chinese": "​城市​等級"
-   },
-   "icon": "data/ui/fhd/base/icon_content/city_status/icon_2d_city_status_05.png",
-   "template": "CityStatus"
   },
   "31734": {
    "name": "SubjugateAction",

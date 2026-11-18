@@ -63,11 +63,11 @@ from paxplanner.model.land_value import (
 from paxplanner.model.land_value import balanced as balanced_of
 from paxplanner.model.passive_trade import GoodEstimate, estimate, round_minutes, visit_minutes
 from paxplanner.model.project import GOVERNOR_PREFIX, GovernorSource, IslandPlan, PassiveTrade, Plan, ShipTemplate
-from paxplanner.model.wiki import WikiData
 from paxplanner.ui import theme
 from paxplanner.ui.chain_diagram import ChainDiagram
 from paxplanner.ui.describe import effect_lines
 from paxplanner.ui.dialogs import FactoryBoostDialog, run_dialog
+from paxplanner.ui.item_card import ItemCard, item_pools
 from paxplanner.ui.public_view import PublicBuildingsView
 from paxplanner.ui.research_view import ResearchView
 from paxplanner.ui.residence_options import NeedsPickDialog
@@ -86,7 +86,6 @@ from paxplanner.ui.widgets import (
     remember_splitter,
     research_button,
 )
-from paxplanner.ui.wiki_common import PoolHover, Section, effect_block, rich
 
 
 class SortableItem(QTableWidgetItem):
@@ -1951,62 +1950,27 @@ class ResidentItemsDialog(QDialog):
         self.resize(900, 760)
         layout = QVBoxLayout(self)
         layout.addWidget(label(t("hub.residentItemsIntro") + " " + t("hub.residentItemsHeroic"), "dim", wrap=True))
-        catalog = WikiData(ctx.data.directory).items
-        entries = {i["guid"]: i for i in catalog.get("items", [])}
-        ui_texts: dict[str, Any] = catalog.get("uiTexts", {})
-        pools = PoolHover(ctx, catalog.get("assets", {}), self)
+        pools = item_pools(ctx, self)
         body = QWidget()
         body.setObjectName("clear")
         cards = QVBoxLayout(body)
         cards.setContentsMargins(0, 0, 0, 0)
         cards.setSpacing(8)
-        self.use: dict[int, QCheckBox] = {}
-        self.boosted: dict[int, QCheckBox] = {}
-        self.heroic: dict[int, QCheckBox] = {}
+        self.cards: dict[int, ItemCard] = {}
         heroic_items = view.items_index().heroic_items()
         for item in sorted(view.items_index().all_items(), key=lambda g: ctx.name(g)):
-            entry = entries.get(item) or {}
-            raw = ctx.data.items.get(item) or {}
-            details = " · ".join(str(x) for x in (entry.get("rarity") or raw.get("rarity"), raw.get("allocation")) if x)
-            icon = icon_html(ctx.data.icon_path(raw.get("icon")), 32)
-            section = Section(f"{icon} {html.escape(ctx.name(item))} <span style='color:{theme.FG_DIM}'>{html.escape(details)}</span>")
-            ticks = QHBoxLayout()
-            use = QCheckBox(t("hub.itemUse"))
-            use.setChecked(item in chosen)
-            boosted = QCheckBox(t("hub.itemBoostMet"))
-            boosted.setChecked(chosen.get(item, (False, False))[0])
-            ticks.addWidget(use)
-            ticks.addWidget(boosted)
-            if item in heroic_items:
+            boosted, heroic = chosen.get(item, (False, False))
+            card = ItemCard(
+                ctx,
+                item,
+                pools,
+                use=item in chosen,
+                boosted=boosted,
                 # its residents come (also) from the heroic effect, which the player activates
-                heroic = QCheckBox(t("hub.itemHeroicActive"))
-                heroic.setChecked(chosen.get(item, (False, False))[1])
-                ticks.addWidget(heroic)
-                self.heroic[item] = heroic
-            ticks.addStretch(1)
-            section.box.addLayout(ticks)
-            if entry.get("heroic"):
-                heroic_effect = entry["heroic"]
-                name = ctx.i18n.loca(heroic_effect.get("loca"), "") if heroic_effect.get("loca") else ""
-                section.add(rich(f"<b>{html.escape(t('wiki.heroicEffect'))}</b>" + (f": {html.escape(name)}" if name else "")))
-                effect_block(ctx, section, heroic_effect, pools, ui_texts, depth=1)
-            effect = entry.get("effect")
-            if effect:
-                effect_block(ctx, section, effect, pools, ui_texts)
-            boost = entry.get("boost") or {}
-            if boost.get("buffs"):
-                hint = ctx.i18n.loca(boost.get("hint"), "") if boost.get("hint") else ""
-                title = f"<b>{html.escape(t('wiki.boost'))}</b>" + (f" <i>{html.escape(hint)}</i>" if hint else "")
-                section.add(rich(title))
-                boosted_effect = {
-                    "buffs": boost["buffs"],
-                    "targets": (effect or {}).get("targets") or [],
-                    "scope": (effect or {}).get("scope"),
-                }
-                effect_block(ctx, section, boosted_effect, pools, ui_texts, depth=1)
-            cards.addWidget(section)
-            self.use[item] = use
-            self.boosted[item] = boosted
+                heroic=heroic if item in heroic_items else None,
+            )
+            cards.addWidget(card)
+            self.cards[item] = card
         cards.addStretch(1)
         area = QScrollArea()
         area.setWidgetResizable(True)
@@ -2021,11 +1985,7 @@ class ResidentItemsDialog(QDialog):
 
     def chosen(self) -> dict[int, tuple[bool, bool]]:
         """Ticked items -> (boost condition met, heroic effect active)."""
-        return {
-            item: (self.boosted[item].isChecked(), item in self.heroic and self.heroic[item].isChecked())
-            for item, use in self.use.items()
-            if use.isChecked()
-        }
+        return {item: (card.boosted, card.heroic) for item, card in self.cards.items() if card.used}
 
 
 class CompareRegionsDialog(QDialog):

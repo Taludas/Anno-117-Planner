@@ -71,7 +71,8 @@
   "terrain": [
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153389": {
   "guid": 153389,
@@ -136,7 +137,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153396": {
   "guid": 153396,
@@ -205,7 +207,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "19723": {
   "guid": 19723,
@@ -278,7 +281,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "27888": {
   "guid": 27888,
@@ -367,7 +371,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "27889": {
   "guid": 27889,
@@ -436,7 +441,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "27890": {
   "guid": 27890,
@@ -523,7 +529,8 @@
    "Water",
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "29525": {
   "guid": 29525,
@@ -596,7 +603,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "31032": {
   "guid": 31032,
@@ -675,7 +683,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3402": {
   "guid": 3402,
@@ -731,7 +740,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3403": {
   "guid": 3403,
@@ -809,7 +819,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3406": {
   "guid": 3406,
@@ -891,7 +902,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "50972": {
   "guid": 50972,
@@ -982,7 +994,8 @@
    "Water",
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "54989": {
   "guid": 54989,
@@ -1063,7 +1076,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "54990": {
   "guid": 54990,
@@ -1146,7 +1160,8 @@
    "Water",
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "71446": {
   "guid": 71446,
@@ -1215,7 +1230,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "71448": {
   "guid": 71448,
@@ -1280,7 +1296,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "71452": {
   "guid": 71452,
@@ -1345,7 +1362,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "71453": {
   "guid": 71453,
@@ -1414,7 +1432,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80820": {
   "guid": 80820,
@@ -1476,8 +1495,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80576": {
   "guid": 80576,
@@ -1539,8 +1560,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "88285": {
   "guid": 88285,
@@ -1602,8 +1625,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80628": {
   "guid": 80628,
@@ -1665,8 +1690,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80633": {
   "guid": 80633,
@@ -1728,8 +1755,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "90960": {
   "guid": 90960,
@@ -1791,8 +1820,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "93613": {
   "guid": 93613,
@@ -1854,8 +1885,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80620": {
   "guid": 80620,
@@ -1917,8 +1950,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "135321": {
   "guid": 135321,
@@ -1980,8 +2015,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "88249": {
   "guid": 88249,
@@ -2043,8 +2080,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "149829": {
   "guid": 149829,
@@ -2106,8 +2145,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "149836": {
   "guid": 149836,
@@ -2169,8 +2210,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "149837": {
   "guid": 149837,
@@ -2232,8 +2275,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "149859": {
   "guid": 149859,
@@ -2295,8 +2340,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "149860": {
   "guid": 149860,
@@ -2358,8 +2405,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "149861": {
   "guid": 149861,
@@ -2421,8 +2470,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "88305": {
   "guid": 88305,
@@ -2485,7 +2536,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "88307": {
   "guid": 88307,
@@ -2548,7 +2600,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "88308": {
   "guid": 88308,
@@ -2611,7 +2664,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "88309": {
   "guid": 88309,
@@ -2674,7 +2728,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "91234": {
   "guid": 91234,
@@ -2737,7 +2792,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "92827": {
   "guid": 92827,
@@ -2795,7 +2851,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "149869": {
   "guid": 149869,
@@ -2858,7 +2915,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "149870": {
   "guid": 149870,
@@ -2921,7 +2979,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "175178": {
   "guid": 175178,
@@ -2984,7 +3043,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "175179": {
   "guid": 175179,
@@ -3047,7 +3107,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "182468": {
   "guid": 182468,
@@ -3110,7 +3171,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "182469": {
   "guid": 182469,
@@ -3173,7 +3235,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "184727": {
   "guid": 184727,
@@ -3236,7 +3299,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "182486": {
   "guid": 182486,
@@ -3299,7 +3363,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "182470": {
   "guid": 182470,
@@ -3362,7 +3427,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "182471": {
   "guid": 182471,
@@ -3425,7 +3491,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "182472": {
   "guid": 182472,
@@ -3488,7 +3555,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "182485": {
   "guid": 182485,
@@ -3551,7 +3619,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "182473": {
   "guid": 182473,
@@ -3614,7 +3683,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "184191": {
   "guid": 184191,
@@ -3677,7 +3747,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "184192": {
   "guid": 184192,
@@ -3740,7 +3811,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "184193": {
   "guid": 184193,
@@ -3803,7 +3875,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "110126": {
   "guid": 110126,
@@ -3865,8 +3938,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "110125": {
   "guid": 110125,
@@ -3928,8 +4003,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "110127": {
   "guid": 110127,
@@ -3991,8 +4068,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "151958": {
   "guid": 151958,
@@ -4054,8 +4133,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174502": {
   "guid": 174502,
@@ -4117,8 +4198,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "42198": {
   "guid": 42198,
@@ -4180,8 +4263,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "42197": {
   "guid": 42197,
@@ -4243,8 +4328,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "95153": {
   "guid": 95153,
@@ -4306,8 +4393,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "172255": {
   "guid": 172255,
@@ -4369,8 +4458,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "172256": {
   "guid": 172256,
@@ -4432,8 +4523,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "172257": {
   "guid": 172257,
@@ -4495,8 +4588,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "95645": {
   "guid": 95645,
@@ -4558,8 +4653,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "87384": {
   "guid": 87384,
@@ -4621,8 +4718,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "93358": {
   "guid": 93358,
@@ -4684,8 +4783,10 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
+   "Water",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "93381": {
   "guid": 93381,
@@ -4748,7 +4849,73 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
+ },
+ "149831": {
+  "guid": 149831,
+  "name": "Y2 Ornament Roman 7x8 Mausoleum",
+  "loca": {
+   "english": "Sylvan Mausoleum",
+   "german": "Naturverbundenes Mausoleum",
+   "spanish": "Mausoleo silvano",
+   "french": "Mausolée sylvestre",
+   "italian": "Mausoleo Silvano",
+   "japanese": "​シルヴァン​の​霊廟",
+   "korean": "​숲속 ​묘",
+   "polish": "Mauzoleum Sylwiuszów",
+   "brazilian": "Mausoléu Silvestre",
+   "russian": "Лесной мавзолей",
+   "simplified_chinese": "​森林​陵​寝",
+   "traditional_chinese": "​林間​陵墓"
+  },
+  "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/icon_3d_mausoleum.png",
+  "template": "OrnamentalBuilding",
+  "category": {
+   "english": "Ornament",
+   "german": "Ornament",
+   "spanish": "Adorno",
+   "french": "Embellissement",
+   "italian": "Ornamento",
+   "japanese": "​装飾​品",
+   "korean": "​장식품",
+   "polish": "Ozdoba",
+   "brazilian": "Ornamento",
+   "russian": "Декор",
+   "simplified_chinese": "​装饰",
+   "traditional_chinese": "​裝飾"
+  },
+  "regions": [
+   "Roman",
+   "Celtic",
+   "Egyptian"
+  ],
+  "width": 7,
+  "height": 8,
+  "radius": null,
+  "effectRadius": 0.0,
+  "effectStreet": 0.0,
+  "moduleGUID": null,
+  "moduleLimit": null,
+  "additionalModuleGUID": null,
+  "constructionCosts": [
+   {
+    "product": 1010017,
+    "amount": 1000
+   }
+  ],
+  "maintenanceCosts": [],
+  "freeAreaProductivity": null,
+  "functionalEffects": null,
+  "publicServiceEffect": null,
+  "waterBuilding": null,
+  "riverBuilding": null,
+  "mountainBuilding": null,
+  "terrain": [
+   "Water",
+   "NormalLand"
+  ],
+  "populationLevel": null
  },
  "4115": {
   "guid": 4115,
@@ -4823,7 +4990,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "6054": {
   "guid": 6054,
@@ -4905,7 +5073,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "31608": {
   "guid": 31608,
@@ -4984,7 +5153,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "38383": {
   "guid": 38383,
@@ -5063,7 +5233,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3310": {
   "guid": 3310,
@@ -5137,7 +5308,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3311": {
   "guid": 3311,
@@ -5215,7 +5387,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3312": {
   "guid": 3312,
@@ -5297,7 +5470,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3313": {
   "guid": 3313,
@@ -5383,7 +5557,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "80610": {
   "guid": 80610,
@@ -5446,7 +5621,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80602": {
   "guid": 80602,
@@ -5509,7 +5685,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80603": {
   "guid": 80603,
@@ -5572,7 +5749,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80604": {
   "guid": 80604,
@@ -5635,7 +5813,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80605": {
   "guid": 80605,
@@ -5698,7 +5877,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80573": {
   "guid": 80573,
@@ -5761,7 +5941,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80575": {
   "guid": 80575,
@@ -5824,7 +6005,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80614": {
   "guid": 80614,
@@ -5887,7 +6069,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80574": {
   "guid": 80574,
@@ -5950,7 +6133,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80579": {
   "guid": 80579,
@@ -6013,7 +6197,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "81330": {
   "guid": 81330,
@@ -6076,7 +6261,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "81331": {
   "guid": 81331,
@@ -6139,7 +6325,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "81332": {
   "guid": 81332,
@@ -6202,7 +6389,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "81333": {
   "guid": 81333,
@@ -6265,7 +6453,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "81334": {
   "guid": 81334,
@@ -6328,7 +6517,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "81337": {
   "guid": 81337,
@@ -6391,7 +6581,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80619": {
   "guid": 80619,
@@ -6454,7 +6645,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80629": {
   "guid": 80629,
@@ -6517,7 +6709,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80630": {
   "guid": 80630,
@@ -6580,7 +6773,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80631": {
   "guid": 80631,
@@ -6643,7 +6837,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80632": {
   "guid": 80632,
@@ -6706,7 +6901,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80819": {
   "guid": 80819,
@@ -6769,7 +6965,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80621": {
   "guid": 80621,
@@ -6832,7 +7029,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80830": {
   "guid": 80830,
@@ -6895,7 +7093,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "93614": {
   "guid": 93614,
@@ -6958,7 +7157,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "92805": {
   "guid": 92805,
@@ -7021,7 +7221,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "92813": {
   "guid": 92813,
@@ -7084,7 +7285,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "92804": {
   "guid": 92804,
@@ -7134,7 +7336,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "92815": {
   "guid": 92815,
@@ -7197,7 +7400,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "92817": {
   "guid": 92817,
@@ -7260,7 +7464,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80625": {
   "guid": 80625,
@@ -7323,7 +7528,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80826": {
   "guid": 80826,
@@ -7386,7 +7592,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80827": {
   "guid": 80827,
@@ -7449,7 +7656,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80828": {
   "guid": 80828,
@@ -7512,7 +7720,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "2955": {
   "guid": 2955,
@@ -7586,7 +7795,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2956": {
   "guid": 2956,
@@ -7664,7 +7874,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2957": {
   "guid": 2957,
@@ -7742,7 +7953,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "8580": {
   "guid": 8580,
@@ -7821,7 +8033,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2958": {
   "guid": 2958,
@@ -7899,7 +8112,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "8586": {
   "guid": 8586,
@@ -7981,7 +8195,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2200": {
   "guid": 2200,
@@ -8054,7 +8269,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "31750": {
   "guid": 31750,
@@ -8127,7 +8343,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2693": {
   "guid": 2693,
@@ -8204,7 +8421,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2694": {
   "guid": 2694,
@@ -8285,7 +8503,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2698": {
   "guid": 2698,
@@ -8364,7 +8583,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2699": {
   "guid": 2699,
@@ -8441,7 +8661,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2669": {
   "guid": 2669,
@@ -8522,7 +8743,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "8579": {
   "guid": 8579,
@@ -8603,7 +8825,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2878": {
   "guid": 2878,
@@ -8679,7 +8902,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2880": {
   "guid": 2880,
@@ -8757,7 +8981,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "31752": {
   "guid": 31752,
@@ -8837,7 +9062,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "2795": {
   "guid": 2795,
@@ -8921,7 +9147,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2918": {
   "guid": 2918,
@@ -9000,7 +9227,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "2916": {
   "guid": 2916,
@@ -9079,7 +9307,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "2954": {
   "guid": 2954,
@@ -9162,7 +9391,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "2920": {
   "guid": 2920,
@@ -9245,7 +9475,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "50280": {
   "guid": 50280,
@@ -9328,7 +9559,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "2787": {
   "guid": 2787,
@@ -9389,7 +9621,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "2788": {
   "guid": 2788,
@@ -9450,7 +9683,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "2789": {
   "guid": 2789,
@@ -9511,7 +9745,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "2786": {
   "guid": 2786,
@@ -9584,7 +9819,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2793": {
   "guid": 2793,
@@ -9663,7 +9899,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "2794": {
   "guid": 2794,
@@ -9747,7 +9984,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "2970": {
   "guid": 2970,
@@ -9817,7 +10055,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "2971": {
   "guid": 2971,
@@ -9898,7 +10137,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "31753": {
   "guid": 31753,
@@ -9979,7 +10219,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "2994": {
   "guid": 2994,
@@ -10058,7 +10299,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "2999": {
   "guid": 2999,
@@ -10141,7 +10383,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "31756": {
   "guid": 31756,
@@ -10220,7 +10463,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3079": {
   "guid": 3079,
@@ -10298,7 +10542,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "3081": {
   "guid": 3081,
@@ -10384,7 +10629,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "8887": {
   "guid": 8887,
@@ -10470,7 +10716,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "5481": {
   "guid": 5481,
@@ -10557,7 +10804,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "3074": {
   "guid": 3074,
@@ -10640,7 +10888,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "3070": {
   "guid": 3070,
@@ -10719,7 +10968,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3082": {
   "guid": 3082,
@@ -10806,7 +11056,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "31755": {
   "guid": 31755,
@@ -10893,7 +11144,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "3075": {
   "guid": 3075,
@@ -10972,7 +11224,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "8893": {
   "guid": 8893,
@@ -11054,7 +11307,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "3171": {
   "guid": 3171,
@@ -11127,7 +11381,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3174": {
   "guid": 3174,
@@ -11207,7 +11462,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3185": {
   "guid": 3185,
@@ -11287,7 +11543,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3177": {
   "guid": 3177,
@@ -11370,7 +11627,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "3186": {
   "guid": 3186,
@@ -11461,7 +11719,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "3187": {
   "guid": 3187,
@@ -11536,7 +11795,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3188": {
   "guid": 3188,
@@ -11611,7 +11871,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3189": {
   "guid": 3189,
@@ -11691,7 +11952,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3190": {
   "guid": 3190,
@@ -11770,7 +12032,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3191": {
   "guid": 3191,
@@ -11853,7 +12116,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "3192": {
   "guid": 3192,
@@ -11941,7 +12205,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "3199": {
   "guid": 3199,
@@ -12021,7 +12286,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "4831": {
   "guid": 4831,
@@ -12100,7 +12366,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3201": {
   "guid": 3201,
@@ -12187,7 +12454,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "3202": {
   "guid": 3202,
@@ -12275,7 +12543,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "3198": {
   "guid": 3198,
@@ -12367,7 +12636,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "4832": {
   "guid": 4832,
@@ -12458,7 +12728,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "3089": {
   "guid": 3089,
@@ -12531,7 +12802,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3091": {
   "guid": 3091,
@@ -12606,7 +12878,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3129": {
   "guid": 3129,
@@ -12683,7 +12956,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "3138": {
   "guid": 3138,
@@ -12767,7 +13041,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "3203": {
   "guid": 3203,
@@ -12855,7 +13130,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "3168": {
   "guid": 3168,
@@ -12932,7 +13208,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3169": {
   "guid": 3169,
@@ -13009,7 +13286,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3170": {
   "guid": 3170,
@@ -13089,7 +13367,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "13808": {
   "guid": 13808,
@@ -13169,7 +13448,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "77954": {
   "guid": 77954,
@@ -13242,7 +13522,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "30754": {
   "guid": 30754,
@@ -13325,7 +13606,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "30762": {
   "guid": 30762,
@@ -13408,7 +13690,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "30765": {
   "guid": 30765,
@@ -13491,7 +13774,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "71264": {
   "guid": 71264,
@@ -13574,7 +13858,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "71265": {
   "guid": 71265,
@@ -13657,7 +13942,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "71266": {
   "guid": 71266,
@@ -13740,7 +14026,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "80710": {
   "guid": 80710,
@@ -13817,7 +14104,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "81021": {
   "guid": 81021,
@@ -13894,7 +14182,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "81068": {
   "guid": 81068,
@@ -13971,7 +14260,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "81070": {
   "guid": 81070,
@@ -14048,7 +14338,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "81071": {
   "guid": 81071,
@@ -14125,7 +14416,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "81072": {
   "guid": 81072,
@@ -14202,7 +14494,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "81069": {
   "guid": 81069,
@@ -14279,7 +14572,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3527": {
   "guid": 3527,
@@ -14354,7 +14648,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3528": {
   "guid": 3528,
@@ -14429,7 +14724,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3615": {
   "guid": 3615,
@@ -14508,7 +14804,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3616": {
   "guid": 3616,
@@ -14587,7 +14884,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3618": {
   "guid": 3618,
@@ -14670,7 +14968,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "31367": {
   "guid": 31367,
@@ -14748,7 +15047,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "3619": {
   "guid": 3619,
@@ -14839,7 +15139,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "31368": {
   "guid": 31368,
@@ -14930,7 +15231,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "3087": {
   "guid": 3087,
@@ -14991,7 +15293,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "3141": {
   "guid": 3141,
@@ -15052,7 +15355,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "3142": {
   "guid": 3142,
@@ -15117,7 +15421,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "3145": {
   "guid": 3145,
@@ -15190,7 +15495,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "36908": {
   "guid": 36908,
@@ -15266,7 +15572,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "36911": {
   "guid": 36911,
@@ -15354,7 +15661,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "36912": {
   "guid": 36912,
@@ -15442,7 +15750,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "3617": {
   "guid": 3617,
@@ -15529,7 +15838,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "3621": {
   "guid": 3621,
@@ -15618,7 +15928,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "3620": {
   "guid": 3620,
@@ -15705,7 +16016,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "87351": {
   "guid": 87351,
@@ -15782,7 +16094,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "54986": {
   "guid": 54986,
@@ -15847,7 +16160,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "54988": {
   "guid": 54988,
@@ -15912,7 +16226,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "114713": {
   "guid": 114713,
@@ -15977,7 +16292,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "184548": {
   "guid": 184548,
@@ -16042,7 +16358,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "42550": {
   "guid": 42550,
@@ -16111,7 +16428,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "114714": {
   "guid": 114714,
@@ -16180,7 +16498,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "184549": {
   "guid": 184549,
@@ -16249,7 +16568,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "15519": {
   "guid": 15519,
@@ -16330,7 +16650,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "15833": {
   "guid": 15833,
@@ -16415,7 +16736,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "15834": {
   "guid": 15834,
@@ -16500,7 +16822,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "19691": {
   "guid": 19691,
@@ -16578,7 +16901,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "19753": {
   "guid": 19753,
@@ -16661,7 +16985,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "7037": {
   "guid": 7037,
@@ -16717,7 +17042,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "7038": {
   "guid": 7038,
@@ -16795,7 +17121,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "7039": {
   "guid": 7039,
@@ -16877,7 +17204,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "29663": {
   "guid": 29663,
@@ -16952,7 +17280,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "29340": {
   "guid": 29340,
@@ -17034,7 +17363,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "31611": {
   "guid": 31611,
@@ -17113,7 +17443,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "41581": {
   "guid": 41581,
@@ -17192,7 +17523,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "7055": {
   "guid": 7055,
@@ -17266,7 +17598,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "7056": {
   "guid": 7056,
@@ -17344,7 +17677,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "7057": {
   "guid": 7057,
@@ -17422,7 +17756,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "8431": {
   "guid": 8431,
@@ -17504,7 +17839,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "10929": {
   "guid": 10929,
@@ -17582,7 +17918,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "23723": {
   "guid": 23723,
@@ -17663,7 +18000,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5971": {
   "guid": 5971,
@@ -17744,7 +18082,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5972": {
   "guid": 5972,
@@ -17821,7 +18160,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "31762": {
   "guid": 31762,
@@ -17894,7 +18234,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "31764": {
   "guid": 31764,
@@ -17973,7 +18314,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5976": {
   "guid": 5976,
@@ -18049,7 +18391,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5977": {
   "guid": 5977,
@@ -18127,7 +18470,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "31761": {
   "guid": 31761,
@@ -18207,7 +18551,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "5299": {
   "guid": 5299,
@@ -18283,7 +18628,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5851": {
   "guid": 5851,
@@ -18367,7 +18713,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "8427": {
   "guid": 8427,
@@ -18451,7 +18798,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5978": {
   "guid": 5978,
@@ -18530,7 +18878,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "5980": {
   "guid": 5980,
@@ -18609,7 +18958,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "5982": {
   "guid": 5982,
@@ -18688,7 +19038,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "8426": {
   "guid": 8426,
@@ -18749,7 +19100,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "15515": {
   "guid": 15515,
@@ -18810,7 +19162,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "5974": {
   "guid": 5974,
@@ -18889,7 +19242,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "15514": {
   "guid": 15514,
@@ -18973,7 +19327,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "5475": {
   "guid": 5475,
@@ -19052,7 +19407,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "80612": {
   "guid": 80612,
@@ -19131,7 +19487,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "31766": {
   "guid": 31766,
@@ -19209,7 +19566,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "5969": {
   "guid": 5969,
@@ -19288,7 +19646,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5472": {
   "guid": 5472,
@@ -19367,7 +19726,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "5967": {
   "guid": 5967,
@@ -19446,7 +19806,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "5477": {
   "guid": 5477,
@@ -19529,7 +19890,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "5960": {
   "guid": 5960,
@@ -19609,7 +19971,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "5959": {
   "guid": 5959,
@@ -19689,7 +20052,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "5604": {
   "guid": 5604,
@@ -19773,7 +20137,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "23753": {
   "guid": 23753,
@@ -19856,7 +20221,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "5958": {
   "guid": 5958,
@@ -19931,7 +20297,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5605": {
   "guid": 5605,
@@ -20011,7 +20378,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "31769": {
   "guid": 31769,
@@ -20095,7 +20463,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "55962": {
   "guid": 55962,
@@ -20175,7 +20544,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "5615": {
   "guid": 5615,
@@ -20259,7 +20629,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "5945": {
   "guid": 5945,
@@ -20332,7 +20703,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5947": {
   "guid": 5947,
@@ -20407,7 +20779,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5946": {
   "guid": 5946,
@@ -20484,7 +20857,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "5955": {
   "guid": 5955,
@@ -20561,7 +20935,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5956": {
   "guid": 5956,
@@ -20638,7 +21013,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5954": {
   "guid": 5954,
@@ -20718,7 +21094,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "55945": {
   "guid": 55945,
@@ -20798,7 +21175,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "77955": {
   "guid": 77955,
@@ -20871,7 +21249,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "30769": {
   "guid": 30769,
@@ -20954,7 +21333,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "30770": {
   "guid": 30770,
@@ -21037,7 +21417,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "30771": {
   "guid": 30771,
@@ -21120,7 +21501,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "71267": {
   "guid": 71267,
@@ -21203,7 +21585,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "71268": {
   "guid": 71268,
@@ -21286,7 +21669,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "71269": {
   "guid": 71269,
@@ -21369,7 +21753,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "82486": {
   "guid": 82486,
@@ -21444,7 +21829,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "82487": {
   "guid": 82487,
@@ -21519,7 +21905,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "82488": {
   "guid": 82488,
@@ -21594,7 +21981,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "82490": {
   "guid": 82490,
@@ -21669,7 +22057,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "82491": {
   "guid": 82491,
@@ -21744,7 +22133,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "82492": {
   "guid": 82492,
@@ -21819,7 +22209,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "82489": {
   "guid": 82489,
@@ -21894,7 +22285,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "6724": {
   "guid": 6724,
@@ -21969,7 +22361,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "6730": {
   "guid": 6730,
@@ -22048,7 +22441,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "6728": {
   "guid": 6728,
@@ -22127,7 +22521,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "37177": {
   "guid": 37177,
@@ -22205,7 +22600,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "37178": {
   "guid": 37178,
@@ -22288,7 +22684,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "6475": {
   "guid": 6475,
@@ -22349,7 +22746,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1503
  },
  "6514": {
   "guid": 6514,
@@ -22414,7 +22812,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "6729": {
   "guid": 6729,
@@ -22497,7 +22896,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "8062": {
   "guid": 8062,
@@ -22580,7 +22980,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "31050": {
   "guid": 31050,
@@ -22659,7 +23060,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "87350": {
   "guid": 87350,
@@ -22736,7 +23138,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "54997": {
   "guid": 54997,
@@ -22801,7 +23204,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "55000": {
   "guid": 55000,
@@ -22882,7 +23286,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "54999": {
   "guid": 54999,
@@ -22947,7 +23352,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "113960": {
   "guid": 113960,
@@ -23012,7 +23418,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "184550": {
   "guid": 184550,
@@ -23077,7 +23484,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "29543": {
   "guid": 29543,
@@ -23146,7 +23554,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "29545": {
   "guid": 29545,
@@ -23235,7 +23644,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "42551": {
   "guid": 42551,
@@ -23304,7 +23714,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "114712": {
   "guid": 114712,
@@ -23373,7 +23784,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "184552": {
   "guid": 184552,
@@ -23442,7 +23854,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "55002": {
   "guid": 55002,
@@ -23525,7 +23938,8 @@
    "Water",
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "29546": {
   "guid": 29546,
@@ -23612,7 +24026,8 @@
    "Water",
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "50974": {
   "guid": 50974,
@@ -23703,7 +24118,8 @@
    "Water",
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "15946": {
   "guid": 15946,
@@ -23784,7 +24200,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "15947": {
   "guid": 15947,
@@ -23865,7 +24282,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "15948": {
   "guid": 15948,
@@ -23950,7 +24368,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1504
  },
  "9035": {
   "guid": 9035,
@@ -24024,7 +24443,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": null
  },
  "29524": {
   "guid": 29524,
@@ -24102,7 +24522,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "29526": {
   "guid": 29526,
@@ -24185,7 +24606,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "2796": {
   "guid": 2796,
@@ -24267,7 +24689,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5278": {
   "guid": 5278,
@@ -24341,7 +24764,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "2799": {
   "guid": 2799,
@@ -24418,7 +24842,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "2800": {
   "guid": 2800,
@@ -24495,7 +24920,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5861": {
   "guid": 5861,
@@ -24556,7 +24982,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": null
  },
  "5849": {
   "guid": 5849,
@@ -24626,7 +25053,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5848": {
   "guid": 5848,
@@ -24696,7 +25124,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5847": {
   "guid": 5847,
@@ -24775,7 +25204,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "31759": {
   "guid": 31759,
@@ -24855,7 +25285,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5975": {
   "guid": 5975,
@@ -24936,7 +25367,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "5291": {
   "guid": 5291,
@@ -25015,7 +25447,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "5290": {
   "guid": 5290,
@@ -25094,7 +25527,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "5295": {
   "guid": 5295,
@@ -25173,7 +25607,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "8168": {
   "guid": 8168,
@@ -25234,7 +25669,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "5973": {
   "guid": 5973,
@@ -25307,7 +25743,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5469": {
   "guid": 5469,
@@ -25385,7 +25822,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "31772": {
   "guid": 31772,
@@ -25468,7 +25906,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "5611": {
   "guid": 5611,
@@ -25546,7 +25985,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "5470": {
   "guid": 5470,
@@ -25625,7 +26065,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "5474": {
   "guid": 5474,
@@ -25699,7 +26140,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "6586": {
   "guid": 6586,
@@ -25778,7 +26220,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "5570": {
   "guid": 5570,
@@ -25858,7 +26301,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "31767": {
   "guid": 31767,
@@ -25942,7 +26386,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "5609": {
   "guid": 5609,
@@ -26017,7 +26462,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "5608": {
   "guid": 5608,
@@ -26096,7 +26542,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "5606": {
   "guid": 5606,
@@ -26176,7 +26623,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "5614": {
   "guid": 5614,
@@ -26259,7 +26707,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "31770": {
   "guid": 31770,
@@ -26343,7 +26792,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "55963": {
   "guid": 55963,
@@ -26422,7 +26872,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "31773": {
   "guid": 31773,
@@ -26501,7 +26952,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "5616": {
   "guid": 5616,
@@ -26584,7 +27036,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "5935": {
   "guid": 5935,
@@ -26654,7 +27107,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "41811": {
   "guid": 41811,
@@ -26734,7 +27188,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "92734": {
   "guid": 92734,
@@ -26797,7 +27252,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "92735": {
   "guid": 92735,
@@ -26860,7 +27316,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "92744": {
   "guid": 92744,
@@ -26923,7 +27380,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "92746": {
   "guid": 92746,
@@ -26986,7 +27444,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "92747": {
   "guid": 92747,
@@ -27049,7 +27508,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "92748": {
   "guid": 92748,
@@ -27112,7 +27572,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "88303": {
   "guid": 88303,
@@ -27175,7 +27636,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "88306": {
   "guid": 88306,
@@ -27238,7 +27700,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "92829": {
   "guid": 92829,
@@ -27296,7 +27759,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "6727": {
   "guid": 6727,
@@ -27371,7 +27835,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "6725": {
   "guid": 6725,
@@ -27450,7 +27915,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "6726": {
   "guid": 6726,
@@ -27533,7 +27999,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "6414": {
   "guid": 6414,
@@ -27594,7 +28061,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "6471": {
   "guid": 6471,
@@ -27655,7 +28123,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1501
  },
  "6472": {
   "guid": 6472,
@@ -27720,7 +28189,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "55980": {
   "guid": 55980,
@@ -27803,7 +28273,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "55981": {
   "guid": 55981,
@@ -27886,7 +28357,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1502
  },
  "33047": {
   "guid": 33047,
@@ -27947,7 +28419,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "33048": {
   "guid": 33048,
@@ -28008,7 +28481,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "37204": {
   "guid": 37204,
@@ -28069,7 +28543,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "37203": {
   "guid": 37203,
@@ -28130,7 +28605,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "54954": {
   "guid": 54954,
@@ -28186,7 +28662,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "54955": {
   "guid": 54955,
@@ -28266,7 +28743,8 @@
    "Water",
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "54959": {
   "guid": 54959,
@@ -28322,7 +28800,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "87581": {
   "guid": 87581,
@@ -28378,7 +28857,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "87582": {
   "guid": 87582,
@@ -28434,7 +28914,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "87583": {
   "guid": 87583,
@@ -28490,7 +28971,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "81261": {
   "guid": 81261,
@@ -28559,7 +29041,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "81262": {
   "guid": 81262,
@@ -28628,7 +29111,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "81263": {
   "guid": 81263,
@@ -28697,7 +29181,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "97847": {
   "guid": 97847,
@@ -28758,7 +29243,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "97848": {
   "guid": 97848,
@@ -28846,7 +29332,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "97850": {
   "guid": 97850,
@@ -28921,7 +29408,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "97849": {
   "guid": 97849,
@@ -29009,7 +29497,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "144810": {
   "guid": 144810,
@@ -29088,7 +29577,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "145229": {
   "guid": 145229,
@@ -29176,7 +29666,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "145230": {
   "guid": 145230,
@@ -29267,7 +29758,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "144812": {
   "guid": 144812,
@@ -29344,7 +29836,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "144811": {
   "guid": 144811,
@@ -29423,7 +29916,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "144813": {
   "guid": 144813,
@@ -29498,7 +29992,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1500
  },
  "145104": {
   "guid": 145104,
@@ -29559,7 +30054,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "153790": {
   "guid": 153790,
@@ -29633,24 +30129,25 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1499
  },
  "153791": {
   "guid": 153791,
   "name": "Wonder Roman Hippodrome Phase 1",
   "loca": {
    "english": "Track",
-   "german": "Quest verfolgen",
-   "spanish": "Rastrear",
-   "french": "Suivre",
-   "italian": "Traccia",
-   "japanese": "​追跡​する",
+   "german": "Rennbahn",
+   "spanish": "Pista",
+   "french": "Piste",
+   "italian": "Tracciato",
+   "japanese": "​トラック",
    "korean": "​트랙",
-   "polish": "Śledź",
-   "brazilian": "Rastrear",
-   "russian": "Отслеживать",
-   "simplified_chinese": "​追踪",
-   "traditional_chinese": "​追蹤"
+   "polish": "Tor wyścigowy",
+   "brazilian": "Pista",
+   "russian": "Дорожки",
+   "simplified_chinese": "​赛​道",
+   "traditional_chinese": "​賽​道"
   },
   "icon": "data/ui/fhd/dlc02/icon_content/hippodrome/icon_3d_construction_category_hippodrome.png",
   "template": "Monument",
@@ -29719,7 +30216,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1496
  },
  "153792": {
   "guid": 153792,
@@ -29813,7 +30311,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1497
  },
  "153793": {
   "guid": 153793,
@@ -29915,7 +30414,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "152714": {
   "guid": 152714,
@@ -30032,7 +30532,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 1498
  },
  "154720": {
   "guid": 154720,
@@ -30113,7 +30614,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152969": {
   "guid": 152969,
@@ -30193,7 +30695,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "153059": {
   "guid": 153059,
@@ -30277,7 +30780,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "153060": {
   "guid": 153060,
@@ -30361,7 +30865,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "151993": {
   "guid": 151993,
@@ -30438,7 +30943,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152142": {
   "guid": 152142,
@@ -30515,7 +31021,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "151994": {
   "guid": 151994,
@@ -30592,7 +31099,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "151997": {
   "guid": 151997,
@@ -30665,7 +31173,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Embankment"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "151998": {
   "guid": 151998,
@@ -30735,7 +31244,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Embankment"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152064": {
   "guid": 152064,
@@ -30808,7 +31318,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Embankment"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "151999": {
   "guid": 151999,
@@ -30881,7 +31392,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Embankment"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152005": {
   "guid": 152005,
@@ -30960,7 +31472,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152006": {
   "guid": 152006,
@@ -31039,7 +31552,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152007": {
   "guid": 152007,
@@ -31118,7 +31632,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152210": {
   "guid": 152210,
@@ -31193,7 +31708,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152013": {
   "guid": 152013,
@@ -31254,7 +31770,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152108": {
   "guid": 152108,
@@ -31315,7 +31832,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152012": {
   "guid": 152012,
@@ -31394,7 +31912,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152107": {
   "guid": 152107,
@@ -31477,7 +31996,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150511
  },
  "152272": {
   "guid": 152272,
@@ -31553,7 +32073,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152332": {
   "guid": 152332,
@@ -31632,7 +32153,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152361": {
   "guid": 152361,
@@ -31706,7 +32228,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152370": {
   "guid": 152370,
@@ -31785,7 +32308,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152359": {
   "guid": 152359,
@@ -31868,7 +32392,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152352": {
   "guid": 152352,
@@ -31942,7 +32467,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152389": {
   "guid": 152389,
@@ -32021,14 +32547,15 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152390": {
   "guid": 152390,
   "name": "Production Food Egyptian Stuffed Goose",
   "loca": {
    "english": "Farcer",
-   "german": "Gänsebräter",
+   "german": "Garküche",
    "spanish": "Obrador de farsa",
    "french": "Charcutier",
    "italian": "Farcitore",
@@ -32101,7 +32628,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152400": {
   "guid": 152400,
@@ -32184,7 +32712,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150511
  },
  "152437": {
   "guid": 152437,
@@ -32267,7 +32796,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150511
  },
  "152647": {
   "guid": 152647,
@@ -32342,7 +32872,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152648": {
   "guid": 152648,
@@ -32421,7 +32952,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152649": {
   "guid": 152649,
@@ -32500,7 +33032,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152650": {
   "guid": 152650,
@@ -32583,7 +33116,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150511
  },
  "152651": {
   "guid": 152651,
@@ -32666,7 +33200,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150511
  },
  "152730": {
   "guid": 152730,
@@ -32746,7 +33281,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152731": {
   "guid": 152731,
@@ -32826,7 +33362,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152732": {
   "guid": 152732,
@@ -32909,7 +33446,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150511
  },
  "152788": {
   "guid": 152788,
@@ -32979,7 +33517,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152789": {
   "guid": 152789,
@@ -33054,7 +33593,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152790": {
   "guid": 152790,
@@ -33134,7 +33674,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "150573": {
   "guid": 150573,
@@ -33209,7 +33750,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "151967": {
   "guid": 151967,
@@ -33284,7 +33826,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152065": {
   "guid": 152065,
@@ -33363,7 +33906,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "152068": {
   "guid": 152068,
@@ -33446,7 +33990,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150511
  },
  "152069": {
   "guid": 152069,
@@ -33529,7 +34074,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150511
  },
  "149684": {
   "guid": 149684,
@@ -33590,7 +34136,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "150584": {
   "guid": 150584,
@@ -33651,7 +34198,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150510
  },
  "150585": {
   "guid": 150585,
@@ -33716,7 +34264,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150511
  },
  "153010": {
   "guid": 153010,
@@ -33790,7 +34339,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": null
  },
  "182854": {
   "guid": 182854,
@@ -33873,7 +34423,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "149683": {
   "guid": 149683,
@@ -33929,7 +34480,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "150642": {
   "guid": 150642,
@@ -34007,7 +34559,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "150645": {
   "guid": 150645,
@@ -34089,7 +34642,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "153332": {
   "guid": 153332,
@@ -34170,7 +34724,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "159123": {
   "guid": 159123,
@@ -34247,7 +34802,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "179570": {
   "guid": 179570,
@@ -34325,7 +34881,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "179571": {
   "guid": 179571,
@@ -34403,7 +34960,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152990": {
   "guid": 152990,
@@ -34486,7 +35044,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152991": {
   "guid": 152991,
@@ -34569,7 +35128,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152992": {
   "guid": 152992,
@@ -34652,7 +35212,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152993": {
   "guid": 152993,
@@ -34735,7 +35296,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152994": {
   "guid": 152994,
@@ -34818,7 +35380,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152995": {
   "guid": 152995,
@@ -34901,7 +35464,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "149842": {
   "guid": 149842,
@@ -34975,7 +35539,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "149848": {
   "guid": 149848,
@@ -35053,7 +35618,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "149849": {
   "guid": 149849,
@@ -35131,7 +35697,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "182646": {
   "guid": 182646,
@@ -35205,7 +35772,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Embankment"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "182647": {
   "guid": 182647,
@@ -35283,7 +35851,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Embankment"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "182648": {
   "guid": 182648,
@@ -35361,7 +35930,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Embankment"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152070": {
   "guid": 152070,
@@ -35444,7 +36014,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150511
  },
  "152072": {
   "guid": 152072,
@@ -35531,7 +36102,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152071": {
   "guid": 152071,
@@ -35618,7 +36190,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "153383": {
   "guid": 153383,
@@ -35683,7 +36256,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153386": {
   "guid": 153386,
@@ -35760,7 +36334,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153387": {
   "guid": 153387,
@@ -35825,7 +36400,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153388": {
   "guid": 153388,
@@ -35890,7 +36466,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "184553": {
   "guid": 184553,
@@ -35955,7 +36532,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153390": {
   "guid": 153390,
@@ -36024,7 +36602,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153393": {
   "guid": 153393,
@@ -36113,7 +36692,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153394": {
   "guid": 153394,
@@ -36182,7 +36762,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153395": {
   "guid": 153395,
@@ -36251,7 +36832,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "184554": {
   "guid": 184554,
@@ -36320,7 +36902,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153397": {
   "guid": 153397,
@@ -36402,7 +36985,8 @@
   "terrain": [
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153398": {
   "guid": 153398,
@@ -36488,7 +37072,8 @@
   "terrain": [
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153399": {
   "guid": 153399,
@@ -36578,7 +37163,8 @@
   "terrain": [
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153380": {
   "guid": 153380,
@@ -36659,7 +37245,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "153381": {
   "guid": 153381,
@@ -36740,7 +37327,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "153382": {
   "guid": 153382,
@@ -36825,7 +37413,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152141": {
   "guid": 152141,
@@ -36906,7 +37495,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152143": {
   "guid": 152143,
@@ -36979,7 +37569,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152144": {
   "guid": 152144,
@@ -37052,7 +37643,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152151": {
   "guid": 152151,
@@ -37125,7 +37717,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152152": {
   "guid": 152152,
@@ -37204,7 +37797,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152153": {
   "guid": 152153,
@@ -37281,7 +37875,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152145": {
   "guid": 152145,
@@ -37364,7 +37959,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152000": {
   "guid": 152000,
@@ -37450,7 +38046,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Embankment"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152203": {
   "guid": 152203,
@@ -37527,7 +38124,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152204": {
   "guid": 152204,
@@ -37608,7 +38206,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152260": {
   "guid": 152260,
@@ -37669,7 +38268,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152261": {
   "guid": 152261,
@@ -37730,7 +38330,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152262": {
   "guid": 152262,
@@ -37791,7 +38392,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152256": {
   "guid": 152256,
@@ -37864,7 +38466,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152257": {
   "guid": 152257,
@@ -37943,7 +38546,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152259": {
   "guid": 152259,
@@ -38027,7 +38631,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152243": {
   "guid": 152243,
@@ -38106,7 +38711,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152245": {
   "guid": 152245,
@@ -38185,7 +38791,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152247": {
   "guid": 152247,
@@ -38264,7 +38871,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152270": {
   "guid": 152270,
@@ -38340,7 +38948,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152271": {
   "guid": 152271,
@@ -38418,7 +39027,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152279": {
   "guid": 152279,
@@ -38498,7 +39108,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152333": {
   "guid": 152333,
@@ -38577,7 +39188,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152334": {
   "guid": 152334,
@@ -38656,7 +39268,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152338": {
   "guid": 152338,
@@ -38739,7 +39352,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152351": {
   "guid": 152351,
@@ -38818,7 +39432,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152353": {
   "guid": 152353,
@@ -38897,7 +39512,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152356": {
   "guid": 152356,
@@ -38976,7 +39592,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152358": {
   "guid": 152358,
@@ -39063,7 +39680,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152371": {
   "guid": 152371,
@@ -39137,7 +39755,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152375": {
   "guid": 152375,
@@ -39210,7 +39829,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152383": {
   "guid": 152383,
@@ -39290,7 +39910,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152388": {
   "guid": 152388,
@@ -39369,7 +39990,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152391": {
   "guid": 152391,
@@ -39456,7 +40078,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152387": {
   "guid": 152387,
@@ -39543,7 +40166,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152671": {
   "guid": 152671,
@@ -39618,7 +40242,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152685": {
   "guid": 152685,
@@ -39697,7 +40322,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152683": {
   "guid": 152683,
@@ -39777,7 +40403,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152686": {
   "guid": 152686,
@@ -39861,7 +40488,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152688": {
   "guid": 152688,
@@ -39948,7 +40576,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152733": {
   "guid": 152733,
@@ -40028,7 +40657,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152729": {
   "guid": 152729,
@@ -40107,7 +40737,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152734": {
   "guid": 152734,
@@ -40194,7 +40825,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152803": {
   "guid": 152803,
@@ -40267,7 +40899,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152795": {
   "guid": 152795,
@@ -40342,7 +40975,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152796": {
   "guid": 152796,
@@ -40419,7 +41053,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152797": {
   "guid": 152797,
@@ -40503,7 +41138,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "152791": {
   "guid": 152791,
@@ -40580,7 +41216,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152792": {
   "guid": 152792,
@@ -40657,7 +41294,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152793": {
   "guid": 152793,
@@ -40737,7 +41375,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152794": {
   "guid": 152794,
@@ -40817,7 +41456,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152268": {
   "guid": 152268,
@@ -40888,7 +41528,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153816": {
   "guid": 153816,
@@ -40959,7 +41600,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153591": {
   "guid": 153591,
@@ -41036,7 +41678,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "153776": {
   "guid": 153776,
@@ -41113,7 +41756,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "153777": {
   "guid": 153777,
@@ -41190,7 +41834,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "153592": {
   "guid": 153592,
@@ -41271,7 +41916,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "152067": {
   "guid": 152067,
@@ -41350,7 +41996,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "152066": {
   "guid": 152066,
@@ -41429,7 +42076,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "179636": {
   "guid": 179636,
@@ -41512,7 +42160,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "185598": {
   "guid": 185598,
@@ -41590,7 +42239,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "150586": {
   "guid": 150586,
@@ -41651,7 +42301,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150534
  },
  "150587": {
   "guid": 150587,
@@ -41716,7 +42367,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 150542
  },
  "149838": {
   "guid": 149838,
@@ -41795,7 +42447,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "149839": {
   "guid": 149839,
@@ -41872,7 +42525,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "149791": {
   "guid": 149791,
@@ -41950,7 +42604,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": null
  },
  "149794": {
   "guid": 149794,
@@ -42033,7 +42688,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "153121": {
   "guid": 153121,
@@ -42094,7 +42750,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "154552": {
   "guid": 154552,
@@ -42155,7 +42812,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "155936": {
   "guid": 155936,
@@ -42216,14 +42874,15 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": 149681
  },
  "156001": {
   "guid": 156001,
   "name": "Pirate Camp A",
   "loca": {
    "english": "Improvised Tomb Fortress",
-   "german": "Behelfsmäßige Grabfestung",
+   "german": "Räuberlager in der Grabkammer",
    "spanish": "Fortaleza funeraria improvisada",
    "french": "Forteresse funéraire improvisée",
    "italian": "Fortezza-tomba improvvisata",
@@ -42295,14 +42954,15 @@
   "terrain": [
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "156008": {
   "guid": 156008,
   "name": "Pirate Camp B",
   "loca": {
    "english": "Improvised Tomb Fortress",
-   "german": "Behelfsmäßige Grabfestung",
+   "german": "Räuberlager in der Grabkammer",
    "spanish": "Fortaleza funeraria improvisada",
    "french": "Forteresse funéraire improvisée",
    "italian": "Fortezza-tomba improvvisata",
@@ -42374,14 +43034,15 @@
   "terrain": [
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "156009": {
   "guid": 156009,
   "name": "Pirate Camp C",
   "loca": {
    "english": "Improvised Tomb Fortress",
-   "german": "Behelfsmäßige Grabfestung",
+   "german": "Räuberlager in der Grabkammer",
    "spanish": "Fortaleza funeraria improvisada",
    "french": "Forteresse funéraire improvisée",
    "italian": "Fortezza-tomba improvvisata",
@@ -42453,14 +43114,15 @@
   "terrain": [
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "156010": {
   "guid": 156010,
   "name": "Pirate Camp D",
   "loca": {
    "english": "Improvised Tomb Fortress",
-   "german": "Behelfsmäßige Grabfestung",
+   "german": "Räuberlager in der Grabkammer",
    "spanish": "Fortaleza funeraria improvisada",
    "french": "Forteresse funéraire improvisée",
    "italian": "Fortezza-tomba improvvisata",
@@ -42532,7 +43194,8 @@
   "terrain": [
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174755": {
   "guid": 174755,
@@ -42588,7 +43251,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "158729": {
   "guid": 158729,
@@ -42651,7 +43315,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144820": {
   "guid": 144820,
@@ -42714,7 +43379,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144965": {
   "guid": 144965,
@@ -42777,7 +43443,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144967": {
   "guid": 144967,
@@ -42840,7 +43507,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144931": {
   "guid": 144931,
@@ -42903,7 +43571,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144984": {
   "guid": 144984,
@@ -42966,7 +43635,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144985": {
   "guid": 144985,
@@ -43029,7 +43699,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144986": {
   "guid": 144986,
@@ -43092,7 +43763,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144987": {
   "guid": 144987,
@@ -43155,7 +43827,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152311": {
   "guid": 152311,
@@ -43218,7 +43891,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152316": {
   "guid": 152316,
@@ -43281,7 +43955,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152317": {
   "guid": 152317,
@@ -43344,7 +44019,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152320": {
   "guid": 152320,
@@ -43407,7 +44083,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152321": {
   "guid": 152321,
@@ -43470,7 +44147,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152322": {
   "guid": 152322,
@@ -43533,7 +44211,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152323": {
   "guid": 152323,
@@ -43596,7 +44275,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152324": {
   "guid": 152324,
@@ -43659,7 +44339,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152325": {
   "guid": 152325,
@@ -43722,7 +44403,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152326": {
   "guid": 152326,
@@ -43785,7 +44467,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152981": {
   "guid": 152981,
@@ -43848,7 +44531,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152982": {
   "guid": 152982,
@@ -43911,7 +44595,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174703": {
   "guid": 174703,
@@ -43974,7 +44659,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174708": {
   "guid": 174708,
@@ -44037,7 +44723,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174709": {
   "guid": 174709,
@@ -44100,7 +44787,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174710": {
   "guid": 174710,
@@ -44163,7 +44851,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174711": {
   "guid": 174711,
@@ -44226,7 +44915,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174712": {
   "guid": 174712,
@@ -44289,7 +44979,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174713": {
   "guid": 174713,
@@ -44352,7 +45043,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174714": {
   "guid": 174714,
@@ -44415,7 +45107,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174715": {
   "guid": 174715,
@@ -44479,7 +45172,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": null
  },
  "174716": {
   "guid": 174716,
@@ -44543,7 +45237,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": null
  },
  "174718": {
   "guid": 174718,
@@ -44606,7 +45301,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174719": {
   "guid": 174719,
@@ -44669,7 +45365,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "160617": {
   "guid": 160617,
@@ -44732,7 +45429,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "174706": {
   "guid": 174706,
@@ -44795,7 +45493,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "180455": {
   "guid": 180455,
@@ -44858,7 +45557,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "180457": {
   "guid": 180457,
@@ -44921,7 +45621,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "180459": {
   "guid": 180459,
@@ -44984,7 +45685,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "180461": {
   "guid": 180461,
@@ -45047,7 +45749,8 @@
   "mountainBuilding": true,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "23996": {
   "guid": 23996,
@@ -45112,7 +45815,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "24357": {
   "guid": 24357,
@@ -45177,7 +45881,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "28602": {
   "guid": 28602,
@@ -45242,7 +45947,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "30449": {
   "guid": 30449,
@@ -45309,7 +46015,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80171": {
   "guid": 80171,
@@ -45376,7 +46083,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80172": {
   "guid": 80172,
@@ -45441,7 +46149,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "8541": {
   "guid": 8541,
@@ -45502,7 +46211,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "27499": {
   "guid": 27499,
@@ -45567,7 +46277,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "24355": {
   "guid": 24355,
@@ -45628,7 +46339,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "23997": {
   "guid": 23997,
@@ -45693,7 +46405,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "77926": {
   "guid": 77926,
@@ -45758,7 +46471,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "77927": {
   "guid": 77927,
@@ -45823,7 +46537,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80167": {
   "guid": 80167,
@@ -45888,7 +46603,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "150549": {
   "guid": 150549,
@@ -45949,7 +46665,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153325": {
   "guid": 153325,
@@ -46014,7 +46731,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153327": {
   "guid": 153327,
@@ -46075,7 +46793,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153328": {
   "guid": 153328,
@@ -46140,7 +46859,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153329": {
   "guid": 153329,
@@ -46205,7 +46925,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153330": {
   "guid": 153330,
@@ -46270,7 +46991,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "77947": {
   "guid": 77947,
@@ -46335,7 +47057,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80148": {
   "guid": 80148,
@@ -46400,7 +47123,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "50218": {
   "guid": 50218,
@@ -46463,7 +47187,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "81161": {
   "guid": 81161,
@@ -46526,7 +47251,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "81162": {
   "guid": 81162,
@@ -46582,7 +47308,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "77948": {
   "guid": 77948,
@@ -46647,7 +47374,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "153326": {
   "guid": 153326,
@@ -46712,7 +47440,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "31120": {
   "guid": 31120,
@@ -46781,7 +47510,8 @@
   "mountainBuilding": null,
   "terrain": [
    "MarshStatic"
-  ]
+  ],
+  "populationLevel": null
  },
  "153008": {
   "guid": 153008,
@@ -46851,7 +47581,8 @@
   "terrain": [
    "Coast",
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80590": {
   "guid": 80590,
@@ -46909,7 +47640,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80591": {
   "guid": 80591,
@@ -46967,7 +47699,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "95241": {
   "guid": 95241,
@@ -47025,7 +47758,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "149830": {
   "guid": 149830,
@@ -47083,7 +47817,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80592": {
   "guid": 80592,
@@ -47141,7 +47876,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "80593": {
   "guid": 80593,
@@ -47199,7 +47935,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "151217": {
   "guid": 151217,
@@ -47257,7 +47994,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "179694": {
   "guid": 179694,
@@ -47315,7 +48053,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "180794": {
   "guid": 180794,
@@ -47373,7 +48112,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "179695": {
   "guid": 179695,
@@ -47431,7 +48171,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "95243": {
   "guid": 95243,
@@ -47489,7 +48230,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "95242": {
   "guid": 95242,
@@ -47547,7 +48289,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "82636": {
   "guid": 82636,
@@ -47605,7 +48348,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "95309": {
   "guid": 95309,
@@ -47663,7 +48407,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "114212": {
   "guid": 114212,
@@ -47721,7 +48466,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "81091": {
   "guid": 81091,
@@ -47779,7 +48525,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "41342": {
   "guid": 41342,
@@ -47841,7 +48588,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": null
  },
  "42436": {
   "guid": 42436,
@@ -47903,7 +48651,8 @@
   "terrain": [
    "Water",
    "Coast"
-  ]
+  ],
+  "populationLevel": null
  },
  "152205": {
   "guid": 152205,
@@ -47964,7 +48713,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Coast"
-  ]
+  ],
+  "populationLevel": null
  },
  "144819": {
   "guid": 144819,
@@ -48022,7 +48772,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144925": {
   "guid": 144925,
@@ -48080,7 +48831,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144926": {
   "guid": 144926,
@@ -48138,7 +48890,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144927": {
   "guid": 144927,
@@ -48196,7 +48949,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144928": {
   "guid": 144928,
@@ -48254,7 +49008,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144929": {
   "guid": 144929,
@@ -48312,7 +49067,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "144930": {
   "guid": 144930,
@@ -48370,7 +49126,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "145861": {
   "guid": 145861,
@@ -48428,7 +49185,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "145862": {
   "guid": 145862,
@@ -48486,7 +49244,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "145863": {
   "guid": 145863,
@@ -48544,7 +49303,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "145864": {
   "guid": 145864,
@@ -48602,7 +49362,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "145865": {
   "guid": 145865,
@@ -48660,7 +49421,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "145869": {
   "guid": 145869,
@@ -48718,7 +49480,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "145867": {
   "guid": 145867,
@@ -48776,7 +49539,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "145977": {
   "guid": 145977,
@@ -48834,7 +49598,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "147026": {
   "guid": 147026,
@@ -48892,7 +49657,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "147027": {
   "guid": 147027,
@@ -48950,7 +49716,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "147028": {
   "guid": 147028,
@@ -49008,7 +49775,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "147288": {
   "guid": 147288,
@@ -49066,7 +49834,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "147289": {
   "guid": 147289,
@@ -49124,7 +49893,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "147291": {
   "guid": 147291,
@@ -49182,7 +49952,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "147292": {
   "guid": 147292,
@@ -49240,7 +50011,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152339": {
   "guid": 152339,
@@ -49298,7 +50070,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152340": {
   "guid": 152340,
@@ -49356,7 +50129,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152341": {
   "guid": 152341,
@@ -49414,7 +50188,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152342": {
   "guid": 152342,
@@ -49472,7 +50247,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152343": {
   "guid": 152343,
@@ -49530,7 +50306,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152344": {
   "guid": 152344,
@@ -49588,7 +50365,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152345": {
   "guid": 152345,
@@ -49646,7 +50424,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152346": {
   "guid": 152346,
@@ -49704,7 +50483,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152347": {
   "guid": 152347,
@@ -49762,7 +50542,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152348": {
   "guid": 152348,
@@ -49820,7 +50601,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152349": {
   "guid": 152349,
@@ -49878,7 +50660,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152350": {
   "guid": 152350,
@@ -49936,7 +50719,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "158417": {
   "guid": 158417,
@@ -49994,7 +50778,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "158418": {
   "guid": 158418,
@@ -50052,7 +50837,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "151995": {
   "guid": 151995,
@@ -50113,7 +50899,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "151996": {
   "guid": 151996,
@@ -50174,7 +50961,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152146": {
   "guid": 152146,
@@ -50235,7 +51023,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152147": {
   "guid": 152147,
@@ -50296,7 +51085,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152148": {
   "guid": 152148,
@@ -50357,7 +51147,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152149": {
   "guid": 152149,
@@ -50418,7 +51209,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152150": {
   "guid": 152150,
@@ -50479,7 +51271,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152154": {
   "guid": 152154,
@@ -50540,7 +51333,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152157": {
   "guid": 152157,
@@ -50601,7 +51395,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "152158": {
   "guid": 152158,
@@ -50662,7 +51457,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "2220": {
   "guid": 2220,
@@ -50723,7 +51519,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "31751": {
   "guid": 31751,
@@ -50784,7 +51581,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "2732": {
   "guid": 2732,
@@ -50845,7 +51643,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "2743": {
   "guid": 2743,
@@ -50906,7 +51705,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "2744": {
   "guid": 2744,
@@ -50967,7 +51767,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "2745": {
   "guid": 2745,
@@ -51028,7 +51829,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "2682": {
   "guid": 2682,
@@ -51089,7 +51891,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "8987": {
   "guid": 8987,
@@ -51150,7 +51953,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "8425": {
   "guid": 8425,
@@ -51211,7 +52015,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "23743": {
   "guid": 23743,
@@ -51272,7 +52077,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "29537": {
   "guid": 29537,
@@ -51333,7 +52139,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "31763": {
   "guid": 31763,
@@ -51394,7 +52201,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "31765": {
   "guid": 31765,
@@ -51455,7 +52263,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "2803": {
   "guid": 2803,
@@ -51516,7 +52325,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "2804": {
   "guid": 2804,
@@ -51577,7 +52387,8 @@
   "mountainBuilding": null,
   "terrain": [
    "NormalLand"
-  ]
+  ],
+  "populationLevel": null
  },
  "5881": {
   "guid": 5881,
@@ -51638,7 +52449,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Marsh"
-  ]
+  ],
+  "populationLevel": null
  },
  "152002": {
   "guid": 152002,
@@ -51699,7 +52511,8 @@
   "mountainBuilding": null,
   "terrain": [
    "Embankment"
-  ]
+  ],
+  "populationLevel": null
  },
  "150267": {
   "guid": 150267,
@@ -51738,7 +52551,8 @@
   "waterBuilding": null,
   "riverBuilding": null,
   "mountainBuilding": null,
-  "terrain": []
+  "terrain": [],
+  "populationLevel": null
  },
  "180662": {
   "guid": 180662,
@@ -51777,7 +52591,8 @@
   "waterBuilding": null,
   "riverBuilding": null,
   "mountainBuilding": null,
-  "terrain": []
+  "terrain": [],
+  "populationLevel": null
  },
  "180663": {
   "guid": 180663,
@@ -51816,7 +52631,8 @@
   "waterBuilding": null,
   "riverBuilding": null,
   "mountainBuilding": null,
-  "terrain": []
+  "terrain": [],
+  "populationLevel": null
  },
  "180664": {
   "guid": 180664,
@@ -51855,7 +52671,8 @@
   "waterBuilding": null,
   "riverBuilding": null,
   "mountainBuilding": null,
-  "terrain": []
+  "terrain": [],
+  "populationLevel": null
  },
  "145102": {
   "guid": 145102,
@@ -51894,6 +52711,7 @@
   "waterBuilding": null,
   "riverBuilding": null,
   "mountainBuilding": null,
-  "terrain": []
+  "terrain": [],
+  "populationLevel": null
  }
 }

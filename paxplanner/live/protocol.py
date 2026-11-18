@@ -4,6 +4,10 @@ Messages are little endian: ``[int32 size][uint8 type][payload]``. The first mes
 Reference implementation: https://github.com/anno-mods/anno117-game-connector (src/pipe.cpp).
 Strings are length-prefixed with a single byte; the connector passes their bytes on without saying their encoding
 (see ``decode_text``).
+
+Protocol version 3 (Ubisoft's anno117_pipe_example, "v3, add abstract trade route data and item offers") adds the
+player's trade routes (``TradeRoutes``: problems, ships, stations with their goods) and the items the traders offer
+(``ItemOffers``). Older games send version 2 and never these messages; types the planner does not know are skipped.
 """
 
 from __future__ import annotations
@@ -14,7 +18,7 @@ from enum import IntEnum
 from typing import Any
 
 PIPE_NAME = r"\\.\pipe\anno117"
-PROTOCOL_VERSION = 2
+PROTOCOL_VERSION = 3
 MAX_MESSAGE_SIZE = 1024 * 1024
 
 
@@ -31,6 +35,8 @@ class MessageType(IntEnum):
     SESSION_START = 1
     SESSION_END = 2
     AREA_PRODUCTION_STATISTICS = 3
+    TRADE_ROUTES = 4
+    ITEM_OFFERS = 5
 
 
 @dataclass
@@ -99,6 +105,50 @@ class AreaStatistics:
         )
 
 
+@dataclass
+class TradeGood:
+    product: int
+    amount: int  # the slot's amount (t)
+    loading: bool
+
+
+@dataclass
+class TradeStation:
+    id: int
+    session_id: int
+    island_id: int
+    area_index: int
+    session_guid: int
+    owner: int  # participant (the player: 41)
+    throw_overboard: bool = False
+    wait_until_full: bool = False
+    wait_until_empty: bool = False
+    goods: list[TradeGood] = field(default_factory=list)
+
+    @property
+    def key(self) -> tuple[int, int, int]:
+        """The area like ``AreaStatistics.key``."""
+        return (self.session_guid, self.island_id, self.area_index)
+
+
+@dataclass
+class TradeRoute:
+    id: int
+    name: str
+    folder: str
+    errors: int  # major problems the route reports
+    warnings: int  # minor problems
+    ships: int
+    lost_ships: int
+    stations: list[TradeStation] = field(default_factory=list)
+
+
+@dataclass
+class ItemOffer:
+    trader: int  # the trader's participant GUID
+    items: list[int] = field(default_factory=list)
+
+
 class Reader:
     def __init__(self, data: bytes):
         self.data = data
@@ -111,6 +161,10 @@ class Reader:
         value = struct.unpack_from(fmt, self.data, self.pos)[0]
         self.pos += size
         return value
+
+    @property
+    def exhausted(self) -> bool:
+        return self.pos >= len(self.data)
 
     def u8(self) -> int:
         return self._unpack("<B", 1, 0)
@@ -158,12 +212,31 @@ def _read_entry(r: Reader) -> ProductionEntry:
     return entry
 
 
+def _read_route(r: Reader, route_id: int) -> TradeRoute:
+    route = TradeRoute(route_id, r.string(), r.string(), r.i32(), r.i32(), r.i32(), r.i32())
+    for _ in range(max(0, r.i32())):
+        if r.exhausted:
+            break
+        station = TradeStation(r.i32(), r.u8(), r.u8(), r.u8(), r.i32(), r.i32())
+        flags = r.u8()
+        station.throw_overboard, station.wait_until_full, station.wait_until_empty = bool(flags & 1), bool(flags & 2), bool(flags & 4)
+        for _ in range(max(0, r.i32())):
+            if r.exhausted:
+                break
+            product, amount = r.i32(), r.i32()
+            station.goods.append(TradeGood(product, amount, bool(r.u8() & 1)))
+        route.stations.append(station)
+    return route
+
+
 @dataclass
 class Message:
     type: MessageType
     version: int | None = None
     session_name: str | None = None
     area: AreaStatistics | None = None
+    routes: list[TradeRoute] | None = None
+    offers: list[ItemOffer] | None = None
 
 
 def parse_message(payload: bytes) -> Message | None:
@@ -181,6 +254,21 @@ def parse_message(payload: bytes) -> Message | None:
         return Message(kind, session_name=r.string())
     if kind == MessageType.SESSION_END:
         return Message(kind)
+    if kind == MessageType.TRADE_ROUTES:
+        routes: list[TradeRoute] = []
+        for _ in range(max(0, r.i32())):
+            if r.exhausted:
+                break
+            routes.append(_read_route(r, r.i32()))
+        return Message(kind, routes=routes)
+    if kind == MessageType.ITEM_OFFERS:
+        offers: list[ItemOffer] = []
+        for _ in range(max(0, r.i32())):
+            if r.exhausted:
+                break
+            trader = r.i32()
+            offers.append(ItemOffer(trader, [r.i32() for _ in range(max(0, r.i32()))]))
+        return Message(kind, offers=offers)
     session_id, island_id, area_index = r.u8(), r.u8(), r.u8()
     session_guid = r.i32()
     name = r.string()
@@ -222,4 +310,36 @@ def encode_area(area: AreaStatistics) -> bytes:
         out += struct.pack("<i", len(e.buildings_by_guid))
         for k, v in e.buildings_by_guid.items():
             out += struct.pack("<ii", k, v)
+    return struct.pack("<i", len(out)) + bytes(out)
+
+
+def _string(text: str) -> bytes:
+    raw = text.encode("utf-8")[:255]
+    return struct.pack("<B", len(raw)) + raw
+
+
+def encode_routes(routes: list[TradeRoute]) -> bytes:
+    """A TradeRoutes message (protocol 3), for tests and the replay writer."""
+    out = bytearray(struct.pack("<B", MessageType.TRADE_ROUTES))
+    out += struct.pack("<i", len(routes))
+    for route in routes:
+        out += struct.pack("<i", route.id) + _string(route.name) + _string(route.folder)
+        out += struct.pack("<iiiii", route.errors, route.warnings, route.ships, route.lost_ships, len(route.stations))
+        for st in route.stations:
+            out += struct.pack("<iBBBii", st.id, st.session_id, st.island_id, st.area_index, st.session_guid, st.owner)
+            out += struct.pack("<B", int(st.throw_overboard) | int(st.wait_until_full) << 1 | int(st.wait_until_empty) << 2)
+            out += struct.pack("<i", len(st.goods))
+            for good in st.goods:
+                out += struct.pack("<iiB", good.product, good.amount, int(good.loading))
+    return struct.pack("<i", len(out)) + bytes(out)
+
+
+def encode_offers(offers: list[ItemOffer]) -> bytes:
+    """An ItemOffers message (protocol 3)."""
+    out = bytearray(struct.pack("<B", MessageType.ITEM_OFFERS))
+    out += struct.pack("<i", len(offers))
+    for offer in offers:
+        out += struct.pack("<ii", offer.trader, len(offer.items))
+        for item in offer.items:
+            out += struct.pack("<i", item)
     return struct.pack("<i", len(out)) + bytes(out)

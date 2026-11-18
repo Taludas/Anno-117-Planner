@@ -153,7 +153,36 @@ def test_tooltips_name_the_buff_sources_and_the_captain_condition(ctx: AppContex
     assert "Tacking" in tip and ctx.t("routes.source.tech") in tip and "+5%" in tip
     assert ctx.i18n.loca(captain) + " ★" in tip
     dialog = ShipTemplateDialog(ctx, Icons(ctx.data), template, plan=plan)
-    assert ctx.t("routes.boostCondition") in dialog.captain_info.text()
+    card = dialog.captain_card
+    assert card is not None and card.boost_box is not None and card.boosted  # the template is boosted
+    texts = " ".join(label.text() for label in card.findChildren(QLabel))
+    assert ctx.t("item.checks") in texts
+    card.boost_box.setChecked(False)
+    assert not dialog.result_template().boosted
+
+
+def test_captains_sorted_a_to_z(ctx: AppContext) -> None:
+    from paxplanner.i18n import sort_key
+
+    template = ShipTemplate("T", ctx.data.ships["ships"][0]["guid"], id="t")
+    dialog = ShipTemplateDialog(ctx, Icons(ctx.data), template, plan=Plan(ship_templates=[template]))
+    captains = {c["guid"]: c for c in ctx.data.ships["captains"]}
+    names = [ctx.i18n.loca(captains[guid]) for guid in dialog.captain_cards]
+    key = sort_key(ctx.i18n.language)
+    assert names == sorted(names, key=key) and len(names) > 10
+    assert dialog.captain_card is None  # no captain chosen
+    # every captain as a card before choosing; ticking one picks it, ticking another replaces it
+    first, second = list(dialog.captain_cards.values())[:2]
+    assert first.use_box is not None and second.use_box is not None
+    first.use_box.setChecked(True)
+    assert dialog.result_template().captain == first.item
+    second.use_box.setChecked(True)
+    assert not first.used and dialog.result_template().captain == second.item
+    second.use_box.setChecked(False)
+    assert dialog.result_template().captain is None
+    # the ships a captain reaches: plain names with the ship symbol, no pool popup
+    links = [lbl.text() for card in dialog.captain_cards.values() for lbl in card.findChildren(QLabel) if "<a " in lbl.text()]
+    assert not links
 
 
 def test_compare_two_templates(ctx: AppContext) -> None:

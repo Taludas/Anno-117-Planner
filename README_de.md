@@ -145,7 +145,7 @@ Was ein Spielstand mitbringt: deine Inseln mit ihren Namen, die gebauten Gebäud
 
 **Autosaves:** Hake unter **Einstellungen → Spielstand-Import** **Neue Autosaves automatisch übernehmen** an, wähle deinen Spielstand-Ordner (`Dokumente\Anno 117 - Pax Romana\accounts\…`) und ein Intervall. Der Planer übernimmt dann den neuesten Autosave, sobald das Spiel einen neuen geschrieben hat.
 
-**Werkzeuge:** Zum Dekodieren braucht es zwei freie Werkzeuge der Anno-Modding-Community, RdaConsole (RDAExplorer) und FileDBReader, sowie die .NET-Laufzeit (Version 6 oder neuer, z. B. .NET 8). Beim ersten Import bietet der Planer an, die Werkzeuge von GitHub zu laden, oder du wählst, wo du sie aufbewahrst; ihre Pfade lassen sich unter **Einstellungen → Spielstand-Import** ändern. Ein Spielstand aus dem späten Spiel braucht etwa eine halbe Minute. Die Inseln bekommen ihre Namen aus dem Spiel: die, die du ihnen gegeben hast, sonst die Standardnamen des Spiels, auch die von Rivalen übernommener Inseln.
+**Werkzeuge:** Zum Dekodieren braucht es zwei freie Werkzeuge der Anno-Modding-Community, RdaConsole und FileDBReader, sowie die .NET-Laufzeit (Version 6 oder neuer, z. B. .NET 8). Beim ersten Import bietet der Planer an, die Werkzeuge von GitHub zu laden, oder du wählst, wo du sie aufbewahrst; ihre Pfade lassen sich unter **Einstellungen → Spielstand-Import** ändern. Ein Spielstand aus dem späten Spiel braucht etwa eine halbe Minute. Die Inseln bekommen ihre Namen aus dem Spiel: die, die du ihnen gegeben hast, sonst die Standardnamen des Spiels, auch die von Rivalen übernommener Inseln.
 
 ---
 
@@ -210,11 +210,12 @@ Klappt die Verbindung nicht, nennt der Status den Grund. Fahre für Details mit 
 
 ### Die Ansicht lesen
 
-* **Deine Inseln:** Klicke eine an, um sie anzuzeigen. Umschalt+Klick nimmt weitere dazu, und ein Klick auf eine Region fasst ihre Inseln zusammen.
+* **Deine Inseln:** Klicke eine an, um sie anzuzeigen. Umschalt+Klick nimmt weitere dazu, ein Klick auf eine Region fasst ihre Inseln zusammen, und **Alle Inseln** ganz oben summiert alle Regionen.
 * **Warenliste:** Filterknöpfe wählen eine Gruppe, das Suchfeld findet eine Ware. Jede Zeile zeigt Balken für Produktion und Verbrauch, die Bilanz (Δ t/min), Produktivität und Einkommen sowie die Produktion bei 100 % Produktivität.
 * **Detailbereich** der gewählten Ware:
   * **Produktion über Zeit:** ein Diagramm. Verbrauch, Produktion und Produktion bei 100 % lassen sich ein- und ausschalten.
   * **Gebäude:** jeder Gebäudetyp mit Anzahl, Arbeitskraft und Produktivität. Das Spiel meldet die Arbeitskraft je Ware, daher teilt die App sie nach dem Bedarf jedes Gebäudes auf.
+* **Handelsrouten** und **Item-Angebote** (Reiter oben): Ab Pipe-Protokoll 3 (ein kommendes Spiel-Update) sendet das Spiel deine Handelsrouten (Probleme, Schiffe, verlorene Schiffe, Stationen mit ihren Waren) und die Items, die jeder Händler anbietet. Bis dahin sagen die Reiter, dass sie warten.
 
 ### Mit deinem Plan vergleichen
 
@@ -243,10 +244,7 @@ Der Knopf oben rechts öffnet die Einstellungen der gewählten Insel:
 
 * **Schutzpatron und Hingabe:** lokale Effekte wachsen mit dem höchsten erreichten Hingabe-Meilenstein. Erreicht die Hingabe aller Inseln, die die Gottheit verehren, zusammen die Hingabe des Wunders, wirkt es auf allen Inseln, was auch Module wie Silos freischaltet.
 * **Inselgröße** (Latium mit Vulkan): wie viel das Vorkommen nach jedem Ausbruch enthält.
-* **Romanisierung** (Albion, Aegyptus): der Wert, den das Spiel anzeigt. Ohne ihn schätzt die App einen aus deinen Bewohnern und deinem Schutzpatron. Er mischt die Werte des Stadtstatus.
-* **Heroische Items:** Effekte auf die ganze Insel. Auf Gebäuden platzierte Items bringen ihre automatisch mit.
 * **Feste:** hake die laufenden an.
-* **Villa / Officium:** Items, die auf Wohnhäuser wirken. Sie zählen für den Anteil, der als Villa-Abdeckung eingestellt ist.
 * **Pracht:** der Rang von Amphitheater und Hippodrom und der Anteil der Gebäude in ihrer Reichweite.
 
 ### Baumaterialien
@@ -260,16 +258,17 @@ Bewohner brauchen weder Holz noch Beton, also lässt ein normaler Plan sie weg. 
 
 ### Bewohner und Attribute
 
-Jede Bewohnerstufe hat eine Kachel. Trage die Zahl der Wohnhäuser ein, und die Kachel zeigt Bewohner und Arbeitskraft. Zwei Knöpfe sitzen darauf:
+Jede Bewohnerstufe hat eine Kachel. Trage die Zahl der Wohnhäuser ein, und die Kachel zeigt Bewohner und Arbeitskraft. Drei Knöpfe sitzen darauf:
 
-* **Bedürfnisse:** Hake ein Bedürfnis ab, um es nicht mehr zu versorgen. Seine Bewohner und Attribute verschwinden mit. **In Reichweite** legt je öffentlichem Gebäude den Anteil der Wohnhäuser dieser Stufe in seiner Reichweite fest: Wohnhäuser außerhalb bekommen weder sein Bedürfnis noch dessen Bewohner, und die Produktionsgebäude dieser Stufe zählen mit demselben Anteil. Eine eigene Kategorie zeigt öffentliche Gebäude, die die Stufe nicht braucht, die sie aber trotzdem erreichen, etwa einen Tempel für Liberti. Sie beginnen bei 100 %, wenn eine andere Stufe der Insel sie braucht, sonst bei 0 %. Amphitheater und Hippodrom erreichen die ganze Insel.
+* **Bedürfnisse:** Hake ein Bedürfnis ab, um es nicht mehr zu versorgen. Seine Bewohner und Attribute verschwinden mit. **In Reichweite** legt je öffentlichem Gebäude den Anteil der Wohnhäuser dieser Stufe in seiner Reichweite fest: Wohnhäuser außerhalb bekommen weder sein Bedürfnis noch dessen Bewohner. Produktionsgebäude haben einen eigenen (Reiter Flächeneffekte in ihrem Boni-Dialog). Eine eigene Kategorie zeigt öffentliche Gebäude, die die Stufe nicht braucht, die sie aber trotzdem erreichen, etwa einen Tempel für Liberti. Sie beginnen bei 100 %, wenn eine andere Stufe der Insel sie braucht, sonst bei 0 %. Amphitheater und Hippodrom erreichen die ganze Insel.
 * **Flächeneffekte & Spezialisten:** hake an, was die Wohnhäuser dieser Stufe erreicht (Schreine, Epikur des Wassers, Breistände mit Thermopolien, Effekte von Gottheiten), und setze den Anteil in Reichweite. Effekte aus Forschung, Festen oder von Gottheiten stehen unter ihrem Namen. **Nur auf dieser Insel verfügbare Effekte** blendet den Rest aus.
+* **Items:** die Items der Insel in der Villa des Praetors (Radius 36) und den Officia (Radius 24) und ihre heroischen Effekte, jedes als Karte wie im Item-Inspektor (Haken vor dem Symbol, Boost mit der Bedingung, die das Spiel prüft). Bei einem Villa-Item legst du fest, wo es sitzt und welcher Anteil der Wohnhäuser jeder Stufe in seinem Radius liegt; Items ohne eigenen Wert nutzen den Anteil oben. Ein Spielstand-Import trägt beides ein. Der Knopf zählt die Items, die diese Stufe erreichen.
 
 Das **Feld rechts** zeigt:
 
 * die Attribute der Insel und den Stadtstatus mit dem Fortschritt zum nächsten,
 * **Einkommen**, **Unterhalt**, **Passiver Handel** (falls du welchen gesendet hast) und die **Bilanz**,
-* **Villa-/Officium-Abdeckung:** der Anteil der Wohnhäuser in Reichweite der Villa-Items.
+* **Romanisierung** (Albion, Aegyptus): der Wert, den das Spiel anzeigt. Ohne ihn schätzt die App einen aus deinen Bewohnern und deinem Schutzpatron. Er mischt die Werte des Stadtstatus.
 
 **Darunter** zeigt ein Balken die Bevölkerung, die benötigte gegen die verfügbare Arbeitskraft je Art und die Importe.
 
@@ -303,6 +302,8 @@ Das **Feld rechts** zeigt:
   * zusätzliche Produktivität von Hand.
 
   Entdeckungen, Schutzpatron, Feste, Vulkan und Jahreszeiten wirken automatisch und stehen dort aufgelistet.
+
+  Der Reiter **Bewohner**: Auch in Produktionsgebäuden wohnen Menschen, wenn öffentliche Gebäude oder Flächeneffekte sie erreichen (Markt +1, Tempel +2, ein Schrein, die Forschung der Breiküche mit +1 um sie herum; eine Haferfarm bekommt Liberti). Hake an, in wessen Reichweite dieser Gebäudetyp steht, und stelle den Anteil seiner Gebäude in dieser Reichweite ein, wie bei den Flächeneffekten einer Stufe. Standardmäßig ist nichts angehakt, denn die meisten Farmen und Werkstätten stehen außerhalb der Stadt. Nach einem Spielstand-Import nutzt der Plan stattdessen die Menschen, die das Spiel in jedem Gebäude gezählt hat.
 * **Arbeitskraft:** die eigene, oder die der ganzen Kette, wenn zugeklappt.
 * **Verwendet von:** welche Bedürfnisse, Gebäude oder Inseln die Ware abnehmen.
 
@@ -327,7 +328,7 @@ Wähle deine **Kartenvorlage**, die **Größe** und ob du mit **Verheißung des 
 
 ### 3. Flotte
 
-Eine **Schiffsvorlage** ist ein Schiff mit Modulen und einem Kapitän. Hake *verstärkt* an, wenn die Bedingung des Kapitäns in deinem Spiel erfüllt ist.
+Eine **Schiffsvorlage** ist ein Schiff mit Modulen und einem Kapitän. Die Kapitäne stehen von A bis Z als Karten mit ihren Effekten da, wie im Item-Inspektor: Der Haken vor dem Symbol wählt einen, und *Boost erfüllt* sagt, ob die Bedingung des Kapitäns in deinem Spiel erfüllt ist.
 
 **Schiffswerte** vergleicht deine Vorlage mit dem nackten Schiff oder, unter **Vergleichen mit** gewählt, mit der Vorlage wie gespeichert oder einer anderen Vorlage der Flotte: Geschwindigkeit je Windrichtung, voll beladen und auf dem Nil, Fracht, Beladen, Überfahrtszeiten, Unterhalt und Baukosten. Die **Windrose** zeigt, wo Wind hilft oder bremst, und für Aegyptus kommt eine für die Flussströmung hinzu. **Vergleichen …** neben den Knöpfen der Flotte stellt zwei beliebige Vorlagen nebeneinander. Fahre über einen Wert für seine Rechnung: Eine Transferzeit etwa hängt von Geschwindigkeits- und Transferboni zusammen ab, ein Kapitän mit +15 % Geschwindigkeit und +15 % Transfer ist zwischen den Provinzen also so schnell wie einer mit +30 % Transfer.
 
@@ -392,7 +393,7 @@ Vergleiche **Item-Setups** nebeneinander, für **Produktionsgebäude** und **Woh
 * **Nettogewinn:** die Bewohner, die das Bedürfnis je t/min bringt, minus die Bewohner, die Häuser stattdessen auf den Kacheln der Kette fassen würden. Grün: Die Kette ist ihren Platz wert.
 * **Wohnhäuser bis Gewinn:** wie viele Wohnhäuser die Kette, aus ganzen Gebäuden gebaut, versorgen muss, bis sie mehr Bewohner bringt als diese Häuser. „Nie“, wo sie es je t/min nicht tut, egal wie groß die Kette ist.
 * **Ausgewogene Kette:** der Nettogewinn der kleinsten Kette, die du wirklich bauen würdest: ganze Gebäude mit mindestens 90 % ihres Landes genutzt (nach Kacheln gewichtet, da eine halb leere Farm mehr verschwendet als eine halb leere Werkstatt; bis 40 Endgebäude, sonst die am besten genutzte Größe). Der Tooltip zeigt ihre Gebäude je Region, die versorgten Wohnhäuser und ihre Kacheln. Das Vergleichsfenster zeigt sie auch für jede Variante.
-* **Bestmöglich:** der Nettogewinn pro t/min mit jedem Bonus, den das Spiel einem Gebäude bietet, auch als **Boni: Bestmöglich** wählbar: alle Entdeckungen, alle Schutzpatron-Monumente (Thoths Bibliothekseffekt, die Module, die die Monumente freischalten), Amphitheater und Hippodrom auf Prachtstufe X (der Bonus der Pferdezüchter in Latium), für jedes Gebäude sein bester Schutzpatron mit voller Hingabe, Aquädukt, Modul, alle Speicher in Reichweite (Aegyptus; sie addieren sich) und die beste Item-Bestückung für eine Villa mit den meisten Item-Plätzen. Der Tooltip zeigt die Ausstattung jedes Gebäudes.
+* **Bestmöglich:** der Nettogewinn pro t/min mit jedem Bonus, den das Spiel einem Gebäude bietet, auch als **Boni: Bestmöglich** wählbar: alle Entdeckungen, alle Schutzpatron-Monumente (Thoths Bibliothekseffekt, die Module, die die Monumente freischalten), Amphitheater und Hippodrom auf Prachtstufe X (der Bonus der Pferdezüchter in Latium), für jedes Gebäude sein bester Schutzpatron mit voller Hingabe, Aquädukt, Modul, alle Speicher in Reichweite (Aegyptus; seit Spielversion 3.0.1 zählt nur der größte) und die beste Item-Bestückung für eine Villa mit den meisten Item-Plätzen. Der Tooltip zeigt die Ausstattung jedes Gebäudes.
 * **Items in Reichweite…:** Hake die Items an, die Bewohner bringen und die du wirklich neben deine Wohnhäuser stellst (die meisten sind einzigartig oder heroisch: eins pro Spiel, oft mit kleinem Radius), ob ihr Boost erfüllt ist und ob ihr heroischer Effekt aktiv ist (Gabrias: +2 Bewohner mit Lyren, solange er aktiv ist). Jedes Item zeigt seine Effekte wie im Item-Inspektor. Bei Bestmöglich erhöhen angehakte Items für eine Ware den Gewinn der Kette (Bäckerin Augcrusta: +2 für Brot), angehakte Items für jedes Wohnhaus in Reichweite die Häuser stattdessen (Acerbas +1, Decimus +10 % / +15 %). Mit den Favoriten des Produktions-Sandkastens zählen die Items der Favoriten-Bestückung jeder Stufe. Ein ✦ markiert Waren, deren Bedürfnis ein Item ohne die Ware erfüllt (genannt, nicht eingerechnet).
 * **Tooltips** zeigen Schritt für Schritt, wie jeder Wert entsteht. Beim Überfahren der nächsten Zelle erscheint ihr Tooltip sofort; ein Klick auf einen Wert hält seinen Tooltip fest (scrollbar, Text markierbar), bis du woanders klickst. Doppelklick auf eine Ware vergleicht die Regionen, auf eine Stufe öffnet ihre Häuser stattdessen.
 
@@ -643,7 +644,7 @@ Diese App will exakt sein, aber manche Werte stehen nicht in den Spieldateien. H
 * **Kacheln eines Hauses** enthalten seinen Straßenanteil in Blöcken mit der Blocklänge der Seite Öffentliche Gebäude (11 Kacheln bei 7 Häusern je Reihe). Die Kacheln der Waren nutzen den oben eingestellten Straßenanteil.
 * **Feste Plätze und Küste:** Minen, Steinbrüche und Flussgebäude (Lehmgrube, Glasschmelzer, Goldwäscher, Kornmühle, Störzucht) und Gebäude, die das Spiel nur an der Küste oder im Wasser erlaubt (Austernfarm, Sardinenhütte, Salzgärten, Herzmuschelfarm, …), und Gebäude in Aegyptus' Flussaue (die Ufer-Farmen, Wildgansjäger, …) kosten keine Bewohner, da dort kein Haus stehen könnte. Albions Moorgebäude zählen wie andere Gebäude: Trockengelegtes Moor trägt Häuser.
 * **Minen und Steinbrüche** haben annahmegemäß ein freies Vorkommen, daher gewinnt die Kohlemine überall, wo Kohle gebraucht wird, gegen den Köhler.
-* **Bestmöglich** gibt jedem Gebäude seinen eigenen besten Schutzpatron und seine eigene volle Villa und stellt alle Speicher in Reichweite um es herum (ihre Effekte addieren sich: +15, +25 und +35 %). Wiederholbare Entdeckungen zählen einmal; Feste, Stadtstatus und der vorherrschende Schutzpatron sind nicht enthalten; Vulkan und Jahreszeiten folgen deinem Plan.
+* **Bestmöglich** gibt jedem Gebäude seinen eigenen besten Schutzpatron und seine eigene volle Villa und stellt alle Speicher in Reichweite um es herum (seit Spielversion 3.0.1 zählt nur der größte: +35 %). Wiederholbare Entdeckungen zählen einmal; Feste, Stadtstatus und der vorherrschende Schutzpatron sind nicht enthalten; Vulkan und Jahreszeiten folgen deinem Plan.
 * **Items in Reichweite:** Ein angehaktes Item zählt, als stünden jedes versorgte Wohnhaus und jedes Haus stattdessen in seiner Reichweite.
 * **Schutzpatrone:** Mit den Sandkasten-Favoriten bekommt jedes Gebäude seinen eigenen besten Schutzpatron, wie im Sandkasten; auf einer Insel wird nur einer verehrt.
 
@@ -759,7 +760,7 @@ Die Texte der App liegen in `paxplanner/data/i18n/<sprache>.json`, mit `english.
 * [anno117-game-connector](https://github.com/anno-mods/anno117-game-connector), für das Protokoll der Statistik-Pipe.
 * [Anno 117 Seed Finder](https://github.com/Taludas/Anno-117-Seed-Finder), für die Inselpositionen der Kartenvorlagen.
 * [Anno 117 savegame exchange format](https://github.com/anno-mods/anno-117-savegame-exchange-format) (MIT): das Auslesen von Spielständen und die Umwandlung in einen Plan sowie die Spezifikation der Austauschdateien.
-* Anno 117 Layout Tool: das Dekodieren der Spielstände. [RDAExplorer](https://github.com/lysanntranvouez/RDAExplorer) (RdaConsole) und [FileDBReader](https://github.com/anno-mods/FileDBReader), auf Wunsch für den Spielstand-Import geladen.
+* Anno 117 Layout Tool: das Dekodieren der Spielstände. [RdaConsole](https://github.com/anno-mods/RdaConsole) und [FileDBReader](https://github.com/anno-mods/FileDBReader), auf Wunsch für den Spielstand-Import geladen.
 * Schriften: Playfair Display SC und Marcellus (SIL Open Font License).
 
 Fanprojekt, nicht mit Ubisoft verbunden. Spieldaten und Symbole © Ubisoft.

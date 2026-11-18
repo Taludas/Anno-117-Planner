@@ -7,7 +7,7 @@ from collections import deque
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 
-from paxplanner.live.protocol import AreaStatistics, ProductionEntry
+from paxplanner.live.protocol import AreaStatistics, ItemOffer, Message, MessageType, ProductionEntry, TradeRoute
 
 HISTORY_LENGTH = 120  # samples per product and island
 
@@ -60,9 +60,21 @@ class StatisticsStore:
         self.measured = True
         self.session_name: str | None = None
         self.known_names: Callable[[], Iterable[str]] = lambda: ()  # names to restore the game's "K_ln" from
+        # protocol 3: the latest list of the player's trade routes and of the traders' item offers (each message
+        # replaces the previous one)
+        self.routes: list[TradeRoute] = []
+        self.offers: list[ItemOffer] = []
 
     def clear(self) -> None:
         self.areas.clear()
+        self.routes = []
+        self.offers = []
+
+    def add_data(self, message: Message) -> None:
+        if message.type == MessageType.TRADE_ROUTES and message.routes is not None:
+            self.routes = message.routes
+        elif message.type == MessageType.ITEM_OFFERS and message.offers is not None:
+            self.offers = message.offers
 
     def add(self, area: AreaStatistics) -> AreaState:
         name = restore_name(area.area_name, self.known_names())

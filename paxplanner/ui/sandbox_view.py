@@ -7,6 +7,7 @@ plan; the favourite setup of each building can feed the Tiles per product page.
 
 from __future__ import annotations
 
+import html
 from collections.abc import Callable
 from dataclasses import dataclass
 from math import cos, radians, sin
@@ -79,6 +80,7 @@ from paxplanner.model.sandbox import (
 from paxplanner.ui import theme
 from paxplanner.ui.describe import PRODUCTION_KEYS, effect_lines
 from paxplanner.ui.dialogs import IslandEffectsDialog, run_dialog
+from paxplanner.ui.item_card import ItemCard, item_pools
 from paxplanner.ui.patron_view import PatronOverview
 from paxplanner.ui.residence_options import (
     CHIP_STYLE,
@@ -209,49 +211,50 @@ class ItemPicker(QDialog):
         self.search.setPlaceholderText(ctx.t("boost.searchItems"))
         self.search.textChanged.connect(self._filter)
         layout.addWidget(self.search)
-        self.tree = QTreeWidget()
-        self.tree.setHeaderLabels([ctx.t("game.items"), ctx.t("boost.boosted"), ctx.t("game.effects")])
-        self.tree.setIconSize(QSize(36, 36))
-        self.tree.setColumnWidth(0, 280)
-        self.tree.setColumnWidth(1, 80)
-        self.tree.setRootIsDecorated(False)
-        self.tree.setWordWrap(True)
         taken = {s.item for s in others}
         groups = {
             (ctx.data.items.get(s.item) or {}).get("exclusiveGroup"): s.item
             for s in others
             if (ctx.data.items.get(s.item) or {}).get("exclusiveGroup") not in (None, "None")
         }
-        self._rows: list[tuple[QTreeWidgetItem, QCheckBox, Candidate]] = []
-        for candidate in candidates:
+        pools = item_pools(ctx, self)
+        body = QWidget()
+        body.setObjectName("clear")
+        column = QVBoxLayout(body)
+        column.setContentsMargins(0, 0, 0, 0)
+        column.setSpacing(6)
+        self.cards: dict[int, ItemCard] = {}
+        # the current item first; then as the candidates come (A to Z)
+        ordered = sorted(candidates, key=lambda c: not (current and current.item == c.item["guid"]))
+        for candidate in ordered:
             item = candidate.item
-            row = QTreeWidgetItem([ctx.i18n.loca(item), "", ""])
-            row.setIcon(0, icons.icon(item.get("icon"), 36))
-            row.setForeground(0, QColor(theme.RARITY_COLORS.get(item.get("rarity") or "", theme.FG_MAIN)))
-            row.setData(0, Qt.ItemDataRole.UserRole, item["guid"])
+            guid = item["guid"]
             blocked = ""
-            if item["guid"] in taken:
+            if guid in taken:
                 blocked = ctx.t("sandbox.duplicateItem")
             elif item.get("exclusiveGroup") in groups:
                 blocked = ctx.t("sandbox.exclusiveItem", item=ctx.name(groups[item["exclusiveGroup"]]))
+            chosen = bool(current and current.item == guid)
+            card = ItemCard(
+                ctx,
+                guid,
+                pools,
+                use=chosen,
+                boosted=bool(chosen and current and current.boosted) if candidate.boosted else None,
+                note=html.escape(blocked),
+                # the heroic effect only where it reaches this building
+                parts=("heroic", "effect", "boost") if candidate.heroic else ("effect", "boost"),
+            )
             if blocked:
-                row.setDisabled(True)
-                row.setToolTip(0, blocked)
-            hint = (item.get("boost") or {}).get("hint")
-            if hint:
-                row.setToolTip(1, ctx.t("boost.hint", hint=ctx.i18n.loca(hint)))
-            self.tree.addTopLevelItem(row)
-            boosted = QCheckBox()
-            boosted.setEnabled(bool(candidate.boosted) and not blocked)
-            boosted.setChecked(bool(current and current.item == item["guid"] and current.boosted))
-            boosted.toggled.connect(lambda _=False, r=row, b=boosted, c=candidate: self._show_lines(r, b, c))
-            self.tree.setItemWidget(row, 1, boosted)
-            self._show_lines(row, boosted, candidate)
-            self._rows.append((row, boosted, candidate))
-            if current and current.item == item["guid"]:
-                self.tree.setCurrentItem(row)
-        self.tree.itemDoubleClicked.connect(lambda *_: self.accept())
-        layout.addWidget(self.tree, 1)
+                card.setEnabled(False)
+            card.changed.connect(lambda c=card: self._picked(c))
+            column.addWidget(card)
+            self.cards[guid] = card
+        column.addStretch(1)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setWidget(body)
+        layout.addWidget(scroll, 1)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
         buttons.button(QDialogButtonBox.StandardButton.Ok).setText(ctx.t("game.apply"))
         buttons.button(QDialogButtonBox.StandardButton.Cancel).setText(ctx.t("game.cancel"))
@@ -262,27 +265,27 @@ class ItemPicker(QDialog):
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
 
-    @staticmethod
-    def _show_lines(row: QTreeWidgetItem, boosted: QCheckBox, candidate: Candidate) -> None:
-        lines = candidate.lines(boosted.isChecked())
-        row.setText(2, "\n".join(lines))
-        row.setToolTip(2, "\n".join(lines))
+    def _picked(self, card: ItemCard) -> None:
+        """One item per slot: ticking one unticks the others."""
+        if not card.used:
+            return
+        for other in self.cards.values():
+            if other is not card and other.used:
+                other.set_state(use=False)
 
     def _filter(self, text: str) -> None:
-        text = text.lower()
-        for row, _, _ in self._rows:
-            row.setHidden(bool(text) and text not in row.text(0).lower() and text not in row.text(2).lower())
+        for card in self.cards.values():
+            card.setHidden(not card.matches(text.strip()))
 
     def _clear(self) -> None:
         self.choice = None
         super().accept()
 
     def accept(self) -> None:
-        row = self.tree.currentItem()
-        found = next(((r, b) for r, b, _ in self._rows if r is row), None)
-        if found is None or found[0].isDisabled():
+        card = next((c for c in self.cards.values() if c.used and c.isEnabled()), None)
+        if card is None:
             return
-        self.choice = ItemSlot(int(found[0].data(0, Qt.ItemDataRole.UserRole)), found[1].isChecked())
+        self.choice = ItemSlot(card.item, card.boosted)
         super().accept()
 
 

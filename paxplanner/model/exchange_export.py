@@ -49,6 +49,13 @@ def _slot(slot: ItemSlot) -> Json:
     return {"item": slot.item, "boosted": slot.boosted}
 
 
+def _effect_setup(settings: FactorySettings | Json | None) -> Json:
+    """A factory's settings as far as they decide its range effects (what lives in its buildings does not)."""
+    raw = asdict(settings) if isinstance(settings, FactorySettings) else dict(settings or asdict(FactorySettings()))
+    raw.pop("residents", None)
+    return raw
+
+
 def _set(record: Json, key: str, value: Any) -> None:
     """Write a modelled value; an empty one removes the key."""
     if value is None or value == {} or value == []:
@@ -262,7 +269,7 @@ class Exporter:
         _set(record, "romanization", island.romanization)
         _set(record, "wonders", {str(g): {"rank": w.rank, "coverage": w.coverage} for g, w in island.wonders.items()})
         _set(record, "extraDemand", {str(p): t for p, t in island.extra_demand.items()})
-        harbour = {**_dict(record.get("harbour")), "warehouse": island.harbour, "spots": island.piers}
+        harbour = {**_dict(record.get("harbour")), "warehouse": island.harbour, "tradingSpots": island.piers}
         _set(harbour, "item", _slot(island.harbour_item) if island.harbour_item else None)
         record["harbour"] = {k: v for k, v in harbour.items() if v is not None}
         record["islandSize"] = island.island_size
@@ -274,7 +281,19 @@ class Exporter:
         own = {
             k: v
             for k, v in _dict(ext.get(EXT_ID)).items()
-            if k not in ("materialsExisting", "fixedExisting", "factoryShares", "pinnedProducers", "grantedEffects", "inactiveAreaEffects")
+            if k
+            not in (
+                "materialsExisting",
+                "fixedExisting",
+                "factoryShares",
+                "factoryResidents",
+                "itemCoverage",
+                "buildingInhabitants",
+                "otherInhabitants",
+                "pinnedProducers",
+                "grantedEffects",
+                "inactiveAreaEffects",
+            )
         }
         materials_existing = {
             str(f.guid): island.existing[f.guid]
@@ -284,6 +303,14 @@ class Exporter:
         _set(own, "materialsExisting", materials_existing)
         _set(own, "fixedExisting", self.fixed_existing.get(island.id) or None)
         _set(own, "factoryShares", {str(f): dict(s.shares) for f, s in island.factories.items() if s.shares})
+        # planner-only settings and measurements the format has no place for: what gives a factory type's buildings
+        # residents, the share of a tier's residences per villa item, the people a savegame counted in non-residences
+        residents = {str(f): {str(g): v for g, v in s.residents.items()} for f, s in island.factories.items() if s.residents}
+        _set(own, "factoryResidents", residents or None)
+        coverage = {str(i): {str(lv): v for lv, v in tiers.items()} for i, tiers in island.item_coverage.items() if tiers}
+        _set(own, "itemCoverage", coverage or None)
+        _set(own, "buildingInhabitants", {str(k): v for k, v in island.building_inhabitants.items()} or None)
+        _set(own, "otherInhabitants", {str(k): v for k, v in island.other_inhabitants.items()} or None)
         _set(own, "pinnedProducers", pinned)
         _set(own, "grantedEffects", granted)
         _set(own, "inactiveAreaEffects", inactive)
@@ -425,7 +452,7 @@ class Exporter:
                 for f in {as_int(_dict(a).get("type")) for a in applied}
                 if f is not None
                 and f in data.factories
-                and asdict(island.factories.get(f) or FactorySettings()) != imported.get(str(f), asdict(FactorySettings()))
+                and _effect_setup(island.factories.get(f) or FactorySettings()) != _effect_setup(imported.get(str(f)))
             }
             if edited:
                 record["appliedEffects"] = [a for a in applied if as_int(_dict(a).get("type")) not in edited]

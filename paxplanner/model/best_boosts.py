@@ -5,7 +5,7 @@ Each building gets everything the game offers it, whatever it would take to arra
 - every discovery researched, every patron wonder built (Thoth's Library effect, the modules the wonders unlock);
 - the island's Amphitheatre and Hippodrome at their highest splendour rank (Horse Breeders' "Chariot and Crew");
 - its own best patron at full devotion (on a real island only one patron is worshipped);
-- aqueduct, module (silo, dovecote), every area effect that reaches it and every granary in range (they stack);
+- aqueduct, module (silo, dovecote), every area effect that reaches it and every granary in range (since game 3.0.1 only the largest counts);
 - the best item setup the sandbox suggests for a villa with the most item slots (one villa per building).
 
 Of these, the combination with the fewest tiles per t/min wins. Boosts are worked out when a chain first asks for a
@@ -86,7 +86,7 @@ class BestBoosts(dict[int, Boost]):
         return self.building_tiles(factory, boost) / output if output > 0 and boost.fertility > 0 else float("inf")
 
     def base_settings(self, factory: Factory) -> FactorySettings:
-        """Aqueduct, module, every area effect reaching it and every granary in range (their effects stack)."""
+        """Aqueduct, module, every area effect reaching it and every granary in range (only the largest counts since game 3.0.1)."""
         data = self.data
         module = self.engine.silo_for(factory)
         return FactorySettings(

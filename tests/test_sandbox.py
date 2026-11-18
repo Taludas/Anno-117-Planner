@@ -394,7 +394,6 @@ def test_chosen_city_status_acts_on_the_residences(data: GameData) -> None:
 
 
 def test_workshop_setups_are_presets_in_the_boost_dialog(data: GameData) -> None:
-    from PySide6.QtCore import Qt
     from PySide6.QtWidgets import QApplication
 
     _app = QApplication.instance() or QApplication([])
@@ -417,7 +416,7 @@ def test_workshop_setups_are_presets_in_the_boost_dialog(data: GameData) -> None
     # the favourite comes first, with its star
     assert dialog.presets.count() == 3 and dialog.presets.itemText(1).startswith("★")
     dialog._apply_preset(1)
-    ticked = [g for g, (row, _) in dialog._item_rows.items() if row.checkState(0) == Qt.CheckState.Checked]
+    ticked = [g for g, card in dialog._item_cards.items() if card.used]
     assert ticked == [usable[1]] and dialog.settings.items == [ItemSlot(usable[1])]
     assert dialog.settings.aqueduct
     dialog._apply_preset(2)

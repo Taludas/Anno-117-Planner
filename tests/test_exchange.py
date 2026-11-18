@@ -119,6 +119,8 @@ def _plain(plan: Plan) -> dict:
 
 # ---------------------------------------------------------------------- reader (R4, R9, R19)
 
+HEAD = {"format": FORMAT, "formatVersion": "1.0", "generator": {"name": "x"}}
+
 
 @pytest.mark.parametrize(
     ("text", "code"),
@@ -135,6 +137,24 @@ def _plain(plan: Plan) -> dict:
         (
             json.dumps({"format": FORMAT, "formatVersion": "1.0", "generator": {"name": "x"}, "islands": [{"name": "no id"}]}),
             "islandWithoutId",
+        ),
+        # the conformance fixtures of 2026-11-17 (invalid/missing-islands, building-count-wrong-type,
+        # item-record-without-item, duplicate-item-instance)
+        (json.dumps({"format": FORMAT, "formatVersion": "1.0", "generator": {"name": "x"}}), "noIslands"),
+        (
+            json.dumps({**HEAD, "islands": [{"id": "a", "buildings": {"3089": {"built": "3"}}}]}),
+            "badBuildingCount",
+        ),
+        (json.dumps({**HEAD, "islands": [{"id": "a", "itemStorage": [{"instance": 5, "slot": 1}]}]}), "itemWithoutItem"),
+        (
+            json.dumps(
+                {
+                    **HEAD,
+                    "islands": [{"id": "a", "itemStorage": [{"item": 51316, "instance": 2001}]}],
+                    "account": {"items": [{"item": 51328, "instance": 2001}]},
+                }
+            ),
+            "duplicateInstance",
         ),
     ],
 )
@@ -565,7 +585,7 @@ def test_schema_spellings_and_legacy_files(data: GameData) -> None:
         "buildings": {str(farm): {"built": 2}},
         "factories": {str(farm): {"modules": [module]}},
         "villaCoverage": 40.0,
-        "harbour": {"warehouse": 3403, "tradingSpots": 2},
+        "harbour": {"warehouse": 3403, "spots": 2},
         "itemHolders": [{"building": 1999100100, "instance": "0200000084230000", "items": []}],
         "appliedEffects": [{"building": farm, "effect": 1, "sourceKind": "item", "share": 0.5}],
     }
@@ -575,7 +595,7 @@ def test_schema_spellings_and_legacy_files(data: GameData) -> None:
     out, _ = plan_to_document(plan, data)
     record = out["islands"][0]
     assert record["factories"][str(farm)]["modules"] == {str(module): True}
-    assert record["villaCoverage"] == {"default": 40.0} and record["harbour"]["spots"] == 2 and "tradingSpots" not in record["harbour"]
+    assert record["villaCoverage"] == {"default": 40.0} and record["harbour"]["tradingSpots"] == 2 and "spots" not in record["harbour"]
     assert record["itemHolders"] == [{"guid": 1999100100, "instance": (0x2384 << 32) | 2, "items": []}]
     assert record["appliedEffects"][0]["type"] == farm and record["appliedEffects"][0]["source"] == "item"
     assert set(out["computed"]) == {"islands"} and "buildingsRequired" in out["computed"]["islands"]["a"]
@@ -670,3 +690,20 @@ def test_governor_harbour_shape(data: GameData) -> None:
     }
     back, _ = _read(_doc([], trade={"governorHarbours": [legacy]}), data)
     assert back.governor_sources[7].goods == {2068: 4.0} and back.governor_sources[7].map_slot == "3"
+
+
+def test_planner_only_values_survive_the_round_trip(data: GameData) -> None:
+    """What gives a factory type's buildings residents, the villa coverage per item and tier and the inhabitants a
+    savegame measured have no place in the format: ext.planner keeps them through the file."""
+    porridge_effect, item = 151414, 41350
+    island = IslandPlan("Roma", LATIUM, id="r", residences={LIBERTI: 40})
+    island.factories[OAT_FARM] = FactorySettings(residents={porridge_effect: 40.0})
+    island.item_coverage = {item: {LIBERTI: 62.5}}
+    island.building_inhabitants = {OAT_FARM: 2.0}
+    island.other_inhabitants = {LIBERTI: 3.0}
+    doc, _ = plan_to_document(Plan(islands=[island]), data)
+    back, _ = _read(json.loads(json.dumps(doc)), data)
+    again = back.islands[0]
+    assert again.factories[OAT_FARM].residents == {porridge_effect: 40.0}
+    assert again.item_coverage == {item: {LIBERTI: 62.5}}
+    assert again.building_inhabitants == {OAT_FARM: 2.0} and again.other_inhabitants == {LIBERTI: 3.0}
