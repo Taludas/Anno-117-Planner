@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import uuid
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import asdict
 from typing import Any
 
@@ -19,7 +20,9 @@ from paxplanner.model.exchange_rules import NILE_HARVEST_EFFECT, Rules, deep_cop
 from paxplanner.model.game_island import ALL_AREAS, key_of, set_link_mode
 from paxplanner.model.gamedata import GameData
 from paxplanner.model.project import (
+    EVERYTHING,
     GOVERNOR_PREFIX,
+    SURPLUS,
     FactorySettings,
     GovernorSource,
     IslandPlan,
@@ -30,6 +33,7 @@ from paxplanner.model.project import (
     ShipTemplate,
     VolcanoSettings,
     WonderSettings,
+    load_harbour,
 )
 
 # keys of the catalog the planner reads at island and document scope; others are reported as carried through
@@ -245,6 +249,18 @@ class Importer:
         island.extra_demand = {
             p: t for k, v in _dict(record.get("extraDemand")).items() if (p := as_int(k)) is not None and (t := as_float(v)) is not None
         }
+        # deliveries to non-player areas this planner wrote into the extra demand: apart again
+        for key, destinations in _dict(ext_planner.get("exports")).items():
+            product = as_int(key)
+            amounts = {g: t for k, v in _dict(destinations).items() if (g := as_int(k)) is not None and (t := as_float(v))}
+            if product is None or not amounts:
+                continue
+            island.exports[product] = amounts
+            rest = island.extra_demand.get(product, 0.0) - sum(amounts.values())
+            if rest > 1e-6:
+                island.extra_demand[product] = rest
+            else:
+                island.extra_demand.pop(product, None)
         harbour = _dict(record.get("harbour"))
         if harbour:
             island.harbour = as_int(harbour.get("warehouse"))
@@ -679,8 +695,16 @@ class Importer:
         rules, report = self.rules, self.report
         trade = _dict(self.doc.get("trade"))
         names = _dict(self.ext_planner.get("governorNames"))
+        # this planner's own: the islands of governors and traders' islands a savegame's routes load at
+        for key, raw in _dict(self.ext_planner.get("harbours")).items():
+            try:
+                plan.harbours[str(key)] = load_harbour(_dict(raw))
+            except (KeyError, TypeError, ValueError):
+                continue  # not a harbour this planner wrote
         for entry in _list(trade.get("governorHarbours")):
             entry = _dict(entry)
+            if _dict(_dict(entry.get("ext")).get(EXT_ID)).get("aggregate") is True and plan.harbours:
+                continue  # the sum of a governor's islands this planner wrote: its islands are in ext.planner.harbours
             governor = as_int(entry.get("governor"))
             region = entry.get("region")  # the region GUID (planner 1.1.0: its id, "Roman")
             region_id = (self.data.regions.get(region) or {}).get("id") if isinstance(region, int) else region
@@ -715,6 +739,44 @@ class Importer:
             report.add("carried", "kept", area="trade.visits")
         for entry in imports:
             self._import_entry(plan, _dict(entry))
+        self._supplier_order(plan)
+
+    def _supplier_order(self, plan: Plan) -> None:
+        """This planner's own suppliers where islands of governors or traders' islands supply (the format has one
+        supplier per governor and none for traders): taken back while the file's suppliers still match them."""
+        for key, stored in _dict(self.ext_planner.get("supplierOrder")).items():
+            file_island, _, product_text = str(key).partition("|")
+            receiver = plan.island(self.id_map.get(file_island, ""))
+            product = as_int(product_text)
+            if receiver is None or product is None or not isinstance(stored, list):
+                continue
+            order: dict[str, float] = {}
+            for pair in stored:
+                if not isinstance(pair, list) or len(pair) != 2 or as_float(pair[1]) is None:
+                    continue
+                supplier = str(pair[0])
+                supplier = self.id_map.get(supplier, supplier)
+                if plan.island(supplier) is None and plan.governor_source(supplier) is None:
+                    break  # an island or harbour that is gone: the file's suppliers stay
+                order[supplier] = float(as_float(pair[1]) or 0.0)
+            else:
+                current = receiver.supplied_by.get(product) or {}
+
+                def owners(suppliers: Iterable[str]) -> set[str]:
+                    """Plan islands and governors (an island of a governor as the governor) of a supplier list."""
+                    result: set[str] = set()
+                    for s in suppliers:
+                        harbour = plan.harbours.get(s)
+                        if harbour is not None and harbour.kind == "trader":
+                            continue
+                        result.add(f"{GOVERNOR_PREFIX}{harbour.owner}" if harbour is not None else s)
+                    return result
+
+                if order and owners(order) == owners(current):
+                    receiver.supplied_by[product] = order
+                    measured = f"{receiver.id}|{product}"
+                    if measured in self.measured:
+                        self.measured[measured] = dict(order)
 
     def _import_entry(self, plan: Plan, entry: Json) -> None:
         report = self.report
@@ -768,15 +830,18 @@ class Importer:
         delivered: dict[str, float] = {}
         everything = set(_list(self.ext_planner.get("governorResidual")))  # the planner's own: a governor covering the rest
         caps = _dict(self.ext_planner.get("supplierCaps"))  # the planner's own: its cap behind a delivered amount
+        surplus = set(_list(self.ext_planner.get("surplusSuppliers")))  # the planner's own: up to the surplus
         for supplier_id, supplier in suppliers:
+            file_key = supplier_id if supplier_id.startswith(GOVERNOR_PREFIX) else str(supplier.get("island"))
             if (
                 supplier_id.startswith(GOVERNOR_PREFIX)
                 and f"{entry.get('island')}|{product}|{supplier_id[len(GOVERNOR_PREFIX) :]}" in everything
             ):
-                delivered[supplier_id] = -1.0
+                delivered[supplier_id] = EVERYTHING
+            elif supplier_id != residual and f"{entry.get('island')}|{product}|{file_key}" in surplus and not supplier.get("amount"):
+                delivered[supplier_id] = SURPLUS
             elif supplier_id != residual:
                 amount = float(as_float(supplier.get("amount")) or 0.0)
-                file_key = supplier_id if supplier_id.startswith(GOVERNOR_PREFIX) else str(supplier.get("island"))
                 cap = _dict(caps.get(f"{entry.get('island')}|{product}|{file_key}"))
                 if as_float(cap.get("cap")) and abs(amount - float(as_float(cap.get("written")) or 0.0)) <= 1e-6:
                     amount = float(as_float(cap["cap"]) or 0.0)  # the amount is as the planner wrote it: its cap again

@@ -124,9 +124,11 @@ def map_positions(data: GameData, plan: Plan, region: str | None) -> list[dict[s
 
 def map_specials(data: GameData, plan: Plan, region: str | None) -> list[dict[str, Any]]:
     kind = REGION_MAP.get(region or "")
-    if kind == "egypt":
+    # Aegyptus: its map template knows every third party (Valeria's village, Heron's island and his sector project's
+    # dock) and the pirate; the Seed Finder's map only one trader
+    campaign = data.egypt_template if kind == "egypt" else campaign_template(data, plan, region)
+    if kind == "egypt" and campaign is None:
         return list((data.maps.get("egypt") or {}).get("specials", []))
-    campaign = campaign_template(data, plan, region)
     if campaign is not None:
         # third parties (Calidus among them) and raiders, at the middle of their island
         return [
@@ -140,6 +142,33 @@ def map_specials(data: GameData, plan: Plan, region: str | None) -> list[dict[st
         ]
     profile = map_profile(data, plan)
     return list(profile.get(f"{kind}Specials", [])) if profile and kind else []
+
+
+def special_slots(data: GameData, plan: Plan, region: str | None) -> list[dict[str, Any]]:
+    """The third parties' and raiders' islands of a province's map as positions a harbour can take (a trader's or a
+    pirate's island a savegame's routes load at): "trader_1", "trader_2", "raider_1", ... in map order."""
+    counts: dict[str, int] = {}
+    result: list[dict[str, Any]] = []
+    for special in map_specials(data, plan, region):
+        kind = str(special.get("kind") or "Trader")
+        counts[kind] = counts.get(kind, 0) + 1
+        result.append(
+            {
+                "slot": f"{kind.lower()}_{counts[kind]}",
+                "label": f"{kind} {counts[kind]}",
+                "x": special["x"],
+                "y": special["y"],
+                "size": "Small",
+                "starter": False,
+                "special": kind,
+            }
+        )
+    return result
+
+
+def all_positions(data: GameData, plan: Plan, region: str | None) -> list[dict[str, Any]]:
+    """Every position of a province's map: the islands a player settles and the third parties' and raiders' islands."""
+    return map_positions(data, plan, region) + special_slots(data, plan, region)
 
 
 def map_bounds(data: GameData, plan: Plan, region: str | None) -> tuple[float, float]:
@@ -161,7 +190,7 @@ def island_position(data: GameData, plan: Plan, island: IslandPlan) -> tuple[flo
     if island.map_slot is None:
         return None
     region = data.session_region(island.session)
-    slot = next((p for p in map_positions(data, plan, region) if p["slot"] == island.map_slot), None)
+    slot = next((p for p in all_positions(data, plan, region) if p["slot"] == island.map_slot), None)
     return (float(slot["x"]), float(slot["y"])) if slot else None
 
 
@@ -639,12 +668,18 @@ def needed_routes(engine: Engine, results: dict[str, IslandResult]) -> list[Rout
     return routes
 
 
-def _harbour_cells(data: GameData, island: IslandPlan) -> list[int] | None:
-    """Aegyptus: the water cells at the island's harbour stretches (None outside Aegyptus or without a grid)."""
+def _harbour_cells(data: GameData, island: IslandPlan, plan: Plan | None = None) -> list[int] | None:
+    """Aegyptus: the water cells at the island's harbour stretches (None outside Aegyptus or without a grid); a third
+    party's or raider's island: the water around it."""
     nav = navigation(data)
-    if nav is None or REGION_MAP.get(data.session_region(island.session) or "") != "egypt":
+    region = data.session_region(island.session)
+    if nav is None or REGION_MAP.get(region or "") != "egypt":
         return None
-    return nav.harbours.get(island.map_slot or "") or []
+    cells = nav.harbours.get(island.map_slot or "")
+    if cells:
+        return cells
+    special = next((s for s in special_slots(data, plan or Plan(), region) if s["slot"] == island.map_slot), None)
+    return nav.water_near(float(special["x"]), float(special["y"])) if special else []
 
 
 def voyage(data: GameData, plan: Plan, source: IslandPlan, target: IslandPlan, detour_percent: float | None = None) -> Voyage:
@@ -655,7 +690,7 @@ def voyage(data: GameData, plan: Plan, source: IslandPlan, target: IslandPlan, d
     result.missing = [i.id for i, pos in ((source, start), (target, end)) if pos is None]
     detour = result.detour / 100.0
     nav = navigation(data)
-    start_cells, end_cells = _harbour_cells(data, source), _harbour_cells(data, target)
+    start_cells, end_cells = _harbour_cells(data, source, plan), _harbour_cells(data, target, plan)
     if source.session == target.session:
         if start_cells is not None and end_cells is not None:  # Aegyptus: along the channels, no detour factor
             if start_cells and end_cells:

@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
 from paxplanner.model.engine import IslandResult, ProductionLine
 from paxplanner.ui import theme
 from paxplanner.ui.chain_diagram import ChainDiagram
-from paxplanner.ui.widgets import FlowLayout, fmt, icon_html, label
+from paxplanner.ui.widgets import FlowLayout, fmt, icon_html, label, participant_name
 
 if TYPE_CHECKING:
     from paxplanner.ui.calculator_tab import CalculatorTab
@@ -230,6 +230,8 @@ class NeedDetailDialog(QDialog):
                 elif kind == "island":
                     other = ctx.plan.island(ref)
                     name, icon = "→ " + (other.name if other else "?"), ""
+                elif kind == "export":
+                    name, icon = "→ " + participant_name(ctx, int(ref)), ""
                 elif kind == "material":
                     name, icon = t("calc.materials"), ""
                 else:

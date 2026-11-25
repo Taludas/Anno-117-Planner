@@ -70,6 +70,7 @@ from paxplanner.model.routes import (
     ship_buff_sources,
     ship_stats,
     short_island,
+    special_slots,
     supplier_island,
     template_upkeep,
     trading_pier,
@@ -557,7 +558,11 @@ class MapCanvas(QWidget):
                 fill = QColor(theme.BG_HOVER)
             if self.background is not None:
                 fill.setAlpha(150 if island or pos["slot"] == self.highlight else 70)  # let the land show through
-            p.setPen(QPen(QColor(theme.GOLD if pos.get("starter") else theme.GOLD_SOFT), 2 if island else 1))
+            if pos.get("special"):  # a third party's or raider's island: for the harbours of governors and traders
+                colour = QColor(theme.RED if pos["special"] == "Raider" else theme.GOLD_SOFT)
+                p.setPen(QPen(colour, 2 if island else 1, Qt.PenStyle.DashLine))
+            else:
+                p.setPen(QPen(QColor(theme.GOLD if pos.get("starter") else theme.GOLD_SOFT), 2 if island else 1))
             p.setBrush(QBrush(fill))
             p.drawPolygon(self._diamond(pos, project))
             p.setPen(QColor(theme.FG_MAIN if island else theme.FG_DIM))
@@ -2294,9 +2299,14 @@ class TradeRoutesView(QWidget):
     def _fill_map(self, keep_list: bool = False) -> None:
         region = self._current_region()
         plan = self.ctx.plan
-        harbours = [supplier_island(plan, f"{GOVERNOR_PREFIX}{guid}") for guid in plan.governor_sources]
+        keys = [f"{GOVERNOR_PREFIX}{guid}" for guid in plan.governor_sources] + list(plan.harbours)
+        harbours = [supplier_island(plan, key) for key in keys]
         islands = [i for i in (*plan.islands, *harbours) if i is not None and self.island_region(i) == region]
-        positions = map_positions(self.ctx.data, plan, region)
+        # the islands a player settles, and the third parties' and raiders' islands (for their harbours)
+        positions = map_positions(self.ctx.data, plan, region) + [
+            {**s, "label": self.ctx.t(f"routes.slot{s['special']}", n=s["label"].rsplit(" ", 1)[-1])}
+            for s in special_slots(self.ctx.data, plan, region)
+        ]
         labels = {p["slot"]: p["label"] for p in positions}
         if not keep_list:
             selected = self.island_list.currentItem().data(Qt.ItemDataRole.UserRole) if self.island_list.currentItem() else None
@@ -2378,8 +2388,12 @@ class TradeRoutesView(QWidget):
         island = self._place(item.data(Qt.ItemDataRole.UserRole))
         if island is None:
             return
+        region = self._current_region()
+        if isinstance(island, IslandPlan) and any(s["slot"] == slot for s in special_slots(self.ctx.data, self.ctx.plan, region)):
+            return  # a third party's or raider's island: no place for an island of the player
         # one island per slot: whoever was there before loses it
-        for other in (*self.ctx.plan.islands, *self.ctx.plan.governor_sources.values()):
+        plan = self.ctx.plan
+        for other in (*plan.islands, *plan.governor_sources.values(), *plan.harbours.values()):
             if other is not island and other.session == island.session and other.map_slot == slot:
                 other.map_slot = None
         island.map_slot = slot

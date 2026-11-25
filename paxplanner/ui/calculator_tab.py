@@ -17,7 +17,6 @@ from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QDoubleSpinBox,
-    QFormLayout,
     QFrame,
     QGridLayout,
     QHBoxLayout,
@@ -41,7 +40,7 @@ from PySide6.QtWidgets import (
 
 from paxplanner.context import AppContext
 from paxplanner.model.engine import IslandResult, ProductionLine
-from paxplanner.model.project import GOVERNOR_PREFIX, IslandPlan
+from paxplanner.model.project import EVERYTHING, GOVERNOR_PREFIX, SURPLUS, IslandPlan
 from paxplanner.ui import theme
 from paxplanner.ui.dialogs import (
     AddIslandDialog,
@@ -71,8 +70,10 @@ from paxplanner.ui.widgets import (
     fmt,
     icon_html,
     label,
+    participant_name,
     remember_splitter,
     supplier_name,
+    supply_text,
     top_items,
 )
 
@@ -113,7 +114,11 @@ class IslandNameDelegate(QStyledItemDelegate):
 
 
 class ImportSplitDialog(QDialog):
-    """Split an imported good between other islands of the plan (t/min each); the rest is traded."""
+    """Split an imported good between other islands of the plan and governors' harbours, in the order they supply:
+    each gives a fixed t/min, up to its surplus (what its built buildings make beyond its own needs) or the rest; what
+    is left is traded."""
+
+    MODES = ("off", "amount", "surplus", "rest")
 
     def __init__(self, ctx: AppContext, island: IslandPlan, product: int, amount: float, parent: QWidget | None = None):
         super().__init__(parent)
@@ -122,34 +127,55 @@ class ImportSplitDialog(QDialog):
         self.setWindowTitle(ctx.t("calc.splitTitle", good=ctx.name(product)))
         layout = QVBoxLayout(self)
         layout.addWidget(label(ctx.t("calc.splitInfo", amount=fmt(amount, 2)), wrap=True))
-        form = QFormLayout()
+        self.grid = QGridLayout()
+        self.grid.setColumnStretch(0, 1)
         current = island.supplied_by.get(product) or {}
-        self.spins: dict[str, QDoubleSpinBox] = {}
+        candidates: dict[str, tuple[str, float]] = {}  # supplier -> (row title, most it can give)
         for other in ctx.plan.islands:
-            if other.id == island.id:
-                continue
+            if other.id != island.id:
+                candidates[other.id] = (other.name, 100000.0)
+        harbours = {f"{GOVERNOR_PREFIX}{guid}": source for guid, source in ctx.plan.governor_sources.items()}
+        for key, source in {**harbours, **ctx.plan.harbours}.items():
+            if product in source.goods:
+                rate = source.goods[product]
+                candidates[key] = (ctx.t("calc.fromGovernor", name=supplier_name(ctx, key), rate=fmt(rate, 2)), rate)
+        # the current suppliers first, in their order of supply; ▲ / ▼ change the order
+        self.order = [s for s in current if s in candidates] + [s for s in candidates if s not in current]
+        self.rows: dict[str, tuple[QComboBox, QDoubleSpinBox]] = {}
+        self.titles: dict[str, QLabel] = {}
+        self.moves: dict[str, tuple[QToolButton, QToolButton]] = {}
+        for key in self.order:
+            title, most = candidates[key]
+            mode = QComboBox()
+            for name in self.MODES:
+                mode.addItem(ctx.t(f"calc.splitMode.{name}"), name)
             spin = QDoubleSpinBox()
-            spin.setRange(0, 100000)
+            spin.setRange(0, most)
             spin.setDecimals(2)
             spin.setSuffix(" t/min")
-            value = current.get(other.id, 0.0)
-            spin.setValue(amount if value < 0 else value)
+            value = current.get(key)
+            if value == SURPLUS:
+                mode.setCurrentIndex(self.MODES.index("surplus"))
+            elif value == EVERYTHING:
+                mode.setCurrentIndex(self.MODES.index("rest"))
+            elif value:
+                mode.setCurrentIndex(self.MODES.index("amount"))
+                spin.setValue(value)
+            mode.setToolTip(ctx.t("calc.splitModeTip"))
+            mode.currentIndexChanged.connect(self._update)
             spin.valueChanged.connect(self._update)
-            form.addRow(other.name, spin)
-            self.spins[other.id] = spin
-        for guid, source in ctx.plan.governor_sources.items():
-            if product in source.goods:
-                key = f"{GOVERNOR_PREFIX}{guid}"
-                spin = QDoubleSpinBox()
-                spin.setRange(0, source.goods[product])
-                spin.setDecimals(2)
-                spin.setSuffix(" t/min")
-                value = current.get(key, 0.0)
-                spin.setValue(min(amount, source.goods[product]) if value < 0 else value)
-                spin.valueChanged.connect(self._update)
-                form.addRow(ctx.t("calc.fromGovernor", name=supplier_name(ctx, key), rate=fmt(source.goods[product], 2)), spin)
-                self.spins[key] = spin
-        layout.addLayout(form)
+            up, down = QToolButton(), QToolButton()
+            up.setText("▲")
+            down.setText("▼")
+            up.setToolTip(ctx.t("calc.splitUp"))
+            down.setToolTip(ctx.t("calc.splitDown"))
+            up.clicked.connect(lambda _=False, k=key: self.move_supplier(k, -1))
+            down.clicked.connect(lambda _=False, k=key: self.move_supplier(k, 1))
+            self.titles[key] = QLabel(title)
+            self.rows[key] = (mode, spin)
+            self.moves[key] = (up, down)
+        self._place()
+        layout.addLayout(self.grid)
         self.trade = label("", "subtitle")
         layout.addWidget(self.trade)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
@@ -160,12 +186,51 @@ class ImportSplitDialog(QDialog):
         layout.addWidget(buttons)
         self._update()
 
+    def _place(self) -> None:
+        """Lay the rows out in the current order of supply."""
+        for index, key in enumerate(self.order):
+            mode, spin = self.rows[key]
+            up, down = self.moves[key]
+            for column, widget in enumerate((self.titles[key], mode, spin, up, down)):
+                self.grid.addWidget(widget, index, column)
+            up.setEnabled(index > 0)
+            down.setEnabled(index < len(self.order) - 1)
+
+    def move_supplier(self, key: str, step: int) -> None:
+        """Move a supplier up (-1) or down (+1) in the order of supply."""
+        index = self.order.index(key)
+        target = index + step
+        if 0 <= target < len(self.order):
+            self.order[index], self.order[target] = self.order[target], self.order[index]
+            self._place()
+            self._update()
+
     def _update(self) -> None:
-        rest = self.amount - sum(s.value() for s in self.spins.values())
-        self.trade.setText(self.ctx.t("calc.splitTrade", amount=fmt(max(0.0, rest), 2)))
+        modes = {key: mode.currentData() for key, (mode, _) in self.rows.items()}
+        for key, (_, spin) in self.rows.items():
+            spin.setEnabled(modes[key] == "amount")
+        if "rest" in modes.values():
+            self.trade.setText(self.ctx.t("calc.splitTrade", amount=fmt(0.0, 2)))
+            return
+        fixed = sum(spin.value() for key, (_, spin) in self.rows.items() if modes[key] == "amount")
+        text = self.ctx.t("calc.splitTrade", amount=fmt(max(0.0, self.amount - fixed), 2))
+        if "surplus" in modes.values():
+            text += " " + self.ctx.t("calc.splitSurplusNote")
+        self.trade.setText(text)
 
     def split(self) -> dict[str, float]:
-        return {island_id: spin.value() for island_id, spin in self.spins.items() if spin.value() > 0}
+        """The suppliers in the dialog's order: t/min, SURPLUS or EVERYTHING."""
+        result: dict[str, float] = {}
+        for key in self.order:
+            mode, spin = self.rows[key]
+            choice = mode.currentData()
+            if choice == "amount" and spin.value() > 0:
+                result[key] = spin.value()
+            elif choice == "surplus":
+                result[key] = SURPLUS
+            elif choice == "rest":
+                result[key] = EVERYTHING
+        return result
 
 
 class FixedProducersDialog(QDialog):
@@ -1263,6 +1328,8 @@ class CalculatorTab(QWidget):
             elif kind == "island":
                 other = self.ctx.plan.island(ref)
                 exports.append(f"→ {other.name if other else '?'} {fmt(amount, 2)}")
+            elif kind == "export":
+                exports.append(f"→ {participant_name(self.ctx, int(ref))} {fmt(amount, 2)}")
             elif kind == "material":
                 local.append(f"{self.ctx.t('calc.materials')} {fmt(amount, 2)}")
             else:
@@ -1350,20 +1417,26 @@ class CalculatorTab(QWidget):
         others = [other for other in self.ctx.plan.islands if other.id != island.id]
         for other in others:
             combo.addItem("⇄ " + self.ctx.t("calc.importFrom", island=other.name), f"island:{other.id}")
-        harbours = {guid: s for guid, s in self.ctx.plan.governor_sources.items() if product in s.goods}
-        for guid, source in harbours.items():
-            key = f"{GOVERNOR_PREFIX}{guid}"
+        harbours = {
+            key: s
+            for key, s in {
+                **{f"{GOVERNOR_PREFIX}{guid}": s for guid, s in self.ctx.plan.governor_sources.items()},
+                **self.ctx.plan.harbours,
+            }.items()
+            if product in s.goods
+        }
+        for key, source in harbours.items():
             text = self.ctx.t("calc.fromGovernor", name=supplier_name(self.ctx, key), rate=fmt(source.goods[product], 2))
             combo.addItem("⇄ " + text, f"island:{key}")
         if others or harbours:
             combo.addItem("⇄ " + self.ctx.t("calc.importSplit"), "split")
         combo.addItem("✚ " + self.ctx.t("calc.fixedProducers"), "fixed")
         split = island.supplied_by.get(product) or {}
-        if len(split) == 1 and next(iter(split.values())) < 0:
+        if len(split) == 1 and next(iter(split.values())) == EVERYTHING:
             current: Any = f"island:{next(iter(split))}"
         elif split:
             current = "split"
-            combo.setToolTip(", ".join(f"{supplier_name(self.ctx, i)}: {fmt(a, 2)}" for i, a in split.items()))
+            combo.setToolTip(", ".join(f"{supplier_name(self.ctx, i)}: {supply_text(self.ctx, a)}" for i, a in split.items()))
         elif island.producers.get(product) == 0:
             current = "trade"
         else:
@@ -1617,7 +1690,7 @@ class CalculatorTab(QWidget):
         island = self.island()
         direct: dict[int, float] = {}
         for product, line in result.lines.items():
-            value = sum(v for k, v in line.consumers.items() if k.startswith(("need:", "extra", "island:", "material")))
+            value = sum(v for k, v in line.consumers.items() if k.startswith(("need:", "extra", "island:", "export:", "material")))
             if value > 1e-9:
                 direct[product] = value
         rows = [(p, v, True) for p, v in direct.items()]
@@ -1731,7 +1804,7 @@ class CalculatorTab(QWidget):
                     item.setForeground(COL_SOURCE, QColor(theme.GREEN))
             # exports to other islands
             for product, line in sorted(result.lines.items(), key=lambda kv: self.ctx.data.product_order(kv[0])):
-                exported = sum(v for k, v in line.consumers.items() if k.startswith("island:"))
+                exported = sum(v for k, v in line.consumers.items() if k.startswith(("island:", "export:")))
                 if exported > 1e-9:
                     item = self._row(self.tree, line, exported, exported / line.amount if line.amount else 0, region, top_level=False)
                     item.setText(COL_SOURCE, "→ " + self.ctx.t("calc.export"))

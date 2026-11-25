@@ -381,9 +381,34 @@ def supplier_name(ctx: Any, supplier: str) -> str:
     island = ctx.plan.island(supplier)
     if island is not None:
         return island.name
+    harbour = ctx.plan.harbours.get(supplier)
+    if harbour is not None and harbour.name:
+        return harbour.name  # an island of a governor or a trader's island, from a savegame
     guid = supplier.rsplit(":", 1)[-1]
     governor = next((g for g in ctx.data.governors if str(g["guid"]) == guid), None)
     return ctx.i18n.loca(governor) if governor else "?"
+
+
+def participant_name(ctx: Any, guid: int) -> str:
+    """The name of a non-player participant an island exports to: a sector project ("Pyramid Restoration Project
+    (Epistrategos Heron)"), a governor or a trader, else its GUID."""
+    project = next((p for p in ctx.data.sector_projects if p.get("guid") == guid), None)
+    if project is not None and project.get("project"):
+        return f"{ctx.i18n.loca(project['project'])} ({ctx.i18n.loca(project)})"
+    known = [*ctx.data.governors, *ctx.data.trade.get("traders", []), *ctx.data.sector_projects]
+    entry = next((g for g in known if g.get("guid") == guid), None)
+    return ctx.i18n.loca(entry) if entry else ctx.t("calc.participant", guid=guid)
+
+
+def supply_text(ctx: Any, amount: float) -> str:
+    """An amount of ``IslandPlan.supplied_by`` as text: t/min, "up to its surplus" or "the rest"."""
+    from paxplanner.model.project import EVERYTHING, SURPLUS
+
+    if amount == SURPLUS:
+        return ctx.t("calc.splitSurplus")
+    if amount == EVERYTHING:
+        return ctx.t("calc.splitRest")
+    return f"{fmt(amount, 2)} t/min"
 
 
 def top_items(tree: QTreeWidget) -> list[QTreeWidgetItem]:

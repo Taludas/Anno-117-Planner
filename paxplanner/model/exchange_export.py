@@ -36,7 +36,17 @@ from paxplanner.model.exchange_rules import (
 )
 from paxplanner.model.game_island import ALL_AREAS, link_mode, linked_area_keys, reference
 from paxplanner.model.gamedata import DLCS, GameData
-from paxplanner.model.project import GOVERNOR_PREFIX, PLAN_VERSION, FactorySettings, IslandPlan, ItemSlot, Plan
+from paxplanner.model.project import (
+    EVERYTHING,
+    GOVERNOR_PREFIX,
+    PLAN_VERSION,
+    SURPLUS,
+    FactorySettings,
+    GovernorSource,
+    IslandPlan,
+    ItemSlot,
+    Plan,
+)
 
 TOLERANCE = 0.01  # computed values differ when by more than 1 % or 0.1 units, whichever is larger
 
@@ -84,6 +94,10 @@ class Exporter:
         self.difficulty_defaults: dict[str, str] = {}  # file key -> choice written only because the plan uses the default
         # "<island>|<product>|<supplier>" -> the planner's cap and the delivered amount written as the file's minimum
         self.supplier_caps: dict[str, dict[str, float]] = {}
+        # "<island>|<product>|<supplier>" of the suppliers giving up to their surplus (no amount in the file)
+        self.surplus_suppliers: list[str] = []
+        # "<island>|<product>" -> [[supplier, amount], ...] where islands of governors or traders' islands supply
+        self.supplier_order: dict[str, list[list[Any]]] = {}
         # "<island>|<product>" of the entries written with basis "measured" (kept in ext.planner as well, for a reader
         # that drops the basis of an entry)
         self.measured_keys: list[str] = []
@@ -197,6 +211,16 @@ class Exporter:
         own["governorResidual"] = self.governor_residual
         own["difficultyDefaults"] = self.difficulty_defaults
         own["supplierCaps"] = self.supplier_caps
+        own["surplusSuppliers"] = self.surplus_suppliers
+        own["supplierOrder"] = self.supplier_order
+        own["harbours"] = {
+            key: {
+                **{k: v for k, v in asdict(source).items() if k not in ("goods", "limits")},
+                "goods": {str(p): r for p, r in source.goods.items()},
+                "limits": {str(p): r for p, r in source.limits.items()},
+            }
+            for key, source in plan.harbours.items()
+        }
         own["measuredImports"] = sorted(self.measured_keys)
         full = asdict(plan)
         own["passiveTrade"] = {
@@ -268,7 +292,11 @@ class Exporter:
         record["publicCoverage"] = island.public_coverage
         _set(record, "romanization", island.romanization)
         _set(record, "wonders", {str(g): {"rank": w.rank, "coverage": w.coverage} for g, w in island.wonders.items()})
-        _set(record, "extraDemand", {str(p): t for p, t in island.extra_demand.items()})
+        # deliveries to non-player areas are demand of the island like an extra demand; ext.planner keeps them apart
+        demand = dict(island.extra_demand)
+        for product, destinations in island.exports.items():
+            demand[product] = demand.get(product, 0.0) + sum(destinations.values())
+        _set(record, "extraDemand", {str(p): round(t, 6) for p, t in demand.items() if t})
         harbour = {**_dict(record.get("harbour")), "warehouse": island.harbour, "tradingSpots": island.piers}
         _set(harbour, "item", _slot(island.harbour_item) if island.harbour_item else None)
         record["harbour"] = {k: v for k, v in harbour.items() if v is not None}
@@ -293,8 +321,11 @@ class Exporter:
                 "pinnedProducers",
                 "grantedEffects",
                 "inactiveAreaEffects",
+                "exports",
             )
         }
+        exports = {str(p): {str(g): t for g, t in d.items()} for p, d in island.exports.items() if d}
+        _set(own, "exports", exports or None)
         materials_existing = {
             str(f.guid): island.existing[f.guid]
             for m in island.materials
@@ -536,10 +567,23 @@ class Exporter:
                 if is_measured:
                     self.measured_keys.append(f"{receiver}|{product}")
                 flagged = False
-                for supplier, amount in sorted(suppliers.items(), key=lambda kv: kv[1] < 0):
+                if any(s in plan.harbours for s in suppliers):
+                    # islands of governors and traders' islands (a savegame's routes): the format has a supplier per
+                    # governor only and none for traders, the planner keeps its suppliers as they are
+                    self.supplier_order[f"{receiver}|{product}"] = [[self.ids.get(s, s), a] for s, a in suppliers.items()]
+                written_governors: set[int] = set()
+                # in the plan's order (the order of supply), the supplier covering the rest last
+                for supplier, amount in sorted(suppliers.items(), key=lambda kv: kv[1] == EVERYTHING):
+                    harbour = plan.harbours.get(supplier)
+                    if harbour is not None and harbour.kind == "trader":
+                        continue  # no third-party supplier in the format: only in ext.planner.supplierOrder
                     if supplier.startswith(GOVERNOR_PREFIX):
-                        item: Json = {"governor": int(supplier[len(GOVERNOR_PREFIX) :])}
-                        key = supplier
+                        governor = harbour.owner if harbour is not None and harbour.owner else int(supplier[len(GOVERNOR_PREFIX) :])
+                        if governor in written_governors:
+                            continue  # several islands of one governor: one supplier in the file
+                        written_governors.add(governor)
+                        item: Json = {"governor": governor}
+                        key = f"{GOVERNOR_PREFIX}{governor}"
                     else:
                         key = self.ids.get(supplier, supplier)
                         item = {"island": key}
@@ -547,12 +591,16 @@ class Exporter:
                     for kept in ("share", "amount"):
                         if kept in previous:
                             item[kept] = previous[kept]  # a share or an entered minimum of the file
-                    if amount < 0 and supplier.startswith(GOVERNOR_PREFIX):
+                    if amount == EVERYTHING and supplier.startswith(GOVERNOR_PREFIX):
                         # a governor is never the default supplier (R54); the planner keeps its "everything" itself
-                        self.governor_residual.append(f"{receiver}|{product}|{supplier[len(GOVERNOR_PREFIX) :]}")
-                    elif amount < 0 and not flagged:
+                        self.governor_residual.append(f"{receiver}|{product}|{key[len(GOVERNOR_PREFIX) :]}")
+                    elif amount == EVERYTHING and not flagged:
                         item["default"] = True
                         flagged = True
+                    elif amount == SURPLUS:
+                        # up to the supplier's surplus: no minimum; the planner keeps the mode itself
+                        item.pop("amount", None)
+                        self.surplus_suppliers.append(f"{receiver}|{product}|{key}")
                     elif amount > 0 and is_measured:
                         # a share of the demand the planner computed from the routes: no minimum; kept for the planner
                         item.pop("amount", None)
@@ -570,7 +618,8 @@ class Exporter:
                         else:
                             item.pop("amount", None)
                     entry["suppliers"].append(item)
-                imports.append(entry)
+                if entry["suppliers"]:
+                    imports.append(entry)
         for key, entry in preserved.items():
             if f"{key[0]}|{key[1]}" not in mapped:
                 imports.append(entry)  # not modelled by the planner (local production, two defaults, ...): as it was
@@ -603,6 +652,24 @@ class Exporter:
             _set(own, "unlimited", [p for p, r in source.limits.items() if r is None])
             _set(ext, EXT_ID, own)
             _set(entry, "ext", ext)
+            written.append(entry)
+        # a governor whose islands a savegame's routes load at: one harbour per governor in the format, with what all
+        # these islands give (marked, the planner reads its islands from ext.planner.harbours)
+        islands: dict[int, list[GovernorSource]] = {}
+        for source in self.plan.harbours.values():
+            if source.kind == "governor" and source.owner is not None and source.owner not in self.plan.governor_sources:
+                islands.setdefault(source.owner, []).append(source)
+        for governor, sources in sorted(islands.items()):
+            goods: dict[int, float] = {}
+            for source in sources:
+                for product, rate in source.goods.items():
+                    goods[product] = goods.get(product, 0.0) + rate
+            entry = {**_dict(harbours.pop(governor, {})), "governor": governor, "session": sources[0].session}
+            _set(entry, "region", (self.data.region_by_id.get(rules.region(sources[0].session) or "") or {}).get("guid"))
+            entry["goods"] = [{"product": p, "rate": round(r, 4)} for p, r in sorted(goods.items())]
+            for stale in ("limits", "stockLimits", "position"):
+                entry.pop(stale, None)
+            entry["ext"] = {**_dict(entry.get("ext")), EXT_ID: {"aggregate": True}}
             written.append(entry)
         _set(trade, "governorHarbours", written)
         _set(doc, "trade", trade)

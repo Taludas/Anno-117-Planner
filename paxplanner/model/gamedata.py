@@ -172,6 +172,9 @@ class GameData:
         if self.disabled_dlcs:
             self._remove_dlc_content()
         self.governors: list[dict[str, Any]] = self.trade.get("governors", [])
+        # non-player participants the player delivers to for a construction project (Heron's Pyramid Restoration
+        # Project): their project's name, for a savegame's exports
+        self.sector_projects: list[dict[str, Any]] = _load(directory, "sector_projects", [])
         self.group_by_level: dict[int, int] = {lvl: g["guid"] for g in self.population_groups for lvl in g["populationLevels"]}
         self.region_group: dict[str, int] = {g["region"]: g["guid"] for g in self.population_groups if g.get("region")}
         self.construction_materials: set[int] = set()
@@ -352,6 +355,13 @@ class GameData:
         ``"dlc01"``) from the island atlas: fixed islands and random slots, read from the game's template files."""
         atlas = _load(self.directory, "island_atlas", {})
         return {t["region"]: t for t in atlas.get("templates", []) if t.get("campaign")}
+
+    @cached_property
+    def egypt_template(self) -> dict[str, Any] | None:
+        """Aegyptus' map template from the island atlas (it has only one): where its traders, the sector project's
+        dock and the pirate lie."""
+        atlas = _load(self.directory, "island_atlas", {})
+        return next((t for t in atlas.get("templates", []) if t.get("region") == "Egyptian"), None)
 
     def natural_fertility(self, fertility: int, region: str | None) -> bool:
         """Can islands of ``region`` have the fertility at all (e.g. grapes never grow in Albion)? Fertilities the

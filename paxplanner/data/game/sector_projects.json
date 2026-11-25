@@ -1,0 +1,56 @@
+[
+ {
+  "guid": 182192,
+  "name": "Aegyptus Trader 01 (Heron) Sector Project",
+  "loca": {
+   "english": "Epistrategos Heron",
+   "german": "Epistratege Heron",
+   "spanish": "Epistratego Heron",
+   "french": "Épistratège Héron",
+   "italian": "Heron l'epistratego",
+   "japanese": "​ヘ​ロン​地方​長官",
+   "korean": "​에피스트라테고스 ​헤론",
+   "polish": "Epistrateg Heron",
+   "brazilian": "Epistrategos Heron",
+   "russian": "Эпистратег Герон",
+   "simplified_chinese": "​督​军​赫​戎",
+   "traditional_chinese": "​監督​官​赫​倫"
+  },
+  "icon": "data/ui/fhd/base/icon_content/portraits/portrait_dlc03_trader_heron.png",
+  "trader": 153067,
+  "regions": [
+   "Egyptian"
+  ],
+  "project": {
+   "english": "Pyramid Restoration Project",
+   "german": "Wiederaufbau der Pyramide",
+   "spanish": "Proyecto de restauración de pirámides",
+   "french": "Projet de restauration des pyramides",
+   "italian": "Progetto di restauro della piramide",
+   "japanese": "​ピラミッド​の​修復​プロジェクト",
+   "korean": "​피라미드 ​복원 ​프로젝트",
+   "polish": "Projekt renowacji piramidy",
+   "brazilian": "Projeto de Restauração da Pirâmide",
+   "russian": "Проект восстановления пирамиды",
+   "simplified_chinese": "​金字塔​修复​工程",
+   "traditional_chinese": "​金字塔​修復​計畫"
+  },
+  "pier": {
+   "guid": 154552,
+   "loca": {
+    "english": "Pyramid Dock",
+    "german": "Pyramidendock",
+    "spanish": "Muelle de la pirámide",
+    "french": "Quai de la pyramide",
+    "italian": "Molo della piramide",
+    "japanese": "​ピラミッド​の​波止場",
+    "korean": "​피라미드 ​선착장",
+    "polish": "Przystań przy piramidzie",
+    "brazilian": "Doca da pirâmide",
+    "russian": "Причал пирамид",
+    "simplified_chinese": "​金字塔​码头",
+    "traditional_chinese": "​金字塔​碼頭"
+   }
+  }
+ }
+]

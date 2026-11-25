@@ -62,7 +62,7 @@ from paxplanner.model.land_value import (
 )
 from paxplanner.model.land_value import balanced as balanced_of
 from paxplanner.model.passive_trade import GoodEstimate, estimate, round_minutes, visit_minutes
-from paxplanner.model.project import GOVERNOR_PREFIX, GovernorSource, IslandPlan, PassiveTrade, Plan, ShipTemplate
+from paxplanner.model.project import EVERYTHING, GOVERNOR_PREFIX, GovernorSource, IslandPlan, PassiveTrade, Plan, ShipTemplate
 from paxplanner.ui import theme
 from paxplanner.ui.chain_diagram import ChainDiagram
 from paxplanner.ui.describe import effect_lines
@@ -865,8 +865,9 @@ class ChainView(QWidget):
 
 
 class TilesView(QWidget):
-    COLUMNS = 13
-    NET, BREAK_EVEN, BALANCED, BEST = 7, 8, 9, 10  # the comparison with houses on the chain's tiles
+    COLUMNS = 14
+    # the comparison with houses on the chain's tiles; best possible without and with the heroic items for the good
+    NET, BREAK_EVEN, BALANCED, BEST, BEST_HEROIC = 7, 8, 9, 10, 11
 
     def __init__(self, ctx: AppContext, icons: Icons, sandbox: ProductionSandbox):
         super().__init__()
@@ -1074,6 +1075,7 @@ class TilesView(QWidget):
             t("public.breakEven"),
             t("hub.balanced"),
             t("hub.bestPossible"),
+            t("hub.bestPossibleHeroic"),
             t("hub.workforcePerTon"),
             t("hub.incomePerTon"),
         ]
@@ -1097,7 +1099,12 @@ class TilesView(QWidget):
             self.NET: t("hub.netGainHeaderTip"),
             self.BREAK_EVEN: t("hub.breakEvenHeaderTip"),
             self.BALANCED: t("hub.balancedHeaderTip"),
-            self.BEST: t("hub.bestPossibleTip", chariot=self._chariot_name()) + " " + t("hub.bestResidentItems"),
+            self.BEST: t("hub.bestPossibleTip", chariot=self._chariot_name())
+            + " "
+            + t("hub.bestResidentItems")
+            + " "
+            + t("hub.bestWithoutHeroic", items=self._heroic_names()),
+            self.BEST_HEROIC: t("hub.bestHeroicTip", items=self._heroic_names()),
         }
         for column, tip in tips.items():
             header = self.table.horizontalHeaderItem(column)
@@ -1158,15 +1165,32 @@ class TilesView(QWidget):
             self.ctx.save_settings()
             self.refresh()
 
+    def _heroic_names(self) -> str:
+        """The heroic items adding residents for a supplied good, with their goods ("Gabrias (Standing Lyres), ...")."""
+        found: dict[int, set[int]] = {}
+        for (_, product), items in self.items_index().supplied.items():
+            for item, values in items.items():
+                if values[2]:
+                    found.setdefault(item, set()).add(product)
+        name = self.ctx.name
+        return ", ".join(
+            sorted(f"{name(item).split(',')[0]} ({', '.join(sorted(name(p) for p in goods))})" for item, goods in found.items())
+        )
+
     def items_index(self) -> ResidentItems:
         if self._resident_items is None:
             self._resident_items = resident_items(self.ctx.data)
         return self._resident_items
 
-    def gain_items(self, level: int, product: int, mode: str | None) -> tuple[dict[int, float], dict[int, float]]:
+    def gain_items(
+        self, level: int, product: int, mode: str | None, heroic: bool | None = None
+    ) -> tuple[dict[int, float], dict[int, float]]:
         """Items adding residents to a supplied residence of the tier: (item -> residents for the good, item -> %
         more residents). Best possible: the chosen items (they stack); sandbox favourites: the items of the tier's
-        favourite residence setup; else none."""
+        favourite residence setup; else none.
+
+        ``heroic`` (Best possible only): the heroic items adding residents for this good (Gabrias: Standing Lyres,
+        Paldius: Cheese, ...) whatever is ticked - True: all of them, active; False: none; None: as ticked."""
         residence = (self.ctx.data.residence_by_level.get(level) or {}).get("guid", -1)
         chosen: dict[int, tuple[bool, bool]] = {}
         if mode == "best":
@@ -1175,10 +1199,14 @@ class TilesView(QWidget):
             setups = self.sandbox.state.residences.get(level)
             if setups is not None and setups.favourite is not None:
                 chosen = {slot.item: (slot.boosted, False) for slot in setups.setups[setups.favourite].items}
-        if not chosen:
-            return {}, {}
         index = self.items_index()
-        return index.supplied_bonus(residence, product, chosen), index.percent_bonus(residence, chosen)
+        for_good = chosen
+        if mode == "best" and heroic is not None:
+            heroic_items = {i for i, v in index.supplied.get((residence, product), {}).items() if v[2]}
+            for_good = {i: use for i, use in chosen.items() if i not in heroic_items}
+            if heroic:
+                for_good |= {i: (True, True) for i in heroic_items}
+        return index.supplied_bonus(residence, product, for_good), index.percent_bonus(residence, chosen)
 
     def _fill_houses(self, references: dict[str, Reference]) -> None:
         t = self.ctx.t
@@ -1286,10 +1314,17 @@ class TilesView(QWidget):
             )
         return "\n".join(dict.fromkeys(lines))
 
-    def best_rows(self, placement: str | None, references: dict[str, Reference]) -> dict[tuple[int, int], dict[str, Any]]:
-        """The rows with the best possible boosts, by (product, tier)."""
+    def best_rows(
+        self,
+        placement: str | None,
+        references: dict[str, Reference],
+        heroic: bool = False,
+        chains: dict[tuple[int, str], Any] | None = None,
+    ) -> dict[tuple[int, int], dict[str, Any]]:
+        """The rows with the best possible boosts, by (product, tier); ``heroic``: with every heroic item adding
+        residents for the good (else none of them); ``chains``: chains already worked out with the same boosts."""
         best = self.best_context()
-        rows = self.rows(best.engine, self.region.currentData(), best, references, placement, items="best")
+        rows = self.rows(best.engine, self.region.currentData(), best, references, placement, items="best", heroic=heroic, chains=chains)
         return {(row["product"], row["level"]): row for row in rows}
 
     def best_item(self, row: dict[str, Any] | None) -> SortableItem:
@@ -1390,9 +1425,12 @@ class TilesView(QWidget):
         references: dict[str, Reference] | None = None,
         placement: str | None = None,
         items: str | None = "",
+        heroic: bool | None = None,
+        chains: dict[tuple[int, str], Any] | None = None,
     ) -> list[dict[str, Any]]:
         """One row per (population level, consumed need). ``items``: which items add residents to supplied
-        residences ("best", "sandbox", None: none; default: as the Boosts choice)."""
+        residences ("best", "sandbox", None: none; default: as the Boosts choice); ``heroic``: see ``gain_items``;
+        ``chains``: a cache of the chains, shared by calls with the same engine, boosts and placement."""
         if items == "":
             items = self.boosts.currentData() if self.boosts.currentData() in ("best", "sandbox") else None
         data = self.ctx.data
@@ -1401,7 +1439,7 @@ class TilesView(QWidget):
         placement = placement or self.placement.currentData() or "local"
         cheapest = self.cheapest(engine, context, references) if placement == "cheapest" else None
         rows: list[dict[str, Any]] = []
-        chain_cache: dict[tuple[int, str], tuple[ChainNode, TileStats]] = {}
+        chain_cache: dict[tuple[int, str], tuple[ChainNode, TileStats]] = {} if chains is None else chains
         for level in sorted(data.levels.values(), key=lambda lvl: (lvl.get("group") or 0, lvl.get("tier", 0))):
             residence = data.residence_by_level.get(level["guid"])
             if not residence:
@@ -1424,7 +1462,7 @@ class TilesView(QWidget):
                 chain, stats = chain_cache[key]
                 if not any(n.factory for n in chain.walk()):
                     continue
-                bonus, percent = self.gain_items(level["guid"], product, items)
+                bonus, percent = self.gain_items(level["guid"], product, items, heroic)
                 per_house = (need.get("residents", 0.0) + sum(bonus.values())) * (1.0 + sum(percent.values()) / 100.0)
                 residents_per_ton = per_house / (entry["consumptionRate"] * cf)
                 money_per_ton = need.get("attributes", {}).get("Money", 0.0) / (entry["consumptionRate"] * cf)
@@ -1466,9 +1504,15 @@ class TilesView(QWidget):
         engine, context = self.chain_context()
         references = self.references()
         self._fill_houses(references)
-        rows = self.rows(engine, self.region.currentData(), context, references)
+        # with Best possible as the boosts, the best columns reuse the chains of the table
+        chains: dict[tuple[int, str], Any] | None = {} if self.boosts.currentData() == "best" else None
+        rows = self.rows(engine, self.region.currentData(), context, references, chains=chains)
         self._rows = rows
-        best = rows_by_key(rows) if self.boosts.currentData() == "best" else self.best_rows(None, self.references(best=True))
+        best_references = self.references(best=True)
+        if chains is None:
+            chains = {}
+        best = self.best_rows(None, best_references, heroic=False, chains=chains)
+        best_heroic = self.best_rows(None, best_references, heroic=True, chains=chains)
         t = self.ctx.t
         self.table.setSortingEnabled(False)
         self.table.setRowCount(len(rows))
@@ -1508,8 +1552,9 @@ class TilesView(QWidget):
             wf.setToolTip(", ".join(f"{fmt(v, 1)} {self.ctx.name(k)}" for k, v in row["workforce"].items()))
             self.table.setItem(r, self.BALANCED, self.balanced_item(row["balanced"], row))
             self.table.setItem(r, self.BEST, self.best_item(best.get((row["product"], row["level"]))))
-            self.table.setItem(r, 11, wf)
-            self.table.setItem(r, 12, _sortable(row["incomePerTon"], 0))
+            self.table.setItem(r, self.BEST_HEROIC, self.best_item(best_heroic.get((row["product"], row["level"]))))
+            self.table.setItem(r, 12, wf)
+            self.table.setItem(r, 13, _sortable(row["incomePerTon"], 0))
         self.table.setSortingEnabled(True)
         self.table.sortItems(6, Qt.SortOrder.DescendingOrder)
         self._header_tips()
@@ -2297,6 +2342,62 @@ def _from_quest(unlock: dict[str, Any] | None) -> bool:
     return bool(((unlock or {}).get("requirement") or {}).get("quest"))
 
 
+class HarbourDialog(QDialog):
+    """A governor's harbour of the plan: its name, and for a harbour besides the main one its region and what it
+    gives per good (t/min; 0 = nothing). The main harbour's rates follow the Trade page's phase and region."""
+
+    def __init__(
+        self,
+        ctx: AppContext,
+        icons: Icons,
+        source: GovernorSource,
+        offered: dict[int, float],
+        rates: bool = True,
+        parent: QWidget | None = None,
+    ):
+        super().__init__(parent)
+        self.ctx, self.source, self.rates = ctx, source, rates
+        t = ctx.t
+        self.setWindowTitle(t("trade.harbourDialogTitle"))
+        layout = QVBoxLayout(self)
+        form = QFormLayout()
+        self.name = QLineEdit(source.name)
+        form.addRow(t("trade.harbourName"), self.name)
+        self.region = region_combo(ctx, icons)
+        self.region.setCurrentIndex(max(0, self.region.findData(ctx.data.session_region(source.session))))
+        self.region.setEnabled(rates)
+        form.addRow(t("calc.session"), self.region)
+        layout.addLayout(form)
+        self.spins: dict[int, QDoubleSpinBox] = {}
+        if rates:
+            layout.addWidget(label(t("trade.harbourRatesInfo"), "dim", wrap=True))
+            goods = QFormLayout()
+            for product in [*source.goods, *(p for p in offered if p not in source.goods)]:
+                spin = QDoubleSpinBox()
+                spin.setRange(0, 1000)
+                spin.setDecimals(2)
+                spin.setSuffix(" t/min")
+                spin.setValue(source.goods.get(product, 0.0))
+                spin.setToolTip(t("trade.harbourOffer", rate=fmt(offered.get(product, 0.0), 2)))
+                goods.addRow(ctx.name(product), spin)
+                self.spins[product] = spin
+            layout.addLayout(goods)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+
+    def apply(self) -> None:
+        source = self.source
+        source.name = self.name.text().strip()
+        if not self.rates:
+            return
+        session = session_for_region(self.ctx, self.region.currentData() or "Roman")
+        if session != source.session:
+            source.session, source.map_slot = session, None  # another province: place it again
+        source.goods = {p: spin.value() for p, spin in self.spins.items() if spin.value() > 0}
+
+
 class TradeView(QWidget):
     def __init__(self, ctx: AppContext, icons: Icons, tiles: TilesView):
         super().__init__()
@@ -2304,6 +2405,7 @@ class TradeView(QWidget):
         self.icons = icons
         self.tiles = tiles
         self.trader: dict[str, Any] | None = None
+        self._harbour_key: str | None = None  # a harbour just added: chosen in the harbour list
         self._unlock_requirements: dict[int, dict[str, Any]] | None = None
         root = QHBoxLayout(self)
         splitter = QSplitter(Qt.Orientation.Horizontal)
@@ -2372,15 +2474,28 @@ class TradeView(QWidget):
         rl.addWidget(self.harbour_title)
         self.harbour_note = label("", "dim", wrap=True)
         rl.addWidget(self.harbour_note)
-        harbour_row = QHBoxLayout()
+        # the governor's harbours in the plan (the main one and others, e.g. one per island) and what to do with one
+        pick_row = QHBoxLayout()
+        self.harbour_pick = QComboBox()
+        self.harbour_pick.currentIndexChanged.connect(lambda _=0: self._update_harbour())
         self.harbour_button = QPushButton()
         self.harbour_button.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.harbour_button.clicked.connect(self._toggle_harbour)
+        self.harbour_button.clicked.connect(self._add_harbour)
+        self.harbour_edit = QPushButton()
+        self.harbour_edit.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.harbour_edit.clicked.connect(self._edit_harbour)
+        self.harbour_remove = QPushButton()
+        self.harbour_remove.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.harbour_remove.clicked.connect(self._remove_harbour)
+        for widget in (self.harbour_pick, self.harbour_button, self.harbour_edit, self.harbour_remove):
+            pick_row.addWidget(widget)
+        pick_row.addStretch(1)
+        rl.addLayout(pick_row)
+        harbour_row = QHBoxLayout()
         self.harbour_deliver = QPushButton()
         self.harbour_deliver.setCursor(Qt.CursorShape.PointingHandCursor)
         self.harbour_deliver.clicked.connect(self._deliver_ticked)
         self.harbour_target = QComboBox()
-        harbour_row.addWidget(self.harbour_button)
         harbour_row.addWidget(self.harbour_deliver)
         harbour_row.addWidget(self.harbour_target)
         harbour_row.addStretch(1)
@@ -2816,30 +2931,87 @@ class TradeView(QWidget):
             self.ctx.plan_modified()
         self.refresh()
 
-    def _toggle_harbour(self) -> None:
+    def governor_harbours(self) -> list[tuple[str, GovernorSource]]:
+        """The shown governor's harbours in the plan, by supplier id: the main harbour (synchronised with this page) and
+        the others (added here or one per island from a savegame)."""
+        guid = (self.trader or {}).get("guid")
+        plan = self.ctx.plan
+        result: list[tuple[str, GovernorSource]] = []
+        if guid in plan.governor_sources:
+            result.append((f"{GOVERNOR_PREFIX}{guid}", plan.governor_sources[guid]))
+        result += [(key, h) for key, h in plan.harbours.items() if h.kind == "governor" and h.owner == guid]
+        return result
+
+    def _chosen_harbour(self) -> tuple[str, GovernorSource] | None:
+        harbours = dict(self.governor_harbours())
+        key = self.harbour_pick.currentData()
+        return (key, harbours[key]) if key in harbours else None
+
+    def _add_harbour(self) -> None:
+        """The main harbour first (it follows the page's phase and region); then any number of others, starting with
+        the same rates, whose name, region and rates are set with "Name and rates…"."""
         guid = (self.trader or {}).get("guid")
         if guid is None:
             return
-        if guid in self.ctx.plan.governor_sources:
-            self.ctx.plan.remove_governor_source(guid)
+        plan = self.ctx.plan
+        source = self._harbour_source()
+        if guid not in plan.governor_sources:
+            plan.governor_sources[guid] = source
+            key = f"{GOVERNOR_PREFIX}{guid}"
         else:
-            self.ctx.plan.governor_sources[guid] = self._harbour_source()
+            number = 2
+            while f"{GOVERNOR_PREFIX}{guid}@m{number}" in plan.harbours:
+                number += 1
+            key = f"{GOVERNOR_PREFIX}{guid}@m{number}"
+            source.name = self.ctx.t("trade.harbourNumbered", name=self.ctx.i18n.loca(self.trader), number=number)
+            source.owner = guid
+            source.map_slot = None
+            plan.harbours[key] = source
+        self._harbour_key = key
         self.ctx.plan_modified()
         self.refresh()
 
-    def _deliver_ticked(self) -> None:
-        """The ticked goods of the list go from this harbour to the chosen island, with a trade route."""
-        island = self.ctx.plan.island(self.harbour_target.currentData() or "")
-        guid = (self.trader or {}).get("guid")
-        if island is None or guid not in self.ctx.plan.governor_sources:
+    def _remove_harbour(self) -> None:
+        chosen = self._chosen_harbour()
+        if chosen is None:
             return
-        source = self.ctx.plan.governor_sources[guid]
+        key, _ = chosen
+        if key in self.ctx.plan.harbours:
+            self.ctx.plan.remove_harbour(key)
+        else:
+            self.ctx.plan.remove_governor_source(int(key[len(GOVERNOR_PREFIX) :]))
+        self._harbour_key = None
+        self.ctx.plan_modified()
+        self.refresh()
+
+    def _edit_harbour(self) -> None:
+        """Name, region and t/min per good of the chosen harbour (the main harbour: its name only, its rates follow
+        the page)."""
+        chosen = self._chosen_harbour()
+        if chosen is None:
+            return
+        key, source = chosen
+        main = key not in self.ctx.plan.harbours
+        offered = {p: r for p, r in self._harbour_source().goods.items()}
+        dialog = HarbourDialog(self.ctx, self.icons, source, offered, rates=not main, parent=self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            dialog.apply()
+            self.ctx.plan_modified()
+            self.refresh()
+
+    def _deliver_ticked(self) -> None:
+        """The ticked goods of the list go from the chosen harbour to the chosen island, with a trade route."""
+        island = self.ctx.plan.island(self.harbour_target.currentData() or "")
+        chosen = self._chosen_harbour()
+        if island is None or chosen is None:
+            return
+        key, source = chosen
         for row in range(self.offered.rowCount()):
             item = self.offered.item(row, 0)
             product = item.data(Qt.ItemDataRole.UserRole) if item is not None else None
             if item is not None and item.checkState() == Qt.CheckState.Checked and product in source.goods:
                 island.producers[product] = 0
-                island.supplied_by[product] = {f"{GOVERNOR_PREFIX}{guid}": -1.0}
+                island.supplied_by[product] = {key: EVERYTHING}
         self.ctx.plan_modified()
         self.refresh()
 
@@ -2848,7 +3020,10 @@ class TradeView(QWidget):
         widgets = (
             self.harbour_title,
             self.harbour_note,
+            self.harbour_pick,
             self.harbour_button,
+            self.harbour_edit,
+            self.harbour_remove,
             self.harbour_target,
             self.harbour_deliver,
             self.harbour_status,
@@ -2858,9 +3033,27 @@ class TradeView(QWidget):
         if not self.is_governor or not self.trader:
             return
         plan = self.ctx.plan
-        guid = self.trader["guid"]
-        source = plan.governor_sources.get(guid)
-        self.harbour_button.setText(t("trade.harbourRemove") if source else t("trade.harbourAdd"))
+        harbours = self.governor_harbours()
+        # the harbour list: keep the choice (a harbour just added is chosen)
+        wanted = getattr(self, "_harbour_key", None) or self.harbour_pick.currentData()
+        self._harbour_key = None
+        self.harbour_pick.blockSignals(True)
+        self.harbour_pick.clear()
+        for key, harbour in harbours:
+            region = self.ctx.i18n.loca(self.ctx.data.region_by_id.get(self.ctx.data.session_region(harbour.session) or ""))
+            main = key not in plan.harbours
+            name = harbour.name or self.ctx.i18n.loca(self.trader)
+            self.harbour_pick.addItem(f"{name} · {region}" + (f" ({t('trade.harbourMain')})" if main else ""), key)
+        self.harbour_pick.setCurrentIndex(max(0, self.harbour_pick.findData(wanted)))
+        self.harbour_pick.blockSignals(False)
+        self.harbour_pick.setEnabled(bool(harbours))
+        self.harbour_button.setText(t("trade.harbourAdd") if not harbours else t("trade.harbourAddMore"))
+        self.harbour_edit.setText(t("trade.harbourEdit"))
+        self.harbour_remove.setText(t("trade.harbourRemove"))
+        chosen = self._chosen_harbour()
+        self.harbour_edit.setEnabled(chosen is not None)
+        self.harbour_remove.setEnabled(chosen is not None)
+        source = chosen[1] if chosen is not None else None
         current = self.harbour_target.currentData()
         self.harbour_target.blockSignals(True)
         self.harbour_target.clear()
@@ -2870,10 +3063,10 @@ class TradeView(QWidget):
         self.harbour_target.blockSignals(False)
         self.harbour_target.setEnabled(source is not None and bool(plan.islands))
         self.harbour_deliver.setEnabled(source is not None and bool(plan.islands))
-        if source is None:
+        if chosen is None or source is None:
             self.harbour_status.setText("")
             return
-        key = f"{GOVERNOR_PREFIX}{guid}"
+        key = chosen[0]
         engine = self.ctx.engine()
         results = engine.solve()
         used: dict[int, float] = {}

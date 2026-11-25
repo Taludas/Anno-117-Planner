@@ -9,7 +9,7 @@ from typing import ClassVar
 import pytest
 
 from paxplanner.model.gamedata import GameData
-from paxplanner.model.project import FactorySettings, IslandPlan, ItemSlot, Plan
+from paxplanner.model.project import EVERYTHING, SURPLUS, FactorySettings, IslandPlan, ItemSlot, Plan
 from paxplanner.savegame.importer import city_names, merge_savegame
 from paxplanner.savegame.tools import TOOLS, find_tool
 
@@ -533,20 +533,25 @@ def test_governor_harbour_from_the_routes(data: GameData) -> None:
     empire = {"routes": {7: {"name": "Fish", "ships": 2, "stations": fish}, 8: {"name": "More", "ships": 1, "stations": more}}}
     others = {500: {"key": 500, "owner": governor, "counts": {fisher.guid: 2}, "session": LATIUM, "slot": None}}
     report = derive_trade(plan, data, empire, {100: {"visits": {}}, 200: {"visits": {}}}, [], others)
-    key = f"governor:{governor}"
-    # equal weights: the governor gets its half, the island covers the rest (a governor is never the residual)
-    assert roma.supplied_by[SARDINES][key] > 0 and roma.supplied_by[SARDINES]["a200"] == -1.0
-    assert plan.governor_sources[governor].goods == {SARDINES: round(2 * fisher.per_minute, 4)}
-    assert plan.governor_sources[governor].session == LATIUM and report["governors"][0]["basis"] == "measured"
+    key = f"governor:{governor}@500"  # the governor's island the route loads at, a harbour of its own
+    # route order: the governor's island gives up to what it produces, the island of the later route covers the rest
+    assert roma.supplied_by[SARDINES] == {key: SURPLUS, "a200": EVERYTHING}
+    harbour = plan.harbours[key]
+    assert harbour.goods == {SARDINES: round(2 * fisher.per_minute, 4)} and (harbour.owner, harbour.area) == (governor, 500)
+    assert harbour.session == LATIUM and report["governors"][0]["basis"] == "measured" and not plan.governor_sources
     assert f"{key}>a100" in plan.routes and "a200>a100" in plan.routes
     routes = plan.ext["raw"]["trade"]["routes"]
     assert "island" not in routes[0]["stations"][0] and routes[0]["stations"][0]["ext"]["planner"]["governor"] == governor
+    assert routes[0]["stations"][0]["ext"]["planner"]["harbour"] == key
     assert [s.get("island") for s in routes[1]["stations"]] == ["a200", "a100"]
     assert plan.ext["planner"]["measuredImports"] == {f"a100|{SARDINES}": roma.supplied_by[SARDINES]}
     document, _ = plan_to_document(plan, data)
     entry = document["trade"]["imports"][0]
     assert entry["basis"] == "measured" and {"governor": governor} in entry["suppliers"]
-    assert document["trade"]["governorHarbours"][0]["governor"] == governor and len(document["trade"]["routes"]) == 2
+    # one harbour per governor in the format, the sum of its islands; the planner keeps its islands itself
+    written = document["trade"]["governorHarbours"][0]
+    assert written["governor"] == governor and written["ext"]["planner"] == {"aggregate": True}
+    assert key in document["ext"]["planner"]["harbours"] and len(document["trade"]["routes"]) == 2
 
 
 def test_merge_takes_the_trade_of_the_save() -> None:
@@ -623,9 +628,10 @@ def test_trade_rules_of_the_reference_derivation(data: GameData) -> None:
     assert len(plan.ext["raw"]["trade"]["routes"]) == 2  # the idle route is kept as configuration
 
 
-def test_governor_in_several_regions(data: GameData) -> None:
-    """A governor whose islands the routes load at in two regions: one harbour where most loading stops are, giving
-    what its buildings in both regions make."""
+def test_governor_islands_are_harbours_of_their_own(data: GameData) -> None:
+    """A governor whose islands the routes load at, in two regions: each island is a harbour of its own with what its
+    own production buildings make; an island without them gives nothing while another island of the governor makes the
+    good (the governor's offer counts only where none does)."""
     from paxplanner.savegame.convert import derive_trade
 
     governor = data.governors[0]["guid"]
@@ -645,9 +651,13 @@ def test_governor_in_several_regions(data: GameData) -> None:
         501: {"key": 501, "owner": governor, "counts": {}, "session": LATIUM, "slot": None},
         600: {"key": 600, "owner": governor, "counts": {fisher.guid: 2}, "session": 6627, "slot": None},
     }
-    derive_trade(plan, data, empire, {100: {"visits": {}}}, [], others)
-    source = plan.governor_sources[governor]
-    assert source.session == LATIUM and source.goods == {SARDINES: round(3 * fisher.per_minute, 4)}
+    derive_trade(plan, data, empire, {100: {"visits": {}}}, [], others, texts={})
+    first, second, empty = (f"governor:{governor}@{area}" for area in (500, 600, 501))
+    assert list(roma.supplied_by[SARDINES].items()) == [(first, SURPLUS), (second, SURPLUS), (empty, EVERYTHING)]
+    assert plan.harbours[first].session == LATIUM and plan.harbours[first].goods == {SARDINES: round(fisher.per_minute, 4)}
+    assert plan.harbours[second].session == 6627 and plan.harbours[second].goods == {SARDINES: round(2 * fisher.per_minute, 4)}
+    assert plan.harbours[empty].goods == {} and plan.harbours[first].name.endswith("Latium 7")  # no city name: region + island
+    assert not plan.governor_sources
 
 
 def test_exchange_record_of_the_save_measurements(data: GameData) -> None:

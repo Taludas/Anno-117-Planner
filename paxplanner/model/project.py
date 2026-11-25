@@ -122,17 +122,33 @@ class RouteSettings:
 
 
 GOVERNOR_PREFIX = "governor:"  # a governor's harbour as a supplier in ``IslandPlan.supplied_by``
+TRADER_PREFIX = "trader:"  # a third-party trader's island as a supplier (a savegame route loading there)
+# amounts of ``IslandPlan.supplied_by`` besides a cap in t/min: the supplier covers whatever the earlier ones leave
+EVERYTHING = -1.0
+# the supplier gives up to its surplus: what its built buildings make beyond its own needs (and the receivers served
+# before), a governor's harbour up to what the governor produces; an island that imports the good itself passes on
+# whatever its suppliers bring (island hopping)
+SURPLUS = -2.0
 
 
 @dataclass
 class GovernorSource:
-    """A governor's main harbour the player buys from with own ships: what the governor produces there."""
+    """A non-player harbour the player buys from with own ships: a governor's main harbour (Trade page), or, from a
+    savegame's routes, one island of a governor or a third-party trader's island. ``goods``: what it gives."""
 
     session: int  # where the harbour lies
     name: str = ""
     map_slot: str | None = None
     goods: dict[int, float] = field(default_factory=dict)  # product -> t/min the governor produces
     limits: dict[int, float | None] = field(default_factory=dict)  # product -> the most the harbour holds (None: no limit)
+    kind: str = "governor"  # "governor" (the governor's prices) or "trader" (a third party's prices)
+    owner: int | None = None  # the governor's / trader's participant GUID (harbours of ``Plan.harbours``)
+    area: int | None = None  # the game's area key of the island (harbours of ``Plan.harbours``)
+
+    @property
+    def profile(self) -> str:
+        """Whose prices the player pays there."""
+        return "ThirdParty" if self.kind == "trader" else "SecondParty"
 
 
 @dataclass
@@ -155,8 +171,12 @@ class IslandPlan:
     residences: dict[int, int] = field(default_factory=dict)  # population level GUID -> number of residences
     disabled_needs: dict[int, list[int]] = field(default_factory=dict)  # population level -> need GUIDs not supplied
     producers: dict[int, int] = field(default_factory=dict)  # product -> factory GUID (0 = imported)
-    # product -> {island id: t/min} delivered by other islands of the plan (-1 = everything); the rest is traded
+    # product -> {island id: t/min} delivered by other islands of the plan in this order (EVERYTHING: the rest,
+    # SURPLUS: up to the supplier's surplus); what is left is traded
     supplied_by: dict[int, dict[str, float]] = field(default_factory=dict)
+    # product -> {participant GUID: t/min} the island's ships deliver to non-player areas (a governor, a trader's
+    # sector project): demand of the island, measured by a savegame import
+    exports: dict[int, dict[int, float]] = field(default_factory=dict)
     existing: dict[int, int] = field(default_factory=dict)  # factory GUID -> buildings already built
     # factory GUID -> a fixed number of buildings of that type, running at full output: they supply their good first,
     # the island's producer (or its suppliers) covers the rest (e.g. Gold Washers next to Gold Mines)
@@ -250,6 +270,9 @@ class Plan:
     # trader / governor GUID -> minutes between visits at an island, from the game's statistics (else estimated)
     trader_visits: dict[int, float] = field(default_factory=dict)
     governor_sources: dict[int, GovernorSource] = field(default_factory=dict)  # governor GUID -> harbour used by trade routes
+    # the non-player islands a savegame's routes load at, by supplier id: every island of a governor on its own
+    # ("governor:<GUID>@<area key>"), a third-party trader's island ("trader:<GUID>")
+    harbours: dict[str, GovernorSource] = field(default_factory=dict)
     # document-level data of an exchange file the plan does not model ("raw") and the planner's bookkeeping ("planner")
     ext: dict[str, Any] = field(default_factory=dict)
 
@@ -266,8 +289,11 @@ class Plan:
             del self.routes[key]
 
     def governor_source(self, supplier: str) -> GovernorSource | None:
-        """The governor's harbour behind a supplier id of ``supplied_by``."""
-        if not supplier.startswith(GOVERNOR_PREFIX):
+        """The non-player harbour behind a supplier id of ``supplied_by``: a governor's main harbour, one of its
+        islands or a trader's island."""
+        if supplier in self.harbours:
+            return self.harbours[supplier]
+        if not supplier.startswith(GOVERNOR_PREFIX) or not supplier[len(GOVERNOR_PREFIX) :].isdigit():
             return None
         return self.governor_sources.get(int(supplier[len(GOVERNOR_PREFIX) :]))
 
@@ -275,6 +301,11 @@ class Plan:
         self.governor_sources.pop(guid, None)
         for island in self.islands:
             island.remove_supplier(f"{GOVERNOR_PREFIX}{guid}")
+
+    def remove_harbour(self, supplier: str) -> None:
+        self.harbours.pop(supplier, None)
+        for island in self.islands:
+            island.remove_supplier(supplier)
 
     # ------------------------------------------------------------------ persistence
 
@@ -327,6 +358,7 @@ class Plan:
                     patron=raw.get("patron"),
                     devotion=raw.get("devotion", 0.0),
                     extra_demand={int(k): float(v) for k, v in (raw.get("extra_demand") or {}).items()},
+                    exports={int(k): {int(g): float(t) for g, t in (v or {}).items()} for k, v in (raw.get("exports") or {}).items()},
                     materials_on=bool(raw.get("materials_on", False)),
                     materials={int(k): int(v) for k, v in (raw.get("materials") or {}).items()},
                     wonders={int(k): WonderSettings(**v) for k, v in (raw.get("wonders") or {}).items()},
@@ -411,16 +443,8 @@ class Plan:
                 if "tons" in v  # plans before the fleet model hold t/min averages: send those again
             },
             trader_visits={int(k): float(v) for k, v in (data.get("trader_visits") or {}).items()},
-            governor_sources={
-                int(k): GovernorSource(
-                    session=int(v["session"]),
-                    name=str(v.get("name") or ""),
-                    map_slot=None if v.get("map_slot") is None else str(v["map_slot"]),
-                    goods={int(p): float(a) for p, a in (v.get("goods") or {}).items()},
-                    limits={int(p): None if a is None else float(a) for p, a in (v.get("limits") or {}).items()},
-                )
-                for k, v in (data.get("governor_sources") or {}).items()
-            },
+            governor_sources={int(k): load_harbour(v) for k, v in (data.get("governor_sources") or {}).items()},
+            harbours={str(k): load_harbour(v) for k, v in (data.get("harbours") or {}).items()},
             ext=dict(data["ext"]) if isinstance(data.get("ext"), dict) else {},
         )
 
@@ -432,6 +456,20 @@ class Plan:
     @staticmethod
     def load(path: Path) -> Plan:
         return Plan.from_json(json.loads(path.read_text(encoding="utf-8")))
+
+
+def load_harbour(v: dict[str, Any]) -> GovernorSource:
+    """A harbour as ``to_json`` (or an exchange file's ext.planner.harbours) stores it."""
+    return GovernorSource(
+        session=int(v["session"]),
+        name=str(v.get("name") or ""),
+        map_slot=None if v.get("map_slot") is None else str(v["map_slot"]),
+        goods={int(p): float(a) for p, a in (v.get("goods") or {}).items()},
+        limits={int(p): None if a is None else float(a) for p, a in (v.get("limits") or {}).items()},
+        kind=str(v.get("kind") or "governor"),
+        owner=None if v.get("owner") is None else int(v["owner"]),
+        area=None if v.get("area") is None else int(v["area"]),
+    )
 
 
 def _volcano(data: dict[str, Any]) -> VolcanoSettings:

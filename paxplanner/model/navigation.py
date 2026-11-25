@@ -115,6 +115,24 @@ class Navigation:
         }.get(direction or "", [])
         return [y * n + x for x, y in lines if self.water[y * n + x]]
 
+    def water_near(self, x: float, y: float, reach: float = 160.0) -> list[int]:
+        """Water cells around a map position (a third party's or raider's island without harbour stretches): those
+        within ``reach`` map units, the reach doubled until some are found (at most four times)."""
+        n = self.size
+        for _ in range(4):
+            radius = int(reach // self.cell) + 1
+            cx, cy = int(x // self.cell), int(y // self.cell)
+            cells = [
+                yy * n + xx
+                for yy in range(max(0, cy - radius), min(n, cy + radius + 1))
+                for xx in range(max(0, cx - radius), min(n, cx + radius + 1))
+                if self.water[yy * n + xx] and math.hypot((xx + 0.5) * self.cell - x, (yy + 0.5) * self.cell - y) <= reach
+            ]
+            if cells:
+                return cells
+            reach *= 2
+        return []
+
     def exit_cells(self, direction: str | None, low: float, high: float, start: list[int]) -> list[int]:
         """Edge cells the ships use to leave / enter by ``direction``: the border point nearest along the water from
         ``start`` (all edge water cells for directions without known points)."""

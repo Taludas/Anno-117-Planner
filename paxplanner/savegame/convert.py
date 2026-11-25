@@ -302,7 +302,15 @@ def read_session(xml_path: Path, others: Collection[int] = ()) -> list[dict[str,
             for key, value in pairs(node):
                 owner = value.get("OwnerProfile")
                 if owner is not None and u32(owner.text) in others:
-                    foreign[u32(key.text)] = {"key": u32(key.text), "owner": u32(owner.text), "counts": {}}
+                    name_guid = value.get("CityNameGuid")
+                    foreign[u32(key.text)] = {
+                        "key": u32(key.text),
+                        "owner": u32(owner.text),
+                        "counts": {},
+                        "cityNameGuid": int.from_bytes(bytes.fromhex(name_guid.text), "little", signed=True)
+                        if name_guid is not None and name_guid.text
+                        else None,
+                    }
                 if owner is None or u32(owner.text) != HUMAN_PROFILE:
                     continue
                 fert = value.get("Fertility")
@@ -1260,6 +1268,25 @@ def campaign_slot(extra: dict[str, Any], element: dict[str, Any], data: Any, reg
     return slot if distance <= CAMPAIGN_SLOT_REACH else None
 
 
+SPECIAL_REACH = 400.0  # map units between a third party's island in the save and the map's trader / raider position
+
+
+def special_slot(extra: dict[str, Any], key: int, data: Any, plan: Any, region: str | None, kind: str) -> str | None:
+    """The map position (``routes.special_slots``: "trader_1", "raider_1", ...) of a third party's or raider's island
+    of the save: the nearest one of its kind, from the island's corner plus half a small island."""
+    from paxplanner.model.routes import special_slots
+
+    elements = extra.get("elements", [])
+    island_id = (key >> 6) & 127
+    element = elements[island_id - 1] if 0 < island_id <= len(elements) else None
+    if element is None:
+        return None
+    x, z = element["x"] + 128.0, element["z"] + 128.0
+    near = [(math.hypot(s["x"] - x, s["y"] - z), s["slot"]) for s in special_slots(data, plan, region) if s["special"] == kind]
+    distance, slot = min(near, default=(math.inf, None))
+    return slot if distance <= SPECIAL_REACH else None
+
+
 def derive_position(extra: dict[str, Any], key: int, data: Any, region: str | None = None) -> tuple[str | None, str, str]:
     """(map slot, island size, map file stem) of an area.
 
@@ -1318,6 +1345,25 @@ def governor_rate(data: Any, governor: int, sessions: list[int], product: int, o
     return (float(offer.get("producers") or 0.0) * factory.per_minute if factory else 0.0), "offer"
 
 
+def trader_refill(data: Any, plan: Any) -> float:
+    """The factor the plan's difficulty (TraderRefillRate) gives the refill of a trader's stock."""
+    from paxplanner.model.engine import Engine
+
+    choice = Engine(data, plan).difficulty_choice("TraderRefillRate") or ""
+    return float(((data.option("TraderRefillRate", choice) or {}).get("values") or {}).get("RefillRatePercent", 100.0)) / 100.0
+
+
+def trader_stock(trader: dict[str, Any]) -> dict[int, tuple[float, float | None]]:
+    """product -> (t/min the stock refills, the most it holds) of a third-party trader: the latest game phase that
+    lists the good (a save doesn't tell the phase; routes load at a trader in the late game mostly)."""
+    stock: dict[int, tuple[float, float | None]] = {}
+    for phase in trader.get("offeredGoods") or []:
+        for good in phase.get("goods") or []:
+            if good.get("product"):
+                stock[int(good["product"])] = (float(good.get("perMinute") or 0.0), good.get("limit"))
+    return stock
+
+
 def derive_trade(
     plan: Any,
     data: Any,
@@ -1326,41 +1372,64 @@ def derive_trade(
     ships: list[dict[str, Any]],
     others: dict[int, dict[str, Any]] | None = None,
     language: str = "english",
+    texts: dict[int, str] | None = None,
 ) -> dict[str, Any]:
-    """Ship templates, supplied_by, governor harbours and route settings from the game's trade routes (requirement R37),
-    and the routes themselves as the exchange format's ``trade.routes``.
+    """Ship templates, supplied_by, non-player harbours, exports and route settings from the game's trade routes
+    (requirement R37), and the routes themselves as the exchange format's ``trade.routes``.
 
-    Roles per product follow from the slot modes: a station with only load slots is a source, a station with unload
-    slots receives (a relay passes nothing on). Each receiver is served by the nearest source before it in the circuit
-    (cyclic). An island served by several sources splits by weight = visits at the island x configured unload amount.
-    The largest weight is listed last with -1, every other supplier gets its share of the island's demand in t/min.
-    A station on an island of a governor (``others``: the governors' areas with their session) is that governor's
-    harbour: the plan gets the governor as a source with the rate its production buildings in that session give.
+    Roles per route and good follow from the slot modes: a stop that only loads the good is a source, one that only
+    unloads it a sink, one that unloads and loads it again a hop (island hopping: it keeps what it needs above its
+    minimum stock and passes the rest on), unless its recorded deliveries show it gives more than it gets (then a
+    source). A stop loading the good on a governor's island or a third-party trader's island (``others``: their areas
+    with their session) makes that island a harbour of the plan (``Plan.harbours``): each governor island on its own
+    with what its own production buildings make, a trader's island with what his stock refills. Unloading at any
+    non-player area (a governor, a trader, a sector project) is an export.
+
+    A receiver (sink or hop) gets the good from the sources the ship calls at before it, in the order the ship loads:
+    first those since the last stop that unloaded the good, then (their leftovers) those before, back to the last hop,
+    which comes last as it passes on everything its own suppliers bring. Each supplier gives up to its surplus
+    (``SURPLUS``: what its built buildings make beyond its own needs), the last one covers the rest (``EVERYTHING``).
+    Several routes to the same receiver add their suppliers in route order.
+
+    Exports are measured: what the player's stops of the route loaded minus what they unloaded, per minute over the
+    recorded visits, as demand of the loading islands (``IslandPlan.exports``).
     """
     from collections import Counter
 
-    from paxplanner.model.engine import Engine
     from paxplanner.model.exchange import EXT_ID
     from paxplanner.model.exchange_rules import Rules
     from paxplanner.model.gamedata import GameData
+    from paxplanner.model.project import (
+        EVERYTHING,
+        GOVERNOR_PREFIX,
+        SURPLUS,
+        TRADER_PREFIX,
+        GovernorSource,
+        RouteSettings,
+        ShipTemplate,
+    )
 
     material_rules = Rules(data)
-    from paxplanner.model.project import GOVERNOR_PREFIX, GovernorSource, RouteSettings, ShipTemplate
 
     others = others or {}
+    texts = texts or {}
     ids = {i.id: i for i in plan.islands}
     governors = {g["guid"]: g for g in data.governors}
+    traders = {t["guid"]: t for t in data.trade.get("traders", [])}
     ship_names = {s["guid"]: str((s.get("loca") or {}).get("english") or s["guid"]) for s in data.ships.get("ships", [])}
     ship_slots = {s["guid"]: s.get("slots") for s in data.ships.get("ships", [])}
     captains = {c["guid"] for c in data.ships.get("captains", [])}
     report: dict[str, Any] = {"templates": [], "imports": [], "pairs": [], "notes": [], "governors": []}
 
     def node(station: dict[str, Any]) -> str | None:
-        """The plan's id of a station: a plan island, a governor's harbour, else None (another participant)."""
+        """The plan's id of a station: a plan island, an island of a governor ("governor:<GUID>@<area>"), a trader's
+        island ("trader:<GUID>"), else None (another participant: a sector project, ...)."""
         if f"a{station['area']}" in ids:
             return f"a{station['area']}"
         if station["owner"] in governors and station["area"] in others:
-            return f"{GOVERNOR_PREFIX}{station['owner']}"
+            return f"{GOVERNOR_PREFIX}{station['owner']}@{station['area']}"
+        if station["owner"] in traders and station["area"] in others:
+            return f"{TRADER_PREFIX}{station['owner']}"
         return None
 
     # ship configurations in use, and the template of every route
@@ -1388,11 +1457,6 @@ def derive_trade(
         for t in plan.ship_templates
     ]
 
-    # flow edges from the route configurations
-    demand_engine = Engine(data, plan, True)
-    weights: dict[tuple[str, int], dict[str, float]] = {}
-    per_route: dict[int, dict[tuple[str, str], float]] = {}
-    harbours: dict[int, dict[str, Any]] = {}  # governor -> its loading stations' areas and the goods loaded there
     # net tons the player's ships moved per route, island and good (recorded visits; negative: the island gave)
     nets: dict[int, dict[int, dict[int, int]]] = {}
     for key, area in areas.items():
@@ -1402,97 +1466,168 @@ def derive_trade(
                     per_area = nets.setdefault(visit["route"], {}).setdefault(key, {})
                     per_area[product] = per_area.get(product, 0) + amount
 
-    def add(rid: int, supplier: str, receiver: str, product: int, weight: float) -> None:
-        weights.setdefault((receiver, product), {}).setdefault(supplier, 0.0)
-        weights[(receiver, product)][supplier] += weight
-        per_route.setdefault(rid, {}).setdefault((supplier, receiver), 0.0)
-        per_route[rid][(supplier, receiver)] += weight
+    chains: dict[tuple[str, int], list[str]] = {}  # (receiver, product) -> suppliers in the order the ships load
+    hops: dict[tuple[str, int], set[str]] = {}  # suppliers passing on what they get (listed last)
+    per_route: dict[int, dict[tuple[str, str], float]] = {}
+    harbours: dict[str, dict[str, Any]] = {}  # non-player supplier -> its station and the goods loaded there
+    exported: list[tuple[int, int, list[int]]] = []  # (route, product, participants the route unloads at)
 
     for rid, route in empire["routes"].items():
         stations = route["stations"]
         if not route["ships"]:
             report["notes"].append(f"route {rid} {route['name']}: no ships, no flow")  # R37: a route without ships moves nothing
             continue
-        roles: list[dict[int, dict[str, float]]] = []
-        for station in stations:
-            products: dict[int, dict[str, float]] = {}
-            for slot in station["slots"]:
-                entry = products.setdefault(slot["product"], {"load": 0, "unload": 0, "amount": 0.0})
-                if slot["load"]:
-                    entry["load"] += 1
-                else:
-                    entry["unload"] += 1
-                    entry["amount"] += slot["amount"] or 0
-            roles.append(products)
-        player_stops = {st["area"] for st in stations if f"a{st['area']}" in ids}
-        for product in {p for products in roles for p in products}:
-            sources = [
-                i
-                for i, products in enumerate(roles)
-                if product in products and products[product]["load"] and not products[product]["unload"]
-            ]
-            if not sources:
-                # every stop loads and unloads the good: the roles follow the signs of the recorded net amounts (R37);
-                # the weight is the net received, split among the givers by what they gave
-                moved = {k: v.get(product, 0) for k, v in nets.get(rid, {}).items() if k in player_stops}
-                givers = {k: -v for k, v in moved.items() if v < 0}
-                takers = {k: v for k, v in moved.items() if v > 0}
-                if not givers or not takers:
-                    report["notes"].append(f"route {rid} {route['name']}: no source for product {product}")
+        count = len(stations)
+        for product in sorted({slot["product"] for station in stations for slot in station["slots"]}):
+            roles: list[set[str]] = []
+            for station in stations:
+                slots = [s for s in station["slots"] if s["product"] == product]
+                loads, unloads = any(s["load"] for s in slots), any(not s["load"] for s in slots)
+                target = node(station)
+                role: set[str] = set()
+                if target is None or target not in ids:
+                    if unloads:
+                        role.add("export")
+                    if loads and target is not None:
+                        role.add("source")
+                    elif loads:
+                        report["notes"].append(f"route {rid}: station of a non-player area {station['area']} skipped")
+                elif loads and unloads:
+                    net = nets.get(rid, {}).get(station["area"], {}).get(product)
+                    if net is not None and net < 0:
+                        role.add("source")  # gives more than it gets: its own production goes on board
+                        report["notes"].append(
+                            f"route {rid} {route['name']}: role of product {product} at {target} from the recorded net amounts"
+                        )
+                    else:
+                        role.add("hop")
+                elif loads:
+                    role.add("source")
+                elif unloads:
+                    role.add("sink")
+                roles.append(role)
+            if any("export" in r for r in roles):
+                owners = sorted({stations[i]["owner"] for i, r in enumerate(roles) if "export" in r})
+                exported.append((rid, product, owners))
+            for index, station in enumerate(stations):
+                if not roles[index] & {"sink", "hop"}:
                     continue
-                given = sum(givers.values())
-                for taker, received in takers.items():
-                    for giver, gave in givers.items():
-                        add(rid, f"a{giver}", f"a{taker}", product, received * gave / given)
-                report["notes"].append(f"route {rid} {route['name']}: roles of product {product} from the recorded net amounts")
-                continue
-            for r, products in enumerate(roles):
-                if product not in products or not products[product]["unload"]:
-                    continue
-                source_station = stations[max((s for s in sources if s < r), default=sources[-1])]
-                supplier, receiver = node(source_station), node(stations[r])
-                if supplier is None or receiver is None or receiver.startswith(GOVERNOR_PREFIX):
-                    area = source_station["area"] if supplier is None else stations[r]["area"]
-                    report["notes"].append(f"route {rid}: station of a non-player area {area} skipped")
-                    continue
-                if supplier == receiver:
-                    continue
-                if supplier.startswith(GOVERNOR_PREFIX):
-                    harbour = harbours.setdefault(source_station["owner"], {"areas": [], "goods": set()})
-                    harbour["areas"].append(source_station["area"])
-                    harbour["goods"].add(product)
-                visits = max(1, len((areas.get(stations[r]["area"]) or {}).get("visits", {}).get(rid, [])))
-                add(rid, supplier, receiver, product, visits * products[product]["amount"])
+                receiver = node(station)
+                assert receiver is not None
+                # back along the circuit: the sources since the last unloading stop first, then those before it
+                segments: list[list[int]] = [[]]
+                hop: int | None = None
+                for step in range(1, count):
+                    before = (index - step) % count
+                    if "hop" in roles[before]:
+                        hop = before  # the ship leaves it with what it passes on: nothing older is left on board
+                        break
+                    if "source" in roles[before]:
+                        segments[-1].insert(0, before)
+                    if roles[before] & {"sink", "export"}:
+                        segments.append([])
+                order = [i for segment in segments for i in segment] + ([hop] if hop is not None else [])
+                chain = chains.setdefault((receiver, product), [])
+                for i in order:
+                    supplier = node(stations[i])
+                    if supplier is None or supplier == receiver:
+                        continue
+                    if i == hop:
+                        hops.setdefault((receiver, product), set()).add(supplier)
+                    if supplier not in chain:
+                        chain.append(supplier)
+                    pairs = per_route.setdefault(rid, {})
+                    pairs[(supplier, receiver)] = pairs.get((supplier, receiver), 0.0) + 1.0
+                    if supplier not in ids:
+                        harbour = harbours.setdefault(supplier, {"station": stations[i], "goods": set()})
+                        harbour["goods"].add(product)
 
-    # the governors' harbours: what the governor produces of the goods the routes load there, over every region
-    # they load in (the planner holds one harbour per governor: it lies where most loading stops are)
-    for governor, harbour in sorted(harbours.items()):
-        sessions = [others[a]["session"] for a in harbour["areas"]]
-        session = max(sorted(set(sessions)), key=sessions.count)
-        area = others[next(a for a in harbour["areas"] if others[a]["session"] == session)]
+    # the non-player islands the routes load at, each a harbour of its own: a governor's island gives what its own
+    # production buildings make at 100 % (where none of the governor's islands makes the good: the governor's end-game
+    # offer, once); a trader's island what his stock refills
+    refill = trader_refill(data, plan)
+    offered: set[tuple[int, int]] = set()  # (governor, product) whose offer a harbour already gives
+    for supplier, harbour in sorted(harbours.items()):
+        station = harbour["station"]
+        owner, area = station["owner"], others[station["area"]]
         goods: dict[int, float] = {}
-        for product in sorted(harbour["goods"]):
-            rate, basis = governor_rate(data, governor, sorted(set(sessions)), product, others)
-            if rate > 0:
-                goods[product] = round(rate, 4)
-            report["governors"].append({"governor": governor, "product": product, "rate": round(rate, 4), "basis": basis})
-        before = plan.governor_sources.get(governor)
-        plan.governor_sources[governor] = GovernorSource(
-            session=session,
-            name=GameData.loca(governors[governor], language, str(governor)),
+        limits: dict[int, float | None] = {}
+        if supplier.startswith(GOVERNOR_PREFIX):
+            kind, name = "governor", GameData.loca(governors[owner], language, str(owner))
+            region = data.session_region(area["session"])
+            city = texts.get(area.get("cityNameGuid") or 0) or f"{REGION_NAME.get(region, str(region))} {(area['key'] >> 6) & 127}"
+            name = f"{name} – {city}"
+            loaded_at = [h["station"]["area"] for s, h in harbours.items() if s.startswith(f"{GOVERNOR_PREFIX}{owner}@")]
+            for product in sorted(harbour["goods"]):
+                rate, basis = governor_rate(data, owner, [area["session"]], product, {area["key"]: area})
+                if basis == "offer":
+                    # the island makes none of it: the governor's offer, given by one harbour only and only where none
+                    # of the governor's islands the routes load at makes the good
+                    makes = any(
+                        governor_rate(data, owner, [others[a]["session"]], product, {a: others[a]})[1] == "measured" for a in loaded_at
+                    )
+                    if makes or (owner, product) in offered:
+                        rate = 0.0
+                    else:
+                        offered.add((owner, product))
+                if rate > 0:
+                    goods[product] = round(rate, 4)
+                report["governors"].append(
+                    {"governor": owner, "harbour": supplier, "product": product, "rate": round(rate, 4), "basis": basis}
+                )
+        else:
+            kind, name = "trader", GameData.loca(traders[owner], language, str(owner))
+            stock = trader_stock(traders[owner])
+            for product in sorted(harbour["goods"]):
+                rate, limit = stock.get(product, (0.0, None))
+                if rate * refill > 0:
+                    goods[product] = round(rate * refill, 4)
+                    limits[product] = limit
+                else:
+                    report["notes"].append(f"{supplier}: product {product} is not in the trader's stock, nothing to load")
+        before = plan.harbours.get(supplier)
+        plan.harbours[supplier] = GovernorSource(
+            session=area["session"],
+            name=name,
             map_slot=area.get("slot") or (before.map_slot if before is not None else None),
             goods=goods,
+            limits=limits,
+            kind=kind,
+            owner=owner,
+            area=area["key"],
         )
 
-    # an island producing a good it also receives: its producers run at full output, the suppliers bring the rest (R51)
-    for receiver, product in sorted(weights):
+    def feeds(supplier: str, receiver: str, product: int) -> bool:
+        """Does the supplier get the good (over any number of hops) from the receiver?"""
+        seen: set[str] = set()
+        todo = [supplier]
+        while todo:
+            current = todo.pop()
+            if current == receiver:
+                return True
+            if current not in seen:
+                seen.add(current)
+                todo.extend(chains.get((current, product), []))
+        return False
+
+    measured: dict[str, dict[str, float]] = {}
+    for (receiver, product), chain in sorted(chains.items()):
         island = ids[receiver]
         if island.materials.get(product):
             # a construction material the island makes itself: deliveries serve construction, which the plan does
             # not model (its material count is its own end buildings)
-            del weights[(receiver, product)]
             report["notes"].append(f"{receiver} product {product}: own construction material, deliveries not written")
+            chains[(receiver, product)] = []
             continue
+        passing = hops.get((receiver, product), set())
+        # a hop passes on whatever it gets: it comes after the sources; a loop (A from B, B from A) is left out
+        ordered = [s for s in chain if s not in passing] + [s for s in chain if s in passing]
+        chains[(receiver, product)] = [s for s in ordered if s not in ids or not feeds(s, receiver, product)]
+    for (receiver, product), chain in sorted(chains.items()):
+        if not chain:
+            continue
+        island = ids[receiver]
+        # an island producing a good it also receives: its producers run at full output, the suppliers bring the rest (R51)
         local = {
             g: c
             for g, c in island.existing.items()
@@ -1501,29 +1636,46 @@ def derive_trade(
         if local:
             island.fixed_producers.update(local)
             report["notes"].append(f"{receiver} product {product}: local production {local} fixed, the suppliers bring the rest")
-    results = {i.id: demand_engine.solve_island(i) for i in plan.islands}
-    measured: dict[str, dict[str, float]] = {}
-    for (receiver, product), suppliers in sorted(weights.items()):
-        island = ids[receiver]
-        line = results[receiver].lines.get(product)
-        demand = max(0.0, float(line.amount) - line.fixed_output) if line is not None else 0.0
-        order = sorted(suppliers.items(), key=lambda kv: (kv[1], kv[0]))
-        # a governor gives at most what it produces (the engine caps it): the residual supplier is an island if any
-        islands_only = [kv for kv in order if not kv[0].startswith(GOVERNOR_PREFIX)]
-        last = islands_only[-1] if islands_only else order[-1]
-        total = sum(w for _, w in order) or 1.0
-        entry: dict[str, float] = {}
-        for supplier, weight in order:
-            if (supplier, weight) == last:
-                continue
-            if demand > 0:
-                entry[supplier] = round(demand * weight / total, 4)
-        entry[last[0]] = -1.0
+        entry = {supplier: SURPLUS for supplier in chain}
+        entry[chain[-1]] = EVERYTHING
         island.supplied_by[product] = entry
         measured[f"{receiver}|{product}"] = dict(entry)
-        report["imports"].append(
-            {"island": receiver, "product": product, "demand": round(demand, 4), "weights": {s: w for s, w in order}, "supplied_by": entry}
-        )
+        report["imports"].append({"island": receiver, "product": product, "suppliers": list(chain)})
+
+    # deliveries to non-player areas: demand of the islands loading the good on that route, measured from the visits
+    for rid, product, owners in exported:
+        loaded: dict[int, float] = {}
+        unloaded = 0.0
+        times: dict[int, list[int]] = {}
+        for key, area in areas.items():
+            for visit in area.get("recorded", []):
+                if visit["route"] != rid or visit["trader"] != HUMAN_PROFILE:
+                    continue
+                if visit.get("time") is not None:
+                    times.setdefault(key, []).append(visit["time"])
+                net = visit["goods"].get(product, 0)
+                if net < 0:
+                    loaded[key] = loaded.get(key, 0.0) - net
+                else:
+                    unloaded += net
+        total = sum(loaded.values())
+        left = total - unloaded
+        if left <= 0:
+            report["notes"].append(f"route {rid}: export of product {product} not measurable (no recorded surplus)")
+            continue
+        for key, tons in sorted(loaded.items()):
+            stamps = sorted(times.get(key, []))
+            if f"a{key}" not in ids or len(stamps) < 2 or stamps[-1] <= stamps[0]:
+                report["notes"].append(f"route {rid}: export of product {product} from area {key} not measurable (too few visits)")
+                continue
+            minutes = (stamps[-1] - stamps[0]) / 60000.0 * len(stamps) / (len(stamps) - 1)
+            rate = tons / minutes * left / total
+            destinations = ids[f"a{key}"].exports.setdefault(product, {})
+            for owner in owners:
+                destinations[owner] = round(destinations.get(owner, 0.0) + rate / len(owners), 4)
+            report.setdefault("exports", []).append(
+                {"island": f"a{key}", "product": product, "route": rid, "to": owners, "rate": round(rate, 4)}
+            )
 
     # ship settings per supplier>receiver pair: the route's ships split by the pair's share of its flow
     pair_ships: dict[str, float] = {}
@@ -1542,7 +1694,7 @@ def derive_trade(
         for island in plan.islands
         for suppliers in island.supplied_by.values()
         for s in suppliers
-        if s in ids or s.startswith(GOVERNOR_PREFIX)
+        if s in ids or s in plan.harbours or s.startswith(GOVERNOR_PREFIX)
     }
     for key in sorted(used):
         best = max(pair_templates.get(key, {}).items(), key=lambda kv: kv[1], default=(None, 0))[0]
@@ -1557,7 +1709,7 @@ def derive_trade(
         for station in route["stations"]:
             target = node(station)
             entry_out: dict[str, Any] = {}
-            if target is not None and not target.startswith(GOVERNOR_PREFIX):
+            if target is not None and target in ids:
                 entry_out["island"] = target
             entry_out["slots"] = [
                 {"product": slot["product"], "mode": "load" if slot["load"] else "unload", "slot": slot["index"]}
@@ -1567,6 +1719,8 @@ def derive_trade(
             own: dict[str, Any] = {"area": station["area"], "owner": station["owner"]}
             if target is not None and target.startswith(GOVERNOR_PREFIX):
                 own["governor"] = station["owner"]
+            if target is not None and target not in ids:
+                own["harbour"] = target
             entry_out["ext"] = {EXT_ID: own}
             stations_out.append(entry_out)
         fleet = Counter((s["type"], tuple(s["modules"])) for s in ships if s["route"] == rid and s["owner"] == HUMAN_PROFILE)
@@ -1648,13 +1802,17 @@ def build_plan(
     report: list[dict] = []
     positions: dict[str, Any] = {}
     all_areas: dict[int, dict[str, Any]] = {}
-    others: dict[int, dict[str, Any]] = {}  # the governors' areas, with their session and map slot
+    others: dict[int, dict[str, Any]] = {}  # the governors' and traders' areas, with their session and map slot
+    # third parties' and raiders' islands sit on the map's trader / raider positions
+    specials = {t["guid"]: "Raider" if t.get("pirate") else "Trader" for t in data.trade.get("traders", [])}
     for index, areas in enumerate(sessions):
         session = guids[index]
         region = data.session_region(session)
         for area in areas:
             if area.get("owner", HUMAN_PROFILE) != HUMAN_PROFILE:
                 slot = derive_position(extras[index], area["key"], data, region)[0]
+                if slot is None and area.get("owner") in specials:
+                    slot = special_slot(extras[index], area["key"], data, plan, region, specials[area["owner"]])
                 others[area["key"]] = {**area, "session": session, "slot": slot}
         for area in sorted((a for a in areas if a.get("owner", HUMAN_PROFILE) == HUMAN_PROFILE), key=lambda a: a["key"]):
             all_areas[area["key"]] = area
@@ -1752,7 +1910,7 @@ def build_plan(
         for index, extra in enumerate(extras)
         for ship in extra["ships"]
     ]
-    trade = derive_trade(plan, data, empire, all_areas, ships, others, language)
+    trade = derive_trade(plan, data, empire, all_areas, ships, others, language, texts)
     applied = sum(d["applied"] for entry in report for d in entry["decisions"])
     return plan, {
         "islands": report,

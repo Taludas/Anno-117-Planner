@@ -21,7 +21,7 @@ from typing import Any
 from paxplanner.model import city_status as cs
 from paxplanner.model.gamedata import MONEY, Factory, GameData
 from paxplanner.model.passive_trade import trade_rates
-from paxplanner.model.project import FactorySettings, IslandPlan, ItemSlot, PassiveTrade, Plan
+from paxplanner.model.project import SURPLUS, FactorySettings, IslandPlan, ItemSlot, PassiveTrade, Plan
 
 EPS = 1e-9
 
@@ -288,6 +288,8 @@ class Engine:
         }
         self._silo_by_guid = {m["guid"]: m for m in data.silo_modules}
         self._obtainable_unlocks = {u["guid"] for c in data.seasons for u in c.get("unlocks", []) if u.get("obtainable")}
+        # (receiver id, product, supplier) -> t/min a SURPLUS supplier gives, shared out by the last ``solve``
+        self.surplus_caps: dict[tuple[str, int, str], float] = {}
 
     # ------------------------------------------------------------------ difficulty
 
@@ -1020,6 +1022,11 @@ class Engine:
             if amount > 0:
                 base[product] += amount
                 consumers[product]["extra"] += amount
+        for product, destinations in island.exports.items():
+            for participant, amount in destinations.items():
+                if amount > 0:
+                    base[product] += amount
+                    consumers[product][f"export:{participant}"] += amount
         if island.materials_on:
             for product, count in island.materials.items():
                 amount = count * self.material_rate(island, product, region)
@@ -1039,11 +1046,12 @@ class Engine:
             for line in lines.values():
                 line.passive_cost = line.passive * prices.get(line.product, 0.0)
                 trade_cost += line.passive_cost
-        # goods bought at a governor's harbour with own ships
+        # goods bought at a governor's harbour or a trader's island with own ships
         for product in island.supplied_by:
             for supplier, tons in self.import_split(island, product, imports.get(product, 0.0)).items():
-                if self.plan.governor_source(supplier) is not None:
-                    trade_cost += tons * self.trade_price(product, "SecondParty")
+                harbour = self.plan.governor_source(supplier)
+                if harbour is not None:
+                    trade_cost += tons * self.trade_price(product, harbour.profile)
 
         workforce_demand: dict[int, float] = defaultdict(float)
         money = 0.0
@@ -1747,18 +1755,87 @@ class Engine:
         most once per island and two more."""
         extra: dict[str, dict[int, dict[str, float]]] = defaultdict(lambda: defaultdict(dict))
         results: dict[str, IslandResult] = {}
+        self.surplus_caps = {}
         for _ in range(len(self.plan.islands) + 2):
             results = {island.id: self.solve_island(island, extra.get(island.id)) for island in self.plan.islands}
+            caps_before = self.surplus_caps
+            self.surplus_caps = self.share_surplus(results)
             new_extra: dict[str, dict[int, dict[str, float]]] = defaultdict(lambda: defaultdict(dict))
             for island in self.plan.islands:
                 for product in island.supplied_by:
                     for supplier, amount in self.import_split(island, product, results[island.id].imports.get(product, 0.0)).items():
                         if supplier != "trade" and amount > EPS:
                             new_extra[supplier][product][island.id] = amount
-            if new_extra == extra:
+            if new_extra == extra and self.surplus_caps == caps_before:
                 break
             extra = new_extra
         return results
+
+    def built_surplus(self, island: IslandPlan, product: int, result: IslandResult) -> float:
+        """t/min the island's built buildings make of the good beyond its own demand (deliveries to other islands not
+        counted): the production buildings already built of its producer at full output, its fixed buildings, the
+        by-products and the trade budgets."""
+        line = result.lines.get(product)
+        if line is None or line.deposit:
+            return 0.0
+        built = 0.0
+        if line.factory is not None and line.boost is not None and line.boost.fertility > 0:
+            count = island.existing.get(line.factory.guid, 0)
+            built = count * line.factory.per_minute * line.boost.factor * (1.0 + line.boost.extra_same)
+        own = line.amount - sum(v for k, v in line.consumers.items() if k.startswith("island:"))
+        return max(0.0, built + line.fixed_output + line.byproduct + line.passive - own)
+
+    def share_surplus(self, results: dict[str, IslandResult]) -> dict[tuple[str, int, str], float]:
+        """What each SURPLUS supplier gives each receiver. A supplier's surplus is shared out by the receivers' order of
+        suppliers: first every receiver's first supplier, then the second ones, ... (islands in plan order within a
+        rank), so that a producer serves the receivers it loads for directly before those that get its leftovers. An
+        island importing the good itself passes on whatever is asked (island hopping)."""
+        plan = self.plan
+        left: dict[tuple[str, int], float] = {}
+        need: dict[tuple[str, int], float] = {}
+        ranked: list[tuple[IslandPlan, int, list[tuple[str, float]]]] = []
+        for island in plan.islands:
+            for product, suppliers in island.supplied_by.items():
+                if island.id in results:
+                    need[(island.id, product)] = results[island.id].imports.get(product, 0.0)
+                    ranked.append((island, product, list(suppliers.items())))
+
+        def capacity(supplier: str, product: int) -> float | None:
+            """What the supplier still has (None: no limit)."""
+            key = (supplier, product)
+            if key not in left:
+                source = plan.governor_source(supplier)
+                other = plan.island(supplier)
+                if source is not None:
+                    left[key] = source.goods.get(product, 0.0)
+                elif other is not None and product in other.supplied_by:
+                    return None  # a hop: it passes on what its own suppliers bring
+                elif other is not None and supplier in results:
+                    left[key] = self.built_surplus(other, product, results[supplier])
+                else:
+                    left[key] = 0.0
+            return left[key]
+
+        caps: dict[tuple[str, int, str], float] = {}
+        for rank in range(max((len(s) for _, _, s in ranked), default=0)):
+            for island, product, suppliers in ranked:
+                if rank >= len(suppliers):
+                    continue
+                supplier, wanted = suppliers[rank]
+                rest = need[(island.id, product)]
+                if rest <= EPS or supplier == island.id:
+                    continue
+                if plan.governor_source(supplier) is None and (not plan.island(supplier) or self.feeds_back(island.id, supplier, product)):
+                    continue
+                available = capacity(supplier, product) if wanted == SURPLUS or plan.governor_source(supplier) else None
+                take = rest if wanted < 0 else min(wanted, rest)
+                if available is not None:
+                    take = min(take, available)
+                    left[(supplier, product)] = available - take
+                if wanted == SURPLUS:
+                    caps[(island.id, product, supplier)] = round(take, 9)
+                need[(island.id, product)] = rest - take
+        return caps
 
     def import_split(self, island: IslandPlan, product: int, amount: float) -> dict[str, float]:
         """Split an imported amount into deliveries of other islands (in the configured order) and trade."""
@@ -1770,11 +1847,15 @@ class Engine:
                 continue
             if source is None and self.feeds_back(island.id, supplier, product):
                 continue  # a loop (A from B, B from A): nobody produces it, so it's bought
-            take = remaining if wanted < 0 else min(wanted, remaining)
+            if wanted == SURPLUS:
+                # its share of the supplier's surplus, as the last ``solve`` shared it out
+                take = min(remaining, self.surplus_caps.get((island.id, product, supplier), 0.0))
+            else:
+                take = remaining if wanted < 0 else min(wanted, remaining)
             if source is not None:  # a governor's harbour gives what the governor produces, the rest comes from traders
                 take = min(take, source.goods.get(product, 0.0))
-                if take <= EPS:
-                    continue
+            if take <= EPS:
+                continue
             result[supplier] = take
             remaining -= take
         if remaining > EPS:

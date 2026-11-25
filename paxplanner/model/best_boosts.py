@@ -5,7 +5,8 @@ Each building gets everything the game offers it, whatever it would take to arra
 - every discovery researched, every patron wonder built (Thoth's Library effect, the modules the wonders unlock);
 - the island's Amphitheatre and Hippodrome at their highest splendour rank (Horse Breeders' "Chariot and Crew");
 - its own best patron at full devotion (on a real island only one patron is worshipped);
-- aqueduct, module (silo, dovecote), every area effect that reaches it and every granary in range (since game 3.0.1 only the largest counts);
+- aqueduct, module (silo, dovecote), every area effect that reaches it and the largest granary (since game 3.0.1 it
+  blocks the smaller ones' buffs, so only it is listed);
 - the best item setup the sandbox suggests for a villa with the most item slots (one villa per building).
 
 Of these, the combination with the fewest tiles per t/min wins. Boosts are worked out when a chain first asks for a
@@ -16,7 +17,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
-from paxplanner.model.engine import Boost, Engine
+from paxplanner.model.engine import Boost, Engine, blocked_buffs
 from paxplanner.model.gamedata import Factory, GameData
 from paxplanner.model.project import FactorySettings, IslandPlan, Plan, WonderSettings
 from paxplanner.model.sandbox import SandboxEngine, patrons_for, suggest_setups, villa_slots
@@ -89,11 +90,14 @@ class BestBoosts(dict[int, Boost]):
         """Aqueduct, module, every area effect reaching it and every granary in range (only the largest counts since game 3.0.1)."""
         data = self.data
         module = self.engine.silo_for(factory)
+        reaching = [g for g, b in data.building_boosts.items() if factory.guid in b["effect"]["targets"]]
+        # a granary whose buffs another one in range blocks adds nothing (and would be listed in the tooltip)
+        blocked = {x for g in reaching for buff in data.building_boosts[g]["effect"]["buffs"] for x in blocked_buffs(data, buff)}
         return FactorySettings(
             aqueduct=bool(factory.raw.get("aqueduct")),
             silo=module is not None and self.engine.unlocked(module["guid"]),
             effects=[g for g, area in data.area_boosts.items() if factory.guid in area["effect"]["targets"]],
-            building_effects=[g for g, b in data.building_boosts.items() if factory.guid in b["effect"]["targets"]],
+            building_effects=[g for g in reaching if not set(data.building_boosts[g]["effect"]["buffs"]) <= blocked],
         )
 
     def setup(self, guid: int) -> BestSetup | None:

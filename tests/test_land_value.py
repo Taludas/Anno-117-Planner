@@ -3,6 +3,7 @@
 per region and chains whose steps stand where their tiles cost the fewest residents."""
 
 import os
+from dataclasses import replace
 from types import SimpleNamespace
 
 import pytest
@@ -153,7 +154,7 @@ def test_goods_table_compares_with_houses() -> None:
     ctx, _hub, tiles = _tiles_view()
     tiles.boosts.setCurrentIndex(tiles.boosts.findData("none"))
     tiles.refresh()
-    assert tiles.table.columnCount() == 13
+    assert tiles.table.columnCount() == 14
     assert tiles.table.horizontalHeaderItem(6).toolTip()  # residents per tile has its infotip now
     patricians = _level(ctx.data, "Patricians")
     soap = next(r for r in tiles._rows if r["product"] == SOAP and r["level"] == patricians)
@@ -218,7 +219,7 @@ def test_balanced_chain_in_the_table() -> None:
     tiles.boosts.setCurrentIndex(tiles.boosts.findData("none"))
     tiles.placement.setCurrentIndex(tiles.placement.findData("cheapest"))
     tiles.refresh()
-    assert tiles.table.columnCount() == 13
+    assert tiles.table.columnCount() == 14
     patricians = _level(ctx.data, "Patricians")
     row = next(r for r in tiles._rows if r["product"] == SOAP and r["level"] == patricians)
     chain = row["balanced"]
@@ -288,8 +289,9 @@ def test_tier_region_takes_the_land_cheapest_producer() -> None:
 
 
 def test_best_possible_boosts(data: GameData) -> None:
-    """Best possible: every building gets every granary in range (Aegyptus farms, they stack), Thoth's Library effect (his wonder
-    built) and in Latium the Hippodrome's rank X reward for buildings near Horse Breeders."""
+    """Best possible: every building gets the largest granary (Aegyptus farms; since game 3.0.1 it blocks the smaller
+    ones, so only it is listed), Thoth's Library effect (his wonder built) and in Latium the Hippodrome's rank X reward
+    for buildings near Horse Breeders."""
     from paxplanner.i18n import I18n
     from paxplanner.model.best_boosts import BestContext
     from paxplanner.ui.hub_tab import building_tiles
@@ -308,9 +310,16 @@ def test_best_possible_boosts(data: GameData) -> None:
         return found, granted
 
     lavender, granted = setup("Egyptian", "Lavender Grower")
-    # every granary in range: their effects stack (+15 + 25 + 35 %)
-    granaries = sorted(g for g, b in data.building_boosts.items() if lavender_guid(data, i18n) in b["effect"]["targets"])
-    assert len(granaries) == 3 and sorted(lavender.settings.building_effects) == granaries
+    # only the Capacious Granary (+35 %): it blocks the smaller ones, which would add nothing
+    granaries = [g for g, b in data.building_boosts.items() if lavender_guid(data, i18n) in b["effect"]["targets"]]
+    assert len(granaries) == 3
+    listed = [i18n.name(data.building_boosts[g]["emitters"][0]) for g in lavender.settings.building_effects]
+    assert listed == ["Capacious Granary"]
+    island, boosts = best("Egyptian")
+    island = replace(island, patron=lavender.patron, devotion=boosts.devotion)
+    factory = data.factories[lavender_guid(data, i18n)]
+    every = replace(lavender.settings, building_effects=granaries)
+    assert best.engine.boost(island, factory, every).factor == pytest.approx(lavender.boost.factor)
     assert lavender.settings.aqueduct and lavender.patron
     assert any("Thoth" in name for name in granted) and "Chariot and Crew" not in granted  # no Hippodrome in Aegyptus
     wheat, granted = setup("Roman", "Wheat Farm")
@@ -326,7 +335,7 @@ def test_best_possible_column() -> None:
     tiles.boosts.setCurrentIndex(tiles.boosts.findData("none"))
     tiles.placement.setCurrentIndex(tiles.placement.findData("cheapest"))
     tiles.refresh()
-    assert tiles.table.columnCount() == 13
+    assert tiles.table.columnCount() == 14
     patricians = _level(ctx.data, "Patricians")
     rows = {(r["product"], r["level"]): r for r in tiles._rows}
     best = tiles.best_rows(None, tiles.references(best=True))
@@ -405,6 +414,31 @@ def test_resident_items_in_the_table() -> None:
     tiles.placement.setCurrentIndex(tiles.placement.findData("cheapest"))  # Brooches are made in Albion
     brooches = next(r for r in tiles._rows if (r["product"], r["level"]) == (2156, patricians))
     assert 160507 in brooches["providers"]
+
+
+def test_best_possible_with_and_without_heroic_items() -> None:
+    """Best possible leaves out the heroic items adding residents for a good (Gabrias: Standing Lyres, Hlidaskelfo:
+    Loungers), ticked or not; the column next to it has all of them active."""
+    ctx, _hub, tiles = _tiles_view()
+    lyres, loungers = 2166, 2147
+    patricians = _level(ctx.data, "Patricians")
+    gabrias, hlidaskelfo = 160093, 160066
+    ctx.settings["tiles_items"] = {str(gabrias): {"boosted": True, "heroic": True}}
+    references = tiles.references(best=True)
+    without = tiles.best_rows(None, references, heroic=False)
+    with_heroic = tiles.best_rows(None, references, heroic=True)
+    assert without[(lyres, patricians)]["itemResidents"] == {}  # ticked, still left out
+    assert without[(loungers, patricians)]["itemResidents"] == {}
+    assert with_heroic[(lyres, patricians)]["itemResidents"] == {gabrias: 2.0}
+    assert with_heroic[(loungers, patricians)]["itemResidents"] == {hlidaskelfo: 2.0}  # not ticked, still counted
+    gain = with_heroic[(loungers, patricians)]["land"].gained - without[(loungers, patricians)]["land"].gained
+    assert gain > 0
+    ctx.settings["tiles_items"] = {}
+    tiles.refresh()
+    row = next(r for r in range(tiles.table.rowCount()) if tiles.table.item(r, 0).text().startswith("Loungers"))
+    assert tiles.table.item(row, tiles.BEST_HEROIC).data(Qt.ItemDataRole.UserRole) > tiles.table.item(row, tiles.BEST).data(
+        Qt.ItemDataRole.UserRole
+    )
 
 
 def test_column_titles_wrap() -> None:

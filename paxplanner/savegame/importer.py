@@ -62,8 +62,9 @@ def read_savegame(
             raise decode.ParseError("the session count does not match the session GUIDs")
         say("read")
         empire = convert.read_empire(outer)
-        governors = {g["guid"] for g in data.governors}
-        areas = [convert.read_session(xml, governors) for xml in sessions]
+        # the islands of governors and third-party traders: routes may load there
+        others = {g["guid"] for g in data.governors} | {t["guid"] for t in data.trade.get("traders", [])}
+        areas = [convert.read_session(xml, others) for xml in sessions]
         extras = [convert.read_session_extra(xml) for xml in sessions]
         plan, report = convert.build_plan(data, save.stem, empire, areas, extras, guids, city_names(data, language), language=language)
         history = convert.read_history(outer)
@@ -118,7 +119,11 @@ def merge_savegame(plan: Plan, imported: Plan, protected: bool = True, data: Gam
         island = replace(source)
         # supplies between the save's islands point at the plan's islands
         island.supplied_by = {
-            product: {ids.get(s, s): amount for s, amount in suppliers.items() if ids.get(s, s) in ids.values() or s.startswith("governor")}
+            product: {
+                ids.get(s, s): amount
+                for s, amount in suppliers.items()
+                if ids.get(s, s) in ids.values() or s.startswith(("governor", "trader"))
+            }
             for product, suppliers in source.supplied_by.items()
         }
         island.supplied_by = {p: s for p, s in island.supplied_by.items() if s}
@@ -150,6 +155,12 @@ def _merge_trade(plan: Plan, imported: Plan, ids: dict[str, str]) -> None:
     suppliers still are as the save's routes give them (exported with basis "measured")."""
     for guid, source in imported.governor_sources.items():
         plan.governor_sources.setdefault(guid, source)
+    # the governors' and traders' islands the routes load at: what the save gives now; a map slot set by hand stays
+    for key, source in imported.harbours.items():
+        before = plan.harbours.get(key)
+        if before is not None and before.map_slot and not source.map_slot:
+            source.map_slot = before.map_slot
+        plan.harbours[key] = source
     trade = (imported.ext.get("raw") or {}).get("trade") or {}
     raw = plan.ext.setdefault("raw", {})
     if trade.get("routes"):

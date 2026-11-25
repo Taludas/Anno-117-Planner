@@ -1,3 +1,3 @@
 """Anno 117 Planner."""
 
-__version__ = "1.4.0"
+__version__ = "1.5.0"

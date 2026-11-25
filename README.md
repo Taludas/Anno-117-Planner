@@ -134,7 +134,16 @@ Read your game's state from a savegame (`.a8s`) instead of entering it by hand. 
 * **Import savegame as new plan…** builds a plan from the save and stores it as a new plan file.
 * **Merge savegame into this plan…** updates the open plan with what is in the game.
 
-What a savegame brings: your islands with their names, the built buildings with their items, aqueducts, modules and buildings in range, residences, patrons and devotion, fertilities, island size and map position (on the campaign map every island, on a random map the Aegyptus islands and Cinis), harbours and piers, the splendour rank of your Amphitheatres and Hippodromes, the volcano's Volcanic Soil level and its unlocked effects, every producer type you built (the most productive type covers the demand, the others keep their built count as fixed buildings, and where the island also receives the good by route, all of them do and the suppliers bring the rest), the end factories of construction materials as the island's materials, researched discoveries, the dominant patron, switched-off needs, and your trade routes as suppliers with ship templates. A route that loads at a governor's island makes that governor's harbour a supplier; the harbour gives what the governor's production buildings in that region make.
+What a savegame brings: your islands with their names, the built buildings with their items, aqueducts, modules and buildings in range, residences, patrons and devotion, fertilities, island size and map position (on the campaign map every island, on a random map the Aegyptus islands and Cinis), harbours and piers, the splendour rank of your Amphitheatres and Hippodromes, the volcano's Volcanic Soil level and its unlocked effects, every producer type you built (the most productive type covers the demand, the others keep their built count as fixed buildings, and where the island also receives the good by route, all of them do and the suppliers bring the rest), the end factories of construction materials as the island's materials, researched discoveries, the dominant patron, switched-off needs, and your trade routes as suppliers with ship templates. A route that loads at a governor's island makes that island a supplier: each island of a governor on its own, with what its own production buildings make (the governor's offer only where none of its islands makes the good). A route loading at a third-party trader's island (Manx, Valeria, …) makes the trader a supplier with what his stock refills, at the trader's prices.
+
+How the routes become suppliers, per good:
+* **Order of supply:** an island gets the good from the stops the ship loads at before it, in the order it loads: first those since the last stop that unloaded the good, then the leftovers of those before. Each supplier gives **up to its surplus** (what its built buildings make beyond its own residents' needs and the islands it serves first), the last one covers the rest. So your own residents always come first, and a second producer only steps in when the first has nothing left.
+* **Island hopping:** a stop that unloads the good and loads it again keeps what it needs and passes the rest on. The islands after it are supplied through it.
+* **Governors and traders:** several governor islands or trader islands before the receiver supply in the same order, each up to what it produces or refills. A governor's or trader's island serving several of your islands is shared by them.
+* **Exports:** a good your ships unload at a non-player area (a governor's island, a trader's sector project) is demand of the islands that load it, measured from the recorded visits of the route. The Production column shows it as an export.
+* **Several goods on one route** each get their own suppliers; several routes to the same island add theirs in route order.
+
+You can change the order and the amounts afterwards with **Import from several islands…**.
 
 **What is in range** is measured from the save, per building type and per tier:
 
@@ -145,7 +154,7 @@ What a savegame brings: your islands with their names, the built buildings with 
 
 **Autosaves:** under **Settings → Savegame import**, tick **Merge new autosaves automatically**, choose your saves folder (`Documents\Anno 117 - Pax Romana\accounts\…`) and an interval. The planner then merges the newest autosave whenever the game has written a new one.
 
-**Tools:** decoding a save needs two free tools of the Anno modding community, RdaConsole and FileDBReader, and the .NET runtime (version 6 or newer, e.g. .NET 8). The first time you import, the planner offers to download the tools from GitHub, or you choose where you keep them; their paths can be changed under **Settings → Savegame import**. A late-game save takes about half a minute. Islands get their names from the game: the ones you gave them, else the game's default names, also those of islands taken over from rivals.
+**Tools:** decoding a save needs two free tools of the Anno modding community, RdaConsole and FileDBReader, and the .NET runtime. **The planner does not install .NET for you:** if you don't have it yet, download and run the **.NET Desktop Runtime (x64)** installer from https://dotnet.microsoft.com/download/dotnet (version 6 or newer; .NET 8 or later is recommended; the runtime is enough, you don't need the SDK), then restart the planner. **Settings → Savegame import** shows whether it was found, and its **Get .NET 8** button opens the download page. The first time you import, the planner offers to download the tools from GitHub, or you choose where you keep them; their paths can be changed under **Settings → Savegame import**. A late-game save takes about half a minute. Islands get their names from the game: the ones you gave them, else the game's default names, also those of islands taken over from rivals.
 
 ---
 
@@ -290,7 +299,7 @@ The **panel on the right** shows:
   * yourself. Where several building types make the good, the planner starts with the one that makes the most per building on this island (with its productivity), among those the island can build; you can choose another,
   * **Import from** *another island* (the supplier then produces more, and a route appears),
   * **Import from** *a governor's harbour*, once you've added that harbour on the Workshop's Trade page. It gives at most what the governor produces, and the name shows that rate. A route appears, and any remaining demand counts as bought from traders,
-  * **Import from several islands…** to split it, including governor harbours,
+  * **Import from several islands…** to split it, including governor harbours. The suppliers deliver in the listed order (▲ / ▼ change it), each with a fixed t/min, **up to its surplus** (what its built buildings make beyond its own needs and the islands it serves first; a governor up to what it produces) or **the rest**,
   * **Import (trade)** from traders, which adds no buildings,
   * **Fixed buildings…** sets a number of buildings per type that run at full output, for example 9 Gold Washers next to your Gold Mines. They supply first; the type chosen above, or the suppliers, cover the rest. That's how you produce part of a good on the island and import the rest. The Buildings column shows them as "+ 9 fixed", and the tooltip shows what each type makes and any surplus.
 * **t/min:** the demand. Green means passive trade covers part of it; hover for tons and coins.
@@ -321,7 +330,7 @@ In the receiving island's **Production** column, choose **Import from** *the sup
 
 ### 2. Island positions
 
-Choose your **map template**, **size** and whether you play with **Prophecies of Ash** (larger Latium with Cinis). Pick a region, select an island on the left and click its spot. Governor harbours you've added are listed too, so place them where that governor's main island is in your game. Aegyptus has one fixed map. **Campaign** is the campaign's map of Latium and Albion: the fixed islands are named after their file (Player 01, Large 01), the random slots are numbered; the size choice doesn't apply. Routes with unplaced islands are listed with a warning. **Large map…** opens the list and the map in a window almost the size of your screen.
+Choose your **map template**, **size** and whether you play with **Prophecies of Ash** (larger Latium with Cinis). Pick a region, select an island on the left and click its spot. Governor harbours you've added are listed too, so place them where that governor's island is in your game, as are the governors' and traders' islands a savegame import found. The traders' and raiders' islands are slots of their own (dashed, *Trader 1*, *Raider 1*): only harbours go there, and a savegame import places a trader's or pirate's island on its slot. In Aegyptus a ship reaches them through the water around the island. Aegyptus has one fixed map. **Campaign** is the campaign's map of Latium and Albion: the fixed islands are named after their file (Player 01, Large 01), the random slots are numbered; the size choice doesn't apply. Routes with unplaced islands are listed with a warning. **Large map…** opens the list and the map in a window almost the size of your screen.
 
 ![Island positions](docs/screenshots/1.0.0/calculator_positions.png)
 *Islands and a governor's harbour placed on the Latium map, with their route.*
@@ -460,11 +469,11 @@ Pick an NPC trader, pirate or governor on the left. The pirates (Caeso in Latium
 
 **2. You collect from their main harbour with your own ships.** This is the governor's main benefit, because you can bring all their production to one island:
 
-1. Under **Buy at the governor's harbour with your own ships**, click **Add this harbour to the plan**.
+1. Under **Buy at the governor's harbour with your own ships**, click **Add the governor's harbour**. A governor produces on each of his islands, and your routes may call at several of them: **Add another harbour** adds one more, and **Name and rates…** sets its name, region and what it gives per good (the main harbour's rates follow this page's game phase and region). Choose the harbour to work with in the list next to the buttons.
 2. Tick the goods in the table, choose an island and click **Deliver ticked goods to**. Or choose the harbour as the source of a good in the Calculator's **Production** column. Either way, that island stops producing the good.
 3. Under Calculator → Trade routes → **Island positions**, place the harbour. The route then appears under **Routes** with the governor as its start, where you pick the ship and see the ships needed.
 
-The section lists what you use of each good, such as *Bread: 5 of 5 t/min used*. If an island needs more than the harbour gives, the rest counts as bought from traders. Goods bought at the harbour come off the island's balance at the governor's price, under **Bought from NPCs**. A route loading more per ship than the harbour's stock limit turns red. The harbour follows the game phase and region chosen on this page. **Remove this harbour from the plan** also removes its deliveries.
+The section lists what you use of each good, such as *Bread: 5 of 5 t/min used*. If an island needs more than the harbour gives, the rest counts as bought from traders. Goods bought at the harbour come off the island's balance at the governor's price, under **Bought from NPCs**. A route loading more per ship than the harbour's stock limit turns red. The harbour follows the game phase and region chosen on this page. **Remove this harbour** also removes its deliveries.
 
 ![The governor's harbour section](docs/screenshots/1.0.0/hub_governor_harbour.png)
 *The harbour added to the plan, what you use of each good, and the governor's fleet.*

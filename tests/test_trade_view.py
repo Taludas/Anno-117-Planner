@@ -228,8 +228,52 @@ def test_governor_fleet_grows_and_the_harbour_reaches_the_plan() -> None:
     trade.harbour_target.setCurrentIndex(0)
     trade.harbour_deliver.click()
     assert island.supplied_by[product] == {"governor:31100": -1.0}
-    trade.harbour_button.click()
+    trade.harbour_remove.click()
     assert 31100 not in ctx.plan.governor_sources and product not in island.supplied_by
+
+
+def test_a_governor_can_have_several_harbours() -> None:
+    """Besides the main harbour (it follows the page), any number of others: each with its own name, region and t/min
+    per good, chosen in the list for deliveries; removing one leaves the others."""
+    from paxplanner.ui.hub_tab import HarbourDialog
+
+    ctx, _hub, trade = _trade("Normal")
+    trade.select_trader(31100)  # Tarragon
+    session = next(s["guid"] for s in ctx.data.playable_sessions() if s.get("regionId") == "Roman")
+    island = IslandPlan(name="a", session=session)
+    ctx.plan.islands[:] = [island]
+    ctx.plan.governor_sources.clear()
+    ctx.plan.harbours.clear()
+    trade.phase.setCurrentIndex(trade.phase.count() - 1)
+    trade.refresh()
+    trade.harbour_button.click()  # the main harbour
+    trade.harbour_button.click()  # a second one, with the same rates to start with
+    trade.harbour_button.click()  # a third one
+    assert set(ctx.plan.harbours) == {"governor:31100@m2", "governor:31100@m3"} and 31100 in ctx.plan.governor_sources
+    assert trade.harbour_pick.count() == 3 and trade.harbour_pick.currentData() == "governor:31100@m3"
+    second = ctx.plan.harbours["governor:31100@m2"]
+    assert second.owner == 31100 and second.kind == "governor" and second.name.endswith("2")
+    # name and rates of the second harbour: one good only, at 1.5 t/min
+    product = next(iter(second.goods))
+    dialog = HarbourDialog(ctx, trade.icons, second, dict(second.goods))
+    dialog.name.setText("Tarragon – Lusitania")
+    for good, spin in dialog.spins.items():
+        spin.setValue(1.5 if good == product else 0.0)
+    dialog.apply()
+    assert second.name == "Tarragon – Lusitania" and second.goods == {product: 1.5}
+    # deliver from the chosen harbour
+    trade.refresh()
+    trade.harbour_pick.setCurrentIndex(trade.harbour_pick.findData("governor:31100@m2"))
+    row = next(r for r in range(trade.offered.rowCount()) if trade.offered.item(r, 0).data(Qt.ItemDataRole.UserRole) == product)
+    trade.offered.item(row, 0).setCheckState(Qt.CheckState.Checked)
+    trade.harbour_target.setCurrentIndex(0)
+    trade.harbour_deliver.click()
+    assert island.supplied_by[product] == {"governor:31100@m2": -1.0}
+    assert ctx.engine().import_split(island, product, 100.0)["governor:31100@m2"] == pytest.approx(1.5)  # at most its rate
+    trade.harbour_pick.setCurrentIndex(trade.harbour_pick.findData("governor:31100@m2"))
+    trade.harbour_remove.click()
+    assert set(ctx.plan.harbours) == {"governor:31100@m3"} and product not in island.supplied_by
+    assert 31100 in ctx.plan.governor_sources
 
 
 def test_pirates_trade_under_a_treaty() -> None:
