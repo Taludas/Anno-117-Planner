@@ -52,6 +52,8 @@ Your plan and settings are saved automatically when you close the app:
 * Windows: `%APPDATA%\Anno117Planner`
 * Linux: `~/.config/Anno117Planner`
 
+**Updates:** at start the planner asks GitHub for a newer release (switch it off with **☰ → Check for updates at start**). A newer one shows an **Update** button at the top: it shows what changed and downloads the archive into your Downloads folder. Close the planner and unpack it into a new folder or over the old one; your plans and settings stay where they are. **☰ → Check for updates…** asks at any time. Nothing but the request for the latest release is sent.
+
 ---
 
 ## Your first plan in five minutes
@@ -139,6 +141,7 @@ What a savegame brings: your islands with their names, the built buildings with 
 How the routes become suppliers, per good:
 * **Order of supply:** an island gets the good from the stops the ship loads at before it, in the order it loads: first those since the last stop that unloaded the good, then the leftovers of those before. Each supplier gives **up to its surplus** (what its built buildings make beyond its own residents' needs and the islands it serves first), the last one covers the rest. So your own residents always come first, and a second producer only steps in when the first has nothing left.
 * **Island hopping:** a stop that unloads the good and loads it again keeps what it needs and passes the rest on. The islands after it are supplied through it.
+* **Goods a route never ships:** a good put on a route only to send the ship to a certain pier (ghost cargo), or a slot whose loading island never has the good, gives no supply. The savegame records no pier, so the two look the same. The import names such routes when it finishes and marks them in the exchange file's routes (`ghostCargo` in the planner's block of the station). A good counts as ghost cargo when the islands loading it don't make it, no route brings it there, and the route's recorded visits moved other goods but never this one.
 * **Governors and traders:** several governor islands or trader islands before the receiver supply in the same order, each up to what it produces or refills. A governor's or trader's island serving several of your islands is shared by them.
 * **Exports:** a good your ships unload at a non-player area (a governor's island, a trader's sector project) is demand of the islands that load it, measured from the recorded visits of the route. The Production column shows it as an export.
 * **Several goods on one route** each get their own suppliers; several routes to the same island add theirs in route order.
@@ -745,6 +748,8 @@ Each data set is its own script in `assetextractor/conversion/paxplanner/`. Hand
 build.bat        # Windows -> dist\Anno117Planner\Anno117Planner.exe
 ./build.sh       # Linux   -> dist/Anno117Planner/Anno117Planner
 ```
+
+The update notice reads the latest release of `Taludas/Anno-117-Planner` (`paxplanner/update.py`): tag it with the version (`v1.6.0`), attach the Windows archive as a `.zip` and the Linux archive with `linux` in its name. Drafts and pre-releases are not offered.
 
 ### Translations
 

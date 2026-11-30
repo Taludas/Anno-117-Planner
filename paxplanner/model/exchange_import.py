@@ -387,8 +387,9 @@ class Importer:
                 island.producers[product] = producer
             else:
                 report.add("carried", "unknownIds", island=island.name, kind="producer", ids=str(producer))
-        # several producer types of one good built: the file's producer (else the type with the most buildings) covers
-        # the demand, the other types run with their built count as fixed buildings
+        # the producer a file does not state (spec, products): the type with the most buildings of the good on the
+        # island, the lower GUID on a tie; with none built the planner's default. Several types built: that producer
+        # covers the demand, the other types run with their built count as fixed buildings
         by_product: dict[int, list[int]] = defaultdict(list)
         for factory in island.existing:
             record_ = data.factories.get(factory)
@@ -397,12 +398,14 @@ class Importer:
         named = {as_int(k): as_int(_dict(v).get("producer")) for k, v in _dict(record.get("products")).items()}
         own_file = _dict(self.doc.get("generator")).get("name") == GENERATOR  # the planner's own files state them already
         for product, types in by_product.items():
-            if len(types) < 2 or own_file:
+            if own_file:
                 continue
             main = island.producers.get(product) or named.get(product)
-            if not main:
+            if not main and product not in island.producers:
                 main = max(types, key=lambda f: (island.existing[f], -f))
                 island.producers[product] = main
+            if len(types) < 2 or not main:
+                continue
             fixed = [f for f in types if f != main and f not in island.fixed_producers]
             for factory in fixed:
                 island.fixed_producers[factory] = island.existing[factory]
@@ -606,11 +609,14 @@ class Importer:
                 effect = as_int(key)
                 if effect in self.data.volcano_effects and (scale := as_float(value)) is not None:
                     scales[effect].append(scale)
+        derived = max((max(v) for v in scales.values()), default=0.0)
         if stored:
+            # a writer that states only the switch and the phase (the calculator: enabled, Dormant Volcano) has its
+            # level and unlocked effects in the volcano effects' scales (conversion rules)
             plan.volcano = VolcanoSettings(
                 enabled=bool(stored.get("enabled", False)),
-                level=int(as_int(stored.get("level")) or 1),
-                effects=_ints(stored.get("effects")),
+                level=int(as_int(stored.get("level")) or (derived if derived > 0 else 1)),
+                effects=_ints(stored.get("effects")) if "effects" in stored else sorted(e for e, v in scales.items() if max(v) > 0),
                 phase=as_int(stored.get("phase")),
                 durations={
                     p: d
@@ -701,18 +707,20 @@ class Importer:
                 plan.harbours[str(key)] = load_harbour(_dict(raw))
             except (KeyError, TypeError, ValueError):
                 continue  # not a harbour this planner wrote
+        manual = 0  # harbours of a file without this planner's keys: "governor:<g>@m<n>"
         for entry in _list(trade.get("governorHarbours")):
             entry = _dict(entry)
-            if _dict(_dict(entry.get("ext")).get(EXT_ID)).get("aggregate") is True and plan.harbours:
-                continue  # the sum of a governor's islands this planner wrote: its islands are in ext.planner.harbours
+            own = _dict(_dict(entry.get("ext")).get(EXT_ID))
+            if own.get("aggregate") is True and plan.harbours:
+                continue  # the sum of a governor's islands planner 1.5.0 wrote: its islands are in ext.planner.harbours
             governor = as_int(entry.get("governor"))
             region = entry.get("region")  # the region GUID (planner 1.1.0: its id, "Roman")
             region_id = (self.data.regions.get(region) or {}).get("id") if isinstance(region, int) else region
             sessions = rules.sessions_of(str(region_id)) if isinstance(region_id, str) else []
-            session = as_int(entry.get("session")) or (sessions[0] if sessions else None)
+            reference = _dict(entry.get("gameIsland"))
+            session = as_int(entry.get("session")) or as_int(reference.get("sessionGuid")) or (sessions[0] if sessions else None)
             if governor is None or session is None:
                 continue
-            own = _dict(_dict(entry.get("ext")).get(EXT_ID))
             slot = own.get("slot", _dict(entry.get("position")).get("slot"))
             goods_entry = entry.get("goods")
             if isinstance(goods_entry, list):
@@ -723,12 +731,39 @@ class Importer:
                 p: as_float(v) for k, v in _dict(entry.get("stockLimits") or entry.get("limits")).items() if (p := as_int(k)) is not None
             }
             limits.update({p: None for p in _ints(own.get("unlimited"))})
-            plan.governor_sources[governor] = GovernorSource(
+            goods = {p: r for k, v in pairs if (p := as_int(k)) is not None and (r := as_float(v)) is not None}
+            main = f"{GOVERNOR_PREFIX}{governor}"
+            area = key_of(reference, rules.region(session))
+            key = str(own.get("harbour") or "")
+            if not key:
+                # another writer's entry: the governor's first entry without island is its main harbour, an island's
+                # entry a harbour of that island, any other a harbour of its own (several entries: the sum, R54 note)
+                if area is not None:
+                    key = f"{main}@{area}"
+                elif governor not in plan.governor_sources:
+                    key = main
+                else:
+                    manual += 1
+                    key = f"{main}@m{manual}"
+            if key == main:
+                plan.governor_sources[governor] = GovernorSource(
+                    session=session,
+                    name=str(names.get(str(governor)) or ""),
+                    map_slot=None if slot is None else str(slot),
+                    goods=goods,
+                    limits=limits,
+                )
+                continue
+            before = plan.harbours.get(key)
+            plan.harbours[key] = GovernorSource(
                 session=session,
-                name=str(names.get(str(governor)) or ""),
+                name=before.name if before is not None else str(names.get(str(governor)) or ""),
                 map_slot=None if slot is None else str(slot),
-                goods={p: r for k, v in pairs if (p := as_int(k)) is not None and (r := as_float(v)) is not None},
+                goods=goods,
                 limits=limits,
+                kind="governor",
+                owner=governor,
+                area=area if area is not None else (before.area if before is not None else None),
             )
         imports = _list(trade.get("imports"))
         if trade.get("routes") and not imports:
@@ -775,7 +810,9 @@ class Importer:
                 if order and owners(order) == owners(current):
                     receiver.supplied_by[product] = order
                     measured = f"{receiver.id}|{product}"
-                    if measured in self.measured:
+                    # traders only: the file has no entry to carry basis "measured", the planner's list does
+                    traders_only = not owners(order) and not current
+                    if measured in self.measured or (traders_only and key in _list(self.ext_planner.get("measuredImports"))):
                         self.measured[measured] = dict(order)
 
     def _import_entry(self, plan: Plan, entry: Json) -> None:
@@ -802,8 +839,6 @@ class Importer:
             if supplier.get("governor") is not None:
                 governor = as_int(supplier["governor"])
                 if governor is not None:
-                    if supplier.get("default"):
-                        report.add("not_mapped", "governorDefault", island=receiver.name, product=product_name)
                     suppliers.append((f"{GOVERNOR_PREFIX}{governor}", supplier))
                 continue
             target = self.id_map.get(str(supplier.get("island")))
@@ -814,43 +849,53 @@ class Importer:
                 degraded = True
                 continue
             suppliers.append((target, supplier))
-        islands = [(i, s) for i, s in suppliers if not i.startswith(GOVERNOR_PREFIX)]
-        flagged = [i for i, s in islands if s.get("default") is True]
+        flagged = [i for i, s in suppliers if s.get("default") is True]
         if len(flagged) > 1:
             report.add("not_mapped", "multipleDefaults", island=receiver.name, product=product_name)
             return
         residual = flagged[0] if flagged else None
         if residual is None:
-            # CP2: the largest share; a tie goes to the lexically smallest island id of the file
+            # CP2: the island supplier with the largest share; a tie goes to the lexically smallest island id of the file
             shared = [
-                (as_float(s.get("share")) or 0.0, str(s.get("island")), i) for i, s in islands if as_float(s.get("share")) is not None
+                (as_float(s.get("share")) or 0.0, str(s.get("island")), i)
+                for i, s in suppliers
+                if not i.startswith(GOVERNOR_PREFIX) and as_float(s.get("share")) is not None
             ]
             if shared:
                 residual = min(shared, key=lambda p: (-p[0], p[1]))[2]
         delivered: dict[str, float] = {}
-        everything = set(_list(self.ext_planner.get("governorResidual")))  # the planner's own: a governor covering the rest
-        caps = _dict(self.ext_planner.get("supplierCaps"))  # the planner's own: its cap behind a delivered amount
-        surplus = set(_list(self.ext_planner.get("surplusSuppliers")))  # the planner's own: up to the surplus
+        # planner 1.5.0 kept a governor covering the rest, its caps behind a delivered amount and the suppliers up to
+        # their surplus in ext.planner; now the suppliers' default, maximum and mode say so
+        everything = set(_list(self.ext_planner.get("governorResidual")))
+        caps = _dict(self.ext_planner.get("supplierCaps"))
+        surplus = set(_list(self.ext_planner.get("surplusSuppliers")))
         for supplier_id, supplier in suppliers:
             file_key = supplier_id if supplier_id.startswith(GOVERNOR_PREFIX) else str(supplier.get("island"))
-            if (
+            legacy = f"{entry.get('island')}|{product}|{file_key}"
+            maximum = as_float(supplier.get("maximum"))
+            if supplier_id == residual or (
                 supplier_id.startswith(GOVERNOR_PREFIX)
-                and f"{entry.get('island')}|{product}|{supplier_id[len(GOVERNOR_PREFIX) :]}" in everything
+                and f"{entry.get('island')}|{product}|{file_key[len(GOVERNOR_PREFIX) :]}" in everything
             ):
-                delivered[supplier_id] = EVERYTHING
-            elif supplier_id != residual and f"{entry.get('island')}|{product}|{file_key}" in surplus and not supplier.get("amount"):
-                delivered[supplier_id] = SURPLUS
-            elif supplier_id != residual:
+                amount = EVERYTHING
+            elif supplier.get("mode") == "surplus" or (legacy in surplus and not supplier.get("amount")):
+                amount = SURPLUS
+            elif maximum is not None:
+                amount = maximum  # the most the supplier ships: the planner's cap
+                minimum = float(as_float(supplier.get("amount")) or 0.0)
+                if minimum > 0:
+                    self.minimums.append((receiver.id, product, supplier_id, minimum))  # reported where not delivered
+            else:
                 amount = float(as_float(supplier.get("amount")) or 0.0)
-                cap = _dict(caps.get(f"{entry.get('island')}|{product}|{file_key}"))
+                cap = _dict(caps.get(legacy))
                 if as_float(cap.get("cap")) and abs(amount - float(as_float(cap.get("written")) or 0.0)) <= 1e-6:
                     amount = float(as_float(cap["cap"]) or 0.0)  # the amount is as the planner wrote it: its cap again
                 elif amount > 0:
                     self.minimums.append((receiver.id, product, supplier_id, amount))
-                delivered[supplier_id] = amount
+            for member, value in self._governor_members(plan, supplier_id, product, amount):
+                delivered[member] = value
         if residual is not None:
-            delivered[residual] = -1.0  # covers the rest
-            amount = as_float(next(s for i, s in islands if i == residual).get("amount"))
+            amount = as_float(next(s for i, s in suppliers if i == residual).get("amount"))
             if amount:
                 report.add("approximated", "residualMinimum", island=receiver.name, product=product_name, amount=amount)
         if delivered:
@@ -864,6 +909,26 @@ class Importer:
                 self.measured[f"{receiver.id}|{product}"] = dict(delivered)
             if degraded:
                 self.degraded[f"{entry.get('island')}|{product}"] = dict(delivered)
+
+    @staticmethod
+    def _governor_members(plan: Plan, supplier: str, product: int, amount: float) -> list[tuple[str, float]]:
+        """The plan's suppliers behind a file supplier: an island as it is; a governor with several harbours (main
+        harbour and islands) is the sum of them (spec, Governor harbours): each gives up to its surplus and the last
+        covers the rest where the governor does, a maximum is split by the harbours' rates of the good."""
+        if not supplier.startswith(GOVERNOR_PREFIX):
+            return [(supplier, amount)]
+        governor = int(supplier[len(GOVERNOR_PREFIX) :])
+        members = [supplier] if governor in plan.governor_sources else []
+        members += [k for k, h in plan.harbours.items() if h.kind == "governor" and h.owner == governor]
+        if len(members) <= 1:
+            return [(members[0] if members else supplier, amount)]
+        if amount == EVERYTHING:
+            return [(m, SURPLUS) for m in members[:-1]] + [(members[-1], EVERYTHING)]
+        if amount == SURPLUS or amount <= 0:
+            return [(m, amount) for m in members]
+        rates = [float((plan.governor_source(m) or GovernorSource(session=0)).goods.get(product, 0.0)) for m in members]
+        total = sum(rates)
+        return [(m, round(amount * (r / total if total > 0 else 1.0 / len(members)), 6)) for m, r in zip(members, rates, strict=True)]
 
     # ------------------------------------------------------------------ helpers
 

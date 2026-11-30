@@ -89,6 +89,7 @@ QToolTip {{
 QWidget#clear {{ background: transparent; }}
 QFrame#hofLine {{ background: {GOLD_SOFT}; border: none; }}
 QPushButton#hofOwned {{ background: #3f7a2a; color: {FG_MAIN}; padding: 6px 30px; }}
+QPushButton#updateButton {{ background: {BURGUNDY}; color: {PARCHMENT}; border: 1px solid {GOLD}; padding: 4px 14px; font-weight: bold; }}
 QPushButton#hofBuy {{ padding: 6px 40px; font-size: 14pt; }}
 QFrame#panel, QWidget#panel {{
     background: {BG_SECTION};

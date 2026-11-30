@@ -434,38 +434,48 @@ def test_edited_supplier_wins(data: GameData) -> None:
 
 
 def test_supplier_amount_cap_and_minimum(data: GameData) -> None:
-    """The planner's supplier amount is a cap, the format's a minimum: the export writes what the supplier delivers
-    and keeps the cap in ext.planner; another tool's minimum above the demand is reported."""
+    """The planner's supplier amount is a cap: the format's maximum. As the format's minimum the export writes what the
+    supplier delivers; a minimum of another tool above what the planner delivers is reported. Files of planner 1.5.0
+    kept the cap in ext.planner.supplierCaps."""
     roma = IslandPlan("Roma", LATIUM, id="roma", residences={LIBERTI: 100}, supplied_by={SARDINES: {"ostia": 50.0}})
     plan = Plan(islands=[roma, IslandPlan("Ostia", LATIUM, id="ostia")])
     need = Engine(data, plan, round_buildings=False).solve()["roma"].imports[SARDINES]
     assert 0 < need < 50.0
     out, _ = plan_to_document(plan, data)
     supplier = out["trade"]["imports"][0]["suppliers"][0]
-    assert supplier == {"island": "ostia", "amount": round(need, 6)}
-    assert out["ext"]["planner"]["supplierCaps"] == {f"roma|{SARDINES}|ostia": {"cap": 50.0, "written": round(need, 6)}}
+    assert supplier == {"island": "ostia", "maximum": 50.0, "amount": round(need, 6)}
+    assert "supplierCaps" not in out["ext"]["planner"]
     back, report = _read(out, data)
     assert back.islands[0].supplied_by == {SARDINES: {"ostia": 50.0}} and "supplierMinimum" not in _codes(report, "approximated")
     # another tool asks for at least 50 t/min: the planner reads it as a cap and says so
+    del supplier["maximum"]
     supplier["amount"] = 50.0
     back, report = _read(out, data)
     assert back.islands[0].supplied_by == {SARDINES: {"ostia": 50.0}} and "supplierMinimum" in _codes(report, "approximated")
+    # planner 1.5.0: the cap behind the delivered amount in ext.planner
+    supplier["amount"] = round(need, 6)
+    out["ext"]["planner"]["supplierCaps"] = {f"roma|{SARDINES}|ostia": {"cap": 50.0, "written": round(need, 6)}}
+    back, _ = _read(out, data)
+    assert back.islands[0].supplied_by == {SARDINES: {"ostia": 50.0}}
     # a cap the island uses in full is written as it is
     roma.supplied_by = {SARDINES: {"ostia": round(need / 2, 3)}}
     out, _ = plan_to_document(plan, data)
-    assert out["trade"]["imports"][0]["suppliers"][0]["amount"] == round(need / 2, 3) and not out["ext"]["planner"].get("supplierCaps")
+    assert out["trade"]["imports"][0]["suppliers"][0] == {"island": "ostia", "maximum": round(need / 2, 3), "amount": round(need / 2, 3)}
 
 
 def test_measured_imports_from_savegame_routes(data: GameData) -> None:
     """Suppliers a savegame's routes gave (ext.planner.measuredImports) are written with basis "measured" and without
-    minimums: their amounts are the planner's split of the demand. They come back on import; an edit makes the entry
-    "planned" with its amount."""
+    minimums: their amounts are the planner's split of the demand (its caps: maximum). They come back on import; an
+    edit makes the entry "planned" with its amount."""
     roma = IslandPlan("Roma", LATIUM, id="roma", residences={LIBERTI: 100}, supplied_by={SARDINES: {"ostia": 0.05, "capua": -1.0}})
     plan = Plan(islands=[roma, IslandPlan("Ostia", LATIUM, id="ostia"), IslandPlan("Capua", LATIUM, id="capua")])
     plan.ext = {"planner": {"measuredImports": {f"roma|{SARDINES}": {"ostia": 0.05, "capua": -1.0}}}}
     out, _ = plan_to_document(plan, data)
     entry = out["trade"]["imports"][0]
-    assert entry["basis"] == "measured" and entry["suppliers"] == [{"island": "ostia"}, {"island": "capua", "default": True}]
+    assert entry["basis"] == "measured" and entry["suppliers"] == [
+        {"island": "ostia", "maximum": 0.05},
+        {"island": "capua", "default": True},
+    ]
     back, report = _read(out, data)
     assert back.islands[0].supplied_by == {SARDINES: {"ostia": 0.05, "capua": -1.0}} and "supplierMinimum" not in _codes(
         report, "approximated"
@@ -475,7 +485,7 @@ def test_measured_imports_from_savegame_routes(data: GameData) -> None:
     roma.supplied_by[SARDINES]["ostia"] = 0.02
     out, _ = plan_to_document(plan, data)
     entry = out["trade"]["imports"][0]
-    assert entry["basis"] == "planned" and entry["suppliers"][0] == {"island": "ostia", "amount": 0.02}
+    assert entry["basis"] == "planned" and entry["suppliers"][0] == {"island": "ostia", "maximum": 0.02, "amount": 0.02}
     # a reader that drops the basis (the calculator) keeps ext.planner: the entry stays measured while unchanged
     roma.supplied_by[SARDINES]["ostia"] = 0.05
     out, _ = plan_to_document(plan, data)
@@ -677,7 +687,7 @@ def test_governor_harbour_shape(data: GameData) -> None:
     harbour = out["trade"]["governorHarbours"][0]
     assert harbour["region"] == data.region_by_id["Roman"]["guid"] and harbour["goods"][0] == {"product": 2068, "rate": 4.0}
     assert harbour["stockLimits"] == {str(SARDINES): 50.0} and "position" not in harbour
-    assert harbour["ext"]["planner"] == {"slot": "3", "unlimited": [2068]}
+    assert harbour["ext"]["planner"] == {"harbour": "governor:7", "slot": "3", "unlimited": [2068]}
     back, _ = _read(out, data)
     assert back.governor_sources == plan.governor_sources
     legacy = {

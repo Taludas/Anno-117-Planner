@@ -183,6 +183,15 @@ def _merge_trade(plan: Plan, imported: Plan, ids: dict[str, str]) -> None:
         if island is not None and island.supplied_by.get(int(product)) == entry:
             measured[f"{island.id}|{product}"] = entry
     planner["measuredImports"] = measured
+    # route goods that only choose a pier, as the latest save has them
+    ghosts = [
+        {**g, "loadedAt": [ids.get(i, i) for i in g["loadedAt"]], "unloadedAt": [ids.get(i, i) for i in g["unloadedAt"]]}
+        for g in (imported.ext.get("planner") or {}).get("ghostCargo") or []
+    ]
+    if ghosts:
+        planner["ghostCargo"] = ghosts
+    else:
+        planner.pop("ghostCargo", None)
     # an island's id in an exchange file (its own where an import had to replace it)
     file_ids = {str((i.ext.get("planner") or {}).get("exchangeId") or i.id) for i in plan.islands if i.id in ids.values()}
     planner["fileIslands"] = sorted({*planner.get("fileIslands", []), *file_ids})
@@ -215,6 +224,9 @@ MEASURED = (
 )  # fmt: skip
 
 
+MAP_KEYS = ("mapFile", "mapAsset", "element", "x", "z", "height")  # position keys a savegame gives (spec, Maps)
+
+
 def _update_island(
     target: IslandPlan, source: IslandPlan, protected: bool, heroic: set[Any], data_factories: dict[int, Any] | None = None
 ) -> None:
@@ -226,6 +238,11 @@ def _update_island(
             raw[key] = measured[key]
         else:
             raw.pop(key, None)
+    # the island's place on the save's map (game keys); a slot and other keys of the plan stay
+    position = {k: v for k, v in (raw.get("position") or {}).items() if k not in MAP_KEYS}
+    position.update(measured.get("position") or {})
+    if position:
+        raw["position"] = position
     planner = target.ext.setdefault("planner", {})
     for key in ("factoriesImported", "moduleProjection"):
         planner[key] = {**(planner.get(key) or {}), **((source.ext.get("planner") or {}).get(key) or {})}

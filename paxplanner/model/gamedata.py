@@ -357,6 +357,18 @@ class GameData:
         return {t["region"]: t for t in atlas.get("templates", []) if t.get("campaign")}
 
     @cached_property
+    def map_template_files(self) -> dict[str, int]:
+        """Template file name without extension (lower case) -> GUID of its ``MapTemplate`` asset, the Prophecies of
+        Ash version of a map under the same asset. A savegame records the file (``GameSessionManager/MapTemplate``)."""
+        atlas = _load(self.directory, "island_atlas", {})
+        files: dict[str, int] = {}
+        for template in atlas.get("templates", []):
+            for path in (template.get("file"), (template.get("dlc01") or {}).get("file")):
+                if path:
+                    files[str(path).replace("\\", "/").rsplit("/", 1)[-1].rsplit(".", 1)[0].lower()] = int(template["guid"])
+        return files
+
+    @cached_property
     def egypt_template(self) -> dict[str, Any] | None:
         """Aegyptus' map template from the island atlas (it has only one): where its traders, the sector project's
         dock and the pirate lie."""

@@ -337,6 +337,7 @@ def test_save_with_missing_elements(tmp_path: Path) -> None:
                 "</None>",
                 "<None />",
                 "</Stations>",
+                "<ManuallySaved>01</ManuallySaved>",
                 "</None>",
                 "</RouteMap>",
                 "<MetaTechHandler>",
@@ -352,7 +353,7 @@ def test_save_with_missing_elements(tmp_path: Path) -> None:
     empire = read_empire(outer)
     assert empire["techs"] == [] and empire["queue"] == []
     route = empire["routes"][7]
-    assert route["name"] == ""
+    assert route["name"] == "" and route["manual"] is True  # ManuallySaved: the route's exchange "manual"
     assert route["stations"][0] == {"area": 5, "owner": 0, "slots": [{"product": 2080, "amount": 10, "load": True, "index": 0}]}
     assert route["stations"][1]["slots"] == []
 
@@ -547,10 +548,11 @@ def test_governor_harbour_from_the_routes(data: GameData) -> None:
     assert plan.ext["planner"]["measuredImports"] == {f"a100|{SARDINES}": roma.supplied_by[SARDINES]}
     document, _ = plan_to_document(plan, data)
     entry = document["trade"]["imports"][0]
-    assert entry["basis"] == "measured" and {"governor": governor} in entry["suppliers"]
-    # one harbour per governor in the format, the sum of its islands; the planner keeps its islands itself
-    written = document["trade"]["governorHarbours"][0]
-    assert written["governor"] == governor and written["ext"]["planner"] == {"aggregate": True}
+    assert entry["basis"] == "measured" and {"governor": governor, "mode": "surplus"} in entry["suppliers"]
+    # one harbour per island of the governor in the format, with its game island
+    (written,) = document["trade"]["governorHarbours"]
+    assert written["governor"] == governor and written["ext"]["planner"] == {"harbour": key}
+    assert written["gameIsland"]["areaKey"] == 500 and written["goods"] == [{"product": SARDINES, "rate": harbour.goods[SARDINES]}]
     assert key in document["ext"]["planner"]["harbours"] and len(document["trade"]["routes"]) == 2
 
 
@@ -676,4 +678,6 @@ def test_exchange_record_of_the_save_measurements(data: GameData) -> None:
     raw = exchange_record(area, data, [], "", {})["raw"]
     assert raw["minimumStock"] == {str(SARDINES): 50} and raw["rangeBuffs"] == {"3621": 20}
     holder = raw["itemHolders"][0]
-    assert holder["enabledSockets"] == 2 and holder["items"] == [{"item": item, "slot": 0, "boosted": True, "boostConditionMet": True}]
+    assert holder["enabledSockets"] == 2 and holder["items"] == [
+        {"item": item, "slot": 0, "instance": 10, "boosted": True, "boostConditionMet": True}
+    ]

@@ -74,6 +74,7 @@ def main() -> int:
     else:
         window.show()
     splash.finish(window)
+    window.updates.start()  # asks GitHub for a newer release in the background
     return app.exec()
 
 

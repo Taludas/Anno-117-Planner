@@ -88,14 +88,9 @@ class Exporter:
         self.ids = {i.id: str(_dict(i.ext.get("planner")).get("exchangeId") or i.id) for i in plan.islands}
         self.orphans: list[Json] = [deep_copy(o) for o in planner.get("orphans") or [] if isinstance(o, dict)]
         self.file_ids = set(self.ids.values()) | {str(o.get("id")) for o in self.orphans}
-        self.governor_residual: list[str] = []  # "<island>|<product>|<governor>": a governor covering the rest
         self.engine = Engine(data, plan, round_buildings=False)
         self.results = self.engine.solve()
         self.difficulty_defaults: dict[str, str] = {}  # file key -> choice written only because the plan uses the default
-        # "<island>|<product>|<supplier>" -> the planner's cap and the delivered amount written as the file's minimum
-        self.supplier_caps: dict[str, dict[str, float]] = {}
-        # "<island>|<product>|<supplier>" of the suppliers giving up to their surplus (no amount in the file)
-        self.surplus_suppliers: list[str] = []
         # "<island>|<product>" -> [[supplier, amount], ...] where islands of governors or traders' islands supply
         self.supplier_order: dict[str, list[list[Any]]] = {}
         # "<island>|<product>" of the entries written with basis "measured" (kept in ext.planner as well, for a reader
@@ -202,16 +197,13 @@ class Exporter:
     def planner_ext(self, doc: Json) -> None:
         plan = self.plan
         ext = _dict(doc.get("ext"))
-        own = _dict(ext.get(EXT_ID))
-        own["planVersion"] = PLAN_VERSION
+        own = {k: v for k, v in _dict(ext.get(EXT_ID)).items() if k not in ("governorResidual", "supplierCaps", "surplusSuppliers")}
+        own["planVersion"] = PLAN_VERSION  # (planner 1.5.0 kept the suppliers' modes in those keys: now in the suppliers)
         own["shipTemplates"] = [{"id": t.id, "name": t.name, "boosted": t.boosted} for t in plan.ship_templates]
         own["governorNames"] = {str(g): s.name for g, s in plan.governor_sources.items() if s.name}
         own["map"] = {"detour": plan.map.detour}
         own["liveLinks"] = {self.ids[i.id]: link_mode(i) for i in plan.islands if link_mode(i)}
-        own["governorResidual"] = self.governor_residual
         own["difficultyDefaults"] = self.difficulty_defaults
-        own["supplierCaps"] = self.supplier_caps
-        own["surplusSuppliers"] = self.surplus_suppliers
         own["supplierOrder"] = self.supplier_order
         own["harbours"] = {
             key: {
@@ -544,6 +536,10 @@ class Exporter:
             if isinstance(entry, dict):
                 preserved[(str(entry.get("island")), as_int(entry.get("product")))] = entry
         imports: list[Json] = []
+        # a governor's main harbour while the governor has more: the format's {governor} stands for all of them
+        governors_with_harbours = {
+            f"{GOVERNOR_PREFIX}{h.owner}" for h in plan.harbours.values() if h.kind == "governor" and h.owner is not None
+        }
         for island in plan.islands:
             receiver = self.ids[island.id]
             for product, suppliers in island.supplied_by.items():
@@ -567,56 +563,49 @@ class Exporter:
                 if is_measured:
                     self.measured_keys.append(f"{receiver}|{product}")
                 flagged = False
-                if any(s in plan.harbours for s in suppliers):
+                if any(s in plan.harbours or s in governors_with_harbours for s in suppliers):
                     # islands of governors and traders' islands (a savegame's routes): the format has a supplier per
                     # governor only and none for traders, the planner keeps its suppliers as they are
                     self.supplier_order[f"{receiver}|{product}"] = [[self.ids.get(s, s), a] for s, a in suppliers.items()]
-                written_governors: set[int] = set()
-                # in the plan's order (the order of supply), the supplier covering the rest last
-                for supplier, amount in sorted(suppliers.items(), key=lambda kv: kv[1] == EVERYTHING):
+                # the file's suppliers in the plan's order (the order of supply, informative in the format): several
+                # islands of one governor are one supplier, the governor (its rate the sum of its harbours); traders
+                # have no supplier in the format (only in ext.planner.supplierOrder)
+                grouped: dict[str, list[tuple[str, float]]] = {}
+                for supplier, amount in suppliers.items():
                     harbour = plan.harbours.get(supplier)
                     if harbour is not None and harbour.kind == "trader":
-                        continue  # no third-party supplier in the format: only in ext.planner.supplierOrder
+                        continue
                     if supplier.startswith(GOVERNOR_PREFIX):
                         governor = harbour.owner if harbour is not None and harbour.owner else int(supplier[len(GOVERNOR_PREFIX) :])
-                        if governor in written_governors:
-                            continue  # several islands of one governor: one supplier in the file
-                        written_governors.add(governor)
-                        item: Json = {"governor": governor}
                         key = f"{GOVERNOR_PREFIX}{governor}"
                     else:
                         key = self.ids.get(supplier, supplier)
-                        item = {"island": key}
+                    grouped.setdefault(key, []).append((supplier, amount))
+                # the supplier covering the rest last (R54: the residual supplier, island or governor)
+                for key, members in sorted(grouped.items(), key=lambda kv: any(a == EVERYTHING for _, a in kv[1])):
+                    item: Json = {"governor": int(key[len(GOVERNOR_PREFIX) :])} if key.startswith(GOVERNOR_PREFIX) else {"island": key}
                     previous = old_suppliers.get(key, {}) if same_set else {}
                     for kept in ("share", "amount"):
                         if kept in previous:
                             item[kept] = previous[kept]  # a share or an entered minimum of the file
-                    if amount == EVERYTHING and supplier.startswith(GOVERNOR_PREFIX):
-                        # a governor is never the default supplier (R54); the planner keeps its "everything" itself
-                        self.governor_residual.append(f"{receiver}|{product}|{key[len(GOVERNOR_PREFIX) :]}")
-                    elif amount == EVERYTHING and not flagged:
+                    amounts = [a for _, a in members]
+                    if EVERYTHING in amounts and not flagged:
                         item["default"] = True
                         flagged = True
-                    elif amount == SURPLUS:
-                        # up to the supplier's surplus: no minimum; the planner keeps the mode itself
+                    elif SURPLUS in amounts or EVERYTHING in amounts:
+                        # up to the supplier's surplus: no minimum
                         item.pop("amount", None)
-                        self.surplus_suppliers.append(f"{receiver}|{product}|{key}")
-                    elif amount > 0 and is_measured:
-                        # a share of the demand the planner computed from the routes: no minimum; kept for the planner
-                        item.pop("amount", None)
-                        self.supplier_caps[f"{receiver}|{product}|{key}"] = {"cap": amount, "written": 0}
-                    elif amount > 0:
-                        # the planner's amount is a cap, the format's a minimum: write what the supplier delivers (the
-                        # cap or less, trimmed to the demand) and keep the cap for the planner
-                        delivered = self.delivered(island, product, supplier)
-                        minimum = amount
-                        if delivered < amount - 1e-9:
-                            minimum = round(delivered, 6)
-                            self.supplier_caps[f"{receiver}|{product}|{key}"] = {"cap": amount, "written": minimum}
-                        if minimum > 0:
-                            item["amount"] = minimum  # an amount of 0 is no minimum and is not written (CP3)
+                        item["mode"] = "surplus"
+                    elif sum(amounts) > 0:
+                        # the planner's amount is a cap: the format's maximum. As the format's minimum, what the
+                        # supplier delivers (the cap or less, trimmed to the demand) for a reader that applies no
+                        # maximum; none for a split the planner computed from a savegame's routes
+                        item["maximum"] = round(sum(amounts), 6)
+                        delivered = 0.0 if is_measured else sum(self.delivered(island, product, s) for s, _ in members)
+                        if delivered > 1e-9:
+                            item["amount"] = round(min(delivered, item["maximum"]), 6)
                         else:
-                            item.pop("amount", None)
+                            item.pop("amount", None)  # an amount of 0 is no minimum and is not written (CP3)
                     entry["suppliers"].append(item)
                 if entry["suppliers"]:
                     imports.append(entry)
@@ -632,12 +621,20 @@ class Exporter:
         for visit in trade.get("visits") or []:
             if isinstance(visit, dict) and visit.get("island") in self.ids:
                 visit["island"] = self.ids[visit["island"]]
-        harbours = {as_int(_dict(h).get("governor")): h for h in trade.get("governorHarbours") or [] if isinstance(h, dict)}
+        # one entry per harbour of a governor (the main harbour of the Trade page, each island of a governor a savegame's
+        # routes load at, the harbours added by hand); a supplier {governor} stands for the sum of its entries
+        preserved_harbours = [_dict(h) for h in trade.get("governorHarbours") or [] if isinstance(h, dict)]
         written: list[Json] = []
-        for governor, source in self.plan.governor_sources.items():
-            entry = {**_dict(harbours.pop(governor, {})), "governor": governor, "session": source.session}
+        sources = [(f"{GOVERNOR_PREFIX}{g}", g, s) for g, s in self.plan.governor_sources.items()]
+        sources += [(k, s.owner, s) for k, s in self.plan.harbours.items() if s.kind == "governor" and s.owner is not None]
+        for key, governor, source in sources:
+            entry = self._harbour_entry(preserved_harbours, key, governor, source)
+            entry.update({"governor": governor, "session": source.session})
             region = rules.region(source.session)
             _set(entry, "region", (self.data.region_by_id.get(region or "") or {}).get("guid"))
+            game = reference(source.session, source.area, None) if source.area is not None else None
+            if game is not None:
+                entry["gameIsland"] = game
             # goods as the schema's list; unknown keys of a good the file had stay with it
             before = {as_int(_dict(g).get("product")): _dict(g) for g in entry.get("goods") or [] if isinstance(entry.get("goods"), list)}
             entry["goods"] = [{**before.get(p, {}), "product": p, "rate": r} for p, r in source.goods.items()]
@@ -647,32 +644,37 @@ class Exporter:
             position = {k: v for k, v in _dict(entry.get("position")).items() if k != "slot"}
             _set(entry, "position", position if "x" in position and "z" in position else None)
             ext = _dict(entry.get("ext"))
-            own = {k: v for k, v in _dict(ext.get(EXT_ID)).items() if k not in ("slot", "unlimited")}
+            own = {k: v for k, v in _dict(ext.get(EXT_ID)).items() if k not in ("slot", "unlimited", "aggregate", "harbour")}
+            own["harbour"] = key
             _set(own, "slot", source.map_slot)
             _set(own, "unlimited", [p for p, r in source.limits.items() if r is None])
             _set(ext, EXT_ID, own)
             _set(entry, "ext", ext)
             written.append(entry)
-        # a governor whose islands a savegame's routes load at: one harbour per governor in the format, with what all
-        # these islands give (marked, the planner reads its islands from ext.planner.harbours)
-        islands: dict[int, list[GovernorSource]] = {}
-        for source in self.plan.harbours.values():
-            if source.kind == "governor" and source.owner is not None and source.owner not in self.plan.governor_sources:
-                islands.setdefault(source.owner, []).append(source)
-        for governor, sources in sorted(islands.items()):
-            goods: dict[int, float] = {}
-            for source in sources:
-                for product, rate in source.goods.items():
-                    goods[product] = goods.get(product, 0.0) + rate
-            entry = {**_dict(harbours.pop(governor, {})), "governor": governor, "session": sources[0].session}
-            _set(entry, "region", (self.data.region_by_id.get(rules.region(sources[0].session) or "") or {}).get("guid"))
-            entry["goods"] = [{"product": p, "rate": round(r, 4)} for p, r in sorted(goods.items())]
-            for stale in ("limits", "stockLimits", "position"):
-                entry.pop(stale, None)
-            entry["ext"] = {**_dict(entry.get("ext")), EXT_ID: {"aggregate": True}}
-            written.append(entry)
         _set(trade, "governorHarbours", written)
         _set(doc, "trade", trade)
+
+    @staticmethod
+    def _harbour_entry(preserved: list[Json], key: str, governor: int, source: GovernorSource) -> Json:
+        """The file's entry of a harbour (taken out of ``preserved``): the one this planner wrote for it, else the
+        governor's entry for that island, else - for the main harbour - the governor's first entry without island.
+        The sum planner 1.5.0 wrote (``ext.planner.aggregate``) is no harbour's entry."""
+
+        def own(entry: Json) -> Json:
+            return _dict(_dict(entry.get("ext")).get(EXT_ID))
+
+        candidates = [e for e in preserved if as_int(e.get("governor")) == governor and own(e).get("aggregate") is not True]
+        found = next((e for e in candidates if own(e).get("harbour") == key), None)
+        if found is None and source.area is not None:
+            found = next(
+                (e for e in candidates if _dict(e.get("gameIsland")).get("areaKey") == source.area and not own(e).get("harbour")), None
+            )
+        if found is None and key == f"{GOVERNOR_PREFIX}{governor}":
+            found = next((e for e in candidates if not e.get("gameIsland") and not own(e).get("harbour")), None)
+        if found is None:
+            return {}
+        preserved.remove(found)
+        return deep_copy(found)
 
     def prune_deleted(self, doc: Json) -> None:
         """Document-level entries naming an island the plan deleted lose those parts (R14, CP7). Only islands of the

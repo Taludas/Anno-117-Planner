@@ -101,6 +101,21 @@ def test_hop_keeps_what_it_needs_and_passes_on(data: GameData, fisher: Any) -> N
         assert results["a1"].lines[SARDINES].amount == pytest.approx(hop.amount)
 
 
+@pytest.mark.parametrize("ids", [(1, 2, 3, 4), (4, 3, 2, 1)])
+def test_hops_pass_forward_from_the_first_source(data: GameData, ids: tuple[int, ...]) -> None:
+    """S loads, C, B and A unload and load again (a distribution circuit): walked once from S, each hop gets the good
+    from the stop before it, never from a hop later in the walk - whatever the stops' ids (Nico, 2026-11-28)."""
+    plan = Plan(islands=[IslandPlan(name, LATIUM, id=f"a{i}") for name, i in zip("SCBA", ids, strict=True)])
+    s, c, b, _a = (f"a{i}" for i in ids)
+    derive(plan, data, [stop(ids[0], load()), *(stop(i, unload(), load()) for i in ids[1:])])
+    supplied = {i.name: list(i.supplied_by.get(SARDINES, {})) for i in plan.islands}
+    assert supplied == {"S": [], "C": [s], "B": [c], "A": [b]}
+    # no source: nothing moves
+    plan = Plan(islands=islands("A", "B"))
+    derive(plan, data, [stop(1, unload(), load()), stop(2, unload(), load())])
+    assert all(not i.supplied_by for i in plan.islands)
+
+
 def test_governors_before_the_consumer(data: GameData, fisher: Any) -> None:
     """6) X takes its bread from the governors' islands the ship calls at before it, in that order; each gives up to
     what its governor produces, the last one the rest (a governor's harbour gives at most what it produces)."""
@@ -172,6 +187,35 @@ def test_deliveries_to_a_non_player_area_are_exports(data: GameData) -> None:
     assert a.exports == {SARDINES: {HERON_PROJECT: 5.0}} and report["exports"][0]["to"] == [HERON_PROJECT]
     line = Engine(data, plan).solve()["a1"].lines[SARDINES]
     assert line.consumers == {f"export:{HERON_PROJECT}": 5.0}
+
+
+def test_ghost_cargo_only_chooses_the_pier(data: GameData) -> None:
+    """A loads bread for B in slot 1; a good A never has (it makes none, no route brings it) loaded at A into the same
+    slot and unloaded at B only sends the ship to a certain pier: no supply, marked on the route's stations. Not a
+    ghost: a good A makes, one A receives, and any good of a route without recorded movement."""
+    green = next(p for p in data.products if p not in (BREAD, SARDINES) and data.producers.get(p))
+    baker = next(f for f in data.producers[BREAD])
+
+    def run(a_makes_green: bool = False, recorded: bool = True, extra_route: list | None = None):
+        a, b = islands("A", "B", residences=100)
+        a.existing = {baker.guid: 2} | ({data.producers[green][0].guid: 1} if a_makes_green else {})
+        plan = Plan(islands=[a, b])
+        visit = {"route": 1, "trader": HUMAN_PROFILE, "ship": 1, "time": 0, "goods": {BREAD: -50}}
+        areas = {1: {"visits": {}, "recorded": [visit] if recorded else []}, 2: {"visits": {}, "recorded": []}}
+        route = [stop(1, load(BREAD, 1), load(green, 1)), stop(2, unload(BREAD, 1), unload(green, 1))]
+        report = derive(plan, data, route, *([extra_route] if extra_route else []), areas=areas)
+        return a, b, plan, report
+
+    _a, b, plan, report = run()
+    assert b.supplied_by == {BREAD: {"a1": EVERYTHING}}
+    assert report["ghosts"] == [{"route": 1, "name": "Route 1", "product": green, "loadedAt": ["a1"], "unloadedAt": ["a2"]}]
+    stations = plan.ext["raw"]["trade"]["routes"][0]["stations"]
+    assert [s["ext"]["planner"].get("ghostCargo") for s in stations] == [[green], [green]]
+    assert [s["slot"] for s in stations[0]["slots"]] == [1, 1]  # the route stays as the game has it
+    assert plan.ext["planner"]["ghostCargo"] == report["ghosts"]
+    for case in (run(a_makes_green=True), run(recorded=False), run(extra_route=[stop(2, load(green)), stop(1, unload(green))])):
+        _a, b, _plan, report = case
+        assert not report["ghosts"] and green in b.supplied_by
 
 
 def test_split_dialog_keeps_order_and_modes(data: GameData) -> None:
@@ -253,8 +297,8 @@ def test_a_traders_island_supplies_up_to_his_stock(data: GameData) -> None:
 
 
 def test_exchange_keeps_governor_islands_and_traders(data: GameData) -> None:
-    """The format has one supplier per governor and none for traders: the file gets the governor once (its islands
-    summed in one marked harbour), the planner's own block keeps the islands, the trader and the exact suppliers; a
+    """The format has one supplier per governor (the sum of its harbours) and none for traders: the file gets the
+    governor once and a harbour entry per island, the planner's own block keeps the trader and the exact suppliers; a
     planner file restores them. A saved plan keeps the harbours as well."""
     from paxplanner.model.exchange_export import plan_to_document
     from paxplanner.model.exchange_import import import_plan
@@ -273,7 +317,11 @@ def test_exchange_keeps_governor_islands_and_traders(data: GameData) -> None:
     entry = next(e for e in document["trade"]["imports"] if e["island"] == "a1")
     assert [s.get("governor") or s.get("island") for s in entry["suppliers"]] == [governor, "a2"]
     written = document["trade"]["governorHarbours"]
-    assert len(written) == 1 and written[0]["goods"] == [{"product": SARDINES, "rate": 3.0}]
+    assert [(h["gameIsland"]["areaKey"], h["goods"]) for h in written] == [
+        (500, [{"product": SARDINES, "rate": 1.0}]),
+        (501, [{"product": SARDINES, "rate": 2.0}]),
+    ]
+    assert entry["suppliers"][0] == {"governor": governor, "mode": "surplus"}
     again, _ = import_plan(document, data)
     assert list(again.islands[0].supplied_by[SARDINES].items()) == list(x.supplied_by[SARDINES].items())
     assert set(again.harbours) == set(harbours) and again.harbours[trader].kind == "trader" and not again.governor_sources

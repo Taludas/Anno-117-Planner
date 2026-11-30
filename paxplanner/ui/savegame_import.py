@@ -301,16 +301,25 @@ class SavegameImporter(QObject):
         self.ctx.plan = plan
         self.ctx.save_plan_as(Path(file))
         self.ctx.plan_modified()
-        QMessageBox.information(self.window, t("savegame.progressTitle"), t("savegame.doneNew", islands=len(plan.islands), file=save.name))
+        text = t("savegame.doneNew", islands=len(plan.islands), file=save.name) + self.ghost_text(report)
+        QMessageBox.information(self.window, t("savegame.progressTitle"), text)
 
     def _merge(self, save: Path, plan: Plan, report: dict[str, Any], visible: bool) -> None:
         result = merge_savegame(self.ctx.plan, plan, protected=bool(self.ctx.settings.get("savegame_protected", True)), data=self.ctx.data)
         self.ctx.plan_modified()
-        text = self.summary(save, result)
+        text = self.summary(save, result) + self.ghost_text(report)
         if visible:
             QMessageBox.information(self.window, self.ctx.t("savegame.progressTitle"), text)
         else:
             self.window.statusBar().showMessage(text, 60000)
+
+    def ghost_text(self, report: dict[str, Any]) -> str:
+        """Goods on routes that only choose the pier (never shipped): no supply was derived from them."""
+        ghosts = (report.get("trade") or {}).get("ghosts") or []
+        if not ghosts:
+            return ""
+        routes = "; ".join(f"{g.get('name') or g['route']}: {self.ctx.name(g['product'])}" for g in ghosts)
+        return "\n" + self.ctx.t("savegame.ghostCargo", routes=routes)
 
     def summary(self, save: Path, result: MergeReport) -> str:
         t = self.ctx.t

@@ -21,7 +21,7 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
-from paxplanner.model.exchange import object_id
+from paxplanner.model.exchange import savegame_id
 
 # Region of a session -> prefix of the placeholder island name
 REGION_NAME = {"Roman": "Latium", "Celtic": "Albion", "Egyptian": "Aegyptus"}
@@ -207,6 +207,7 @@ def read_empire(outer_xml: Path) -> dict[str, Any]:
                 "name": utf16(leaf(rec, "Name")),
                 "ships": len(ships.text) // 16 if ships is not None and ships.text else 0,
                 "stations": stations,
+                "manual": leaf(rec, "ManuallySaved") not in (None, "", "00"),  # the route entry carries ManuallySaved
             }
         break
     return empire
@@ -1038,7 +1039,32 @@ def derive_heroic_effects(area: dict[str, Any], data: Any, residence_items: list
 # --------------------------------------------------------------------------- exchange format measurements
 
 
-def exchange_record(area: dict[str, Any], data: Any, decisions: list[dict], stem: str, factories: dict[int, Any]) -> dict[str, Any]:
+def map_position(extra: dict[str, Any], key: int, data: Any) -> dict[str, Any]:
+    """The game keys of an island's ``position`` (spec, Maps): the session's map template file and its asset, the
+    island's 1-based element in the template (the island id of the area key) and the element's coordinates."""
+    position: dict[str, Any] = {}
+    map_file = str(extra.get("map_file") or "").replace("\\", "/")
+    if map_file:
+        position["mapFile"] = map_file
+        asset = data.map_template_files.get(map_file.rsplit("/", 1)[-1].rsplit(".", 1)[0].lower())
+        if asset is not None:
+            position["mapAsset"] = asset
+    elements = extra.get("elements", [])
+    island_id = (key >> 6) & 127
+    element = elements[island_id - 1] if 0 < island_id <= len(elements) else None
+    if element is not None:
+        position.update({"element": island_id, "x": element["x"], "z": element["z"]})
+    return position
+
+
+def exchange_record(
+    area: dict[str, Any],
+    data: Any,
+    decisions: list[dict],
+    stem: str,
+    factories: dict[int, Any],
+    position: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """What the save measures beyond the plan, as an exchange island record (``IslandPlan.ext``): resident counts
     per level (informational), item holders with position and slots (R25), module attachments per owner instance
     (R55), the range effects on production buildings with their share (R26) and the map file of the island (R31).
@@ -1056,11 +1082,17 @@ def exchange_record(area: dict[str, Any], data: Any, decisions: list[dict], stem
     by_id = {p["id"]: p for p in area.get("placed", [])}
     conditions = area.get("boost_conditions") or {}
 
+    seen: set[Any] = set()  # an item instance is in one place of the file only (R56)
+
     def item_records(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        # no instance ids: item instances exceed 2^53 (a JSON number of a JavaScript reader would round them)
+        # item instance ids exceed 2^53: written as decimal strings then (the schema takes integers and strings)
         items = []
         for slot, entry in enumerate(entries):
             item: dict[str, Any] = {"item": entry["item"], "slot": slot}
+            instance = savegame_id(entry.get("ref"))
+            if instance is not None and instance != entry.get("ref") and instance not in seen:  # (no FileDB id: none)
+                item["instance"] = instance
+                seen.add(instance)
             mapped = area.get("itemMap", {}).get(entry["ref"])
             if mapped is not None:
                 item["boosted"] = bool(mapped.get("boosted"))
@@ -1074,7 +1106,7 @@ def exchange_record(area: dict[str, Any], data: Any, decisions: list[dict], stem
         obj = by_id.get(socket.get("id"))
         holder: dict[str, Any] = {
             "guid": socket["building"],
-            "instance": object_id(socket.get("id")),
+            "instance": savegame_id(socket.get("id")),
             "items": item_records(socket["items"]),
         }
         if obj is not None:
@@ -1093,9 +1125,9 @@ def exchange_record(area: dict[str, Any], data: Any, decisions: list[dict], stem
     attachments = [
         {
             "building": d["factory"],
-            "instance": object_id(a["instance"]),
+            "instance": savegame_id(a["instance"]),
             "module": a["module"],
-            "moduleInstance": object_id(a["module_instance"]),
+            "moduleInstance": savegame_id(a["module_instance"]),
         }
         for d in decisions
         if d["kind"] == "module"
@@ -1124,6 +1156,8 @@ def exchange_record(area: dict[str, Any], data: Any, decisions: list[dict], stem
         record["appliedEffects"] = applied
     if stem:
         record["islandFile"] = stem
+    if position:
+        record["position"] = dict(position)
     # the save lists every fertility the island has: a complete set, so a reader knows that an absent one is missing
     present = sorted({f for f in [*area.get("fertilities", []), *area.get("lode", [])] if f in data.fertilities})
     record["fertilities"] = {str(f): True for f in present}
@@ -1472,6 +1506,32 @@ def derive_trade(
     harbours: dict[str, dict[str, Any]] = {}  # non-player supplier -> its station and the goods loaded there
     exported: list[tuple[int, int, list[int]]] = []  # (route, product, participants the route unloads at)
 
+    # ghost cargo: a good on a route only to send the ship to a certain pier. The islands loading it never have it
+    # (they don't make it and no route brings it), so it never moves: no supply, only noted (routes keep the slot)
+    unloaded_at = {
+        (station["area"], slot["product"])
+        for route in empire["routes"].values()
+        for station in route["stations"]
+        for slot in station["slots"]
+        if not slot["load"]
+    }
+    made_by = {i.id: {data.factories[g].output for g, n in i.existing.items() if n and g in data.factories} for i in plan.islands}
+    ghosts: dict[int, set[int]] = {}  # route -> ghost goods
+    report["ghosts"] = []
+
+    def ghost(rid: int, stations: list[dict[str, Any]], product: int) -> bool:
+        loading = [st for st in stations if any(s["product"] == product and s["load"] for s in st["slots"])]
+        if not loading:
+            return False
+        for station in loading:
+            target = node(station)
+            if target not in ids or product in made_by.get(target, set()) or (station["area"], product) in unloaded_at:
+                return False
+        # confirmed by the recorded visits: the route moved other goods, never this one (an island can hold a good it
+        # doesn't make - bought, an item's extra output, a quest - which would show up here)
+        moved = nets.get(rid, {}).values()
+        return any(any(per_area.values()) for per_area in moved) and not any(per_area.get(product) for per_area in moved)
+
     for rid, route in empire["routes"].items():
         stations = route["stations"]
         if not route["ships"]:
@@ -1479,6 +1539,17 @@ def derive_trade(
             continue
         count = len(stations)
         for product in sorted({slot["product"] for station in stations for slot in station["slots"]}):
+            if ghost(rid, stations, product):
+                ghosts.setdefault(rid, set()).add(product)
+                loaders = [node(st) for st in stations if any(s["product"] == product and s["load"] for s in st["slots"])]
+                unloaders = [node(st) for st in stations if any(s["product"] == product and not s["load"] for s in st["slots"])]
+                report["ghosts"].append(
+                    {"route": rid, "name": route["name"], "product": product, "loadedAt": loaders, "unloadedAt": unloaders}
+                )
+                report["notes"].append(
+                    f"route {rid} {route['name']}: product {product} is ghost cargo (loaded at {loaders}, which never have it): no supply"
+                )
+                continue
             roles: list[set[str]] = []
             for station in stations:
                 slots = [s for s in station["slots"] if s["product"] == product]
@@ -1509,6 +1580,17 @@ def derive_trade(
             if any("export" in r for r in roles):
                 owners = sorted({stations[i]["owner"] for i, r in enumerate(roles) if "export" in r})
                 exported.append((rid, product, owners))
+            # the circuit walked once from the first source in file order: hops pass goods forward only, so no stop
+            # earlier in this walk gets the good from a hop (the result does not depend on the stops' ids)
+            start = next((i for i, r in enumerate(roles) if "source" in r), None)
+            if start is None:
+                if any("hop" in r for r in roles):
+                    report["notes"].append(f"route {rid} {route['name']}: product {product} has hops and no source, no flow")
+                continue
+
+            def walk(i: int, start: int = start, count: int = count) -> int:
+                return (i - start) % count
+
             for index, station in enumerate(stations):
                 if not roles[index] & {"sink", "hop"}:
                     continue
@@ -1526,6 +1608,8 @@ def derive_trade(
                         segments[-1].insert(0, before)
                     if roles[before] & {"sink", "export"}:
                         segments.append([])
+                if hop is not None and walk(hop) > walk(index):
+                    hop = None  # the hop comes after the receiver in the walk: it passes nothing back
                 order = [i for segment in segments for i in segment] + ([hop] if hop is not None else [])
                 chain = chains.setdefault((receiver, product), [])
                 for i in order:
@@ -1717,6 +1801,9 @@ def derive_trade(
                 for slot in station["slots"]
             ]
             own: dict[str, Any] = {"area": station["area"], "owner": station["owner"]}
+            ghost_goods = sorted({s["product"] for s in station["slots"]} & ghosts.get(rid, set()))
+            if ghost_goods:
+                own["ghostCargo"] = ghost_goods  # slots that only choose the pier: they never carry a ton
             if target is not None and target.startswith(GOVERNOR_PREFIX):
                 own["governor"] = station["owner"]
             if target is not None and target not in ids:
@@ -1728,6 +1815,7 @@ def derive_trade(
             {
                 "id": rid,
                 **({"name": route["name"]} if route["name"] else {}),  # a route the player never renamed has none
+                **({"manual": True} if route.get("manual") else {}),
                 "stations": stations_out,
                 "ships": [
                     {"type": t, **({"slots": ship_slots[t]} if ship_slots.get(t) is not None else {}), "count": n, "modules": list(m)}
@@ -1758,6 +1846,8 @@ def derive_trade(
     own_ext = plan.ext.setdefault("planner", {})
     own_ext["measuredImports"] = measured  # supplied_by as derived from the routes: exported with basis "measured"
     own_ext["fileIslands"] = sorted(ids)  # stations of an island the plan later deletes go with it (R14)
+    if report["ghosts"]:
+        own_ext["ghostCargo"] = report["ghosts"]  # route goods that only choose a pier (no supply derived from them)
     return report
 
 
@@ -1888,7 +1978,7 @@ def build_plan(
                     island.materials[material] = island.materials.get(material, 0) + count
                     island.fixed_producers.pop(guid, None)
             island.materials_on = bool(island.materials)
-            island.ext = exchange_record(area, data, decisions, stem, factories)
+            island.ext = exchange_record(area, data, decisions, stem, factories, map_position(extras[index], key, data))
             plan.islands.append(island)
             positions[island.id] = {"stem": stem, "slot": slot, "size": size}
             report.append(

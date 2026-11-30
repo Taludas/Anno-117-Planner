@@ -163,13 +163,32 @@ def as_float(value: Any) -> float | None:
     return None
 
 
+SAFE_INTEGER = 2**53  # the largest integer a JSON number of a JavaScript reader holds exactly
+
+
 def object_id(value: Any) -> Any:
-    """An object id of the game as the schema's integer. Savegame ids are 8 bytes; the planner's savegame import kept
-    them as FileDB hex text ("0200000084230000"), which is the little-endian 64-bit number (39049...: below 2^53 for
-    every id seen so far, so a JSON number holds it exactly). Anything else stays as it is."""
-    if isinstance(value, str) and len(value) == 16 and all(c in "0123456789abcdefABCDEF" for c in value):
-        return int.from_bytes(bytes.fromhex(value), "little")
+    """An object id of the game as the schema's integer, or as a decimal string from 2^53 on (item instances reach
+    that; the schema takes both). Savegame ids are 8 bytes; the planner's savegame import keeps them as FileDB hex
+    text ("0200000084230000"), the little-endian 64-bit number. Hex text is told from a decimal string written here by
+    a leading zero or a letter (a decimal string has neither); anything else stays as it is."""
+    if (
+        isinstance(value, str)
+        and len(value) == 16
+        and all(c in "0123456789abcdefABCDEF" for c in value)
+        and (value[0] == "0" or not value.isdigit())
+    ):
+        value = int.from_bytes(bytes.fromhex(value), "little")
+    if isinstance(value, int) and not isinstance(value, bool) and value >= SAFE_INTEGER:
+        return str(value)
     return value
+
+
+def savegame_id(text: Any) -> Any:
+    """A savegame's object id (FileDB hex of 8 little-endian bytes) as the format writes it: an integer below 2^53,
+    else its decimal string. None or anything that is no such hex stays as it is."""
+    if isinstance(text, str) and len(text) == 16 and all(c in "0123456789abcdefABCDEF" for c in text):
+        return object_id(int.from_bytes(bytes.fromhex(text), "little"))
+    return text
 
 
 def normalize_island(record: Json) -> Json:

@@ -52,6 +52,8 @@ Plan und Einstellungen speichert die App beim Schließen automatisch:
 * Windows: `%APPDATA%\Anno117Planner`
 * Linux: `~/.config/Anno117Planner`
 
+**Updates:** Beim Start fragt der Planer bei GitHub nach einer neueren Version (abschaltbar mit **☰ → Beim Start nach Updates suchen**). Gibt es eine, erscheint oben ein Knopf **Update**: er zeigt, was sich geändert hat, und lädt das Archiv in deinen Download-Ordner. Schließe den Planer und entpacke es in einen neuen Ordner oder über den alten; Pläne und Einstellungen bleiben, wo sie sind. **☰ → Nach Updates suchen…** fragt jederzeit. Gesendet wird nur die Anfrage nach der neuesten Version.
+
 ---
 
 ## Dein erster Plan in fünf Minuten
@@ -139,6 +141,7 @@ Was ein Spielstand mitbringt: deine Inseln mit ihren Namen, die gebauten Gebäud
 Wie aus den Routen Lieferanten werden, je Ware:
 * **Reihenfolge:** Eine Insel bekommt die Ware von den Stationen, an denen das Schiff vor ihr lädt, in der Reihenfolge des Ladens: zuerst die seit der letzten Station, die die Ware entladen hat, dann die Reste der davor. Jeder Lieferant gibt **bis zu seinem Überschuss** (was seine gebauten Gebäude über den Bedarf der eigenen Bewohner und der zuerst belieferten Inseln hinaus herstellen), der letzte deckt den Rest. Die eigenen Bewohner gehen also immer vor, und ein zweiter Produzent springt erst ein, wenn beim ersten nichts mehr übrig ist.
 * **Inselhopping:** Eine Station, die die Ware entlädt und wieder lädt, behält, was sie braucht, und gibt den Rest weiter. Die Inseln danach werden über sie beliefert.
+* **Waren, die eine Route nie verschifft:** Eine Ware, die nur auf der Route steht, damit das Schiff einen bestimmten Pier anläuft (Geisterware), oder ein Slot, dessen Ladeinsel die Ware nie hat, ergibt keine Lieferung. Der Spielstand speichert keinen Pier, beide sehen also gleich aus. Der Import nennt solche Routen am Ende und markiert sie in den Routen der Austauschdatei (`ghostCargo` im Block des Planers an der Station). Als Geisterware gilt eine Ware, wenn die ladenden Inseln sie nicht herstellen, keine Route sie dorthin bringt und die aufgezeichneten Besuche der Route andere Waren bewegt haben, diese aber nie.
 * **Statthalter und Händler:** Mehrere Inseln von Statthaltern oder Händlern vor dem Empfänger liefern in derselben Reihenfolge, jede bis zu dem, was sie herstellt oder nachfüllt. Beliefert eine solche Insel mehrere deiner Inseln, teilen sie sich ihre Menge.
 * **Exporte:** Eine Ware, die deine Schiffe an einem Gebiet ohne Spieler entladen (Insel eines Statthalters, Bauprojekt eines Händlers), ist Bedarf der Inseln, die sie laden, gemessen an den aufgezeichneten Besuchen der Route. Die Spalte Produktion zeigt sie als Export.
 * **Mehrere Waren auf einer Route** bekommen je ihre eigenen Lieferanten; mehrere Routen zur selben Insel fügen ihre in Routenreihenfolge an.
@@ -745,6 +748,8 @@ Jeder Datensatz ist ein eigenes Skript in `assetextractor/conversion/paxplanner/
 build.bat        # Windows -> dist\Anno117Planner\Anno117Planner.exe
 ./build.sh       # Linux   -> dist/Anno117Planner/Anno117Planner
 ```
+
+Der Update-Hinweis liest die neueste Version von `Taludas/Anno-117-Planner` (`paxplanner/update.py`): Tag mit der Versionsnummer (`v1.6.0`), das Windows-Archiv als `.zip` anhängen, das Linux-Archiv mit `linux` im Namen. Entwürfe und Vorabversionen werden nicht angeboten.
 
 ### Übersetzungen
 

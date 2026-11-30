@@ -29,6 +29,7 @@ from paxplanner.ui.exchange_report import ExchangeActions
 from paxplanner.ui.hub_tab import ResourceHubTab
 from paxplanner.ui.savegame_import import SavegameImporter
 from paxplanner.ui.statistics_tab import StatisticsTab
+from paxplanner.ui.update_check import UpdateChecker
 from paxplanner.ui.widgets import Icons, TabStrip
 from paxplanner.ui.wiki_tab import WikiTab
 
@@ -60,6 +61,10 @@ class MainWindow(QMainWindow):
         self.tabs = TabStrip(["", "", "", ""], "mainTab")
         top.addWidget(self.tabs, 1)
         top.addSpacing(16)
+        # shown when GitHub has a newer release (the check starts once the window is up, see app.py)
+        self.update_button = QPushButton()
+        top.addWidget(self.update_button)
+        self.updates = UpdateChecker(ctx, self, self.update_button)
         self.language = QComboBox()
         for key, name in LANGUAGE_NAMES.items():
             if key in ctx.data.languages:
@@ -126,6 +131,7 @@ class MainWindow(QMainWindow):
             (t("exchange.import") + " …", self.exchange.import_file),
             (t("exchange.export") + " …", self.exchange.export_file),
             None,
+            (t("update.check"), self.updates.check_now),
             (t("menu.about"), self._about),
         ]
         for entry in actions:
@@ -135,6 +141,12 @@ class MainWindow(QMainWindow):
             action = QAction(entry[0], self)
             action.triggered.connect(entry[1])
             self.menu.addAction(action)
+        automatic = QAction(t("update.auto"), self)
+        automatic.setCheckable(True)
+        automatic.setChecked(self.updates.automatic)
+        automatic.toggled.connect(self.updates.set_automatic)
+        self.menu.insertAction(self.menu.actions()[-1], automatic)
+        self.updates.retranslate()
 
     def _update_title(self) -> None:
         """App name, version and the open plan, named like its file (what Open and Save as show)."""
