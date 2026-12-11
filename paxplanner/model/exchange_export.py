@@ -74,6 +74,22 @@ def _set(record: Json, key: str, value: Any) -> None:
         record[key] = value
 
 
+def _ghost_slots(route: Json) -> None:
+    """Planner 1.6.0 marked ghost cargo in its station ext (``ghostCargo``: the goods of that station's slots); format
+    1.0 marks every slot of such a good on the route with ``ghost: true``."""
+    stations = [s for s in route.get("stations") or [] if isinstance(s, dict)]
+    goods: set[int] = set()
+    for station in stations:
+        own = _dict(_dict(station.get("ext")).get(EXT_ID))
+        goods.update(p for p in (as_int(g) for g in own.pop("ghostCargo", None) or []) if p is not None)
+    if not goods:
+        return
+    for station in stations:
+        for slot in station.get("slots") or []:
+            if isinstance(slot, dict) and as_int(slot.get("product")) in goods:
+                slot["ghost"] = True
+
+
 class Exporter:
     def __init__(self, plan: Plan, data: GameData, owned_dlcs: list[int] | None = None, language: str = "english", live_store: Any = None):
         self.plan = plan
@@ -615,6 +631,7 @@ class Exporter:
         _set(trade, "imports", imports)
         # route stations and visits name the plan's islands: their ids in the file
         for route in trade.get("routes") or []:
+            _ghost_slots(_dict(route))
             for station in _dict(route).get("stations") or []:
                 if isinstance(station, dict) and station.get("island") in self.ids:
                     station["island"] = self.ids[station["island"]]

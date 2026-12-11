@@ -388,6 +388,7 @@ def test_coverage_radius_and_break_even() -> None:
     ctx.save_settings = lambda: None  # type: ignore[method-assign]
     icons = Icons(ctx.data)
     view = PublicBuildingsView(ctx, icons, lambda: region_combo(ctx, icons))
+    view.refresh()  # hidden, the page computes only when shown
     rows = {row.name: row for row in view._rows if row is not None and row.item is None}
     assert view.tier.currentData() is not None
     circles = [row for row in rows.values() if row.circle]
@@ -473,6 +474,7 @@ def test_public_buildings_slot_and_research_rows() -> None:
     icons = Icons(ctx.data)
     view = PublicBuildingsView(ctx, icons, lambda: region_combo(ctx, icons))
     view.tier.setCurrentIndex(view.tier.count() - 1)
+    view.refresh()  # hidden, the page computes only when shown
     rows = {row.name: (i, row) for i, row in enumerate(view._rows) if row is not None and row.item is None}
     index, glass = rows["Glass Smelter"]
     assert glass.slot and view.table.item(index, 2).text() == "–" and view.table.item(index, 8).text() != "–"
@@ -1185,6 +1187,25 @@ def test_item_inspector_targets_and_research_sources() -> None:
     texts = [combo.itemText(i) for i in range(combo.count())]
     assert "Tin Mine (Albion)" in texts and "Tin Mine (Aegyptus)" in texts
     assert not any("Dummy" in text for text in texts) and "Raider I" not in texts and "Ships" in texts
+    # the target filter keeps an item's main targets only: a building its area effect reaches does not list the item
+    item = page.by_guid[71438]  # works on one building, its functional effect reaches the residences around it
+    area = next(g for b in item["effect"]["buffs"] if b.get("functional") for g in b["functional"]["targets"])
+    main = page._main_targets[71438]
+    reached = {area} | set(page.members(area))
+    area_key = next(k for k, guids in page.target_names.items() if guids & reached and not guids & main)
+    main_key = next(k for k, guids in page.target_names.items() if guids & main)
+    combo.setCurrentIndex(combo.findData(main_key))
+    assert page.matches(item)
+    combo.setCurrentIndex(combo.findData(area_key))
+    assert not page.matches(item)
+    assert any(page.matches(i) for i in page.items)  # items that work on that building itself still pass
+    combo.setCurrentIndex(0)
+    # the search as well: the item's own building finds it, a building its area effect reaches does not
+    from paxplanner.i18n import fold
+
+    haystack = page.haystack(item)
+    assert fold(page.name(next(iter(page.target_names[main_key])))) in haystack
+    assert fold(page.name(next(iter(page.target_names[area_key])))) not in haystack
     # research: its chance and a button to the discovery
     opened: list[int] = []
     page.open_tech = opened.append

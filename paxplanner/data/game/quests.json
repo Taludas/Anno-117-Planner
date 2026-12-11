@@ -384919,31 +384919,76 @@
          "$time": 120.0
         },
         "AttackerObjectDespawn": "LeaveMap",
-        "AttackerObjects": [
+        "AttackerList": [
          {
-          "AttackerObject": {
-           "$type": "QuestObjectList",
-           "ObjectList": {
-            "Object": {
-             "$ref": 147595
-            },
-            "Amount": 2,
-            "UseProcessingParticipantAsOwner": false,
-            "OwnerProfile": {
-             "$ref": 44
-            },
-            "VisualOwnerProfile": {
-             "$ref": 97381
+          "SpawnTime": {
+           "$time": 90.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 147595
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              }
+             }
             }
            }
-          }
+          ]
+         },
+         {
+          "SpawnTime": {
+           "$time": 180.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 147595
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "SpawnTime": {
+           "$time": 300.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 147595
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              }
+             }
+            }
+           }
+          ]
          }
         ],
         "MinAttackerDistanceFromObject": 45,
         "MaxAttackerDistanceFromObject": 60,
-        "AttackerSpawnInterval": {
-         "$time": 80.0
-        },
         "StarterFullText": {
          "$text": -6909991399702618107
         },
@@ -385149,24 +385194,72 @@
          "$time": 120.0
         },
         "AttackerObjectDespawn": "LeaveMap",
-        "AttackerObjects": [
+        "AttackerList": [
          {
-          "AttackerObject": {
-           "$type": "QuestObjectList",
-           "ObjectList": {
-            "Object": {
-             "$ref": 147595
-            },
-            "Amount": 2,
-            "UseProcessingParticipantAsOwner": false,
-            "OwnerProfile": {
-             "$ref": 44
-            },
-            "VisualOwnerProfile": {
-             "$ref": 97381
+          "SpawnTime": {
+           "$time": 90.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 147595
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              }
+             }
             }
            }
-          }
+          ]
+         },
+         {
+          "SpawnTime": {
+           "$time": 180.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 147595
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "SpawnTime": {
+           "$time": 300.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 147595
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              }
+             }
+            }
+           }
+          ]
          }
         ],
         "MinAttackerDistanceFromObject": 45,
@@ -385379,31 +385472,76 @@
          "$time": 120.0
         },
         "AttackerObjectDespawn": "LeaveMap",
-        "AttackerObjects": [
+        "AttackerList": [
          {
-          "AttackerObject": {
-           "$type": "QuestObjectList",
-           "ObjectList": {
-            "Object": {
-             "$ref": 147595
-            },
-            "Amount": 2,
-            "UseProcessingParticipantAsOwner": false,
-            "OwnerProfile": {
-             "$ref": 44
-            },
-            "VisualOwnerProfile": {
-             "$ref": 97381
+          "SpawnTime": {
+           "$time": 90.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 147595
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              }
+             }
             }
            }
-          }
+          ]
+         },
+         {
+          "SpawnTime": {
+           "$time": 180.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 147595
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "SpawnTime": {
+           "$time": 300.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 147595
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              }
+             }
+            }
+           }
+          ]
          }
         ],
         "MinAttackerDistanceFromObject": 45,
         "MaxAttackerDistanceFromObject": 60,
-        "AttackerSpawnInterval": {
-         "$time": 80.0
-        },
         "StarterFullText": {
          "$text": -6909991399702618107
         },
@@ -385609,31 +385747,76 @@
          "$time": 120.0
         },
         "AttackerObjectDespawn": "LeaveMap",
-        "AttackerObjects": [
+        "AttackerList": [
          {
-          "AttackerObject": {
-           "$type": "QuestObjectList",
-           "ObjectList": {
-            "Object": {
-             "$ref": 147595
-            },
-            "Amount": 2,
-            "UseProcessingParticipantAsOwner": false,
-            "OwnerProfile": {
-             "$ref": 44
-            },
-            "VisualOwnerProfile": {
-             "$ref": 97381
+          "SpawnTime": {
+           "$time": 90.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 147595
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              }
+             }
             }
            }
-          }
+          ]
+         },
+         {
+          "SpawnTime": {
+           "$time": 180.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 147595
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              }
+             }
+            }
+           }
+          ]
+         },
+         {
+          "SpawnTime": {
+           "$time": 300.0
+          },
+          "AttackerObjectList": [
+           {
+            "AttackerObject": {
+             "$type": "QuestObjectList",
+             "ObjectList": {
+              "Object": {
+               "$ref": 147595
+              },
+              "Amount": 2,
+              "UseProcessingParticipantAsOwner": false,
+              "OwnerProfile": {
+               "$ref": 44
+              }
+             }
+            }
+           }
+          ]
          }
         ],
         "MinAttackerDistanceFromObject": 45,
         "MaxAttackerDistanceFromObject": 60,
-        "AttackerSpawnInterval": {
-         "$time": 80.0
-        },
         "StarterFullText": {
          "$text": -6909991399702618107
         },
@@ -659262,6 +659445,7 @@
          "ObjectTypes": [
           "GameObject"
          ],
+         "MaxObjectCount": 1,
          "ObjectLocations": {
           "$type": "LocationFilter",
           "LocationFilter": {
@@ -659896,12 +660080,25 @@
         ],
         "DeliveryType": "TargetObject",
         "AllowLandUnitsToDeliver": true,
+        "AllowKontorsToDeliver": true,
         "AllowedDeliveryObjectLayers": [
          "Water",
          "Air"
         ],
         "DeliveryExecutionPlace": {
-         "$type": "ConditionObjectPlayerKontor"
+         "$type": "ObjectFilterWithSignsAndFeedback",
+         "ObjectFilter": {
+          "ReadObjectLabelOrTag": "DLC03_Rival06_MissionHarbour",
+          "FilterObjectOwner": {
+           "$ref": 41
+          },
+          "ObjectStates": [
+           "GameLogic"
+          ],
+          "ObjectTypes": [
+           "GameObject"
+          ]
+         }
         },
         "ConfirmOnReach": true,
         "DeliveryInteractionWindow": {
@@ -660336,6 +660533,30 @@
         },
         "ObjectiveTextStep": {
          "$text": -6913924797379711803
+        },
+        "FakeMinimapPings": {
+         "Objects": [
+          {
+           "FakeMinimapObjects": {
+            "$type": "ObjectFilter",
+            "ObjectFilter": {
+             "ReadObjectLabelOrTag": "DLC03_Rival06_MissionHarbour",
+             "FilterObjectOwner": {
+              "$ref": 41
+             },
+             "ObjectStates": [
+              "GameLogic"
+             ],
+             "ObjectTypes": [
+              "GameObject"
+             ]
+            }
+           },
+           "SignsAndFeedback": {
+            "$type": "ConditionObjectiveSignsAndFeedback"
+           }
+          }
+         ]
         }
        },
        "ConditionQuestSelectObject": {
@@ -660675,12 +660896,25 @@
         ],
         "DeliveryType": "TargetObject",
         "AllowLandUnitsToDeliver": true,
+        "AllowKontorsToDeliver": true,
         "AllowedDeliveryObjectLayers": [
          "Water",
          "Air"
         ],
         "DeliveryExecutionPlace": {
-         "$type": "ConditionObjectPlayerKontor"
+         "$type": "ObjectFilterWithSignsAndFeedback",
+         "ObjectFilter": {
+          "ReadObjectLabelOrTag": "DLC03_Rival06_MissionHarbour",
+          "FilterObjectOwner": {
+           "$ref": 41
+          },
+          "ObjectStates": [
+           "GameLogic"
+          ],
+          "ObjectTypes": [
+           "GameObject"
+          ]
+         }
         },
         "ConfirmOnReach": true,
         "DeliveryInteractionWindow": {
@@ -765593,7 +765827,7 @@
     {
      "kind": "asset",
      "guid": 151966,
-     "name": "Unlock Egyptian Residence Upgrade Roman as Secondary",
+     "name": "Trigger Egyptian Residence Upgrade Roman as Secondary",
      "template": "Trigger",
      "path": "Trigger.TriggerActions[1].TriggerAction.ActionStartStoryline.StorylineAsset"
     }
@@ -765678,7 +765912,7 @@
     {
      "kind": "asset",
      "guid": 151965,
-     "name": "Unlock Egyptian Residence Upgrade Regional as Secondary",
+     "name": "Trigger Egyptian Residence Upgrade Regional as Secondary",
      "template": "Trigger",
      "path": "Trigger.TriggerActions[1].TriggerAction.ActionStartStoryline.StorylineAsset"
     }
@@ -878473,15 +878707,15 @@
    "name": "Good Honeycombs",
    "template": "Product",
    "loca": {
-    "english": "Honeycombs",
-    "german": "Honigwaben",
-    "spanish": "Panales",
+    "english": "Honeycomb",
+    "german": "Honigwabe",
+    "spanish": "Panal",
     "french": "Rayons de miel",
-    "italian": "Favi",
+    "italian": "Favo",
     "japanese": "​蜂の巣",
     "korean": "​벌집",
     "polish": "Plastry miodu",
-    "brazilian": "Favos de mel",
+    "brazilian": "Favo de mel",
     "russian": "Соты",
     "simplified_chinese": "​蜂​窝",
     "traditional_chinese": "​蜂窩"
@@ -933550,12 +933784,12 @@
    "loca": {
     "english": "Aegyptus",
     "german": "Aegyptus",
-    "spanish": "Egipto",
-    "french": "Égypte",
+    "spanish": "Aegyptus",
+    "french": "Aegyptus",
     "italian": "Aegyptus",
     "japanese": "​アイギュプト",
     "korean": "​아이깁투스",
-    "polish": "Egipt",
+    "polish": "Aegyptus",
     "brazilian": "Aegyptus",
     "russian": "Эгипт",
     "simplified_chinese": "​埃​古​普​托​斯",
@@ -933739,12 +933973,12 @@
    "loca": {
     "english": "Aegyptian Cistern",
     "german": "Aegyptische Zisterne",
-    "spanish": "Cisterna egipciana",
-    "french": "Citerne égyptienne",
+    "spanish": "Cisterna aegypciana",
+    "french": "Citerne aegyptienne",
     "italian": "Cisterna dell'Aegyptus",
     "japanese": "​アイギュプト​の​貯水池",
     "korean": "​아이깁투스 ​수조",
-    "polish": "Egipski zbiornik",
+    "polish": "Aegypski zbiornik",
     "brazilian": "Cisterna Aegypcia",
     "russian": "Эгиптская цистерна",
     "simplified_chinese": "​埃及​蓄水池",
@@ -933772,7 +934006,7 @@
    "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/icon_3d_statue_emperor_01.png"
   },
   "149831": {
-   "name": "Y2 Ornament Roman 7x8 Mausoleum",
+   "name": "HoF Ornament Roman 7x8 Mausoleum",
    "template": "OrnamentalBuilding",
    "loca": {
     "english": "Sylvan Mausoleum",
@@ -935894,12 +936128,12 @@
    "loca": {
     "english": "Aegyptian Blue",
     "german": "Aegyptisch Blau",
-    "spanish": "Azul egipciano",
-    "french": "Bleu égyptien",
+    "spanish": "Azul aegypciano",
+    "french": "Bleu aegyptien",
     "italian": "Blu d'Aegyptus",
     "japanese": "​アイギュプト​の​青",
     "korean": "​아이깁투스 ​블루",
-    "polish": "Błękit egipski",
+    "polish": "Błękit Aegypski",
     "brazilian": "Azul aegypcio",
     "russian": "Эгиптская синь",
     "simplified_chinese": "​埃及​蓝",
@@ -936717,12 +936951,12 @@
    "loca": {
     "english": "All Aegyptus Province Residences",
     "german": "Alle Provinzwohnhäuser in Aegyptus",
-    "spanish": "Todas las residencias de la provincia de Egipto",
-    "french": "Toutes les résidences de la province d'Égypte",
+    "spanish": "Todas las residencias de la provincia de Aegyptus",
+    "french": "Toutes les résidences de la province d'Aegyptus",
     "italian": "Tutte le residenze provinciali dell'Aegyptus",
     "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
     "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-    "polish": "Wszystkie domostwa w prowincji Egipt",
+    "polish": "Wszystkie domostwa w prowincji Aegyptus",
     "brazilian": "Todas as residências da província Aegyptus",
     "russian": "Все жилые дома провинции Эгипт",
     "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
@@ -948580,12 +948814,12 @@
      "target": {
       "english": "All Aegyptus Province Residences",
       "german": "Alle Provinzwohnhäuser in Aegyptus",
-      "spanish": "Todas las residencias de la provincia de Egipto",
-      "french": "Toutes les résidences de la province d'Égypte",
+      "spanish": "Todas las residencias de la provincia de Aegyptus",
+      "french": "Toutes les résidences de la province d'Aegyptus",
       "italian": "Tutte le residenze provinciali dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
       "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-      "polish": "Wszystkie domostwa w prowincji Egipt",
+      "polish": "Wszystkie domostwa w prowincji Aegyptus",
       "brazilian": "Todas as residências da província Aegyptus",
       "russian": "Все жилые дома провинции Эгипт",
       "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
@@ -948611,12 +948845,12 @@
      "target": {
       "english": "All Aegyptus Province Residences",
       "german": "Alle Provinzwohnhäuser in Aegyptus",
-      "spanish": "Todas las residencias de la provincia de Egipto",
-      "french": "Toutes les résidences de la province d'Égypte",
+      "spanish": "Todas las residencias de la provincia de Aegyptus",
+      "french": "Toutes les résidences de la province d'Aegyptus",
       "italian": "Tutte le residenze provinciali dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
       "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-      "polish": "Wszystkie domostwa w prowincji Egipt",
+      "polish": "Wszystkie domostwa w prowincji Aegyptus",
       "brazilian": "Todas as residências da província Aegyptus",
       "russian": "Все жилые дома провинции Эгипт",
       "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
@@ -948679,12 +948913,12 @@
      "target": {
       "english": "All Aegyptus Province Residences",
       "german": "Alle Provinzwohnhäuser in Aegyptus",
-      "spanish": "Todas las residencias de la provincia de Egipto",
-      "french": "Toutes les résidences de la province d'Égypte",
+      "spanish": "Todas las residencias de la provincia de Aegyptus",
+      "french": "Toutes les résidences de la province d'Aegyptus",
       "italian": "Tutte le residenze provinciali dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
       "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-      "polish": "Wszystkie domostwa w prowincji Egipt",
+      "polish": "Wszystkie domostwa w prowincji Aegyptus",
       "brazilian": "Todas as residências da província Aegyptus",
       "russian": "Все жилые дома провинции Эгипт",
       "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
@@ -948710,12 +948944,12 @@
      "target": {
       "english": "All Aegyptus Province Residences",
       "german": "Alle Provinzwohnhäuser in Aegyptus",
-      "spanish": "Todas las residencias de la provincia de Egipto",
-      "french": "Toutes les résidences de la province d'Égypte",
+      "spanish": "Todas las residencias de la provincia de Aegyptus",
+      "french": "Toutes les résidences de la province d'Aegyptus",
       "italian": "Tutte le residenze provinciali dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
       "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-      "polish": "Wszystkie domostwa w prowincji Egipt",
+      "polish": "Wszystkie domostwa w prowincji Aegyptus",
       "brazilian": "Todas as residências da província Aegyptus",
       "russian": "Все жилые дома провинции Эгипт",
       "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
@@ -949181,12 +949415,12 @@
      "target": {
       "english": "Aegyptus Farms",
       "german": "Farmen und Höfe in Aegyptus",
-      "spanish": "Granjas egipcianas",
-      "french": "Fermes d'Égypte",
+      "spanish": "Granjas aegypcianas",
+      "french": "Fermes d'Aegyptus",
       "italian": "Fattorie dell'Aegyptus",
       "japanese": "​アイギュプト​の​農場",
       "korean": "​아이깁투스 ​농장",
-      "polish": "Egipskie uprawy",
+      "polish": "Aegypskie uprawy",
       "brazilian": "Fazendas do Aegyptus",
       "russian": "Хозяйства в Эгипте",
       "simplified_chinese": "​埃​古​普​托​斯​农场",
@@ -950773,12 +951007,12 @@
      "target": {
       "english": "All Aegyptus Province Residences",
       "german": "Alle Provinzwohnhäuser in Aegyptus",
-      "spanish": "Todas las residencias de la provincia de Egipto",
-      "french": "Toutes les résidences de la province d'Égypte",
+      "spanish": "Todas las residencias de la provincia de Aegyptus",
+      "french": "Toutes les résidences de la province d'Aegyptus",
       "italian": "Tutte le residenze provinciali dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
       "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-      "polish": "Wszystkie domostwa w prowincji Egipt",
+      "polish": "Wszystkie domostwa w prowincji Aegyptus",
       "brazilian": "Todas as residências da província Aegyptus",
       "russian": "Все жилые дома провинции Эгипт",
       "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
@@ -950841,12 +951075,12 @@
      "target": {
       "english": "All Aegyptus Province Residences",
       "german": "Alle Provinzwohnhäuser in Aegyptus",
-      "spanish": "Todas las residencias de la provincia de Egipto",
-      "french": "Toutes les résidences de la province d'Égypte",
+      "spanish": "Todas las residencias de la provincia de Aegyptus",
+      "french": "Toutes les résidences de la province d'Aegyptus",
       "italian": "Tutte le residenze provinciali dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
       "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-      "polish": "Wszystkie domostwa w prowincji Egipt",
+      "polish": "Wszystkie domostwa w prowincji Aegyptus",
       "brazilian": "Todas as residências da província Aegyptus",
       "russian": "Все жилые дома провинции Эгипт",
       "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
@@ -950909,12 +951143,12 @@
      "target": {
       "english": "All Aegyptus Province Residences",
       "german": "Alle Provinzwohnhäuser in Aegyptus",
-      "spanish": "Todas las residencias de la provincia de Egipto",
-      "french": "Toutes les résidences de la province d'Égypte",
+      "spanish": "Todas las residencias de la provincia de Aegyptus",
+      "french": "Toutes les résidences de la province d'Aegyptus",
       "italian": "Tutte le residenze provinciali dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
       "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-      "polish": "Wszystkie domostwa w prowincji Egipt",
+      "polish": "Wszystkie domostwa w prowincji Aegyptus",
       "brazilian": "Todas as residências da província Aegyptus",
       "russian": "Все жилые дома провинции Эгипт",
       "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
@@ -951355,12 +951589,12 @@
    "description": {
     "english": "Visiting dignitaries increase the Prestige of Aegyptian places of worship, at the cost of the Happiness of the priests.",
     "german": "Der Besuch von Würdenträgern erhöht das Ansehen aegyptischer Kultstätten auf Kosten der Zufriedenheit der Priester.",
-    "spanish": "La visita de los dignatarios aumenta el prestigio de los lugares de culto de Egipto, a costa de la felicidad de los sacerdotes.",
-    "french": "Les dignitaires en visite augmentent le Prestige des lieux de culte d'Égypte, au détriment du Bonheur des prêtres.",
+    "spanish": "La visita de los dignatarios aumenta el prestigio de los lugares de culto de Aegyptus, a costa de la felicidad de los sacerdotes.",
+    "french": "Les dignitaires en visite augmentent le Prestige des lieux de culte d'Aegyptus, au détriment du Bonheur des prêtres.",
     "italian": "I dignitari in visita aumentano il Prestigio dei luoghi di culto dell'Aegyptus, a scapito della Felicità dei sacerdoti.",
     "japanese": "​要​人​たち​が​アイギュプト​の​礼拝​所​を​訪問​し​て、​礼拝​所​の​名声​を​高める​が、​祭司​たち​の​幸福​度​は​低下​する。",
     "korean": "​방문하는 ​귀빈들로 ​아이깁투스 ​예배 ​장소의 ​명성이 ​증가하지만, ​사제들의 ​행복도가 ​감소합니다.",
-    "polish": "Dygnitarze odwiedzający egipskie miejsca kultu zwiększają ich Prestiż kosztem Zadowolenia kapłanek.",
+    "polish": "Dygnitarze odwiedzający aegypskie miejsca kultu zwiększają ich Prestiż kosztem Zadowolenia kapłanek.",
     "brazilian": "Dignitários visitantes aumentam o Prestígio dos locais de culto aegypcios, ao custo da Felicidade dos sacerdotes.",
     "russian": "Приезд послов в эгиптские места поклонения повысит престиж, но жрецы будут недовольны – их уровень счастья снизится.",
     "simplified_chinese": "​来访​的​显​贵​提升​了​埃及​礼拜​场​的​声望，​代价​是​祭司​们​的​幸福​度。",
@@ -953678,12 +953912,12 @@
      "target": {
       "english": "All Aegyptus Province Residences",
       "german": "Alle Provinzwohnhäuser in Aegyptus",
-      "spanish": "Todas las residencias de la provincia de Egipto",
-      "french": "Toutes les résidences de la province d'Égypte",
+      "spanish": "Todas las residencias de la provincia de Aegyptus",
+      "french": "Toutes les résidences de la province d'Aegyptus",
       "italian": "Tutte le residenze provinciali dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
       "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-      "polish": "Wszystkie domostwa w prowincji Egipt",
+      "polish": "Wszystkie domostwa w prowincji Aegyptus",
       "brazilian": "Todas as residências da província Aegyptus",
       "russian": "Все жилые дома провинции Эгипт",
       "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
@@ -953709,12 +953943,12 @@
      "target": {
       "english": "All Aegyptus Province Residences",
       "german": "Alle Provinzwohnhäuser in Aegyptus",
-      "spanish": "Todas las residencias de la provincia de Egipto",
-      "french": "Toutes les résidences de la province d'Égypte",
+      "spanish": "Todas las residencias de la provincia de Aegyptus",
+      "french": "Toutes les résidences de la province d'Aegyptus",
       "italian": "Tutte le residenze provinciali dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
       "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-      "polish": "Wszystkie domostwa w prowincji Egipt",
+      "polish": "Wszystkie domostwa w prowincji Aegyptus",
       "brazilian": "Todas as residências da província Aegyptus",
       "russian": "Все жилые дома провинции Эгипт",
       "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
@@ -953937,12 +954171,12 @@
    "loca": {
     "english": "Ramesses Piramesses, Who Walks Like An Aegyptian",
     "german": "Ramses Piramses, der wie ein Aegypter geht",
-    "spanish": "Ramsés Piramidés, el que anda como un egipciano",
-    "french": "Ramsès Piramès, celui qui marche comme un Égyptien",
+    "spanish": "Ramsés Piramidés, el que anda como un aegypciano",
+    "french": "Ramsès Piramès, celui qui marche comme un Aegyptien",
     "italian": "Ramesses Piramesses, che cammina come un uomo dell'Aegyptus",
     "japanese": "​ラムセス・​ピラムセス、​アイギュプト​人​ら​しく​歩く​者",
     "korean": "​아이깁투스인처럼 ​걷는 ​자, ​라메세스 ​피라메세스",
-    "polish": "Ramzes Piramezes, który chodzi jak Egipcjanin",
+    "polish": "Ramzes Piramezes, który chodzi jak Aegypcjanin",
     "brazilian": "Pi-Ramessés, Que Anda Como Um Aegypcio",
     "russian": "Рамсес Пиррамсес, Ступающий Как Эгиптянин",
     "simplified_chinese": "​拉​美​西斯​·​皮​拉​美​西斯，​如​埃及​人​般​行走",
@@ -953956,12 +954190,12 @@
    "loca": {
     "english": "Aegyptomania",
     "german": "Aegyptomanie",
-    "spanish": "Egiptomanía",
+    "spanish": "Aegyptusmanía",
     "french": "Égyptomanie",
     "italian": "Aegyptomania",
     "japanese": "​アイギュプト​熱",
     "korean": "​아이깁투스 ​열풍",
-    "polish": "Egiptomania",
+    "polish": "Aegyptusomania",
     "brazilian": "Aegyptomania",
     "russian": "Эгиптомания",
     "simplified_chinese": "​埃及​化​热潮",
@@ -955403,12 +955637,12 @@
      "target": {
       "english": "All Aegyptus Province Residences",
       "german": "Alle Provinzwohnhäuser in Aegyptus",
-      "spanish": "Todas las residencias de la provincia de Egipto",
-      "french": "Toutes les résidences de la province d'Égypte",
+      "spanish": "Todas las residencias de la provincia de Aegyptus",
+      "french": "Toutes les résidences de la province d'Aegyptus",
       "italian": "Tutte le residenze provinciali dell'Aegyptus",
       "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
       "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-      "polish": "Wszystkie domostwa w prowincji Egipt",
+      "polish": "Wszystkie domostwa w prowincji Aegyptus",
       "brazilian": "Todas as residências da província Aegyptus",
       "russian": "Все жилые дома провинции Эгипт",
       "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
@@ -955696,12 +955930,12 @@
    "loca": {
     "english": "Emperor Request: Aegyptian Troops",
     "german": "Anfrage des Kaisers – Aegyptische Truppen",
-    "spanish": "Petición del emperador: Tropas egipcianas",
-    "french": "Requête de l'empereur : troupes égyptiennes",
+    "spanish": "Petición del emperador: Tropas aegypcianas",
+    "french": "Requête de l'empereur : troupes aegyptiennes",
     "italian": "Richiesta imperiale: Truppe dell'Aegyptus",
     "japanese": "​皇帝​の​要求 ​- ​アイギュプト​人​部隊",
     "korean": "​황제의 ​요청: ​아이깁투스 ​병력",
-    "polish": "Cesarska prośba - Oddziały egipskie",
+    "polish": "Cesarska prośba - Oddziały aegypskie",
     "brazilian": "Pedido do imperador: tropas aegypcias",
     "russian": "Запрос императора: эгиптские войска",
     "simplified_chinese": "​皇帝​诏​令：​埃​古​普​托​斯​部队",

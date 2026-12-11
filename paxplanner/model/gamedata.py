@@ -175,6 +175,36 @@ class GameData:
         # non-player participants the player delivers to for a construction project (Heron's Pyramid Restoration
         # Project): their project's name, for a savegame's exports
         self.sector_projects: list[dict[str, Any]] = _load(directory, "sector_projects", [])
+        # values the engine derives from the game data once (difficulty tables, ...)
+        self.engine_cache: dict[str, Any] = {}
+        # effects a finished sector project gives every island of a region (restored Pyramid: Belief, game 3.0.2):
+        # effect GUID -> {"project", "region", "attributes"}; the plan has them in ``global_effects`` once finished
+        self.project_area_effects: dict[int, dict[str, Any]] = {}
+        for project in self.sector_projects:
+            if any(r in self.disabled_regions for r in project.get("regions") or []):
+                continue  # the project's DLC is not owned: none of its effects exist, the other regions' neither
+            for entry in project.get("finishedEffects") or []:
+                region = self.session_region(entry["session"]) if entry.get("session") else next(iter(project.get("regions") or []), None)
+                attributes: dict[str, float] = defaultdict(float)
+                fulfilled: list[int] = []
+                effect = self.effects.get(entry["effect"]) or {}
+                for buff_guid in effect.get("allBuffs") or effect.get("buffs") or []:
+                    buff = self.buffs.get(buff_guid) or {}
+                    for attribute, value in ((buff.get("calc") or {}).get("areaAttributes") or {}).items():
+                        attributes[attribute] += value
+                    # public needs it fulfils on every island of the region (restored Pyramid: the Chanters' Pyramid)
+                    for item in ((buff.get("properties") or {}).get("AreaBuff") or {}).get("AreaWidePublicNeedsFulfilled") or []:
+                        if isinstance(item, dict) and item.get("Need") in self.needs:
+                            fulfilled.append(item["Need"])
+                if region and region not in self.disabled_regions:
+                    self.project_area_effects[entry["effect"]] = {
+                        "project": project["guid"],
+                        "region": region,
+                        "attributes": dict(attributes),
+                        "needs": fulfilled,
+                    }
+        # needs only a finished sector project supplies (no building provides them)
+        self.project_needs: set[int] = {n for entry in self.project_area_effects.values() for n in entry["needs"]}
         self.group_by_level: dict[int, int] = {lvl: g["guid"] for g in self.population_groups for lvl in g["populationLevels"]}
         self.region_group: dict[str, int] = {g["region"]: g["guid"] for g in self.population_groups if g.get("region")}
         self.construction_materials: set[int] = set()

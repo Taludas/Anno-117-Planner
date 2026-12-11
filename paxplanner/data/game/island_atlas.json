@@ -3320,13 +3320,13 @@
     304
    ],
    "auto": {
-    "dry": 10770,
+    "dry": 10769,
     "marsh": 0,
     "fertile": 7089,
     "riverbank": 6948,
     "harbour": 987,
     "river": 0,
-    "rock": 19743,
+    "rock": 19744,
     "coasts": 2,
     "coastLine": 54,
     "slots": {
@@ -3365,13 +3365,13 @@
     304
    ],
    "auto": {
-    "dry": 6607,
+    "dry": 6606,
     "marsh": 0,
     "fertile": 4783,
     "riverbank": 3542,
     "harbour": 991,
     "river": 0,
-    "rock": 30472,
+    "rock": 30473,
     "coasts": 2,
     "coastLine": 51,
     "slots": {
@@ -3409,10 +3409,10 @@
     408
    ],
    "auto": {
-    "dry": 12187,
+    "dry": 12186,
     "marsh": 0,
     "fertile": 7802,
-    "riverbank": 5131,
+    "riverbank": 5132,
     "harbour": 1437,
     "river": 0,
     "rock": 41813,
@@ -3454,13 +3454,13 @@
     408
    ],
    "auto": {
-    "dry": 4641,
+    "dry": 4640,
     "marsh": 0,
     "fertile": 6855,
-    "riverbank": 2762,
+    "riverbank": 2763,
     "harbour": 1437,
     "river": 0,
-    "rock": 52697,
+    "rock": 52686,
     "coasts": 2,
     "coastLine": 86,
     "slots": {
@@ -3498,13 +3498,13 @@
     216
    ],
    "auto": {
-    "dry": 7985,
+    "dry": 7984,
     "marsh": 0,
     "fertile": 10368,
     "riverbank": 9206,
     "harbour": 1029,
     "river": 0,
-    "rock": 39922,
+    "rock": 39923,
     "coasts": 2,
     "coastLine": 88,
     "slots": {
@@ -3543,13 +3543,13 @@
     216
    ],
    "auto": {
-    "dry": 7103,
+    "dry": 7102,
     "marsh": 0,
     "fertile": 4977,
     "riverbank": 3373,
     "harbour": 1029,
     "river": 0,
-    "rock": 52046,
+    "rock": 52354,
     "coasts": 2,
     "coastLine": 88,
     "slots": {
@@ -4300,11 +4300,11 @@
    "auto": {
     "dry": 6547,
     "marsh": 0,
-    "fertile": 4957,
-    "riverbank": 2611,
+    "fertile": 4956,
+    "riverbank": 2612,
     "harbour": 1065,
     "river": 0,
-    "rock": 35916,
+    "rock": 35919,
     "coasts": 2,
     "coastLine": 85,
     "slots": {
@@ -4349,7 +4349,7 @@
     "riverbank": 989,
     "harbour": 1065,
     "river": 0,
-    "rock": 42514,
+    "rock": 42564,
     "coasts": 2,
     "coastLine": 85,
     "slots": {
@@ -4610,11 +4610,11 @@
    "auto": {
     "dry": 3133,
     "marsh": 0,
-    "fertile": 2504,
+    "fertile": 2503,
     "riverbank": 1616,
     "harbour": 1509,
     "river": 0,
-    "rock": 20025,
+    "rock": 20026,
     "coasts": 2,
     "coastLine": 100,
     "slots": {
@@ -4889,6 +4889,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_default_01_easy/roman_province_default_01_easy.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -5130,7 +5131,8 @@
       "kind": "normal",
       "w": 256
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_default_01_easy_dlc01expanded/roman_province_default_01_easy_dlc01expanded.a7t"
    }
   },
   {
@@ -5338,6 +5340,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_default_01_medium/roman_province_default_01_medium.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -5587,7 +5590,8 @@
       "kind": "normal",
       "w": 256
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_default_01_medium_dlc01expanded/roman_province_default_01_medium_dlc01expanded.a7t"
    }
   },
   {
@@ -5795,6 +5799,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_default_01_hard/roman_province_default_01_hard.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -6044,7 +6049,8 @@
       "kind": "normal",
       "w": 256
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_default_01_hard_dlc01expanded/roman_province_default_01_hard_dlc01expanded.a7t"
    }
   },
   {
@@ -6252,6 +6258,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_donut_01_easy/roman_province_donut_01_easy.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -6501,7 +6508,8 @@
       "kind": "normal",
       "w": 320
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_donut_01_easy_dlc01expanded/roman_province_donut_01_easy_dlc01expanded.a7t"
    }
   },
   {
@@ -6709,6 +6717,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_donut_01_medium/roman_province_donut_01_medium.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -6958,7 +6967,8 @@
       "kind": "normal",
       "w": 256
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_donut_01_medium_dlc01expanded/roman_province_donut_01_medium_dlc01expanded.a7t"
    }
   },
   {
@@ -7166,6 +7176,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_donut_01_hard/roman_province_donut_01_hard.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -7415,7 +7426,8 @@
       "kind": "normal",
       "w": 320
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_donut_01_hard_dlc01expanded/roman_province_donut_01_hard_dlc01expanded.a7t"
    }
   },
   {
@@ -7628,6 +7640,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_rift_01_easy/roman_province_rift_01_easy.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -7882,7 +7895,8 @@
       "kind": "normal",
       "w": 320
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_rift_01_easy_dlc01_expanded/roman_province_rift_01_easy_dlc01_expanded.a7t"
    }
   },
   {
@@ -8095,6 +8109,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_rift_01_medium/roman_province_rift_01_medium.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -8349,7 +8364,8 @@
       "kind": "normal",
       "w": 320
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_rift_01_medium_dlc01_expanded/roman_province_rift_01_medium_dlc01_expanded.a7t"
    }
   },
   {
@@ -8562,6 +8578,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_rift_01_hard/roman_province_rift_01_hard.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -8816,7 +8833,8 @@
       "kind": "normal",
       "w": 320
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_rift_01_hard_dlc01_expanded/roman_province_rift_01_hard_dlc01_expanded.a7t"
    }
   },
   {
@@ -9023,6 +9041,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_corners_01_easy/roman_province_corners_01_easy.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -9271,7 +9290,8 @@
       "kind": "volcanic",
       "w": 256
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_corners_01_easy_dlc01expanded/roman_province_corners_01_easy_dlc01expanded.a7t"
    }
   },
   {
@@ -9478,6 +9498,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_corners_01_medium/roman_province_corners_01_medium.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -9726,7 +9747,8 @@
        768
       ]
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_corners_01_medium_dlc01expanded/roman_province_corners_01_medium_dlc01expanded.a7t"
    }
   },
   {
@@ -9933,6 +9955,7 @@
      "w": 432
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_corners_01_hard/roman_province_corners_01_hard.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -10189,7 +10212,8 @@
        768
       ]
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_corners_01_hard_dlc01expanded/roman_province_corners_01_hard_dlc01expanded.a7t"
    }
   },
   {
@@ -10381,6 +10405,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_chain_01_easy/roman_province_chain_01_easy.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -10614,7 +10639,8 @@
       "kind": "volcanic",
       "w": 256
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_chain_01_easy_dlc01expanded/roman_province_chain_01_easy_dlc01expanded.a7t"
    }
   },
   {
@@ -10806,6 +10832,7 @@
      "w": 256
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_chain_01_medium/roman_province_chain_01_medium.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -11039,7 +11066,8 @@
        768
       ]
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_chain_01_medium_dlc01expanded/roman_province_chain_01_medium_dlc01expanded.a7t"
    }
   },
   {
@@ -11231,6 +11259,7 @@
      "w": 320
     }
    ],
+   "file": "data/base/provinces/roman/templates/pool/roman_province_chain_01_hard/roman_province_chain_01_hard.a7t",
    "dlc01": {
     "size": [
      2688,
@@ -11464,7 +11493,8 @@
       "kind": "normal",
       "w": 256
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/pool/roman_province_chain_01_hard_dlc01expanded/roman_province_chain_01_hard_dlc01expanded.a7t"
    }
   },
   {
@@ -11655,7 +11685,8 @@
      "kind": "normal",
      "w": 432
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_default_01_easy/celtic_province_default_01_easy.a7t"
   },
   {
    "guid": 44412,
@@ -11845,7 +11876,8 @@
      "kind": "normal",
      "w": 320
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_default_01_medium/celtic_province_default_01_medium.a7t"
   },
   {
    "guid": 44413,
@@ -12035,7 +12067,8 @@
      "kind": "normal",
      "w": 320
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_default_01_hard/celtic_province_default_01_hard.a7t"
   },
   {
    "guid": 44414,
@@ -12225,7 +12258,8 @@
      "kind": "normal",
      "w": 432
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_donut_01_easy/celtic_province_donut_01_easy.a7t"
   },
   {
    "guid": 44415,
@@ -12415,7 +12449,8 @@
      "kind": "normal",
      "w": 320
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_donut_01_medium/celtic_province_donut_01_medium.a7t"
   },
   {
    "guid": 44416,
@@ -12605,7 +12640,8 @@
      "kind": "normal",
      "w": 320
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_donut_01_hard/celtic_province_donut_01_hard.a7t"
   },
   {
    "guid": 44417,
@@ -12800,7 +12836,8 @@
      "kind": "normal",
      "w": 256
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_rift_01_easy/celtic_province_rift_01_easy.a7t"
   },
   {
    "guid": 44418,
@@ -12995,7 +13032,8 @@
      "kind": "normal",
      "w": 256
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_rift_01_medium/celtic_province_rift_01_medium.a7t"
   },
   {
    "guid": 44419,
@@ -13190,7 +13228,8 @@
      "kind": "normal",
      "w": 256
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_rift_01_hard/celtic_province_rift_01_hard.a7t"
   },
   {
    "guid": 89068,
@@ -13395,7 +13434,8 @@
      "kind": "raider",
      "w": 320
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_corners_01_easy/celtic_province_corners_01_easy.a7t"
   },
   {
    "guid": 90700,
@@ -13600,7 +13640,8 @@
      "kind": "normal",
      "w": 320
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_corners_01_medium/celtic_province_corners_01_medium.a7t"
   },
   {
    "guid": 90701,
@@ -13805,7 +13846,8 @@
      "kind": "normal",
      "w": 256
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_corners_01_hard/celtic_province_corners_01_hard.a7t"
   },
   {
    "guid": 90796,
@@ -13995,7 +14037,8 @@
      "kind": "normal",
      "w": 256
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_chain_01_easy/celtic_province_chain_01_easy.a7t"
   },
   {
    "guid": 90797,
@@ -14185,7 +14228,8 @@
      "kind": "normal",
      "w": 256
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_chain_01_medium/celtic_province_chain_01_medium.a7t"
   },
   {
    "guid": 90798,
@@ -14375,7 +14419,8 @@
      "kind": "normal",
      "w": 256
     }
-   ]
+   ],
+   "file": "data/base/provinces/celtic/templates/pool/celtic_province_chain_01_hard/celtic_province_chain_01_hard.a7t"
   },
   {
    "guid": 149712,
@@ -14623,8 +14668,8 @@
      ],
      "role": "small",
      "label": [
-      1650.33131118158,
-      801.394319591893
+      1650.3313568670712,
+      801.3878929950358
      ]
     },
     {
@@ -14965,8 +15010,8 @@
      ],
      "role": "large",
      "label": [
-      1252.061758409231,
-      1062.5800283029137
+      1252.0648087669642,
+      1062.5779809855578
      ]
     },
     {
@@ -15079,8 +15124,8 @@
      ],
      "role": "large",
      "label": [
-      703.3813036642883,
-      1083.007659128472
+      703.3815609126824,
+      1083.0051600419254
      ]
     },
     {
@@ -15194,6 +15239,7 @@
      "y": 1672
     }
    ],
+   "file": "data/dlc03/provinces/egypt/templates/pool/egypt_province_default_01/egypt_province_default_01.a7t",
    "overview": {
     "image": "islands/egypt_overview.png",
     "cell": 4
@@ -15444,6 +15490,7 @@
      ]
     }
    ],
+   "file": "data/base/provinces/roman/templates/campaign/roman_province_campaign_01/roman_province_campaign_01.a7t",
    "campaign": true,
    "dlc01": {
     "size": [
@@ -15734,7 +15781,8 @@
       "kind": "normal",
       "w": 320
      }
-    ]
+    ],
+    "file": "data/dlc01/provinces/roman/templates/campaign/roman_province_campaign_01_dlc01expanded/roman_province_campaign_01_dlc01expanded.a7t"
    }
   },
   {
@@ -16102,6 +16150,7 @@
      "w": 320
     }
    ],
+   "file": "data/base/provinces/celtic/templates/campaign/celtic_province_campaign_01/celtic_province_campaign_01.a7t",
    "campaign": true
   }
  ],

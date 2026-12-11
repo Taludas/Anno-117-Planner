@@ -1495,7 +1495,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -1560,7 +1559,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -1625,7 +1623,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -1690,7 +1687,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -1755,7 +1751,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -1820,7 +1815,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -1885,7 +1879,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -1950,7 +1943,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -2015,7 +2007,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -2080,7 +2071,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -2145,7 +2135,70 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
+   "NormalLand"
+  ],
+  "populationLevel": null
+ },
+ "149831": {
+  "guid": 149831,
+  "name": "HoF Ornament Roman 7x8 Mausoleum",
+  "loca": {
+   "english": "Sylvan Mausoleum",
+   "german": "Naturverbundenes Mausoleum",
+   "spanish": "Mausoleo silvano",
+   "french": "Mausolée sylvestre",
+   "italian": "Mausoleo Silvano",
+   "japanese": "​シルヴァン​の​霊廟",
+   "korean": "​숲속 ​묘",
+   "polish": "Mauzoleum Sylwiuszów",
+   "brazilian": "Mausoléu Silvestre",
+   "russian": "Лесной мавзолей",
+   "simplified_chinese": "​森林​陵​寝",
+   "traditional_chinese": "​林間​陵墓"
+  },
+  "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/icon_3d_mausoleum.png",
+  "template": "OrnamentalBuilding",
+  "category": {
+   "english": "Ornament",
+   "german": "Ornament",
+   "spanish": "Adorno",
+   "french": "Embellissement",
+   "italian": "Ornamento",
+   "japanese": "​装飾​品",
+   "korean": "​장식품",
+   "polish": "Ozdoba",
+   "brazilian": "Ornamento",
+   "russian": "Декор",
+   "simplified_chinese": "​装饰",
+   "traditional_chinese": "​裝飾"
+  },
+  "regions": [
+   "Roman",
+   "Celtic",
+   "Egyptian"
+  ],
+  "width": 7,
+  "height": 8,
+  "radius": null,
+  "effectRadius": 0.0,
+  "effectStreet": 0.0,
+  "moduleGUID": null,
+  "moduleLimit": null,
+  "additionalModuleGUID": null,
+  "constructionCosts": [
+   {
+    "product": 1010017,
+    "amount": 1000
+   }
+  ],
+  "maintenanceCosts": [],
+  "freeAreaProductivity": null,
+  "functionalEffects": null,
+  "publicServiceEffect": null,
+  "waterBuilding": null,
+  "riverBuilding": null,
+  "mountainBuilding": null,
+  "terrain": [
    "NormalLand"
   ],
   "populationLevel": null
@@ -2210,7 +2263,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -2275,7 +2327,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -2340,7 +2391,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -2405,7 +2455,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -2470,7 +2519,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -3938,7 +3986,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4003,7 +4050,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4068,7 +4114,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4133,7 +4178,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4198,7 +4242,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4263,7 +4306,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4328,7 +4370,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4393,7 +4434,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4458,7 +4498,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4523,7 +4562,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4588,7 +4626,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4653,7 +4690,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4718,7 +4754,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4783,7 +4818,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -4848,71 +4882,6 @@
   "riverBuilding": null,
   "mountainBuilding": null,
   "terrain": [
-   "NormalLand"
-  ],
-  "populationLevel": null
- },
- "149831": {
-  "guid": 149831,
-  "name": "Y2 Ornament Roman 7x8 Mausoleum",
-  "loca": {
-   "english": "Sylvan Mausoleum",
-   "german": "Naturverbundenes Mausoleum",
-   "spanish": "Mausoleo silvano",
-   "french": "Mausolée sylvestre",
-   "italian": "Mausoleo Silvano",
-   "japanese": "​シルヴァン​の​霊廟",
-   "korean": "​숲속 ​묘",
-   "polish": "Mauzoleum Sylwiuszów",
-   "brazilian": "Mausoléu Silvestre",
-   "russian": "Лесной мавзолей",
-   "simplified_chinese": "​森林​陵​寝",
-   "traditional_chinese": "​林間​陵墓"
-  },
-  "icon": "data/ui/fhd/base/icon_content/ornaments/hall_of_fame/icon_3d_mausoleum.png",
-  "template": "OrnamentalBuilding",
-  "category": {
-   "english": "Ornament",
-   "german": "Ornament",
-   "spanish": "Adorno",
-   "french": "Embellissement",
-   "italian": "Ornamento",
-   "japanese": "​装飾​品",
-   "korean": "​장식품",
-   "polish": "Ozdoba",
-   "brazilian": "Ornamento",
-   "russian": "Декор",
-   "simplified_chinese": "​装饰",
-   "traditional_chinese": "​裝飾"
-  },
-  "regions": [
-   "Roman",
-   "Celtic",
-   "Egyptian"
-  ],
-  "width": 7,
-  "height": 8,
-  "radius": null,
-  "effectRadius": 0.0,
-  "effectStreet": 0.0,
-  "moduleGUID": null,
-  "moduleLimit": null,
-  "additionalModuleGUID": null,
-  "constructionCosts": [
-   {
-    "product": 1010017,
-    "amount": 1000
-   }
-  ],
-  "maintenanceCosts": [],
-  "freeAreaProductivity": null,
-  "functionalEffects": null,
-  "publicServiceEffect": null,
-  "waterBuilding": null,
-  "riverBuilding": null,
-  "mountainBuilding": null,
-  "terrain": [
-   "Water",
    "NormalLand"
   ],
   "populationLevel": null
@@ -15532,9 +15501,7 @@
    "traditional_chinese": "​紀念​建築：​奇跡"
   },
   "regions": [
-   "Roman",
-   "Celtic",
-   "Egyptian"
+   "Roman"
   ],
   "width": 30,
   "height": 26,
@@ -15609,9 +15576,7 @@
    "traditional_chinese": "​紀念​建築：​奇跡"
   },
   "regions": [
-   "Roman",
-   "Celtic",
-   "Egyptian"
+   "Roman"
   ],
   "width": 30,
   "height": 26,
@@ -15698,9 +15663,7 @@
    "traditional_chinese": "​紀念​建築：​奇跡"
   },
   "regions": [
-   "Roman",
-   "Celtic",
-   "Egyptian"
+   "Roman"
   ],
   "width": 30,
   "height": 26,
@@ -34099,12 +34062,12 @@
   "category": {
    "english": "Aegyptian Residence",
    "german": "Aegyptisches Wohnhaus",
-   "spanish": "Residencia egipciana",
-   "french": "Résidence égyptienne",
+   "spanish": "Residencia aegypciana",
+   "french": "Résidence aegyptienne",
    "italian": "Residenza degli abitanti dell'Aegyptus",
    "japanese": "​アイギュプト​の​住居",
    "korean": "​아이깁투스식 ​주거지",
-   "polish": "Egipskie domostwo",
+   "polish": "Aegypskie domostwo",
    "brazilian": "Residência de aegypcio",
    "russian": "Эгиптский жилой дом",
    "simplified_chinese": "​埃及​人​住所",
@@ -34161,12 +34124,12 @@
   "category": {
    "english": "Aegyptian Residence",
    "german": "Aegyptisches Wohnhaus",
-   "spanish": "Residencia egipciana",
-   "french": "Résidence égyptienne",
+   "spanish": "Residencia aegypciana",
+   "french": "Résidence aegyptienne",
    "italian": "Residenza degli abitanti dell'Aegyptus",
    "japanese": "​アイギュプト​の​住居",
    "korean": "​아이깁투스식 ​주거지",
-   "polish": "Egipskie domostwo",
+   "polish": "Aegypskie domostwo",
    "brazilian": "Residência de aegypcio",
    "russian": "Эгиптский жилой дом",
    "simplified_chinese": "​埃及​人​住所",
@@ -34223,12 +34186,12 @@
   "category": {
    "english": "Aegyptian Residence",
    "german": "Aegyptisches Wohnhaus",
-   "spanish": "Residencia egipciana",
-   "french": "Résidence égyptienne",
+   "spanish": "Residencia aegypciana",
+   "french": "Résidence aegyptienne",
    "italian": "Residenza degli abitanti dell'Aegyptus",
    "japanese": "​アイギュプト​の​住居",
    "korean": "​아이깁투스식 ​주거지",
-   "polish": "Egipskie domostwo",
+   "polish": "Aegypskie domostwo",
    "brazilian": "Residência de aegypcio",
    "russian": "Эгиптский жилой дом",
    "simplified_chinese": "​埃及​人​住所",
@@ -42613,12 +42576,12 @@
   "loca": {
    "english": "Aegyptian Cistern",
    "german": "Aegyptische Zisterne",
-   "spanish": "Cisterna egipciana",
-   "french": "Citerne égyptienne",
+   "spanish": "Cisterna aegypciana",
+   "french": "Citerne aegyptienne",
    "italian": "Cisterna dell'Aegyptus",
    "japanese": "​アイギュプト​の​貯水池",
    "korean": "​아이깁투스 ​수조",
-   "polish": "Egipski zbiornik",
+   "polish": "Aegypski zbiornik",
    "brazilian": "Cisterna Aegypcia",
    "russian": "Эгиптская цистерна",
    "simplified_chinese": "​埃及​蓄水池",
@@ -45402,9 +45365,7 @@
    "traditional_chinese": "​裝飾"
   },
   "regions": [
-   "Roman",
-   "Celtic",
-   "Egyptian"
+   "Roman"
   ],
   "width": 8,
   "height": 3,
@@ -45466,9 +45427,7 @@
    "traditional_chinese": "​裝飾"
   },
   "regions": [
-   "Roman",
-   "Celtic",
-   "Egyptian"
+   "Roman"
   ],
   "width": 8,
   "height": 3,
@@ -45530,9 +45489,7 @@
    "traditional_chinese": "​裝飾"
   },
   "regions": [
-   "Roman",
-   "Celtic",
-   "Egyptian"
+   "Celtic"
   ],
   "width": 8,
   "height": 3,
@@ -45594,8 +45551,6 @@
    "traditional_chinese": "​裝飾"
   },
   "regions": [
-   "Roman",
-   "Celtic",
    "Egyptian"
   ],
   "width": 8,
@@ -45658,9 +45613,7 @@
    "traditional_chinese": "​裝飾"
   },
   "regions": [
-   "Roman",
-   "Celtic",
-   "Egyptian"
+   "Celtic"
   ],
   "width": 8,
   "height": 3,
@@ -45722,8 +45675,6 @@
    "traditional_chinese": "​裝飾"
   },
   "regions": [
-   "Roman",
-   "Celtic",
    "Egyptian"
   ],
   "width": 8,

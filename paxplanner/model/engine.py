@@ -11,6 +11,7 @@ Formulas (see the anno-117-calculator for the reference implementation):
 
 from __future__ import annotations
 
+import copy
 import math
 from collections import defaultdict
 from collections.abc import Callable, Iterable
@@ -231,6 +232,9 @@ class IslandResult:
     status_population: float = 0.0
     romanization: float = 0.0  # share 0..1 that blends the city status sets (entered or estimated)
     trade_cost: float = 0.0  # coins per minute paid for the passive trade the island uses
+    # island-wide attributes of empire effects on every island of the region (restored Pyramid: Belief), included in
+    # ``attributes``: effect GUID -> attribute -> value
+    area_attributes: dict[int, dict[str, float]] = field(default_factory=dict)
 
     @property
     def income(self) -> float:
@@ -243,6 +247,14 @@ class IslandResult:
 
 
 # ---------------------------------------------------------------------- engine
+
+
+def _default_preset(data: GameData) -> dict[str, Any] | None:
+    """The in-game "NORMAL" difficulty preset (level id "Easy"), remembered on the game data (it does not change)."""
+    cache = data.engine_cache
+    if "defaultPreset" not in cache:
+        cache["defaultPreset"] = next((p for p in data.difficulty["presets"] if p["level"] == "Easy"), None)
+    return cache["defaultPreset"]
 
 
 def active_wonder_patrons(
@@ -290,6 +302,9 @@ class Engine:
         self._obtainable_unlocks = {u["guid"] for c in data.seasons for u in c.get("unlocks", []) if u.get("obtainable")}
         # (receiver id, product, supplier) -> t/min a SURPLUS supplier gives, shared out by the last ``solve``
         self.surplus_caps: dict[tuple[str, int, str], float] = {}
+        # island_sources per (island object, cycles), only while ``solve`` runs (the plan does not change meanwhile);
+        # the island is kept in the value so that its id() stays unique
+        self._sources_cache: dict[tuple[int, bool], tuple[IslandPlan, list[EffectSource]]] | None = None
 
     # ------------------------------------------------------------------ difficulty
 
@@ -297,7 +312,7 @@ class Engine:
         if category in self.plan.difficulty:
             return self.plan.difficulty[category]
         # Default: the in-game "NORMAL" preset (difficulty level id "Easy").
-        default = next((p for p in self.data.difficulty["presets"] if p["level"] == "Easy"), None)
+        default = _default_preset(self.data)
         return default["choices"].get(category) if default else None
 
     def difficulty_values(self, category: str) -> dict[str, Any]:
@@ -310,10 +325,15 @@ class Engine:
         return float(self.difficulty_values("NeedConsumption").get("ConsumptionFactor", 1.0) or 1.0)
 
     def maintenance_percent(self, product: int) -> float:
-        for entry in self.difficulty_values("Maintenance").get("Products", []):
-            if entry.get("Product") == product:
-                return float(entry.get("MaintenancePercentage", 100.0))
-        return 100.0
+        choice = self.difficulty_choice("Maintenance")
+        tables = self.data.engine_cache.setdefault("maintenance", {})
+        table = tables.get(choice)
+        if table is None:
+            table = {}
+            for entry in reversed(self.difficulty_values("Maintenance").get("Products", [])):
+                table[entry.get("Product")] = float(entry.get("MaintenancePercentage", 100.0))  # the first entry wins
+            tables[choice] = table
+        return table.get(product, 100.0)
 
     # ------------------------------------------------------------------ effect sources
 
@@ -512,6 +532,15 @@ class Engine:
     def island_sources(self, island: IslandPlan | None, cycles: bool = True) -> list[EffectSource]:
         """Effects reaching (potentially) every building of an island. ``cycles``: include the volcano phases and
         seasons weighted with their share of time (production buildings evaluate them phase by phase instead)."""
+        cache = self._sources_cache
+        if cache is not None and island is not None:
+            cached = cache.get((id(island), cycles))
+            if cached is None:
+                cached = cache[(id(island), cycles)] = (island, self._island_sources(island, cycles))
+            return list(cached[1])
+        return self._island_sources(island, cycles)
+
+    def _island_sources(self, island: IslandPlan | None, cycles: bool) -> list[EffectSource]:
         sources: list[EffectSource] = []
         for tech in self.plan.techs:
             tech_data = self.data.techs.get(tech) or {}
@@ -962,8 +991,8 @@ class Engine:
                     continue
                 # needs added by buffs (e.g. Bread for Liberti near a splendid Amphitheatre) for part of the houses
                 share = rboost.additional_needs.get(need["guid"], 0.0) if entry["onlyThroughBuff"] else 1.0
-                if need["isPublicService"] and need["guid"] not in self.wonder_needs:
-                    share *= self.public_share(island, level_guid, self.public_building_of_need.get(need["guid"]))
+                if need["isPublicService"]:
+                    share *= self.public_need_share(island, level_guid, need["guid"])
                 if share <= 0:
                     continue
                 residents_per_house += share * need.get("residents", 0.0)
@@ -1091,6 +1120,10 @@ class Engine:
                 attributes[attribute] += value
         for attribute, value in building_attributes.items():
             attributes[attribute] += value
+        area_attributes = self.area_attributes(region)
+        for values in area_attributes.values():
+            for attribute, value in values.items():
+                attributes[attribute] += value
         return IslandResult(
             island,
             region,
@@ -1106,7 +1139,19 @@ class Engine:
             status_population,
             romanization,
             trade_cost,
+            area_attributes,
         )
+
+    def area_attributes(self, region: str | None) -> dict[int, dict[str, float]]:
+        """Island-wide attributes the plan's empire effects give every island of ``region``: the finished sector
+        project's (restored Pyramid: Belief +1500 in Aegyptus, +800 Latium, +500 Albion). The island's Belief is what
+        the devotion to its patron rises to."""
+        result: dict[int, dict[str, float]] = {}
+        for effect in self.plan.global_effects:
+            entry = self.data.project_area_effects.get(effect)
+            if entry is not None and entry["region"] == region and entry["attributes"]:
+                result[effect] = dict(entry["attributes"])
+        return result
 
     def built_counts(self, lines: dict[int, ProductionLine]) -> dict[int, float]:
         """The production buildings of the lines: the producers' (rounded up when the engine rounds) and the fixed
@@ -1420,6 +1465,26 @@ class Engine:
         shares = island.public_coverages.get(level) or {} if level is not None else {}
         value = shares.get(building, island.public_coverage) if building is not None else island.public_coverage
         return max(0.0, min(100.0, value)) / 100.0
+
+    def public_need_share(self, island: IslandPlan | None, level: int | None, need: int) -> float:
+        """The share of a tier's residences that have a public need: a need of a finished sector project all of them on
+        every island of its region (restored Pyramid), none before; wonders' needs all; the others the coverage of
+        their public building."""
+        if need in self.data.project_needs:
+            region = self.data.session_region(island.session) if island is not None else None
+            return 1.0 if need in self.project_needs(region) else 0.0
+        if need in self.wonder_needs:
+            return 1.0
+        return self.public_share(island, level, self.public_building_of_need.get(need))
+
+    def project_needs(self, region: str | None) -> set[int]:
+        """Public needs the plan's finished sector projects fulfil on every island of ``region``."""
+        return {
+            need
+            for effect in self.plan.global_effects
+            if (entry := self.data.project_area_effects.get(effect)) is not None and entry["region"] == region
+            for need in entry["needs"]
+        }
 
     def tier_public_coverage(self, island: IslandPlan, level: int) -> dict[int, float]:
         """Share (%) per public building for a tier as the calculation uses it: the buildings of its needs and the others
@@ -1756,8 +1821,31 @@ class Engine:
         extra: dict[str, dict[int, dict[str, float]]] = defaultdict(lambda: defaultdict(dict))
         results: dict[str, IslandResult] = {}
         self.surplus_caps = {}
+        # an island's result depends only on the island, the demand of other islands on it (``extra``) and the surplus
+        # caps of its own imports: a pass solves again only the islands where one of these changed
+        inputs: dict[str, Any] = {}
+        self._sources_cache = {}
+        try:
+            return self._solve_passes(extra, results, inputs)
+        finally:
+            self._sources_cache = None
+
+    def _solve_passes(
+        self, extra: dict[str, dict[int, dict[str, float]]], results: dict[str, IslandResult], inputs: dict[str, Any]
+    ) -> dict[str, IslandResult]:
         for _ in range(len(self.plan.islands) + 2):
-            results = {island.id: self.solve_island(island, extra.get(island.id)) for island in self.plan.islands}
+            caps_by_island: dict[str, dict[tuple[str, int, str], float]] = defaultdict(dict)
+            for key, value in self.surplus_caps.items():
+                caps_by_island[key[0]][key] = value
+            solved: dict[str, IslandResult] = {}
+            for island in self.plan.islands:
+                own = (extra.get(island.id) or None, caps_by_island.get(island.id) or None)
+                if island.id in results and inputs.get(island.id) == own:
+                    solved[island.id] = results[island.id]
+                else:
+                    solved[island.id] = self.solve_island(island, extra.get(island.id))
+                    inputs[island.id] = copy.deepcopy(own)
+            results = solved
             caps_before = self.surplus_caps
             self.surplus_caps = self.share_surplus(results)
             new_extra: dict[str, dict[int, dict[str, float]]] = defaultdict(lambda: defaultdict(dict))
@@ -1886,6 +1974,7 @@ class Engine:
         workforce_supply: dict[int, float] = defaultdict(float)
         imports: dict[int, float] = defaultdict(float)
         attributes: dict[str, float] = defaultdict(float)
+        area_attributes: dict[int, dict[str, float]] = {}
         money = 0.0
         trade_cost = 0.0
         for result in results:
@@ -1951,6 +2040,10 @@ class Engine:
                 imports[k] += v
             for k, v in result.attributes.items():
                 attributes[k] += v
+            for effect, values in result.area_attributes.items():
+                merged = area_attributes.setdefault(effect, {})
+                for k, v in values.items():
+                    merged[k] = merged.get(k, 0.0) + v
             money += result.money
             trade_cost += result.trade_cost
         by_product: dict[int, ProductionLine] = {}
@@ -1984,6 +2077,7 @@ class Engine:
             dict(imports),
             dict(attributes),
             trade_cost=trade_cost,
+            area_attributes=area_attributes,
         )
 
     # ------------------------------------------------------------------ chains

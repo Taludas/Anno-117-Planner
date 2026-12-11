@@ -1567,6 +1567,11 @@ class TradeRoutesView(QWidget):
         self.stack.addWidget(self._harbours_page())
         self.stack.addWidget(self._map_page())
         self.strip.currentChanged.connect(self._page_changed)
+        # plan changes come in bursts (a spin box, an import): one fill after they settle, like the calculator's
+        self._refresh_timer = QTimer(self)
+        self._refresh_timer.setSingleShot(True)
+        self._refresh_timer.setInterval(120)
+        self._refresh_timer.timeout.connect(self._refresh_if_dirty)
         ctx.planChanged.connect(self._plan_changed)
         ctx.languageChanged.connect(self.retranslate)
         self.retranslate()
@@ -1797,7 +1802,8 @@ class TradeRoutesView(QWidget):
         for index, button in enumerate(self.region_strip.buttons):
             button.setVisible(index < len(regions))
         self._dirty = True
-        self.refresh()
+        if self.isVisible():  # hidden: filled when shown (showEvent)
+            self.refresh()
 
     def _page_changed(self, index: int) -> None:
         self.stack.setCurrentIndex(index)
@@ -1806,6 +1812,10 @@ class TradeRoutesView(QWidget):
     def _plan_changed(self) -> None:
         self._dirty = True
         if self.isVisible():
+            self._refresh_timer.start()
+
+    def _refresh_if_dirty(self) -> None:
+        if self._dirty and self.isVisible():
             self.refresh()
 
     def showEvent(self, event) -> None:
@@ -1840,7 +1850,7 @@ class TradeRoutesView(QWidget):
         if island_id != self.island_filter:
             self.island_filter = island_id
             self._dirty = True
-        if self.isVisible():
+        if self.isVisible() and self._dirty:
             self.refresh()
 
     def _settings_changed(self) -> None:
@@ -1862,8 +1872,8 @@ class TradeRoutesView(QWidget):
     # ------------------------------------------------------------------ routes
 
     def compute(self) -> list[Route]:
-        engine = self.ctx.engine()
-        return plan_routes(engine, engine.solve())
+        engine, results = self.ctx.solved()
+        return plan_routes(engine, results)
 
     def _fill_routes(self) -> None:
         t = self.ctx.t

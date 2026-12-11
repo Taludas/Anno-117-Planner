@@ -92,7 +92,8 @@ class ItemInspector(QWidget):
         self.by_guid = {i["guid"]: i for i in self.items}
         self.assets: dict[str, dict[str, Any]] = self.data.get("assets", {})
         self.ui_texts: dict[str, dict[str, Any]] = self.data.get("uiTexts", {})
-        self._targets = {i["guid"]: self._target_set(i) for i in self.items}
+        # the Target filter and the search: the buildings and ships an item works on itself
+        self._main_targets = {i["guid"]: self._main_target_set(i) for i in self.items}
         self.current: int | None = None
         self._clashing: set[Any] = set()
         self.pools = PoolHover(ctx, self.assets, self)
@@ -168,36 +169,19 @@ class ItemInspector(QWidget):
         dlc = str(item.get("dlc") or "")
         return any(dlc.endswith((f"0{d}", str(d))) for d in self.ctx.data.disabled_dlcs) if dlc else False
 
-    def _target_set(self, item: dict[str, Any]) -> set[int]:
+    def _main_target_set(self, item: dict[str, Any]) -> set[int]:
+        """The buildings or ships the item works on itself, with the members of their pools; not those its area
+        effects (functional effects of buffs, heroic actions) reach."""
         found: set[int] = set()
-
-        def add(effect: dict[str, Any] | None) -> None:
-            if not effect:
-                return
-            for guid in effect.get("targets") or []:
-                found.add(guid)
-                found.update(self.members(guid))
-            for buff in effect.get("buffs") or []:
-                add(buff.get("functional"))
-
-        add(item.get("effect"))
-        add(item.get("heroic"))
+        for guid in self._direct_targets(item):
+            found.add(guid)
+            found.update(self.members(guid))
         return found
 
-    def _direct_targets(self, item: dict[str, Any]) -> set[int]:
-        """The targets the item's effects name themselves (not the members of their pools)."""
-        found: set[int] = set()
-
-        def add(effect: dict[str, Any] | None) -> None:
-            if not effect:
-                return
-            found.update(effect.get("targets") or [])
-            for buff in effect.get("buffs") or []:
-                add(buff.get("functional"))
-
-        add(item.get("effect"))
-        add(item.get("heroic"))
-        return found
+    @staticmethod
+    def _direct_targets(item: dict[str, Any]) -> set[int]:
+        """The main targets the item's effect names itself (not the members of their pools)."""
+        return set((item.get("effect") or {}).get("targets") or [])
 
     def members(self, guid: int) -> list[int]:
         return list((self.assets.get(str(guid)) or {}).get("members") or [])
@@ -288,7 +272,7 @@ class ItemInspector(QWidget):
         by_key: dict[str, set[int]] = {}
         titles: dict[str, tuple[str, str | None, int]] = {}
         direct: set[int] = {g for item in self.items for g in self._direct_targets(item)}
-        for guids in self._targets.values():
+        for guids in self._main_targets.values():
             for guid in guids:
                 entry = self.assets.get(str(guid)) or {}
                 template = str(entry.get("template") or "")
@@ -439,7 +423,7 @@ class ItemInspector(QWidget):
             return False
         if value["niche"] not in (None, ALL) and item.get("niche") != value["niche"]:
             return False
-        if value["target"] not in (None, ALL) and not (self.target_names.get(value["target"], set()) & self._targets[item["guid"]]):
+        if value["target"] not in (None, ALL) and not (self.target_names.get(value["target"], set()) & self._main_targets[item["guid"]]):
             return False
         if value["effect"] not in (None, ALL):
             kinds = self.effect_kinds.get(value["effect"], set())
@@ -468,7 +452,7 @@ class ItemInspector(QWidget):
         if cached is None:
             texts = [self.ctx.i18n.loca(item), str(item["guid"]), item.get("name") or ""]
             texts += [self.ctx.i18n.loca(line.get("text"), "") for line in self.all_lines(item)]
-            texts += [self.name(g) for g in self._targets[item["guid"]]]
+            texts += [self.name(g) for g in self._main_targets[item["guid"]]]
             cached = self._haystacks[item["guid"]] = fold("\n".join(texts))
         return cached
 

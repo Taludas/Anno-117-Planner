@@ -1080,7 +1080,7 @@ class TilesView(QWidget):
             t("hub.incomePerTon"),
         ]
         self.table.setHorizontalHeaderLabels(self._titles)
-        self.refresh()
+        self._refresh_later()
 
     def _header_tips(self) -> None:
         """Formulas of the computed columns (the tiles formula shows the current warehouse / street settings)."""
@@ -3067,8 +3067,7 @@ class TradeView(QWidget):
             self.harbour_status.setText("")
             return
         key = chosen[0]
-        engine = self.ctx.engine()
-        results = engine.solve()
+        engine, results = self.ctx.solved()
         used: dict[int, float] = {}
         for island in plan.islands:
             for product, suppliers in island.supplied_by.items():

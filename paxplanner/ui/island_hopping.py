@@ -84,7 +84,7 @@ class IslandHoppingDialog(QDialog):
         self.warning.setText(t("hopping.same") if same else "")
         if target is None or hub is None or same:
             return
-        result = self.ctx.engine().solve().get(target.id)
+        result = self.ctx.results().get(target.id)
         if result is None:
             return
         goods = sorted(

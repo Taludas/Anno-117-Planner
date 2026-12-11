@@ -16,6 +16,7 @@ from typing import Any
 
 from paxplanner.model.engine import active_wonder_patrons
 from paxplanner.model.exchange import EXT_ID, GENERATOR, ExchangeReport, Json, as_float, as_int, normalize_island
+from paxplanner.model.exchange_repair import repair
 from paxplanner.model.exchange_rules import NILE_HARVEST_EFFECT, Rules, deep_copy, difficulty_category
 from paxplanner.model.game_island import ALL_AREAS, key_of, set_link_mode
 from paxplanner.model.gamedata import GameData
@@ -938,9 +939,14 @@ class Importer:
 
 def import_plan(doc: Json, data: GameData, language: str = "english") -> tuple[Plan, ExchangeReport]:
     """The plan of an exchange document (checked by ``parse_exchange``) and the report of what was not taken over;
-    names in the report in ``language``."""
+    names in the report in ``language``. Invalid parts a tolerant reader may accept are repaired or left out first, so
+    that the plan's export satisfies the schema (``exchange_repair``)."""
+    doc = deep_copy(doc)
+    repairs = repair(doc)
     importer = Importer(doc, data, language)
     plan, report = importer.run()
+    for code, params in repairs:
+        report.add("repaired", code, **params)
     report_inactive_area_effects(plan, data, report, language)
     report_supplier_minimums(plan, data, report, importer.minimums, language)
     if isinstance(doc.get("computed"), dict):

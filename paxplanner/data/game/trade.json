@@ -14849,6 +14849,7 @@
       "product": 2171,
       "military": true,
       "producers": {
+       "EarlyGame": 2.0,
        "EarlyMidGame": 2.0,
        "MidGame": 4.0,
        "LateMidGame": 4.0,
@@ -14955,6 +14956,7 @@
       "product": 2171,
       "military": true,
       "producers": {
+       "EarlyGame": 2.0,
        "EarlyMidGame": 2.0,
        "MidGame": 4.0,
        "LateMidGame": 4.0,
@@ -15094,37 +15096,39 @@
       "producers": {
        "EarlyMidGame": 2.0,
        "MidGame": 4.0,
-       "LateMidGame": 4.0,
-       "LateGame": 5.0,
-       "EndGame": 6.0
+       "LateMidGame": 6.0,
+       "LateGame": 7.0,
+       "EndGame": 8.0
       }
      },
      {
       "product": 2171,
       "military": true,
       "producers": {
-       "EarlyMidGame": 2.0,
-       "MidGame": 4.0,
-       "LateMidGame": 4.0,
-       "LateGame": 5.0,
-       "EndGame": 6.0
+       "EarlyGame": 2.0,
+       "EarlyMidGame": 4.0,
+       "MidGame": 5.0,
+       "LateMidGame": 7.0,
+       "LateGame": 9.0,
+       "EndGame": 10.0
       }
      },
      {
       "product": 2172,
       "military": true,
       "producers": {
-       "EarlyMidGame": 2.0,
+       "EarlyMidGame": 3.0,
        "MidGame": 4.0,
-       "LateMidGame": 4.0,
-       "LateGame": 5.0,
-       "EndGame": 6.0
+       "LateMidGame": 5.0,
+       "LateGame": 6.0,
+       "EndGame": 7.0
       }
      },
      {
       "product": 2173,
       "military": true,
       "producers": {
+       "EarlyMidGame": 2.0,
        "MidGame": 2.0,
        "LateMidGame": 3.0,
        "LateGame": 3.0,
@@ -16219,11 +16223,12 @@
       "product": 2171,
       "military": true,
       "producers": {
-       "EarlyMidGame": 2.0,
-       "MidGame": 4.0,
-       "LateMidGame": 4.0,
-       "LateGame": 5.0,
-       "EndGame": 6.0
+       "EarlyGame": 2.0,
+       "EarlyMidGame": 3.0,
+       "MidGame": 5.0,
+       "LateMidGame": 7.0,
+       "LateGame": 9.0,
+       "EndGame": 11.0
       }
      },
      {
@@ -16232,9 +16237,9 @@
       "producers": {
        "EarlyMidGame": 2.0,
        "MidGame": 4.0,
-       "LateMidGame": 4.0,
-       "LateGame": 5.0,
-       "EndGame": 6.0
+       "LateMidGame": 5.0,
+       "LateGame": 6.0,
+       "EndGame": 8.0
       }
      },
      {
@@ -16325,11 +16330,12 @@
       "product": 2171,
       "military": true,
       "producers": {
-       "EarlyMidGame": 2.0,
-       "MidGame": 4.0,
-       "LateMidGame": 4.0,
-       "LateGame": 5.0,
-       "EndGame": 6.0
+       "EarlyGame": 2.0,
+       "EarlyMidGame": 3.0,
+       "MidGame": 5.0,
+       "LateMidGame": 7.0,
+       "LateGame": 9.0,
+       "EndGame": 11.0
       }
      },
      {
@@ -16338,9 +16344,9 @@
       "producers": {
        "EarlyMidGame": 2.0,
        "MidGame": 4.0,
-       "LateMidGame": 4.0,
-       "LateGame": 5.0,
-       "EndGame": 6.0
+       "LateMidGame": 5.0,
+       "LateGame": 6.0,
+       "EndGame": 8.0
       }
      },
      {
@@ -16464,37 +16470,39 @@
       "producers": {
        "EarlyMidGame": 2.0,
        "MidGame": 4.0,
-       "LateMidGame": 4.0,
-       "LateGame": 5.0,
-       "EndGame": 6.0
+       "LateMidGame": 6.0,
+       "LateGame": 7.0,
+       "EndGame": 8.0
       }
      },
      {
       "product": 2171,
       "military": true,
       "producers": {
-       "EarlyMidGame": 2.0,
-       "MidGame": 4.0,
-       "LateMidGame": 4.0,
-       "LateGame": 5.0,
-       "EndGame": 6.0
+       "EarlyGame": 2.0,
+       "EarlyMidGame": 4.0,
+       "MidGame": 5.0,
+       "LateMidGame": 7.0,
+       "LateGame": 9.0,
+       "EndGame": 10.0
       }
      },
      {
       "product": 2172,
       "military": true,
       "producers": {
-       "EarlyMidGame": 2.0,
+       "EarlyMidGame": 3.0,
        "MidGame": 4.0,
-       "LateMidGame": 4.0,
-       "LateGame": 5.0,
-       "EndGame": 6.0
+       "LateMidGame": 5.0,
+       "LateGame": 6.0,
+       "EndGame": 7.0
       }
      },
      {
       "product": 2173,
       "military": true,
       "producers": {
+       "EarlyMidGame": 2.0,
        "MidGame": 2.0,
        "LateMidGame": 3.0,
        "LateGame": 3.0,

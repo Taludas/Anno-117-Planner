@@ -10,7 +10,7 @@ from typing import Any
 from PySide6.QtCore import QObject, QTimer, Signal
 
 from paxplanner.i18n import LANGUAGE_NAMES, I18n
-from paxplanner.model.engine import Engine
+from paxplanner.model.engine import Engine, IslandResult
 from paxplanner.model.exchange import ExchangeReport, parse_exchange
 from paxplanner.model.exchange_export import plan_to_document
 from paxplanner.model.exchange_import import import_plan
@@ -88,6 +88,10 @@ class AppContext(QObject):
         self._save_timer.setSingleShot(True)
         self._save_timer.setInterval(800)
         self._save_timer.timeout.connect(self.save_plan)
+        # the last solve of the plan (engine with its surplus shares, results), shared by the views until the plan
+        # changes: connected first, so it is dropped before any view reacts to the change
+        self._solved: tuple[Plan, bool, Engine, dict[str, IslandResult]] | None = None
+        self.planChanged.connect(self.drop_results)
 
     @property
     def disabled_dlcs(self) -> set[int]:
@@ -108,6 +112,23 @@ class AppContext(QObject):
 
     def engine(self) -> Engine:
         return Engine(self.data, self.plan, bool(self.settings.get("round_buildings", True)))
+
+    def solved(self) -> tuple[Engine, dict[str, IslandResult]]:
+        """The plan solved (engine and results per island), computed once per change of the plan. The results are shared:
+        read them, don't change them."""
+        rounding = bool(self.settings.get("round_buildings", True))
+        cached = self._solved
+        if cached is None or cached[0] is not self.plan or cached[1] != rounding:
+            engine = self.engine()
+            cached = self._solved = (self.plan, rounding, engine, engine.solve())
+        return cached[2], cached[3]
+
+    def results(self) -> dict[str, IslandResult]:
+        return self.solved()[1]
+
+    def drop_results(self) -> None:
+        """Forget the last solve (the plan changed)."""
+        self._solved = None
 
     # ------------------------------------------------------------------ language / settings
 

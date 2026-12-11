@@ -1,6 +1,6 @@
 [project]
 name = "anno117-paxplanner"
-version = "1.6.0"
+version = "1.7.0"
 description = "Production planner, live statistics and resource hub for Anno 117: Pax Romana"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -10,7 +10,11 @@ dependencies = ["PySide6-Essentials>=6.7"]
 build = ["pyinstaller>=6.6"]
 
 [dependency-groups]
-dev = ["pytest>=8.0", "ruff>=0.6"]
+dev = [
+    "jsonschema>=4.23",
+    "pytest>=8.0",
+ "ruff>=0.6",
+]
 
 [project.gui-scripts]
 paxplanner = "paxplanner.app:main"

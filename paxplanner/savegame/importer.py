@@ -5,7 +5,7 @@ key of the save), else by region and name. A matched island takes from the save 
 built production buildings with their items, aqueduct, modules and buildings in range (each with the share of the
 buildings it reaches), the splendour rank of its wonders, the share of each tier's residences in range of public buildings, radius effects and villa
 items, the patron and devotion, the fertilities, island size and map position, and the harbour. Islands the plan doesn't have are added. The plan takes the
-researched discoveries, the dominant patron and the volcano's level and unlocked effects. Protected mode (the default) keeps the plan's own planning: residences,
+researched discoveries, the dominant patron, the volcano's level and unlocked effects and the finished sector projects (restored Pyramid). Protected mode (the default) keeps the plan's own planning: residences,
 suppliers and need choices; without it the residences come from the save as well.
 """
 
@@ -141,6 +141,10 @@ def merge_savegame(plan: Plan, imported: Plan, protected: bool = True, data: Gam
         plan.map.dlc01 = imported.map.dlc01
     if imported.dominant_patron is not None:
         plan.dominant_patron = imported.dominant_patron
+    # finished sector projects (restored Pyramid) as the game has them: ticked when finished, unticked when not
+    if data is not None:
+        projects = set(data.project_area_effects)
+        plan.global_effects = [e for e in plan.global_effects if e not in projects] + [e for e in imported.global_effects if e in projects]
     if imported.volcano.enabled:
         # the level and the unlocked effects are the game's; the chosen phase and durations stay
         plan.volcano.enabled = True

@@ -48,16 +48,18 @@ class ExchangeReport:
     approximated: list[ReportLine] = field(default_factory=list)  # used, but not exactly as the file has it
     not_provided: list[ReportLine] = field(default_factory=list)  # optional areas the file does not carry
     differences: list[ReportLine] = field(default_factory=list)  # the file's computed values against the planner's
+    repaired: list[ReportLine] = field(default_factory=list)  # invalid in the file (tolerated): repaired or left out
 
     def add(self, section: str, code: str, /, **params: Any) -> None:
-        """A line in ``section`` (carried, not_mapped, approximated, not_provided, differences); duplicates once."""
+        """A line in ``section`` (carried, not_mapped, approximated, not_provided, differences, repaired); duplicates
+        once."""
         line = ReportLine(code, params)
         target: list[ReportLine] = getattr(self, section)
         if line not in target:
             target.append(line)
 
     def empty(self) -> bool:
-        return not (self.carried or self.not_mapped or self.approximated or self.not_provided or self.differences)
+        return not (self.carried or self.not_mapped or self.approximated or self.not_provided or self.differences or self.repaired)
 
 
 def version_parts(text: Any) -> tuple[int, int] | None:

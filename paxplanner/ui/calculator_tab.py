@@ -504,7 +504,13 @@ class AttributePanel(Panel):
             name = ctx.i18n.loca(ctx.data.need_attributes.get(attribute)) if attribute in ctx.data.need_attributes else attribute
             icon.setToolTip(name)
             number = label(fmt(value, 0), "positive" if value > 0.5 else "negative" if value < -0.5 else "dim")
-            number.setToolTip(name)
+            # island-wide bonuses in the total (restored Pyramid: Belief)
+            area = [
+                t("patron.beliefFrom", source=ctx.name(effect), value=fmt(values[attribute], 0, sign=True))
+                for effect, values in result.area_attributes.items()
+                if values.get(attribute)
+            ]
+            number.setToolTip(name + ("<br>" + "<br>".join(area) if area else ""))
             number.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
             column = (index % 2) * 3
             grid.addWidget(icon, index // 2, column)
@@ -1136,8 +1142,8 @@ class CalculatorTab(QWidget):
     # ------------------------------------------------------------------ refresh
 
     def refresh(self, rebuild_islands: bool = True) -> None:
-        engine = self.ctx.engine()
-        self.results = engine.solve()
+        # solved once per change of the plan (shared with the other views): switching islands only redraws
+        engine, self.results = self.ctx.solved()
         if self.current != ALL and self.current not in self.results:
             self.current = ALL
         if rebuild_islands:
@@ -1150,7 +1156,11 @@ class CalculatorTab(QWidget):
 
     def result(self) -> IslandResult:
         if self.current == ALL:
-            return self.ctx.engine().combine(self.results.values())
+            # combined once per solve: tooltips ask for it row by row
+            cached = getattr(self, "_combined", None)
+            if cached is None or cached[0] is not self.results:
+                cached = self._combined = (self.results, self.ctx.engine().combine(self.results.values()))
+            return cached[1]
         return self.results[self.current]
 
     def _rebuild_islands(self) -> None:
@@ -1716,14 +1726,16 @@ class CalculatorTab(QWidget):
         in_game = self.view_mode == 3
         routes = self.view_mode == 4
         tiles = self.view_mode == 0 and self.tiles_box.isChecked()
+        if routes:
+            # the island filter first: the view fills once, when it is shown (or now, when it is already visible)
+            island = self.island()
+            self.trade_routes.set_island(island.id if island is not None else None)
         self.tree_stack.setCurrentIndex(3 if routes else 1 if in_game else 2 if tiles else 0)
         self.tiles_box.setVisible(self.view_mode == 0)
         for widget in (self.expand_button, self.collapse_button):
             widget.setVisible(not in_game and not tiles and not routes)
         self.round_box.setVisible(not in_game and not routes)
         if routes:
-            island = self.island()
-            self.trade_routes.set_island(island.id if island is not None else None)
             return
         if in_game:
             self.progress.fill(self.island(), self.result())

@@ -19,12 +19,21 @@ from paxplanner.ui.widgets import clear_layout, fmt, label
 class MilestoneTrack(QWidget):
     """Devotion bar with a diamond per milestone; hover a diamond to see what it unlocks."""
 
-    def __init__(self, ctx: AppContext, effect: dict[str, Any] | None, milestones: list[dict[str, float]], devotion: float):
+    def __init__(
+        self,
+        ctx: AppContext,
+        effect: dict[str, Any] | None,
+        milestones: list[dict[str, float]],
+        devotion: float,
+        target: float | None = None,
+    ):
         super().__init__()
         self.ctx = ctx
         self.effect = effect
         self.milestones = milestones
         self.devotion = devotion
+        # the island's Belief: the devotion rises (or falls) to it over time; milestones it reaches get a green frame
+        self.target = target
         self.fill = theme.BEIGE_BAR  # colour of the reached part
         self.setMinimumHeight(46)
         self.setMouseTracking(True)
@@ -34,12 +43,13 @@ class MilestoneTrack(QWidget):
         count = max(1, len(self.milestones))
         return 14 + (self.width() - 28) * (index + 1) / count
 
-    def _progress_x(self) -> float:
+    def _progress_x(self, devotion: float | None = None) -> float:
+        devotion = self.devotion if devotion is None else devotion
         previous_x, previous_d = 14.0, 0.0
         for index, milestone in enumerate(self.milestones):
             x, d = self._x(index), milestone["devotion"]
-            if self.devotion < d:
-                fraction = (self.devotion - previous_d) / (d - previous_d) if d > previous_d else 0.0
+            if devotion < d:
+                fraction = (devotion - previous_d) / (d - previous_d) if d > previous_d else 0.0
                 return previous_x + (x - previous_x) * max(0.0, fraction)
             previous_x, previous_d = x, d
         return previous_x
@@ -55,11 +65,18 @@ class MilestoneTrack(QWidget):
         for index, milestone in enumerate(self.milestones):
             x = self._x(index)
             reached = self.devotion >= milestone["devotion"]
+            by_belief = self.target is not None and self.target >= milestone["devotion"] and not reached
             size = 9
             diamond = QPolygonF([QPointF(x, y - size), QPointF(x + size, y), QPointF(x, y + size), QPointF(x - size, y)])
-            p.setPen(QPen(QColor(theme.GOLD_SOFT), 1.5))
+            p.setPen(QPen(QColor(theme.GREEN if by_belief else theme.GOLD_SOFT), 2.5 if by_belief else 1.5))
             p.setBrush(QColor(theme.PARCHMENT) if reached else QColor(theme.BG_SECTION))
             p.drawPolygon(diamond)
+        if self.target is not None:
+            # a small green mark below the bar where the island's Belief lies
+            x = self._progress_x(self.target)
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(QColor(theme.GREEN))
+            p.drawPolygon(QPolygonF([QPointF(x, y + 7), QPointF(x + 6, y + 16), QPointF(x - 6, y + 16)]))
         p.end()
 
     def tooltip(self, index: int, milestone: dict[str, float]) -> str:
@@ -81,17 +98,30 @@ class PatronOverview(QWidget):
         self.layout_ = QVBoxLayout(self)
         self.layout_.setContentsMargins(0, 0, 0, 0)
 
-    def show_patron(self, patron: dict[str, Any] | None, devotion: float, island: IslandPlan | None = None) -> None:
-        """``devotion``: the value being edited, for ``island`` (None: the sandbox, which is no island of the plan)."""
+    def show_patron(
+        self,
+        patron: dict[str, Any] | None,
+        devotion: float,
+        island: IslandPlan | None = None,
+        belief: float | None = None,
+        belief_note: str = "",
+    ) -> None:
+        """``devotion``: the value being edited, for ``island`` (None: the sandbox, which is no island of the plan).
+        ``belief``: the island's Belief as the plan computes it, which the devotion rises to over time (``belief_note``
+        names island-wide bonuses in it, e.g. the restored Pyramid); milestones it reaches are shown."""
         clear_layout(self.layout_)
         if not patron:
             return
         ctx = self.ctx
         t = ctx.t
         engine = ctx.engine()
+        if belief is not None:
+            text = t("patron.belief", belief=fmt(belief, 0)) + (f" ({belief_note})" if belief_note else "")
+            self.layout_.addWidget(label(text, "dim", wrap=True))
         for entry in patron["localEffects"]:
             effect = ctx.data.effects.get(entry["effect"])
             scale = engine.patron_scale(entry["milestones"], devotion)
+            target_scale = engine.patron_scale(entry["milestones"], belief) if belief is not None else scale
             title = ctx.i18n.loca(entry.get("title")) if entry.get("title") else ctx.name(entry["effect"])
             if not scale:
                 current = t("islandEffects.inactive")
@@ -109,7 +139,18 @@ class PatronOverview(QWidget):
             self.layout_.addLayout(head)
             if entry.get("description"):
                 self.layout_.addWidget(label(ctx.i18n.loca(entry["description"]), "dim", wrap=True))
-            self.layout_.addWidget(MilestoneTrack(ctx, effect, entry["milestones"], devotion))
+            if target_scale != scale:
+                # the milestone the island's Belief leads to (higher, or lower when the Belief is below the devotion)
+                if not target_scale:
+                    reached = t("islandEffects.inactive")
+                elif effect:
+                    reached = "; ".join(effect_lines(ctx, effect["buffs"], target_scale))
+                else:
+                    reached = t("islandEffects.activeOther")
+                self.layout_.addWidget(
+                    label(t("patron.atBelief", effects=reached), "positive" if target_scale > scale else "negative", wrap=True)
+                )
+            self.layout_.addWidget(MilestoneTrack(ctx, effect, entry["milestones"], devotion, belief))
         wonder = ctx.data.effects.get(patron.get("wonder") or -1)
         # an effect (e.g. Vervactor's plough) or an unlock (troops, buildings, modules) known by its name only
         wonder_name = ctx.i18n.loca(wonder) if wonder else (ctx.i18n.loca(patron["wonderName"]) if patron.get("wonderName") else "")
@@ -123,6 +164,13 @@ class PatronOverview(QWidget):
             text = (
                 f"<b>{t('patron.wonder')}: {wonder_name}</b> ({t('patron.from', devotion=fmt(threshold, 0))}, {t('patron.wonderGlobal')})"
             )
+            if (
+                island is not None
+                and belief is not None
+                and not active
+                and patron["guid"] in active_wonder_patrons(ctx.data, ctx.plan.islands, (island, patron["guid"], belief))
+            ):
+                text += "<br>" + t("patron.wonderAtBelief")
             if patron.get("wonderDescription"):
                 text += "<br>" + ctx.i18n.loca(patron["wonderDescription"])
             wonder_label = label(text, "positive" if active else "dim", wrap=True)

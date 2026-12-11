@@ -118,7 +118,7 @@ These apply to the whole plan.
 
 * **Presets and difficulty:** need consumption, maintenance cost, land taxes, trader restocks, passive trade stock and budgets, trade prices, fertilities and raw materials. Presets match the game's difficulty levels, and each value can also be set alone.
 * **Discoveries:** tick what you've researched, with search, **Select all** and **Select none**. Repeatable discoveries also take **Times researched**. The Research planner edits the same list and is usually more comfortable. Only discoveries with an effect on production or residents appear here.
-* **Religion:** the **dominant patron** of your empire. Its dominant effect works on every island.
+* **Religion:** the **dominant patron** of your empire. Its dominant effect works on every island. **Pyramid Restoration Project finished:** the restored Pyramid gives every island Belief (Aegyptus +1,500, Latium +800, Albion +500, since game 3.0.2), which the devotion to the island's patron rises to; it also fulfils the Pyramid need of the Chanters and Gymnasiarchs on every island in Aegyptus.
 * **Volcano (Latium):** include the eruption cycle.
   * **Volcanic Soil level** multiplies the effect.
   * **Calculate with** one phase or the average over the cycle.
@@ -136,12 +136,12 @@ Read your game's state from a savegame (`.a8s`) instead of entering it by hand. 
 * **Import savegame as new plan…** builds a plan from the save and stores it as a new plan file.
 * **Merge savegame into this plan…** updates the open plan with what is in the game.
 
-What a savegame brings: your islands with their names, the built buildings with their items, aqueducts, modules and buildings in range, residences, patrons and devotion, fertilities, island size and map position (on the campaign map every island, on a random map the Aegyptus islands and Cinis), harbours and piers, the splendour rank of your Amphitheatres and Hippodromes, the volcano's Volcanic Soil level and its unlocked effects, every producer type you built (the most productive type covers the demand, the others keep their built count as fixed buildings, and where the island also receives the good by route, all of them do and the suppliers bring the rest), the end factories of construction materials as the island's materials, researched discoveries, the dominant patron, switched-off needs, and your trade routes as suppliers with ship templates. A route that loads at a governor's island makes that island a supplier: each island of a governor on its own, with what its own production buildings make (the governor's offer only where none of its islands makes the good). A route loading at a third-party trader's island (Manx, Valeria, …) makes the trader a supplier with what his stock refills, at the trader's prices.
+What a savegame brings: your islands with their names, the built buildings with their items, aqueducts, modules and buildings in range, residences, patrons and devotion, fertilities, island size and map position (on the campaign map every island, on a random map the Aegyptus islands and Cinis), harbours and piers, the splendour rank of your Amphitheatres and Hippodromes, the volcano's Volcanic Soil level and its unlocked effects, every producer type you built (the most productive type covers the demand, the others keep their built count as fixed buildings, and where the island also receives the good by route, all of them do and the suppliers bring the rest), the end factories of construction materials as the island's materials, researched discoveries, the dominant patron, the finished Pyramid Restoration Project, switched-off needs, and your trade routes as suppliers with ship templates. A route that loads at a governor's island makes that island a supplier: each island of a governor on its own, with what its own production buildings make (the governor's offer only where none of its islands makes the good). A route loading at a third-party trader's island (Manx, Valeria, …) makes the trader a supplier with what his stock refills, at the trader's prices.
 
 How the routes become suppliers, per good:
 * **Order of supply:** an island gets the good from the stops the ship loads at before it, in the order it loads: first those since the last stop that unloaded the good, then the leftovers of those before. Each supplier gives **up to its surplus** (what its built buildings make beyond its own residents' needs and the islands it serves first), the last one covers the rest. So your own residents always come first, and a second producer only steps in when the first has nothing left.
 * **Island hopping:** a stop that unloads the good and loads it again keeps what it needs and passes the rest on. The islands after it are supplied through it.
-* **Goods a route never ships:** a good put on a route only to send the ship to a certain pier (ghost cargo), or a slot whose loading island never has the good, gives no supply. The savegame records no pier, so the two look the same. The import names such routes when it finishes and marks them in the exchange file's routes (`ghostCargo` in the planner's block of the station). A good counts as ghost cargo when the islands loading it don't make it, no route brings it there, and the route's recorded visits moved other goods but never this one.
+* **Goods a route never ships:** a good put on a route only to send the ship to a certain pier (ghost cargo), or a slot whose loading island never has the good, gives no supply. The savegame records no pier, so the two look the same. The import names such routes when it finishes and marks every slot of such a good on the route with `ghost: true` in the exchange file, as the format defines it. A good counts as ghost cargo when the islands loading it don't make it, no route brings it there, and the route's recorded visits moved other goods but never this one.
 * **Governors and traders:** several governor islands or trader islands before the receiver supply in the same order, each up to what it produces or refills. A governor's or trader's island serving several of your islands is shared by them.
 * **Exports:** a good your ships unload at a non-player area (a governor's island, a trader's sector project) is demand of the islands that load it, measured from the recorded visits of the route. The Production column shows it as an export.
 * **Several goods on one route** each get their own suppliers; several routes to the same island add theirs in route order.
@@ -163,7 +163,7 @@ You can change the order and the amounts afterwards with **Import from several i
 
 ## Exchange files
 
-An exchange file carries a plan between tools: this planner, the Anno 117 calculator (anno-117-calculator) and savegame writers. The format is the [Anno 117 savegame exchange format](https://github.com/anno-mods/anno-117-savegame-exchange-format); the planner follows its current specification (format version 1.0, no tagged release yet). In the ☰ menu:
+An exchange file carries a plan between tools: this planner, the Anno 117 calculator (anno-117-calculator) and savegame writers. The format is the [Anno 117 savegame exchange format](https://github.com/anno-mods/anno-117-savegame-exchange-format); the planner reads and writes format version 1.0 (release `v1.0.0`) and reads every 1.x file. In the ☰ menu:
 
 * **Import exchange file…** reads a file, names what would be replaced and, once you confirm, replaces the open plan. Your app settings (language, DLCs, sandbox) stay.
 * **Export exchange file…** writes the open plan.
@@ -176,8 +176,9 @@ An exchange file carries a plan between tools: this planner, the Anno 117 calcul
 
 **History and live values** are measurements and stay as they are: the planner never makes them up from the plan. A savegame import or merge refreshes the history of the islands in the save and keeps the rest. While the [Statistics](#statistics) tab is connected to the game, the export writes the game's latest figures of every island linked to its game island as the file's live values (production, consumption, ideal values, buildings, productivity; the game sends no stock). Without a connection, or with a replay file, the file's live values stay as they came.
 
-**The report** after an import or export lists in five groups what didn't come over exactly:
+**The report** after an import or export lists in six groups what didn't come over exactly:
 
+* *Invalid in the file: repaired or left out:* parts a tolerant reader may accept although the format doesn't allow them, such as a coverage above 100 %, a trading spot count written as text, a history series without its unit, or a supplier that is island and governor at once. The planner repairs them (100 %, the number) or leaves them out, so that its own export is a valid file again.
 * *Differs from the file's calculation:* the file's residents, buildings and imports against the planner's (more than 1 % or 0.1 apart).
 * *Not used:* for example two default suppliers for one good, deliveries of a good the island also produces (the planner then imports it in full), discoveries a calculator only applies.
 * *Approximated:* for example per-building residences that differ from per-tier ones, the module rule (a module counts for a building type when more than half of its buildings have one), suppliers that are no island of the plan (bought from traders).
@@ -254,7 +255,7 @@ The list on the left holds your islands, grouped by region, with their residents
 
 The button at the top right opens the settings of the selected island:
 
-* **Patron and devotion:** local effects scale with the highest devotion milestone reached. When the devotion of all islands worshipping the deity adds up to the wonder's devotion, the wonder works on all islands, which also unlocks modules like silos.
+* **Patron and devotion:** local effects scale with the highest devotion milestone reached. When the devotion of all islands worshipping the deity adds up to the wonder's devotion, the wonder works on all islands, which also unlocks modules like silos. The devotion rises over time to the island's Belief (game text): the dialog shows the island's Belief as the plan computes it, frames the milestones it reaches in green and names their effects, and **= island Belief** takes it as the devotion.
 * **Island size** (Latium with volcano): how much the deposit holds after each eruption.
 * **Festivals:** tick the ones running.
 * **Splendour:** the rank of the Amphitheatre and Hippodrome, and the share of buildings in their range.
@@ -752,6 +753,8 @@ build.bat        # Windows -> dist\Anno117Planner\Anno117Planner.exe
 The update notice reads the latest release of `Taludas/Anno-117-Planner` (`paxplanner/update.py`): tag it with the version (`v1.6.0`), attach the Windows archive as a `.zip` and the Linux archive with `linux` in its name. Drafts and pre-releases are not offered.
 
 ### Translations
+
+The exchange format's schema, specification and conformance fixtures of the release the planner follows are copied unchanged into `tests/exchange_format/` (see its README for the tag); `tests/test_exchange_conformance.py` reads every fixture and checks the planner's export against the schema. For a newer release, copy its `schema/`, `fixtures/` and `spec/` over them.
 
 App texts are in `paxplanner/data/i18n/<language>.json`, with `english.json` as the reference. Game words come from the game. `uv run pytest` checks that every language has all keys and placeholders.
 

@@ -17,6 +17,21 @@
    "traditional_chinese": "​監督​官​赫​倫"
   },
   "icon": "data/ui/fhd/base/icon_content/portraits/portrait_dlc03_trader_heron.png",
+  "sectorProject": 152976,
+  "finishedEffects": [
+   {
+    "effect": 155860,
+    "session": null
+   },
+   {
+    "effect": 189167,
+    "session": 3245
+   },
+   {
+    "effect": 189169,
+    "session": 6627
+   }
+  ],
   "trader": 153067,
   "regions": [
    "Egyptian"

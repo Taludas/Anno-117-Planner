@@ -124,6 +124,7 @@ class PublicBuildingsView(QWidget):
         super().__init__()
         self.ctx = ctx
         self.icons = icons
+        self._dirty = True
         root = QVBoxLayout(self)
         controls = FlowLayout(h_spacing=10, centered=True)  # wraps on narrow windows
         self.region = region_combo_factory()
@@ -276,7 +277,18 @@ class PublicBuildingsView(QWidget):
         index = self.tier.findData(current)
         self.tier.setCurrentIndex(index if index >= 0 else max(0, self.tier.count() - 1))
         self.tier.blockSignals(False)
-        self.refresh()
+        self._refresh_later()
+
+    def _refresh_later(self) -> None:
+        """Right away while the page is shown, otherwise when it is shown: hidden at start, it computes nothing."""
+        self._dirty = True
+        if self.isVisible():
+            self.refresh()
+
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        if self._dirty:
+            self.refresh()
 
     def _residents_per_house(self, level_guid: int) -> float:
         residence = self.ctx.data.residence_by_level.get(level_guid)
@@ -459,6 +471,7 @@ class PublicBuildingsView(QWidget):
         return list(rows.values())
 
     def refresh(self) -> None:
+        self._dirty = False
         region = self.region.currentData() or "Roman"
         self._update_splendour_visibility(region)
         level = self.tier.currentData()

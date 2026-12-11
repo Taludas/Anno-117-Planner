@@ -54143,6 +54143,7 @@
    152353,
    152793,
    2793,
+   2878,
    2957,
    2994,
    13808
@@ -186674,6 +186675,7 @@
    2786,
    2793,
    2794,
+   2878,
    2918,
    2957,
    2994,
@@ -186766,7 +186768,6 @@
    2796,
    2799,
    2800,
-   2878,
    2880,
    2916,
    2920,
@@ -222451,6 +222452,42 @@
   "description": null,
   "sources": []
  },
+ "155860": {
+  "guid": 155860,
+  "name": "Area Effect Greco-Roman Pyramid Service",
+  "loca": {
+   "english": "Restored Pyramid",
+   "german": "Restaurierte Pyramide",
+   "spanish": "Pirámide restaurada",
+   "french": "Pyramide restaurée",
+   "italian": "Piramide restaurata",
+   "japanese": "​修復​さ​れ​た​ピラミッド",
+   "korean": "​복원된 ​피라미드",
+   "polish": "Odnowiona piramida",
+   "brazilian": "Pirâmide restaurada",
+   "russian": "Восстановленная пирамида",
+   "simplified_chinese": "​翻修​过的​金字塔",
+   "traditional_chinese": "​修復​後​的​金字塔"
+  },
+  "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+  "scope": "AreasInSession",
+  "buffs": [
+   189166
+  ],
+  "allBuffs": [
+   155857,
+   189166
+  ],
+  "targetPools": [
+   151986
+  ],
+  "targets": [
+   150585
+  ],
+  "duration": 0.0,
+  "description": null,
+  "sources": []
+ },
  "153817": {
   "guid": 153817,
   "name": "Effect Silo Egyptian",
@@ -222534,12 +222571,12 @@
   "description": {
    "english": "Dovecotes are optional modules that increase the output of farms in Aegyptus once supplied with additional input goods.",
    "german": "Taubenschläge sind optionale Module, die den Ertrag der Farmen und Höfe in Aegyptus erhöhen, sobald sie mit zusätzlichen Eingangswaren versorgt werden.",
-   "spanish": "Los palomares son módulos opcionales que aumentan la expedición de las granjas en Egipto si se les proporcionan productos de recepción adicionales.",
-   "french": "Les colombiers sont des modules facultatifs qui augmentent la production des fermes d'Égypte lorsqu'ils sont alimentés en marchandises supplémentaires.",
+   "spanish": "Los palomares son módulos opcionales que aumentan la expedición de las granjas en Aegyptus si se les proporcionan productos de recepción adicionales.",
+   "french": "Les colombiers sont des modules facultatifs qui augmentent la production des fermes d'Aegyptus lorsqu'ils sont alimentés en marchandises supplémentaires.",
    "italian": "Le colombaie sono moduli opzionali che aumentano la produzione delle fattorie nell'Aegyptus non appena vengono rifornite di ulteriori merci.",
    "japanese": "​鳩​小屋​は、​追加​の​品物​を​投入​する​こと​で、​アイギュプト​に​ある​農場​の​生産​量​を​増やす​こと​が​できる​オプション​の​モジュール​だ。",
    "korean": "​비둘기장은 ​추가 ​자원을 ​공급받으면 ​아이깁투스 ​농장의 ​생산량을 ​늘려주는 ​선택적 ​모듈입니다.",
-   "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych w Egipcie, o ile zostaną wyposażone w dodatkowe towary.",
+   "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych w Aegyptusie, o ile zostaną wyposażone w dodatkowe towary.",
    "brazilian": "Pombais são módulos opcionais que aumentam a produção das fazendas no Aegyptus, após receberem mercadorias adicionais.",
    "russian": "Голубятни – необязательные модули, которые при поставке дополнительного сырья повышают производительность хозяйств в Эгипте.",
    "simplified_chinese": "​鸽​舍​是​可​选​的​模​块，​一旦​为​其​供应​了​额外​的​投入​物资，​就​能​提高​埃​古​普​托​斯​农场​的​产量。",
@@ -222707,12 +222744,12 @@
   "description": {
    "english": "Reduces maintenance for all Kumatic (Aegyptian Culture) Farms in Aegyptus.",
    "german": "Reduziert die Unterhaltskosten für alle kumatischen Farmen (aegyptische Kultur) in Aegyptus.",
-   "spanish": "Reduce el mantenimiento de todas las granjas kumáticas (cultura egipciana) en Egipto.",
-   "french": "Réduit les coûts d'entretien de toutes les exploitations kumatiques (culture égyptienne) en Égypte.",
+   "spanish": "Reduce el mantenimiento de todas las granjas kumáticas (cultura aegypciana) en Aegyptus.",
+   "french": "Réduit les coûts d'entretien de toutes les exploitations kumatiques (culture aegyptienne) en Aegyptus.",
    "italian": "Riduce la manutenzione di tutte le fattorie kumatiche (cultura dell'Aegyptus) nell'Aegyptus.",
    "japanese": "​アイギュプト​における​ク​マト​（アイギュプト​文化）​の​農場​の​維持​費​が​減少​する。",
    "korean": "​아이깁투스 ​내 ​모든 ​쿠마트​(아이깁투스 ​문화)​식 ​농장의 ​유지비가 ​감소합니다.",
-   "polish": "Zmniejsza koszty utrzymania wszystkich kumackich (kultura egipska) upraw i hodowli w Egipcie.",
+   "polish": "Zmniejsza koszty utrzymania wszystkich kumackich (kultura aegypska) upraw i hodowli w Aegyptusie.",
    "brazilian": "Reduz a manutenção de todas as Fazendas Kumati (cultura aegypcia) no Aegyptus.",
    "russian": "Снижает стоимость содержания всех куматских хозяйств (с эгиптскими культурами) в Эгипте.",
    "simplified_chinese": "​降低​埃​古​普​托​斯​内​所有​库​马​特​（埃​古​普​托​斯​文化）​农场​的​维护​费。",
@@ -222858,6 +222895,7 @@
    2786,
    2793,
    2794,
+   2878,
    2918,
    2957,
    2994,
@@ -223905,12 +223943,12 @@
   "description": {
    "english": "Increases Productivity for all Farms in Aegyptus.",
    "german": "Erhöht die Produktivität aller Farmen in Aegyptus.",
-   "spanish": "Aumenta la productividad de todas las granjas en Egipto.",
-   "french": "Augmente la productivité de toutes les exploitations agricoles d'Égypte.",
+   "spanish": "Aumenta la productividad de todas las granjas en Aegyptus.",
+   "french": "Augmente la productivité de toutes les exploitations agricoles d'Aegyptus.",
    "italian": "Aumenta la produttività di tutte le fattorie dell'Aegyptus.",
    "japanese": "​アイギュプト​の​すべて​の​農場​の​生産​性​を​向上​させる。",
    "korean": "​아이깁투스의 ​모든 ​농장 ​생산성을 ​높여줍니다.",
-   "polish": "Zwiększa wydajność wszystkich gospodarstw rolnych w Egipcie.",
+   "polish": "Zwiększa wydajność wszystkich gospodarstw rolnych w Aegyptusie.",
    "brazilian": "Aumenta a Produtividade de todas as Fazendas no Aegyptus.",
    "russian": "Повышает продуктивность всех хозяйств в Эгипте.",
    "simplified_chinese": "​提升​埃​古​普​托​斯​所有​农场​的​生产​效率。",
@@ -224168,12 +224206,12 @@
   "description": {
    "english": "The Governor Villa provides the above Workforce and benefits in Aegyptus.",
    "german": "Die Villa des Praetors stellt die oben genannten Arbeitskräfte und Vorteile in Aegyptus zur Verfügung.",
-   "spanish": "La villa de gobernador proporciona la mano de obra y los beneficios indicados en Egipto.",
-   "french": "La villa de gouverneur fournit la main-d'œuvre et les avantages ci-dessus en Égypte.",
+   "spanish": "La villa de gobernador proporciona la mano de obra y los beneficios indicados en Aegyptus.",
+   "french": "La villa de gouverneur fournit la main-d'œuvre et les avantages ci-dessus en Aegyptus.",
    "italian": "La Villa del governatore fornisce la Manodopera e i benefici sopra indicati in Aegyptus.",
    "japanese": "​アイギュプト​で​総督​の​ヴィラ​から​得​られる​労働​力​と​恩恵​が​増加​する。",
    "korean": "​총독의 ​빌라는 ​아이깁투스에서 ​위의 ​노동력과 ​혜택을 ​제공합니다.",
-   "polish": "Willa namiestnika zapewnia powyższą siłę roboczą i korzyści w Egipcie.",
+   "polish": "Willa namiestnika zapewnia powyższą siłę roboczą i korzyści w Aegyptusie.",
    "brazilian": "A Villa do governador fornece a mão de obra e os benefícios acima no Aegyptus.",
    "russian": "Вилла наместника дает вышеуказанное количество рабочей силы и прибыли в Эгипте.",
    "simplified_chinese": "​总督​别墅​会​为​埃​古​普​托​斯​提供​以上​劳动​力​与​增益。",
@@ -224486,12 +224524,12 @@
   "description": {
    "english": "Allows Aegyptian Gold Mines and Gold Washers to produce without Gold Deposits, albeit with reduced productivity.",
    "german": "Aegyptische Goldminen und Goldwäscher produzieren ohne Goldvorkommen, wenn auch mit verringerter Produktivität.",
-   "spanish": "Permite que las minas de oro y las lavanderías de oro egipcianas produzcan incluso sin yacimientos de oro, aunque con productividad reducida.",
-   "french": "Permet aux mines d'or et aux laveurs d'or égyptiens de produire en l'absence de gisements d'or, mais avec une productivité réduite.",
+   "spanish": "Permite que las minas de oro y las lavanderías de oro aegypcianas produzcan incluso sin yacimientos de oro, aunque con productividad reducida.",
+   "french": "Permet aux mines d'or et aux laveurs d'or aegyptiens de produire en l'absence de gisements d'or, mais avec une productivité réduite.",
    "italian": "Consente alle Miniere d'oro dell'Aegyptus e ai lavatori di produrre anche senza giacimenti d'oro, ma con una produttività minore.",
    "japanese": "​金​鉱床​が​なく​て​も​アイギュプト​の​金鉱​と​砂金​採り​の​生産​力​が​追加​さ​れ​ます。​しかし、​生産​性​は​低い​です。",
    "korean": "​금 ​매장지가 ​없어도 ​아이깁투스의 ​금광과 ​사금 ​채취장에서 ​생산할 ​수 ​있으나, ​생산성은 ​감소합니다.",
-   "polish": "Pozwala egipskim kopalniom oraz poszukiwaczom złota wydobywać urobek bez dostępu do złóż złota, ale z ograniczoną wydajnością.",
+   "polish": "Pozwala aegypskim kopalniom oraz poszukiwaczom złota wydobywać urobek bez dostępu do złóż złota, ale z ograniczoną wydajnością.",
    "brazilian": "Permite que minas de ouro e garimpeiros do Aegyptus produzam sem depósitos de ouro, embora com produtividade reduzida.",
    "russian": "Эгиптские золотые рудники и промывальщики золота дают продукцию при отсутствии месторождений золотой руды, но со сниженной продуктивностью.",
    "simplified_chinese": "​即使​埃​古​普​托​斯​没有​金​矿床，​金​矿​与​淘金​设施​也能​生产​黄金，​但​生产​效率​会​有所​下降。",
@@ -226818,12 +226856,12 @@
   "description": {
    "english": "Visiting dignitaries increase the Prestige of Aegyptian places of worship, at the cost of the Happiness of the priests.",
    "german": "Der Besuch von Würdenträgern erhöht das Ansehen aegyptischer Kultstätten auf Kosten der Zufriedenheit der Priester.",
-   "spanish": "La visita de los dignatarios aumenta el prestigio de los lugares de culto de Egipto, a costa de la felicidad de los sacerdotes.",
-   "french": "Les dignitaires en visite augmentent le Prestige des lieux de culte d'Égypte, au détriment du Bonheur des prêtres.",
+   "spanish": "La visita de los dignatarios aumenta el prestigio de los lugares de culto de Aegyptus, a costa de la felicidad de los sacerdotes.",
+   "french": "Les dignitaires en visite augmentent le Prestige des lieux de culte d'Aegyptus, au détriment du Bonheur des prêtres.",
    "italian": "I dignitari in visita aumentano il Prestigio dei luoghi di culto dell'Aegyptus, a scapito della Felicità dei sacerdoti.",
    "japanese": "​要​人​たち​が​アイギュプト​の​礼拝​所​を​訪問​し​て、​礼拝​所​の​名声​を​高める​が、​祭司​たち​の​幸福​度​は​低下​する。",
    "korean": "​방문하는 ​귀빈들로 ​아이깁투스 ​예배 ​장소의 ​명성이 ​증가하지만, ​사제들의 ​행복도가 ​감소합니다.",
-   "polish": "Dygnitarze odwiedzający egipskie miejsca kultu zwiększają ich Prestiż kosztem Zadowolenia kapłanek.",
+   "polish": "Dygnitarze odwiedzający aegypskie miejsca kultu zwiększają ich Prestiż kosztem Zadowolenia kapłanek.",
    "brazilian": "Dignitários visitantes aumentam o Prestígio dos locais de culto aegypcios, ao custo da Felicidade dos sacerdotes.",
    "russian": "Приезд послов в эгиптские места поклонения повысит престиж, но жрецы будут недовольны – их уровень счастья снизится.",
    "simplified_chinese": "​来访​的​显​贵​提升​了​埃及​礼拜​场​的​声望，​代价​是​祭司​们​的​幸福​度。",
@@ -226903,6 +226941,99 @@
   "targetPools": [],
   "targets": [],
   "duration": 28800.0,
+  "description": null,
+  "sources": []
+ },
+ "189165": {
+  "guid": 189165,
+  "name": "Sector Project Wonder Effect Aegyptus",
+  "loca": {
+   "english": "Restored Pyramid",
+   "german": "Restaurierte Pyramide",
+   "spanish": "Pirámide restaurada",
+   "french": "Pyramide restaurée",
+   "italian": "Piramide restaurata",
+   "japanese": "​修復​さ​れ​た​ピラミッド",
+   "korean": "​복원된 ​피라미드",
+   "polish": "Odnowiona piramida",
+   "brazilian": "Pirâmide restaurada",
+   "russian": "Восстановленная пирамида",
+   "simplified_chinese": "​翻修​过的​金字塔",
+   "traditional_chinese": "​修復​後​的​金字塔"
+  },
+  "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+  "scope": "AreasInSession",
+  "buffs": [
+   189166
+  ],
+  "allBuffs": [
+   189166
+  ],
+  "targetPools": [],
+  "targets": [],
+  "duration": 0.0,
+  "description": null,
+  "sources": []
+ },
+ "189167": {
+  "guid": 189167,
+  "name": "Sector Project Wonder Effect Latium",
+  "loca": {
+   "english": "Restored Pyramid",
+   "german": "Restaurierte Pyramide",
+   "spanish": "Pirámide restaurada",
+   "french": "Pyramide restaurée",
+   "italian": "Piramide restaurata",
+   "japanese": "​修復​さ​れ​た​ピラミッド",
+   "korean": "​복원된 ​피라미드",
+   "polish": "Odnowiona piramida",
+   "brazilian": "Pirâmide restaurada",
+   "russian": "Восстановленная пирамида",
+   "simplified_chinese": "​翻修​过的​金字塔",
+   "traditional_chinese": "​修復​後​的​金字塔"
+  },
+  "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+  "scope": "AreasInSession",
+  "buffs": [
+   189168
+  ],
+  "allBuffs": [
+   189168
+  ],
+  "targetPools": [],
+  "targets": [],
+  "duration": 0.0,
+  "description": null,
+  "sources": []
+ },
+ "189169": {
+  "guid": 189169,
+  "name": "Sector Project Wonder Effect Albion",
+  "loca": {
+   "english": "Restored Pyramid",
+   "german": "Restaurierte Pyramide",
+   "spanish": "Pirámide restaurada",
+   "french": "Pyramide restaurée",
+   "italian": "Piramide restaurata",
+   "japanese": "​修復​さ​れ​た​ピラミッド",
+   "korean": "​복원된 ​피라미드",
+   "polish": "Odnowiona piramida",
+   "brazilian": "Pirâmide restaurada",
+   "russian": "Восстановленная пирамида",
+   "simplified_chinese": "​翻修​过的​金字塔",
+   "traditional_chinese": "​修復​後​的​金字塔"
+  },
+  "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+  "scope": "AreasInSession",
+  "buffs": [
+   189170
+  ],
+  "allBuffs": [
+   189170
+  ],
+  "targetPools": [],
+  "targets": [],
+  "duration": 0.0,
   "description": null,
   "sources": []
  },
@@ -240423,10 +240554,10 @@
   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_57.png",
   "scope": "Radius",
   "buffs": [
-   166582
+   185145
   ],
   "allBuffs": [
-   166582
+   185145
   ],
   "targetPools": [
    43097
@@ -240799,10 +240930,10 @@
   "icon": "data/ui/fhd/dlc03/icon_content/items_specialist/icon_3d_dlc03_specialist_57.png",
   "scope": "Radius",
   "buffs": [
-   166584
+   185148
   ],
   "allBuffs": [
-   166584
+   185148
   ],
   "targetPools": [
    43097
@@ -241235,7 +241366,12 @@
   ],
   "duration": 0.0,
   "description": null,
-  "sources": []
+  "sources": [
+   {
+    "type": "heroic-item",
+    "guid": 185162
+   }
+  ]
  },
  "185167": {
   "guid": 185167,
@@ -242023,10 +242159,6 @@
   "duration": 0.0,
   "description": null,
   "sources": [
-   {
-    "type": "heroic-item",
-    "guid": 185162
-   },
    {
     "type": "heroic-item",
     "guid": 185129

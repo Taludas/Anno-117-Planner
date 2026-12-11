@@ -681,3 +681,17 @@ def test_exchange_record_of_the_save_measurements(data: GameData) -> None:
     assert holder["enabledSockets"] == 2 and holder["items"] == [
         {"item": item, "slot": 0, "instance": 10, "boosted": True, "boostConditionMet": True}
     ]
+
+
+def test_finished_sector_project_from_session_effects() -> None:
+    """A save whose session effects hold the restored Pyramid's effect for the player: the project is finished, the
+    plan gets all its effects (saves of before 3.0.2 only have the Aegyptus one); another participant's doesn't count."""
+    from paxplanner.model.gamedata import GameData
+    from paxplanner.savegame.convert import HUMAN_PROFILE, derive_project_effects
+
+    data = GameData()
+    aegyptus = next(e for e, entry in data.project_area_effects.items() if entry["region"] == "Egyptian")
+    extras = [{"session_effects": [{"guid": aegyptus, "scale": 1.0, "participant": HUMAN_PROFILE}]}]
+    assert derive_project_effects(extras, data) == sorted(data.project_area_effects)
+    rival = [{"session_effects": [{"guid": aegyptus, "scale": 1.0, "participant": HUMAN_PROFILE + 1}]}]
+    assert derive_project_effects(rival, data) == []

@@ -191,8 +191,9 @@ def test_deliveries_to_a_non_player_area_are_exports(data: GameData) -> None:
 
 def test_ghost_cargo_only_chooses_the_pier(data: GameData) -> None:
     """A loads bread for B in slot 1; a good A never has (it makes none, no route brings it) loaded at A into the same
-    slot and unloaded at B only sends the ship to a certain pier: no supply, marked on the route's stations. Not a
-    ghost: a good A makes, one A receives, and any good of a route without recorded movement."""
+    slot and unloaded at B only sends the ship to a certain pier: no supply, every slot of it on the route marked
+    ``ghost: true`` (format 1.0). Not a ghost: a good A makes, one A receives, and any good of a route without recorded
+    movement."""
     green = next(p for p in data.products if p not in (BREAD, SARDINES) and data.producers.get(p))
     baker = next(f for f in data.producers[BREAD])
 
@@ -210,7 +211,8 @@ def test_ghost_cargo_only_chooses_the_pier(data: GameData) -> None:
     assert b.supplied_by == {BREAD: {"a1": EVERYTHING}}
     assert report["ghosts"] == [{"route": 1, "name": "Route 1", "product": green, "loadedAt": ["a1"], "unloadedAt": ["a2"]}]
     stations = plan.ext["raw"]["trade"]["routes"][0]["stations"]
-    assert [s["ext"]["planner"].get("ghostCargo") for s in stations] == [[green], [green]]
+    assert [[s.get("ghost") for s in st["slots"]] for st in stations] == [[None, True], [None, True]]
+    assert not any("ghostCargo" in s["ext"]["planner"] for s in stations)
     assert [s["slot"] for s in stations[0]["slots"]] == [1, 1]  # the route stays as the game has it
     assert plan.ext["planner"]["ghostCargo"] == report["ghosts"]
     for case in (run(a_makes_green=True), run(recorded=False), run(extra_route=[stop(2, load(green)), stop(1, unload(green))])):

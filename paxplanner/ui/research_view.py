@@ -791,6 +791,6 @@ class ResearchView(QWidget):
         self.ctx.plan_modified()
 
     def _rate_from_plan(self) -> None:
-        results = self.ctx.engine().solve()
+        results = self.ctx.results()
         knowledge = sum(max(0.0, r.attributes.get("Knowledge", 0.0)) for r in results.values())
         self.rate.setValue(round(knowledge))

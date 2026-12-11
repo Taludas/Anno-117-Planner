@@ -611,7 +611,7 @@
    "boostHint": null,
    "rarity": "Rare",
    "allocation": "Villa",
-   "scope": "Local",
+   "scope": "Radius",
    "targets": [
     152969,
     153059,

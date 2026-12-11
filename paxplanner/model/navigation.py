@@ -221,21 +221,41 @@ class Navigation:
         penalty: frozenset[int] | None = None,
     ) -> PathResult | None:
         n = self.size
+        cell = self.cell
+        # A*: the straight distance to the box around the targets at the cheapest time per map unit any water cell can
+        # have (open sea or the fastest river stretch) never overestimates, so the fastest time is the same as a plain
+        # Dijkstra's, found while searching far fewer cells
+        fastest = max(1.0, 1.0 + (along - 1.0) * CURRENT_ALIGNMENT, 1.0 + (against - 1.0) * CURRENT_ALIGNMENT_UPSTREAM)
+        per_unit = min(sea, 1.0 / (max(fastest, 0.05) * RIVER_EFFICIENCY)) * cell
+        tx = [t % n for t in targets]
+        ty = [t // n for t in targets]
+        if not tx:
+            return None
+        x0, x1, y0, y1 = min(tx), max(tx), min(ty), max(ty)
+
+        def estimate(c: int) -> float:
+            x, y = c % n, c // n
+            dx = x0 - x if x < x0 else x - x1 if x > x1 else 0
+            dy = y0 - y if y < y0 else y - y1 if y > y1 else 0
+            return math.hypot(dx, dy) * per_unit
+
         best: dict[int, float] = {}
         previous: dict[int, int] = {}
         length: dict[int, float] = {}
+        done: set[int] = set()
         heap: list[tuple[float, int]] = []
         for s in sources:
             if self.water[s]:
                 best[s] = 0.0
                 length[s] = 0.0
-                heap.append((0.0, s))
+                heap.append((estimate(s), s))
         heapq.heapify(heap)
-        cell = self.cell
         while heap:
-            time, i = heapq.heappop(heap)
-            if time > best.get(i, math.inf):
+            _, i = heapq.heappop(heap)
+            if i in done:
                 continue
+            done.add(i)
+            time = best[i]
             if i in targets:
                 cells = [i]
                 while cells[-1] in previous:
@@ -266,7 +286,7 @@ class Navigation:
                     best[j] = total
                     previous[j] = i
                     length[j] = length[i] + step
-                    heapq.heappush(heap, (total, j))
+                    heapq.heappush(heap, (total + estimate(j), j))
         return None
 
 

@@ -1279,6 +1279,21 @@ def derive_volcano(extras: list[dict[str, Any]], guids: list[int], data: Any) ->
     return (max(level, 1), sorted(effects)) if effects else None
 
 
+def derive_project_effects(extras: list[dict[str, Any]], data: Any) -> list[int]:
+    """The effects of the finished sector projects (restored Pyramid): a project counts as finished when the session
+    effects of the human participant hold one of its finished effects (``SessionEffectManager``; the Pyramid's of
+    Aegyptus also in saves of before 3.0.2, which had no Latium and Albion effect). Gives all of the project's effects,
+    as the plan keeps them (Game settings -> Religion)."""
+    found = {
+        rec["guid"]
+        for extra in extras
+        for rec in extra.get("session_effects", [])
+        if rec["participant"] == HUMAN_PROFILE and rec["guid"] in data.project_area_effects
+    }
+    projects = {data.project_area_effects[guid]["project"] for guid in found}
+    return sorted(guid for guid, entry in data.project_area_effects.items() if entry["project"] in projects)
+
+
 def is_campaign_map(map_file: str) -> bool:
     return "/campaign/" in map_file.replace("\\", "/").lower()
 
@@ -1795,15 +1810,14 @@ def derive_trade(
             entry_out: dict[str, Any] = {}
             if target is not None and target in ids:
                 entry_out["island"] = target
+            # ghost cargo (format 1.0): every slot of the good on this route carries ghost: true, else as the game has it
             entry_out["slots"] = [
                 {"product": slot["product"], "mode": "load" if slot["load"] else "unload", "slot": slot["index"]}
                 | ({"amount": slot["amount"]} if slot["amount"] is not None else {})
+                | ({"ghost": True} if slot["product"] in ghosts.get(rid, set()) else {})
                 for slot in station["slots"]
             ]
             own: dict[str, Any] = {"area": station["area"], "owner": station["owner"]}
-            ghost_goods = sorted({s["product"] for s in station["slots"]} & ghosts.get(rid, set()))
-            if ghost_goods:
-                own["ghostCargo"] = ghost_goods  # slots that only choose the pier: they never carry a ton
             if target is not None and target.startswith(GOVERNOR_PREFIX):
                 own["governor"] = station["owner"]
             if target is not None and target not in ids:
@@ -1882,6 +1896,7 @@ def build_plan(
         plan.volcano.level, plan.volcano.effects = volcano
     if any(is_campaign_map(extra["map_file"]) for extra in extras):
         plan.map.template = CAMPAIGN
+    plan.global_effects = derive_project_effects(extras, data)
 
     from paxplanner.model.engine import Engine
     from paxplanner.model.exchange_rules import Rules

@@ -893,3 +893,42 @@ def test_fixed_buildings_of_another_type(data: GameData) -> None:
     island.extra_demand = {gold_ore: 1.0}
     result = Engine(data, plan, round_buildings=False).solve()["c"]
     assert gold_ore not in result.imports and result.lines[gold_ore].surplus == pytest.approx(9 * rate_washer - 1.0)
+
+
+def test_restored_pyramid_belief(data: GameData) -> None:
+    """The finished Pyramid Restoration Project (game 3.0.2) gives every island of a region Belief: +1500 in Aegyptus,
+    +800 in Latium, +500 in Albion. Kept as empire effects; the island's Belief is what its devotion rises to."""
+    effects = {entry["region"]: effect for effect, entry in data.project_area_effects.items()}
+    assert {r: data.project_area_effects[e]["attributes"] for r, e in effects.items()} == {
+        "Egyptian": {"Belief": 1500.0},
+        "Roman": {"Belief": 800.0},
+        "Celtic": {"Belief": 500.0},
+    }
+    islands = [IslandPlan(region, _session(data, region), residences={}) for region in ("Egyptian", "Roman", "Celtic")]
+    before = Engine(data, Plan(islands=islands)).solve()
+    engine = Engine(data, Plan(islands=islands, global_effects=list(effects.values())))
+    after = engine.solve()
+    for island, region in zip(islands, ("Egyptian", "Roman", "Celtic"), strict=True):
+        bonus = data.project_area_effects[effects[region]]["attributes"]["Belief"]
+        gained = after[island.id].attributes.get("Belief", 0.0) - before[island.id].attributes.get("Belief", 0.0)
+        assert gained == pytest.approx(bonus)
+        assert after[island.id].area_attributes == {effects[region]: {"Belief": bonus}}
+    total = engine.combine(after.values())
+    assert sum(v["Belief"] for v in total.area_attributes.values()) == pytest.approx(2800.0)
+
+
+def test_restored_pyramid_supplies_its_need(data: GameData) -> None:
+    """The Pyramid need of Chanters and Gymnasiarchs has no building: the finished project supplies it on every island
+    in Aegyptus (whatever the public coverage), and nothing does before."""
+    pyramid = next(iter(data.project_needs))
+    effect = next(e for e, entry in data.project_area_effects.items() if pyramid in entry["needs"])
+    need = data.needs[pyramid]
+    island = IslandPlan("Delta", _session(data, "Egyptian"), residences={150511: 100}, public_coverage=0.0)
+    _, before = _solve(data, island)
+    engine, after = _solve(data, island, global_effects=[effect])
+    assert engine.public_need_share(island, 150511, pyramid) == 1.0
+    for attribute, value in need["attributes"].items():
+        if attribute != "Population":
+            gained = after.attributes.get(attribute, 0.0) - before.attributes.get(attribute, 0.0)
+            assert gained >= 100 * value - 1e-6  # the need's attributes for all 100 houses (Belief adds 1500 on top)
+    assert Engine(data, Plan(islands=[island])).public_need_share(island, 150511, pyramid) == 0.0

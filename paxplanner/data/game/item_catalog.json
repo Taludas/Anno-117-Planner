@@ -123190,7 +123190,7 @@
     },
     "scope": "Radius",
     "targets": [
-     50280
+     68109
     ],
     "buffs": [
      {
@@ -134364,7 +134364,7 @@
      "simplified_chinese": "​爱​猫​者​卡​图​鲁​斯",
      "traditional_chinese": "​「貓咪​之友」​卡​圖​魯​斯"
     },
-    "scope": "Local",
+    "scope": "Radius",
     "targets": [
      160476
     ],
@@ -136855,12 +136855,12 @@
    "description": {
     "english": "Likes to scratch the governor's twin likeness into Aegyptian walls.",
     "german": "Ritzt gerne das Ebenbild des Praetors in aegyptische Mauern.",
-    "spanish": "Disfruta grabando la efigie gemela de la eminencia de estas tierras en las paredes egipcianas.",
-    "french": "Aime graver le double portrait du gouverneur sur les murs d'Égypte.",
+    "spanish": "Disfruta grabando la efigie gemela de la eminencia de estas tierras en las paredes aegypcianas.",
+    "french": "Aime graver le double portrait du gouverneur sur les murs d'Aegyptus.",
     "italian": "Gli piace incidere il volto del governatore su muri dell'Aegyptus.",
     "japanese": "​アイギュプト​の​あちこち​の​壁​に、​総督​と​瓜​二つ​の​肖像​を​刻みつける​こと​を​好む。",
     "korean": "​아이깁투스 ​벽면에 ​총독의 ​쌍둥이 ​초상을 ​새기기를 ​즐깁니다.",
-    "polish": "Lubi wydrapywać podobiznę bliźniaka namiestnika na egipskich murach.",
+    "polish": "Lubi wydrapywać podobiznę bliźniaka namiestnika na aegypskich murach.",
     "brazilian": "Gosta de rabiscar a imagem gêmea do governador nas paredes aegypcias.",
     "russian": "Любит выцарапывать портрет наместника на эгиптских стенах.",
     "simplified_chinese": "​喜欢​在​埃及​的​墙​上​涂抹​总督​的​双生​像。",
@@ -169374,15 +169374,15 @@
        },
        {
         "text": {
-         "english": "Additional 1t Honeycombs every 6 cycles",
-         "german": "Zusätzlich 1 t Honigwaben alle 6 Zyklen",
-         "spanish": "1 t de Panales adicional(es) cada 6 ciclos",
+         "english": "Additional 1t Honeycomb every 6 cycles",
+         "german": "Zusätzlich 1 t Honigwabe alle 6 Zyklen",
+         "spanish": "1 t de Panal adicional(es) cada 6 ciclos",
          "french": "1 t de plus de Rayons de miel tous les 6 cycles",
-         "italian": "Ulteriori 1 t di Favi ogni 6 cicli",
+         "italian": "Ulteriori 1 t di Favo ogni 6 cicli",
          "japanese": "1​t​の​蜂の巣​を6​サイクル​毎​に​追加​で​生産",
          "korean": "1 ​탈렌툼의 ​벌집 ​추가 ​생산​(6​주기마다)",
          "polish": "Dodatkowe 1t towaru o nazwie Plastry miodu co 6 cykle(i)",
-         "brazilian": "1 t de Favos de mel adicional a cada 6 ciclos",
+         "brazilian": "1 t de Favo de mel adicional a cada 6 ciclos",
          "russian": "Дополнительно 1 т. продукции (Соты) раз в 6 ц.",
          "simplified_chinese": "​额外​产​出 1 ​塔​蜂​窝​（每 6 ​个​生产​周期）",
          "traditional_chinese": "​額外​產出 1 ​噸​的​蜂窩​（每 6 ​個​週期）"
@@ -169391,15 +169391,15 @@
         "kind": "BuffAdditionalFactoryOutput",
         "product": 2076,
         "productLoca": {
-         "english": "Honeycombs",
-         "german": "Honigwaben",
-         "spanish": "Panales",
+         "english": "Honeycomb",
+         "german": "Honigwabe",
+         "spanish": "Panal",
          "french": "Rayons de miel",
-         "italian": "Favi",
+         "italian": "Favo",
          "japanese": "​蜂の巣",
          "korean": "​벌집",
          "polish": "Plastry miodu",
-         "brazilian": "Favos de mel",
+         "brazilian": "Favo de mel",
          "russian": "Соты",
          "simplified_chinese": "​蜂​窝",
          "traditional_chinese": "​蜂窩"
@@ -169520,15 +169520,15 @@
        },
        {
         "text": {
-         "english": "Additional 1t Honeycombs every 5 cycles",
-         "german": "Zusätzlich 1 t Honigwaben alle 5 Zyklen",
-         "spanish": "1 t de Panales adicional(es) cada 5 ciclos",
+         "english": "Additional 1t Honeycomb every 5 cycles",
+         "german": "Zusätzlich 1 t Honigwabe alle 5 Zyklen",
+         "spanish": "1 t de Panal adicional(es) cada 5 ciclos",
          "french": "1 t de plus de Rayons de miel tous les 5 cycles",
-         "italian": "Ulteriori 1 t di Favi ogni 5 cicli",
+         "italian": "Ulteriori 1 t di Favo ogni 5 cicli",
          "japanese": "1​t​の​蜂の巣​を5​サイクル​毎​に​追加​で​生産",
          "korean": "1 ​탈렌툼의 ​벌집 ​추가 ​생산​(5​주기마다)",
          "polish": "Dodatkowe 1t towaru o nazwie Plastry miodu co 5 cykle(i)",
-         "brazilian": "1 t de Favos de mel adicional a cada 5 ciclos",
+         "brazilian": "1 t de Favo de mel adicional a cada 5 ciclos",
          "russian": "Дополнительно 1 т. продукции (Соты) раз в 5 ц.",
          "simplified_chinese": "​额外​产​出 1 ​塔​蜂​窝​（每 5 ​个​生产​周期）",
          "traditional_chinese": "​額外​產出 1 ​噸​的​蜂窩​（每 5 ​個​週期）"
@@ -169537,15 +169537,15 @@
         "kind": "BuffAdditionalFactoryOutput",
         "product": 2076,
         "productLoca": {
-         "english": "Honeycombs",
-         "german": "Honigwaben",
-         "spanish": "Panales",
+         "english": "Honeycomb",
+         "german": "Honigwabe",
+         "spanish": "Panal",
          "french": "Rayons de miel",
-         "italian": "Favi",
+         "italian": "Favo",
          "japanese": "​蜂の巣",
          "korean": "​벌집",
          "polish": "Plastry miodu",
-         "brazilian": "Favos de mel",
+         "brazilian": "Favo de mel",
          "russian": "Соты",
          "simplified_chinese": "​蜂​窝",
          "traditional_chinese": "​蜂窩"
@@ -182044,7 +182044,7 @@
     },
     "scope": "Radius",
     "targets": [
-     50280
+     68109
     ],
     "buffs": [
      {
@@ -189583,12 +189583,12 @@
    "loca": {
     "english": "Ramesses Piramesses, Who Walks Like An Aegyptian",
     "german": "Ramses Piramses, der wie ein Aegypter geht",
-    "spanish": "Ramsés Piramidés, el que anda como un egipciano",
-    "french": "Ramsès Piramès, celui qui marche comme un Égyptien",
+    "spanish": "Ramsés Piramidés, el que anda como un aegypciano",
+    "french": "Ramsès Piramès, celui qui marche comme un Aegyptien",
     "italian": "Ramesses Piramesses, che cammina come un uomo dell'Aegyptus",
     "japanese": "​ラムセス・​ピラムセス、​アイギュプト​人​ら​しく​歩く​者",
     "korean": "​아이깁투스인처럼 ​걷는 ​자, ​라메세스 ​피라메세스",
-    "polish": "Ramzes Piramezes, który chodzi jak Egipcjanin",
+    "polish": "Ramzes Piramezes, który chodzi jak Aegypcjanin",
     "brazilian": "Pi-Ramessés, Que Anda Como Um Aegypcio",
     "russian": "Рамсес Пиррамсес, Ступающий Как Эгиптянин",
     "simplified_chinese": "​拉​美​西斯​·​皮​拉​美​西斯，​如​埃及​人​般​行走",
@@ -189623,12 +189623,12 @@
     "loca": {
      "english": "Ramesses Piramesses, Who Walks Like An Aegyptian",
      "german": "Ramses Piramses, der wie ein Aegypter geht",
-     "spanish": "Ramsés Piramidés, el que anda como un egipciano",
-     "french": "Ramsès Piramès, celui qui marche comme un Égyptien",
+     "spanish": "Ramsés Piramidés, el que anda como un aegypciano",
+     "french": "Ramsès Piramès, celui qui marche comme un Aegyptien",
      "italian": "Ramesses Piramesses, che cammina come un uomo dell'Aegyptus",
      "japanese": "​ラムセス・​ピラムセス、​アイギュプト​人​ら​しく​歩く​者",
      "korean": "​아이깁투스인처럼 ​걷는 ​자, ​라메세스 ​피라메세스",
-     "polish": "Ramzes Piramezes, który chodzi jak Egipcjanin",
+     "polish": "Ramzes Piramezes, który chodzi jak Aegypcjanin",
      "brazilian": "Pi-Ramessés, Que Anda Como Um Aegypcio",
      "russian": "Рамсес Пиррамсес, Ступающий Как Эгиптянин",
      "simplified_chinese": "​拉​美​西斯​·​皮​拉​美​西斯，​如​埃及​人​般​行走",
@@ -189644,12 +189644,12 @@
       "loca": {
        "english": "Ramesses Piramesses, Who Walks Like An Aegyptian",
        "german": "Ramses Piramses, der wie ein Aegypter geht",
-       "spanish": "Ramsés Piramidés, el que anda como un egipciano",
-       "french": "Ramsès Piramès, celui qui marche comme un Égyptien",
+       "spanish": "Ramsés Piramidés, el que anda como un aegypciano",
+       "french": "Ramsès Piramès, celui qui marche comme un Aegyptien",
        "italian": "Ramesses Piramesses, che cammina come un uomo dell'Aegyptus",
        "japanese": "​ラムセス・​ピラムセス、​アイギュプト​人​ら​しく​歩く​者",
        "korean": "​아이깁투스인처럼 ​걷는 ​자, ​라메세스 ​피라메세스",
-       "polish": "Ramzes Piramezes, który chodzi jak Egipcjanin",
+       "polish": "Ramzes Piramezes, który chodzi jak Aegypcjanin",
        "brazilian": "Pi-Ramessés, Que Anda Como Um Aegypcio",
        "russian": "Рамсес Пиррамсес, Ступающий Как Эгиптянин",
        "simplified_chinese": "​拉​美​西斯​·​皮​拉​美​西斯，​如​埃及​人​般​行走",
@@ -189802,12 +189802,12 @@
       "loca": {
        "english": "Ramesses Piramesses, Who Walks Like An Aegyptian",
        "german": "Ramses Piramses, der wie ein Aegypter geht",
-       "spanish": "Ramsés Piramidés, el que anda como un egipciano",
-       "french": "Ramsès Piramès, celui qui marche comme un Égyptien",
+       "spanish": "Ramsés Piramidés, el que anda como un aegypciano",
+       "french": "Ramsès Piramès, celui qui marche comme un Aegyptien",
        "italian": "Ramesses Piramesses, che cammina come un uomo dell'Aegyptus",
        "japanese": "​ラムセス・​ピラムセス、​アイギュプト​人​ら​しく​歩く​者",
        "korean": "​아이깁투스인처럼 ​걷는 ​자, ​라메세스 ​피라메세스",
-       "polish": "Ramzes Piramezes, który chodzi jak Egipcjanin",
+       "polish": "Ramzes Piramezes, który chodzi jak Aegypcjanin",
        "brazilian": "Pi-Ramessés, Que Anda Como Um Aegypcio",
        "russian": "Рамсес Пиррамсес, Ступающий Как Эгиптянин",
        "simplified_chinese": "​拉​美​西斯​·​皮​拉​美​西斯，​如​埃及​人​般​行走",
@@ -190268,40 +190268,40 @@
        ],
        "buffs": [
         {
-         "guid": 166582,
+         "guid": 185145,
          "loca": {
-          "english": "Theudan Ingaeuon, Host of Herutaz",
-          "german": "Theudan Ingaeuon, Gastgeberin von Herutaz",
-          "spanish": "Theudan Ingaeuon, anfitriona de ciervos",
-          "french": "Theudan Ingaeuon, hôtesse d'Herutaz",
-          "italian": "Theudan Ingaeuon, padrona di casa di Herutaz",
-          "japanese": "​テウ​ダン・​インガエウオン、​ヘルタズ​の​宴席​の​主人​役",
-          "korean": "​테우단 ​잉가에온, ​헤루타츠의 ​주인",
-          "polish": "Theudan Ingaeuon, właścicielka Herutaz",
-          "brazilian": "Theudan Ingaeuon, anfitriã de Herutaz",
-          "russian": "Теудан Ингевон, хозяйка «Херутаса»",
-          "simplified_chinese": "​特​乌​丹​·​因​加​欧​恩，​雄鹿​之​主",
-          "traditional_chinese": "​「赫​魯​塔​茲​的​主人」​索​丹．​英​格​馮"
+          "english": "Plautus Hippius Pedica, Praetorian Guard",
+          "german": "Plautus Hippius Pedica, Praetorianer",
+          "spanish": "Plautus Hippius Pedica, guarda pretoriano",
+          "french": "Plautus Hippius Pedica, garde prétorien",
+          "italian": "Plautus Hippius Pedica, guardia pretoriana",
+          "japanese": "​近​衛兵​プラウトゥス・​ヒッピウス・​ペディカ",
+          "korean": "​플라우투스 ​히피우스 ​페디카, ​근위대",
+          "polish": "Plautus Hippius Pedica, gwardzista pretoriański",
+          "brazilian": "Plautus Hippius Pedica, Guarda Pretoriana",
+          "russian": "Плавт Гиппий Импедика, преторианец",
+          "simplified_chinese": "​普​劳​图​斯​·​希​皮​乌​斯​·​佩​迪​卡，​禁卫军​卫士",
+          "traditional_chinese": "​「禁衛軍」​普​勞​圖​斯．​希​皮​烏​斯．​佩​迪​卡"
          },
          "lines": [
           {
            "text": {
-            "english": "Happiness",
-            "german": "Zufriedenheit",
-            "spanish": "Felicidad",
-            "french": "Bonheur",
-            "italian": "Felicità",
-            "japanese": "​幸福​度",
-            "korean": "​행복도",
-            "polish": "Zadowolenie",
-            "brazilian": "Felicidade",
-            "russian": "Уровень счастья",
-            "simplified_chinese": "​幸福​度",
-            "traditional_chinese": "​幸福​度"
+            "english": "Knowledge",
+            "german": "Wissen",
+            "spanish": "Conocimiento",
+            "french": "Connaissance",
+            "italian": "Conoscenza",
+            "japanese": "​知識",
+            "korean": "​지식",
+            "polish": "Wiedza",
+            "brazilian": "Conhecimento",
+            "russian": "Знания",
+            "simplified_chinese": "​知识",
+            "traditional_chinese": "​知識"
            },
            "value": "+1",
-           "kind": "Attribute.Happiness",
-           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_happiness.png"
+           "kind": "Attribute.Knowledge",
+           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_techtree_knowledge.png"
           },
           {
            "text": {
@@ -190428,40 +190428,40 @@
        ],
        "buffs": [
         {
-         "guid": 166584,
+         "guid": 185148,
          "loca": {
-          "english": "Theudan Ingaeuon, Host of Herutaz",
-          "german": "Theudan Ingaeuon, Gastgeberin von Herutaz",
-          "spanish": "Theudan Ingaeuon, anfitriona de ciervos",
-          "french": "Theudan Ingaeuon, hôtesse d'Herutaz",
-          "italian": "Theudan Ingaeuon, padrona di casa di Herutaz",
-          "japanese": "​テウ​ダン・​インガエウオン、​ヘルタズ​の​宴席​の​主人​役",
-          "korean": "​테우단 ​잉가에온, ​헤루타츠의 ​주인",
-          "polish": "Theudan Ingaeuon, właścicielka Herutaz",
-          "brazilian": "Theudan Ingaeuon, anfitriã de Herutaz",
-          "russian": "Теудан Ингевон, хозяйка «Херутаса»",
-          "simplified_chinese": "​特​乌​丹​·​因​加​欧​恩，​雄鹿​之​主",
-          "traditional_chinese": "​「赫​魯​塔​茲​的​主人」​索​丹．​英​格​馮"
+          "english": "Plautus Hippius Pedica, Praetorian Guard",
+          "german": "Plautus Hippius Pedica, Praetorianer",
+          "spanish": "Plautus Hippius Pedica, guarda pretoriano",
+          "french": "Plautus Hippius Pedica, garde prétorien",
+          "italian": "Plautus Hippius Pedica, guardia pretoriana",
+          "japanese": "​近​衛兵​プラウトゥス・​ヒッピウス・​ペディカ",
+          "korean": "​플라우투스 ​히피우스 ​페디카, ​근위대",
+          "polish": "Plautus Hippius Pedica, gwardzista pretoriański",
+          "brazilian": "Plautus Hippius Pedica, Guarda Pretoriana",
+          "russian": "Плавт Гиппий Импедика, преторианец",
+          "simplified_chinese": "​普​劳​图​斯​·​希​皮​乌​斯​·​佩​迪​卡，​禁卫军​卫士",
+          "traditional_chinese": "​「禁衛軍」​普​勞​圖​斯．​希​皮​烏​斯．​佩​迪​卡"
          },
          "lines": [
           {
            "text": {
-            "english": "Happiness",
-            "german": "Zufriedenheit",
-            "spanish": "Felicidad",
-            "french": "Bonheur",
-            "italian": "Felicità",
-            "japanese": "​幸福​度",
-            "korean": "​행복도",
-            "polish": "Zadowolenie",
-            "brazilian": "Felicidade",
-            "russian": "Уровень счастья",
-            "simplified_chinese": "​幸福​度",
-            "traditional_chinese": "​幸福​度"
+            "english": "Knowledge",
+            "german": "Wissen",
+            "spanish": "Conocimiento",
+            "french": "Connaissance",
+            "italian": "Conoscenza",
+            "japanese": "​知識",
+            "korean": "​지식",
+            "polish": "Wiedza",
+            "brazilian": "Conhecimento",
+            "russian": "Знания",
+            "simplified_chinese": "​知识",
+            "traditional_chinese": "​知識"
            },
            "value": "+2",
-           "kind": "Attribute.Happiness",
-           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_happiness.png"
+           "kind": "Attribute.Knowledge",
+           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_techtree_knowledge.png"
           },
           {
            "text": {
@@ -190700,18 +190700,18 @@
    ],
    "boost": {
     "hint": {
-     "english": "Extremely devout when it comes to her crops",
-     "german": "Besonders fromm, wenn es um ihre Ernte geht.",
-     "spanish": "Extremadamente devota en todo lo que concierne a sus cosechas",
-     "french": "Fait preuve d'une dévotion sans bornes envers ses cultures.",
-     "italian": "Estremamente devota alle sue colture",
-     "japanese": "​作物​の​ことに​なる​と​非常​に​熱心​に​取り組む",
-     "korean": "​자신의 ​농작물에 ​관해서는 ​극도로 ​독실한 ​인물입니다.",
-     "polish": "Niezwykle pobożna, gdy chodzi o jej uprawy",
-     "brazilian": "Extremamente devota às suas colheitas",
-     "russian": "С благоговением относится к своему урожаю",
-     "simplified_chinese": "​对待​自家​的​庄稼​极其​虔诚",
-     "traditional_chinese": "​對​她的​作物​極為​虔誠"
+     "english": "Prefers civilised domains",
+     "german": "Bevorzugt zivilisierten Umgang",
+     "spanish": "Prefiere los territorios civilizados",
+     "french": "Préfère les domaines civilisés.",
+     "italian": "Preferisce i domini civilizzati",
+     "japanese": "​文明​化​さ​れ​た​領域​を​好む",
+     "korean": "​문명화된 ​영역을 ​선호합니다.",
+     "polish": "Woli cywilizowane krainy",
+     "brazilian": "Prefere domínios civilizados",
+     "russian": "Предпочитает цивилизованность",
+     "simplified_chinese": "​偏好​文明​开化​的​领​地",
+     "traditional_chinese": "​偏好​文明​領地"
     },
     "condition": {
      "Condition": {
@@ -190752,20 +190752,20 @@
     },
     "buffs": [
      {
-      "guid": 185131,
+      "guid": 185164,
       "loca": {
-       "english": "Huy, Who Speaks to the Harvest",
-       "german": "Huy, Die zur Ernte spricht",
-       "spanish": "Huy, quien habla a la cosecha",
-       "french": "Huy, qui parle aux moissons",
-       "italian": "Huy, colui che parla al raccolto",
-       "japanese": "​収穫​の​声​を​聴く​者​フーイ",
-       "korean": "​수확에 ​말을 ​거는 ​자, ​후이",
-       "polish": "Huy, Który Przemawia do Plonów",
-       "brazilian": "Huy, A Voz da Colheita",
-       "russian": "Та, Что Взывает К Урожаю",
-       "simplified_chinese": "​惠，​与​作物​对话​之​人",
-       "traditional_chinese": "​「與​收穫​對話​者」​胡​伊"
+       "english": "Consentia Stolata, Coveter of Fine Apparel",
+       "german": "Consentia Stolata, Gewandt und Gut Gewandet",
+       "spanish": "Consentia Stolata, amante del buen vestir",
+       "french": "Consentia Stolata, amatrice de beaux atours",
+       "italian": "Consentia Stolata, avida di abiti eleganti",
+       "japanese": "​コンセンティア・​スト​ラ​ータ、​上​等​な​衣服​を​渇望​する​者",
+       "korean": "​콘센티아 ​스톨라타, ​고급 ​의복의 ​탐욕자",
+       "polish": "Consentia Stolata, Pożądająca Wykwintnych Strojów",
+       "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
+       "russian": "Консенция Столата, жаждущая изысканных одеяний",
+       "simplified_chinese": "​康​森​提​亚​·​斯托​拉​塔，​华​服​痴迷​者",
+       "traditional_chinese": "​「貪求​華​服​者」​康​森​提​亞．​斯托​拉​塔"
       },
       "lines": [
        {
@@ -190783,28 +190783,43 @@
          "simplified_chinese": "​生产​力",
          "traditional_chinese": "​生產​效率"
         },
-        "value": "+50%",
+        "value": "+75%",
         "kind": "BuffProductivity",
         "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_productivity.png"
        },
        {
         "text": {
-         "english": "Upkeep Cost",
-         "german": "Unterhaltskosten",
-         "spanish": "Coste de sostenimiento",
-         "french": "Coût d'entretien",
-         "italian": "Costo manutenzione",
-         "japanese": "​維持​費",
-         "korean": "​유지비",
-         "polish": "Koszt utrzymania",
-         "brazilian": "Custo de Manutenção",
-         "russian": "Стоимость обслуживания",
-         "simplified_chinese": "​维护​成本",
-         "traditional_chinese": "​維護​費​成本"
+         "english": "Additional 1t Brooches every 6 cycles",
+         "german": "Zusätzlich 1 t Fibeln alle 6 Zyklen",
+         "spanish": "1 t de Broches adicional(es) cada 6 ciclos",
+         "french": "1 t de plus de Broches tous les 6 cycles",
+         "italian": "Ulteriori 1 t di Spille ogni 6 cicli",
+         "japanese": "1​t​の​ブローチ​を6​サイクル​毎​に​追加​で​生産",
+         "korean": "1 ​탈렌툼의 ​브로치 ​추가 ​생산​(6​주기마다)",
+         "polish": "Dodatkowe 1t towaru o nazwie Brosze co 6 cykle(i)",
+         "brazilian": "1 t de Broches adicional a cada 6 ciclos",
+         "russian": "Дополнительно 1 т. продукции (Фибулы) раз в 6 ц.",
+         "simplified_chinese": "​额外​产​出 1 ​塔​胸针​（每 6 ​个​生产​周期）",
+         "traditional_chinese": "​額外​產出 1 ​噸​的​胸針​（每 6 ​個​週期）"
         },
-        "value": "-75%",
-        "kind": "BuffMaintenance",
-        "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_buy_sell.png"
+        "value": "",
+        "kind": "BuffAdditionalFactoryOutput",
+        "product": 2156,
+        "productLoca": {
+         "english": "Brooches",
+         "german": "Fibeln",
+         "spanish": "Broches",
+         "french": "Broches",
+         "italian": "Spille",
+         "japanese": "​ブローチ",
+         "korean": "​브로치",
+         "polish": "Brosze",
+         "brazilian": "Broches",
+         "russian": "Фибулы",
+         "simplified_chinese": "​胸针",
+         "traditional_chinese": "​胸針"
+        },
+        "productIcon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_brooch_goods.png"
        },
        {
         "text": {
@@ -190821,26 +190836,67 @@
          "simplified_chinese": "​劳动​力​需求",
          "traditional_chinese": "​所需​勞動力"
         },
-        "value": "+35%",
+        "value": "+50%",
         "kind": "BuffWorkforceAmount",
         "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
        }
-      ],
+      ]
+     }
+    ]
+   },
+   "heroic": {
+    "guid": 185165,
+    "loca": {
+     "english": "Consentia Stolata, Coveter of Fine Apparel",
+     "german": "Consentia Stolata, Gewandt und Gut Gewandet",
+     "spanish": "Consentia Stolata, amante del buen vestir",
+     "french": "Consentia Stolata, amatrice de beaux atours",
+     "italian": "Consentia Stolata, avida di abiti eleganti",
+     "japanese": "​コンセンティア・​スト​ラ​ータ、​上​等​な​衣服​を​渇望​する​者",
+     "korean": "​콘센티아 ​스톨라타, ​고급 ​의복의 ​탐욕자",
+     "polish": "Consentia Stolata, Pożądająca Wykwintnych Strojów",
+     "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
+     "russian": "Консенция Столата, жаждущая изысканных одеяний",
+     "simplified_chinese": "​康​森​提​亚​·​斯托​拉​塔，​华​服​痴迷​者",
+     "traditional_chinese": "​「貪求​華​服​者」​康​森​提​亞．​斯托​拉​塔"
+    },
+    "scope": "ObjectsInArea",
+    "targets": [
+     50611
+    ],
+    "buffs": [
+     {
+      "guid": 185166,
+      "loca": {
+       "english": "Consentia Stolata, Coveter of Fine Apparel",
+       "german": "Consentia Stolata, Gewandt und Gut Gewandet",
+       "spanish": "Consentia Stolata, amante del buen vestir",
+       "french": "Consentia Stolata, amatrice de beaux atours",
+       "italian": "Consentia Stolata, avida di abiti eleganti",
+       "japanese": "​コンセンティア・​スト​ラ​ータ、​上​等​な​衣服​を​渇望​する​者",
+       "korean": "​콘센티아 ​스톨라타, ​고급 ​의복의 ​탐욕자",
+       "polish": "Consentia Stolata, Pożądająca Wykwintnych Strojów",
+       "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
+       "russian": "Консенция Столата, жаждущая изысканных одеяний",
+       "simplified_chinese": "​康​森​提​亚​·​斯托​拉​塔，​华​服​痴迷​者",
+       "traditional_chinese": "​「貪求​華​服​者」​康​森​提​亞．​斯托​拉​塔"
+      },
+      "lines": [],
       "functional": {
-       "guid": 185134,
+       "guid": 185167,
        "loca": {
-        "english": "Huy, Who Speaks to the Harvest",
-        "german": "Huy, Die zur Ernte spricht",
-        "spanish": "Huy, quien habla a la cosecha",
-        "french": "Huy, qui parle aux moissons",
-        "italian": "Huy, colui che parla al raccolto",
-        "japanese": "​収穫​の​声​を​聴く​者​フーイ",
-        "korean": "​수확에 ​말을 ​거는 ​자, ​후이",
-        "polish": "Huy, Który Przemawia do Plonów",
-        "brazilian": "Huy, A Voz da Colheita",
-        "russian": "Та, Что Взывает К Урожаю",
-        "simplified_chinese": "​惠，​与​作物​对话​之​人",
-        "traditional_chinese": "​「與​收穫​對話​者」​胡​伊"
+        "english": "Consentia Stolata, Coveter of Fine Apparel",
+        "german": "Consentia Stolata, Gewandt und Gut Gewandet",
+        "spanish": "Consentia Stolata, amante del buen vestir",
+        "french": "Consentia Stolata, amatrice de beaux atours",
+        "italian": "Consentia Stolata, avida di abiti eleganti",
+        "japanese": "​コンセンティア・​スト​ラ​ータ、​上​等​な​衣服​を​渇望​する​者",
+        "korean": "​콘센티아 ​스톨라타, ​고급 ​의복의 ​탐욕자",
+        "polish": "Consentia Stolata, Pożądająca Wykwintnych Strojów",
+        "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
+        "russian": "Консенция Столата, жаждущая изысканных одеяний",
+        "simplified_chinese": "​康​森​提​亚​·​斯托​拉​塔，​华​服​痴迷​者",
+        "traditional_chinese": "​「貪求​華​服​者」​康​森​提​亞．​斯托​拉​塔"
        },
        "scope": "Radius",
        "targets": [
@@ -190848,140 +190904,64 @@
        ],
        "buffs": [
         {
-         "guid": 185135,
+         "guid": 185168,
          "loca": {
-          "english": "Huy, Who Speaks to the Harvest",
-          "german": "Huy, Die zur Ernte spricht",
-          "spanish": "Huy, quien habla a la cosecha",
-          "french": "Huy, qui parle aux moissons",
-          "italian": "Huy, colui che parla al raccolto",
-          "japanese": "​収穫​の​声​を​聴く​者​フーイ",
-          "korean": "​수확에 ​말을 ​거는 ​자, ​후이",
-          "polish": "Huy, Który Przemawia do Plonów",
-          "brazilian": "Huy, A Voz da Colheita",
-          "russian": "Та, Что Взывает К Урожаю",
-          "simplified_chinese": "​惠，​与​作物​对话​之​人",
-          "traditional_chinese": "​「與​收穫​對話​者」​胡​伊"
+          "english": "Consentia Stolata, Coveter of Fine Apparel",
+          "german": "Consentia Stolata, Gewandt und Gut Gewandet",
+          "spanish": "Consentia Stolata, amante del buen vestir",
+          "french": "Consentia Stolata, amatrice de beaux atours",
+          "italian": "Consentia Stolata, avida di abiti eleganti",
+          "japanese": "​コンセンティア・​スト​ラ​ータ、​上​等​な​衣服​を​渇望​する​者",
+          "korean": "​콘센티아 ​스톨라타, ​고급 ​의복의 ​탐욕자",
+          "polish": "Consentia Stolata, Pożądająca Wykwintnych Strojów",
+          "brazilian": "Consentia Stolata, Cobiçosa por Roupas Finas",
+          "russian": "Консенция Столата, жаждущая изысканных одеяний",
+          "simplified_chinese": "​康​森​提​亚​·​斯托​拉​塔，​华​服​痴迷​者",
+          "traditional_chinese": "​「貪求​華​服​者」​康​森​提​亞．​斯托​拉​塔"
          },
          "lines": [
           {
            "text": {
-            "english": "Population",
-            "german": "Bevölkerung",
-            "spanish": "Población",
-            "french": "Population",
-            "italian": "Popolazione",
-            "japanese": "​人々",
-            "korean": "​인구",
-            "polish": "Populacja",
-            "brazilian": "População",
-            "russian": "Население",
-            "simplified_chinese": "​人口",
-            "traditional_chinese": "​人口"
+            "english": "Income",
+            "german": "Einkommen",
+            "spanish": "Ingresos",
+            "french": "Revenus",
+            "italian": "Entrate",
+            "japanese": "​収入",
+            "korean": "​수입",
+            "polish": "Przychody",
+            "brazilian": "Rendimento",
+            "russian": "Доход",
+            "simplified_chinese": "​收入",
+            "traditional_chinese": "​收入"
            },
-           "value": "+1",
-           "kind": "Attribute.Population",
-           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_population.png"
+           "value": "+2",
+           "kind": "Attribute.Money",
+           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_income.png"
           },
           {
            "text": {
-            "english": "Health",
-            "german": "Gesundheit",
-            "spanish": "Salud",
-            "french": "Santé",
-            "italian": "Salute",
-            "japanese": "​健康",
-            "korean": "​보건",
-            "polish": "Zdrowie",
-            "brazilian": "Vida",
-            "russian": "Здоровье",
-            "simplified_chinese": "​健康​度",
-            "traditional_chinese": "​健康​度"
+            "english": "Prestige",
+            "german": "Ansehen",
+            "spanish": "Prestigio",
+            "french": "Prestige",
+            "italian": "Prestigio",
+            "japanese": "​名声",
+            "korean": "​명성",
+            "polish": "Prestiż",
+            "brazilian": "Prestígio",
+            "russian": "Престиж",
+            "simplified_chinese": "​声望",
+            "traditional_chinese": "​名望"
            },
            "value": "+1",
-           "kind": "Attribute.Health",
-           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_health.png"
+           "kind": "Attribute.Prestige",
+           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_prestige.png"
           }
          ]
         }
        ]
       }
-     }
-    ]
-   },
-   "heroic": {
-    "guid": 185132,
-    "loca": {
-     "english": "Huy, Who Speaks to the Harvest",
-     "german": "Huy, Die zur Ernte spricht",
-     "spanish": "Huy, quien habla a la cosecha",
-     "french": "Huy, qui parle aux moissons",
-     "italian": "Huy, colui che parla al raccolto",
-     "japanese": "​収穫​の​声​を​聴く​者​フーイ",
-     "korean": "​수확에 ​말을 ​거는 ​자, ​후이",
-     "polish": "Huy, Który Przemawia do Plonów",
-     "brazilian": "Huy, A Voz da Colheita",
-     "russian": "Та, Что Взывает К Урожаю",
-     "simplified_chinese": "​惠，​与​作物​对话​之​人",
-     "traditional_chinese": "​「與​收穫​對話​者」​胡​伊"
-    },
-    "scope": "ObjectsInArea",
-    "targets": [
-     152272
-    ],
-    "buffs": [
-     {
-      "guid": 185133,
-      "loca": {
-       "english": "Huy, Who Speaks to the Harvest",
-       "german": "Huy, Die zur Ernte spricht",
-       "spanish": "Huy, quien habla a la cosecha",
-       "french": "Huy, qui parle aux moissons",
-       "italian": "Huy, colui che parla al raccolto",
-       "japanese": "​収穫​の​声​を​聴く​者​フーイ",
-       "korean": "​수확에 ​말을 ​거는 ​자, ​후이",
-       "polish": "Huy, Który Przemawia do Plonów",
-       "brazilian": "Huy, A Voz da Colheita",
-       "russian": "Та, Что Взывает К Урожаю",
-       "simplified_chinese": "​惠，​与​作物​对话​之​人",
-       "traditional_chinese": "​「與​收穫​對話​者」​胡​伊"
-      },
-      "lines": [
-       {
-        "text": {
-         "english": "Additional 1t Beer every 7 cycles",
-         "german": "Zusätzlich 1 t Bier alle 7 Zyklen",
-         "spanish": "1 t de Cerveza adicional(es) cada 7 ciclos",
-         "french": "1 t de plus de Bière tous les 7 cycles",
-         "italian": "Ulteriori 1 t di Birra ogni 7 cicli",
-         "japanese": "1​t​の​ビール​を7​サイクル​毎​に​追加​で​生産",
-         "korean": "1 ​탈렌툼의 ​맥주 ​추가 ​생산​(7​주기마다)",
-         "polish": "Dodatkowe 1t towaru o nazwie Piwo co 7 cykle(i)",
-         "brazilian": "1 t de Cerveja adicional a cada 7 ciclos",
-         "russian": "Дополнительно 1 т. продукции (Пиво) раз в 7 ц.",
-         "simplified_chinese": "​额外​产​出 1 ​塔​啤酒​（每 7 ​个​生产​周期）",
-         "traditional_chinese": "​額外​產出 1 ​噸​的​啤酒​（每 7 ​個​週期）"
-        },
-        "value": "",
-        "kind": "BuffAdditionalFactoryOutput",
-        "product": 2154,
-        "productLoca": {
-         "english": "Beer",
-         "german": "Bier",
-         "spanish": "Cerveza",
-         "french": "Bière",
-         "italian": "Birra",
-         "japanese": "​ビール",
-         "korean": "​맥주",
-         "polish": "Piwo",
-         "brazilian": "Cerveja",
-         "russian": "Пиво",
-         "simplified_chinese": "​啤酒",
-         "traditional_chinese": "​啤酒"
-        },
-        "productIcon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_beer_goods.png"
-       }
-      ]
      }
     ]
    }
@@ -191748,58 +191728,122 @@
     },
     "buffs": [
      {
-      "guid": 160086,
+      "guid": 185138,
       "loca": {
-       "english": "Pantites of Achaea, Hallowed by Deipneus",
-       "german": "Pantites von Achaea, gesegnet von Deipneus",
-       "spanish": "Pantites de Acaya, consagrado por Dipneo",
-       "french": "Pantites d'Achaïe, consacré par Deipneus",
-       "italian": "Pantites d'Acaia, benedetto da Deipneus",
-       "japanese": "​アカ​エア​の​パンティテス、​デイプネウス​に​聖​別​さ​れ​し​者",
-       "korean": "​아카이아의 ​판티테스, ​데이프네우스의 ​성스러운 ​자",
-       "polish": "Pantites z Achaji, Nawiedzony przez Deipneusa",
-       "brazilian": "Pantites da Acaia, Consagrado por Dipneu",
-       "russian": "Пантит Ахейский, благословленный Дейпнеем",
-       "simplified_chinese": "​阿​开​亚​的​潘​提​特​斯，​受​宴席​之​神​祝福",
-       "traditional_chinese": "​「受​戴​普​紐​斯​庇佑​的​聖人」​亞​該​亞​的​潘​提提​斯"
+       "english": "Sobekhotep, He Who Buries the Bodies",
+       "german": "Sobekhotep, der die Toten wegbringt",
+       "spanish": "Sobekhotep, quien entierra los cuerpos",
+       "french": "Sobekhotep, l'inhumateur",
+       "italian": "Sobekhotep, Colui che seppellisce i morti",
+       "japanese": "​死体​を​埋葬​する​者​セベクホテプ",
+       "korean": "​시신을 ​묻는 ​자, ​소베크호테프",
+       "polish": "Sobekhotep, Ten, Który Chowa Ciała",
+       "brazilian": "Sobekhotep, Que Enterra os Corpos",
+       "russian": "Себекхотеп, погребающий",
+       "simplified_chinese": "​索​贝克​霍​特​普，​安葬​遗体​之​人",
+       "traditional_chinese": "​「埋葬​遺體​之​人」​索​貝克​霍​特​普"
       },
       "lines": [
        {
         "text": {
-         "english": "Consumption",
-         "german": "Verbrauch",
-         "spanish": "Tisis",
-         "french": "Consommation",
-         "italian": "Consumo",
-         "japanese": "​消費",
-         "korean": "​폐결핵",
-         "polish": "Wyczerpanie",
-         "brazilian": "Tuberculose",
-         "russian": "Истощение",
-         "simplified_chinese": "​消耗",
-         "traditional_chinese": "​消耗"
+         "english": "Troop Recruitment Cost",
+         "german": "Truppen-Rekrutierungskosten",
+         "spanish": "Coste de reclutamiento de tropas",
+         "french": "Coût de recrutement des troupes",
+         "italian": "Costo reclutamento truppe",
+         "japanese": "​兵士​の​募集​費用",
+         "korean": "​부대 ​모집 ​비용",
+         "polish": "Koszt zwerbowania oddziału",
+         "brazilian": "Custo de Recrutamento de Tropa",
+         "russian": "Стоимость найма отряда",
+         "simplified_chinese": "​军队​招募​成本",
+         "traditional_chinese": "​軍隊​招募​花費"
         },
-        "value": "-30%",
-        "kind": "BuffConsumptionModifier",
-        "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_repeatable.png",
-        "product": 2137,
-        "productLoca": {
-         "english": "Bread",
-         "german": "Brot",
-         "spanish": "Pan",
-         "french": "Pain",
-         "italian": "Pane",
-         "japanese": "​パン",
-         "korean": "​빵",
-         "polish": "Chleb",
-         "brazilian": "Pão",
-         "russian": "Хлеб",
-         "simplified_chinese": "​面包",
-         "traditional_chinese": "​麵包"
+        "value": "-60%",
+        "kind": "BuffConstructionCost",
+        "icon": "data/ui/fhd/base/icon_content/construction_tools/icon_2d_construction_materials.png"
+       },
+       {
+        "text": {
+         "english": "Troop Recruitment Speed",
+         "german": "Truppen-Rekrutierungsgeschwindigkeit",
+         "spanish": "Velocidad de reclutamiento de tropas",
+         "french": "Vitesse de recrutement des troupes",
+         "italian": "Velocità reclutamento truppe",
+         "japanese": "​兵士​の​募集​速度",
+         "korean": "​부대 ​모집 ​속도",
+         "polish": "Tempo zwerbowania oddziału",
+         "brazilian": "Velocidade de Recrutamento de Tropas",
+         "russian": "Скорость найма отряда",
+         "simplified_chinese": "​军队​招募​速度",
+         "traditional_chinese": "​軍隊​招募​速度"
         },
-        "productIcon": "data/ui/fhd/base/icon_content/production_goods/icon_3d_bread_goods.png"
+        "value": "+100%",
+        "kind": "BuffConstructionSpeed",
+        "icon": "data/ui/fhd/base/icon_content/generic/icon_2d_remaining_time.png"
        }
-      ]
+      ],
+      "functional": {
+       "guid": 185792,
+       "loca": {
+        "english": "Sobekhotep, He Who Buries the Bodies",
+        "german": "Sobekhotep, der die Toten wegbringt",
+        "spanish": "Sobekhotep, quien entierra los cuerpos",
+        "french": "Sobekhotep, l'inhumateur",
+        "italian": "Sobekhotep, Colui che seppellisce i morti",
+        "japanese": "​死体​を​埋葬​する​者​セベクホテプ",
+        "korean": "​시신을 ​묻는 ​자, ​소베크호테프",
+        "polish": "Sobekhotep, Ten, Który Chowa Ciała",
+        "brazilian": "Sobekhotep, Que Enterra os Corpos",
+        "russian": "Себекхотеп, погребающий",
+        "simplified_chinese": "​索​贝克​霍​特​普，​安葬​遗体​之​人",
+        "traditional_chinese": "​「埋葬​遺體​之​人」​索​貝克​霍​特​普"
+       },
+       "scope": "Radius",
+       "targets": [
+        43097
+       ],
+       "buffs": [
+        {
+         "guid": 185793,
+         "loca": {
+          "english": "Sobekhotep, He Who Buries the Bodies",
+          "german": "Sobekhotep, der die Toten wegbringt",
+          "spanish": "Sobekhotep, quien entierra los cuerpos",
+          "french": "Sobekhotep, l'inhumateur",
+          "italian": "Sobekhotep, Colui che seppellisce i morti",
+          "japanese": "​死体​を​埋葬​する​者​セベクホテプ",
+          "korean": "​시신을 ​묻는 ​자, ​소베크호테프",
+          "polish": "Sobekhotep, Ten, Który Chowa Ciała",
+          "brazilian": "Sobekhotep, Que Enterra os Corpos",
+          "russian": "Себекхотеп, погребающий",
+          "simplified_chinese": "​索​贝克​霍​特​普，​安葬​遗体​之​人",
+          "traditional_chinese": "​「埋葬​遺體​之​人」​索​貝克​霍​特​普"
+         },
+         "lines": [
+          {
+           "text": {
+            "english": "Knowledge",
+            "german": "Wissen",
+            "spanish": "Conocimiento",
+            "french": "Connaissance",
+            "italian": "Conoscenza",
+            "japanese": "​知識",
+            "korean": "​지식",
+            "polish": "Wiedza",
+            "brazilian": "Conhecimento",
+            "russian": "Знания",
+            "simplified_chinese": "​知识",
+            "traditional_chinese": "​知識"
+           },
+           "value": "+3",
+           "kind": "Attribute.Knowledge",
+           "icon": "data/ui/fhd/base/icon_content/attributes/icon_2d_techtree_knowledge.png"
+          }
+         ]
+        }
+       ]
+      }
      }
     ]
    },
@@ -196736,12 +196780,12 @@
    "loca": {
     "english": "Aegyptian Cistern",
     "german": "Aegyptische Zisterne",
-    "spanish": "Cisterna egipciana",
-    "french": "Citerne égyptienne",
+    "spanish": "Cisterna aegypciana",
+    "french": "Citerne aegyptienne",
     "italian": "Cisterna dell'Aegyptus",
     "japanese": "​アイギュプト​の​貯水池",
     "korean": "​아이깁투스 ​수조",
-    "polish": "Egipski zbiornik",
+    "polish": "Aegypski zbiornik",
     "brazilian": "Cisterna Aegypcia",
     "russian": "Эгиптская цистерна",
     "simplified_chinese": "​埃及​蓄水池",
@@ -202794,6 +202838,7 @@
    "template": "AssetPool",
    "members": [
     2793,
+    2878,
     2918,
     2957,
     2994,
@@ -202871,7 +202916,10 @@
     8579,
     31753,
     31755,
-    50280
+    50280,
+    152204,
+    152249,
+    152358
    ]
   },
   "50597": {
@@ -204037,6 +204085,31 @@
     152006
    ]
   },
+  "68109": {
+   "name": "Asset Pool All Production Raw River&Mountain GoldOre",
+   "loca": {
+    "english": "Gold Mines and Washers",
+    "german": "Goldminen und -wäscher",
+    "spanish": "Minas de oro y lavanderías",
+    "french": "Mines et laveurs d'or",
+    "italian": "Miniere d'oro e lavatori",
+    "japanese": "​金​鉱山​と​砂金​採り",
+    "korean": "​금 ​광산과 ​사금 ​채취장",
+    "polish": "Kopalnie i płukalnie złota",
+    "brazilian": "Garimpeiros e minas de ouro",
+    "russian": "Золотые рудники и промывальщики золота",
+    "simplified_chinese": "​金​矿​和​淘金​场",
+    "traditional_chinese": "​金礦​與​淘金​坊"
+   },
+   "icon": null,
+   "template": "AssetPool",
+   "members": [
+    31753,
+    50280,
+    152204,
+    152249
+   ]
+  },
   "180733": {
    "name": "Asset Pool All Production Raw Granite",
    "loca": {
@@ -205109,6 +205182,7 @@
     2786,
     2793,
     2794,
+    2878,
     2918,
     2957,
     2994,
@@ -206946,10 +207020,12 @@
    "icon": "data/ui/fhd/dlc03/icon_content/production_goods/icon_3d_ivory_casket_goods.png",
    "template": "AssetPool",
    "members": [
+    31753,
     31755,
     50280,
     152000,
     152204,
+    152249,
     152358,
     152734
    ]
@@ -206965,12 +207041,12 @@
    "loca": {
     "english": "All Aegyptus Province Residences",
     "german": "Alle Provinzwohnhäuser in Aegyptus",
-    "spanish": "Todas las residencias de la provincia de Egipto",
-    "french": "Toutes les résidences de la province d'Égypte",
+    "spanish": "Todas las residencias de la provincia de Aegyptus",
+    "french": "Toutes les résidences de la province d'Aegyptus",
     "italian": "Tutte le residenze provinciali dell'Aegyptus",
     "japanese": "​すべて​の​アイギュプト​属​州​の​住居",
     "korean": "​모든 ​아이깁투스 ​속주 ​주거지",
-    "polish": "Wszystkie domostwa w prowincji Egipt",
+    "polish": "Wszystkie domostwa w prowincji Aegyptus",
     "brazilian": "Todas as residências da província Aegyptus",
     "russian": "Все жилые дома провинции Эгипт",
     "simplified_chinese": "​所有​埃​古​普​托​斯​行​省​住所",
@@ -218877,12 +218953,12 @@
    "loca": {
     "english": "Ramesses Piramesses, Who Walks Like An Aegyptian",
     "german": "Ramses Piramses, der wie ein Aegypter geht",
-    "spanish": "Ramsés Piramidés, el que anda como un egipciano",
-    "french": "Ramsès Piramès, celui qui marche comme un Égyptien",
+    "spanish": "Ramsés Piramidés, el que anda como un aegypciano",
+    "french": "Ramsès Piramès, celui qui marche comme un Aegyptien",
     "italian": "Ramesses Piramesses, che cammina come un uomo dell'Aegyptus",
     "japanese": "​ラムセス・​ピラムセス、​アイギュプト​人​ら​しく​歩く​者",
     "korean": "​아이깁투스인처럼 ​걷는 ​자, ​라메세스 ​피라메세스",
-    "polish": "Ramzes Piramezes, który chodzi jak Egipcjanin",
+    "polish": "Ramzes Piramezes, który chodzi jak Aegypcjanin",
     "brazilian": "Pi-Ramessés, Que Anda Como Um Aegypcio",
     "russian": "Рамсес Пиррамсес, Ступающий Как Эгиптянин",
     "simplified_chinese": "​拉​美​西斯​·​皮​拉​美​西斯，​如​埃及​人​般​行走",

@@ -15,8 +15,9 @@ from paxplanner.ui.widgets import label
 if TYPE_CHECKING:
     from paxplanner.context import AppContext
 
-SECTIONS = ("differences", "not_mapped", "approximated", "carried", "not_provided")
+SECTIONS = ("repaired", "differences", "not_mapped", "approximated", "carried", "not_provided")
 SECTION_KEYS = {
+    "repaired": "exchange.repaired",
     "differences": "exchange.differences",
     "not_mapped": "exchange.notMapped",
     "approximated": "exchange.approximated",

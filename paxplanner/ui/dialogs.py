@@ -768,12 +768,29 @@ class IslandEffectsDialog(QDialog):
         self.devotion.setDecimals(0)
         self.devotion.setSingleStep(100)
         self.devotion.setValue(island.devotion)
+        # the island's Belief as the plan computes it: the devotion rises to it over time (game text), so it shows which
+        # milestones the island reaches, the restored Pyramid's island-wide Belief included
+        self.belief: float | None = None
+        self.belief_note = ""
+        result = ctx.results().get(island.id) if show_patron and island in ctx.plan.islands else None
+        if result is not None:
+            self.belief = result.attributes.get("Belief", 0.0)
+            self.belief_note = ", ".join(
+                ctx.t("patron.beliefFrom", source=ctx.name(effect), value=fmt(values["Belief"], 0, sign=True))
+                for effect, values in result.area_attributes.items()
+                if values.get("Belief")
+            )
+        self.use_belief = QPushButton(ctx.t("patron.useBelief"))
+        self.use_belief.setToolTip(ctx.t("patron.useBeliefTip"))
+        self.use_belief.setVisible(self.belief is not None)
+        self.use_belief.clicked.connect(lambda: self.devotion.setValue(max(0.0, round(self.belief or 0.0))))
         self.patron_info = PatronOverview(ctx)
         pl.addWidget(label(ctx.t("islandEffects.patron")), 0, 0)
         pl.addWidget(self.patron, 0, 1)
         pl.addWidget(label(ctx.t("islandEffects.devotion")), 0, 2)
         pl.addWidget(self.devotion, 0, 3)
-        pl.addWidget(self.patron_info, 1, 0, 1, 4)
+        pl.addWidget(self.use_belief, 0, 4)
+        pl.addWidget(self.patron_info, 1, 0, 1, 5)
         # island size decides the maximum of the volcano's deposit (obsidian) on islands of the volcano's region
         self.island_size = QComboBox()
         lode_configs = [c for c in ctx.data.volcanoes if c.get("lode") and c["region"] == ctx.data.session_region(island.session)]
@@ -856,7 +873,9 @@ class IslandEffectsDialog(QDialog):
 
     def _patron_info(self) -> None:
         guid = self.patron.currentData()
-        self.patron_info.show_patron(self.ctx.data.patrons.get(guid) if guid else None, self.devotion.value(), self.island)
+        self.patron_info.show_patron(
+            self.ctx.data.patrons.get(guid) if guid else None, self.devotion.value(), self.island, self.belief, self.belief_note
+        )
 
     def apply(self) -> None:
         if self.show_patron:
@@ -995,6 +1014,18 @@ class GameSettingsDialog(QDialog):
         rl.addRow(self.dominant_info)
         threshold = ctx.data.religion_balancing.get("dominantPatronThreshold")
         rl.addRow(label(ctx.t("settings.dominantHint", threshold=fmt(threshold or 0, 0)), "dim", wrap=True))
+        # finished sector projects (restored Pyramid): island-wide Belief in every region, kept as empire effects
+        self.projects: dict[int, tuple[QCheckBox, list[int]]] = {}
+        for project in ctx.data.sector_projects:
+            effects = [e for e, entry in ctx.data.project_area_effects.items() if entry["project"] == project["guid"]]
+            if not effects:
+                continue
+            name = ctx.i18n.loca(project.get("project")) if project.get("project") else ctx.i18n.loca(project)
+            box = QCheckBox(ctx.t("settings.projectFinished", project=name))
+            box.setChecked(any(e in ctx.plan.global_effects for e in effects))
+            rl.addRow(box)
+            rl.addRow(label(project_effects_text(ctx, effects), "dim", wrap=True))
+            self.projects[project["guid"]] = (box, effects)
         tabs.addTab(religion, ctx.t("settings.religion"))
 
         self.volcano = VolcanoPanel(ctx, icons)
@@ -1129,11 +1160,31 @@ class GameSettingsDialog(QDialog):
         plan.tech_counts = {g: c for g, c in plan.tech_counts.items() if g not in self.tech_counts and g in techs} | counts
         self.volcano.apply_lode_tech(plan)
         plan.dominant_patron = self.dominant.currentData()
+        for box, effects in self.projects.values():
+            plan.global_effects = [e for e in plan.global_effects if e not in effects] + (effects if box.isChecked() else [])
         owned = {str(dlc): box.isChecked() for dlc, box in self.dlc_boxes.items()}
         if owned != {str(d): (self.ctx.settings.get("dlcs") or {}).get(str(d), True) is not False for d in DLCS}:
             self.ctx.settings["dlcs"] = owned
             self.ctx.save_settings()
             QMessageBox.information(self, self.ctx.t("settings.dlcs"), self.ctx.t("settings.dlcRestart"))
+
+
+def region_name(ctx: AppContext, region: str) -> str:
+    """The province's name of a region id ("Egyptian" -> Aegyptus)."""
+    session = next((s for s in ctx.data.sessions.values() if s.get("regionId") == region and not s.get("isMeta")), None)
+    return ctx.i18n.loca(session) if session else region
+
+
+def project_effects_text(ctx: AppContext, effects: list[int]) -> str:
+    """What a finished sector project gives each region: "Restored Pyramid: Belief +1,500 on every island in Aegyptus,
+    ..." and that the devotion of an island rises to its Belief."""
+    parts = []
+    for effect in effects:
+        entry = ctx.data.project_area_effects[effect]
+        values = ", ".join(f"{attribute_name(ctx, a)} {fmt(v, 0, sign=True)}" for a, v in entry["attributes"].items())
+        parts.append(ctx.t("settings.projectRegion", values=values, region=region_name(ctx, entry["region"])))
+    title = ctx.name(effects[0]) if effects else ""
+    return f"<b>{title}</b>: " + "; ".join(parts) + "<br>" + ctx.t("settings.projectHint")
 
 
 def _real_icon(ctx: AppContext, *candidates: Any) -> Any:

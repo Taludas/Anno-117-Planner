@@ -61668,12 +61668,12 @@
   "description": {
    "english": "Dovecotes are optional modules that increase the output of farms in Aegyptus once supplied with additional input goods.",
    "german": "Taubenschläge sind optionale Module, die den Ertrag der Farmen und Höfe in Aegyptus erhöhen, sobald sie mit zusätzlichen Eingangswaren versorgt werden.",
-   "spanish": "Los palomares son módulos opcionales que aumentan la expedición de las granjas en Egipto si se les proporcionan productos de recepción adicionales.",
-   "french": "Les colombiers sont des modules facultatifs qui augmentent la production des fermes d'Égypte lorsqu'ils sont alimentés en marchandises supplémentaires.",
+   "spanish": "Los palomares son módulos opcionales que aumentan la expedición de las granjas en Aegyptus si se les proporcionan productos de recepción adicionales.",
+   "french": "Les colombiers sont des modules facultatifs qui augmentent la production des fermes d'Aegyptus lorsqu'ils sont alimentés en marchandises supplémentaires.",
    "italian": "Le colombaie sono moduli opzionali che aumentano la produzione delle fattorie nell'Aegyptus non appena vengono rifornite di ulteriori merci.",
    "japanese": "​鳩​小屋​は、​追加​の​品物​を​投入​する​こと​で、​アイギュプト​に​ある​農場​の​生産​量​を​増やす​こと​が​できる​オプション​の​モジュール​だ。",
    "korean": "​비둘기장은 ​추가 ​자원을 ​공급받으면 ​아이깁투스 ​농장의 ​생산량을 ​늘려주는 ​선택적 ​모듈입니다.",
-   "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych w Egipcie, o ile zostaną wyposażone w dodatkowe towary.",
+   "polish": "Gołębniki to opcjonalne moduły, które zwiększają wydajność gospodarstw rolnych w Aegyptusie, o ile zostaną wyposażone w dodatkowe towary.",
    "brazilian": "Pombais são módulos opcionais que aumentam a produção das fazendas no Aegyptus, após receberem mercadorias adicionais.",
    "russian": "Голубятни – необязательные модули, которые при поставке дополнительного сырья повышают производительность хозяйств в Эгипте.",
    "simplified_chinese": "​鸽​舍​是​可​选​的​模​块，​一旦​为​其​供应​了​额外​的​投入​物资，​就​能​提高​埃​古​普​托​斯​农场​的​产量。",
@@ -63527,12 +63527,12 @@
   "description": {
    "english": "Visiting dignitaries increase the Prestige of Aegyptian places of worship, at the cost of the Happiness of the priests.",
    "german": "Der Besuch von Würdenträgern erhöht das Ansehen aegyptischer Kultstätten auf Kosten der Zufriedenheit der Priester.",
-   "spanish": "La visita de los dignatarios aumenta el prestigio de los lugares de culto de Egipto, a costa de la felicidad de los sacerdotes.",
-   "french": "Les dignitaires en visite augmentent le Prestige des lieux de culte d'Égypte, au détriment du Bonheur des prêtres.",
+   "spanish": "La visita de los dignatarios aumenta el prestigio de los lugares de culto de Aegyptus, a costa de la felicidad de los sacerdotes.",
+   "french": "Les dignitaires en visite augmentent le Prestige des lieux de culte d'Aegyptus, au détriment du Bonheur des prêtres.",
    "italian": "I dignitari in visita aumentano il Prestigio dei luoghi di culto dell'Aegyptus, a scapito della Felicità dei sacerdoti.",
    "japanese": "​要​人​たち​が​アイギュプト​の​礼拝​所​を​訪問​し​て、​礼拝​所​の​名声​を​高める​が、​祭司​たち​の​幸福​度​は​低下​する。",
    "korean": "​방문하는 ​귀빈들로 ​아이깁투스 ​예배 ​장소의 ​명성이 ​증가하지만, ​사제들의 ​행복도가 ​감소합니다.",
-   "polish": "Dygnitarze odwiedzający egipskie miejsca kultu zwiększają ich Prestiż kosztem Zadowolenia kapłanek.",
+   "polish": "Dygnitarze odwiedzający aegypskie miejsca kultu zwiększają ich Prestiż kosztem Zadowolenia kapłanek.",
    "brazilian": "Dignitários visitantes aumentam o Prestígio dos locais de culto aegypcios, ao custo da Felicidade dos sacerdotes.",
    "russian": "Приезд послов в эгиптские места поклонения повысит престиж, но жрецы будут недовольны – их уровень счастья снизится.",
    "simplified_chinese": "​来访​的​显​贵​提升​了​埃及​礼拜​场​的​声望，​代价​是​祭司​们​的​幸福​度。",
@@ -69301,12 +69301,12 @@
   "loca": {
    "english": "Ramesses Piramesses, Who Walks Like An Aegyptian",
    "german": "Ramses Piramses, der wie ein Aegypter geht",
-   "spanish": "Ramsés Piramidés, el que anda como un egipciano",
-   "french": "Ramsès Piramès, celui qui marche comme un Égyptien",
+   "spanish": "Ramsés Piramidés, el que anda como un aegypciano",
+   "french": "Ramsès Piramès, celui qui marche comme un Aegyptien",
    "italian": "Ramesses Piramesses, che cammina come un uomo dell'Aegyptus",
    "japanese": "​ラムセス・​ピラムセス、​アイギュプト​人​ら​しく​歩く​者",
    "korean": "​아이깁투스인처럼 ​걷는 ​자, ​라메세스 ​피라메세스",
-   "polish": "Ramzes Piramezes, który chodzi jak Egipcjanin",
+   "polish": "Ramzes Piramezes, który chodzi jak Aegypcjanin",
    "brazilian": "Pi-Ramessés, Que Anda Como Um Aegypcio",
    "russian": "Рамсес Пиррамсес, Ступающий Как Эгиптянин",
    "simplified_chinese": "​拉​美​西斯​·​皮​拉​美​西斯，​如​埃及​人​般​行走",
@@ -69357,12 +69357,12 @@
   "loca": {
    "english": "Ramesses Piramesses, Who Walks Like An Aegyptian",
    "german": "Ramses Piramses, der wie ein Aegypter geht",
-   "spanish": "Ramsés Piramidés, el que anda como un egipciano",
-   "french": "Ramsès Piramès, celui qui marche comme un Égyptien",
+   "spanish": "Ramsés Piramidés, el que anda como un aegypciano",
+   "french": "Ramsès Piramès, celui qui marche comme un Aegyptien",
    "italian": "Ramesses Piramesses, che cammina come un uomo dell'Aegyptus",
    "japanese": "​ラムセス・​ピラムセス、​アイギュプト​人​ら​しく​歩く​者",
    "korean": "​아이깁투스인처럼 ​걷는 ​자, ​라메세스 ​피라메세스",
-   "polish": "Ramzes Piramezes, który chodzi jak Egipcjanin",
+   "polish": "Ramzes Piramezes, który chodzi jak Aegypcjanin",
    "brazilian": "Pi-Ramessés, Que Anda Como Um Aegypcio",
    "russian": "Рамсес Пиррамсес, Ступающий Как Эгиптянин",
    "simplified_chinese": "​拉​美​西斯​·​皮​拉​美​西斯，​如​埃及​人​般​行走",
@@ -70150,7 +70150,7 @@
  },
  "185172": {
   "guid": 185172,
-  "name": "DLC03 Specialist Mythic 05 Boosted",
+  "name": "DLC03 Specialist Mythic 05 Buff Boosted",
   "loca": {
    "english": "Tausret Of the Burning Eye",
    "german": "Tausret mit dem flammenden Auge",
@@ -80834,6 +80834,126 @@
    },
    "Buff": {
     "SourceCategory": "Generic"
+   }
+  }
+ },
+ "189166": {
+  "guid": 189166,
+  "name": "Sector Project Wonder Buff Aegyptus",
+  "loca": {
+   "english": "Restored Pyramid",
+   "german": "Restaurierte Pyramide",
+   "spanish": "Pirámide restaurada",
+   "french": "Pyramide restaurée",
+   "italian": "Piramide restaurata",
+   "japanese": "​修復​さ​れ​た​ピラミッド",
+   "korean": "​복원된 ​피라미드",
+   "polish": "Odnowiona piramida",
+   "brazilian": "Pirâmide restaurada",
+   "russian": "Восстановленная пирамида",
+   "simplified_chinese": "​翻修​过的​金字塔",
+   "traditional_chinese": "​修復​後​的​金字塔"
+  },
+  "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+  "template": "AreaBuff",
+  "sourceCategory": "Wonder",
+  "stackable": false,
+  "description": null,
+  "calc": {
+   "areaAttributes": {
+    "Belief": 1500.0
+   }
+  },
+  "properties": {
+   "AreaNeedAttributeBuff": {
+    "BonusAttributes": {
+     "Belief": {
+      "ValueOrPercent": 1500.0
+     }
+    }
+   },
+   "Buff": {
+    "SourceCategory": "Wonder"
+   }
+  }
+ },
+ "189168": {
+  "guid": 189168,
+  "name": "Sector Project Wonder Buff Latium",
+  "loca": {
+   "english": "Restored Pyramid",
+   "german": "Restaurierte Pyramide",
+   "spanish": "Pirámide restaurada",
+   "french": "Pyramide restaurée",
+   "italian": "Piramide restaurata",
+   "japanese": "​修復​さ​れ​た​ピラミッド",
+   "korean": "​복원된 ​피라미드",
+   "polish": "Odnowiona piramida",
+   "brazilian": "Pirâmide restaurada",
+   "russian": "Восстановленная пирамида",
+   "simplified_chinese": "​翻修​过的​金字塔",
+   "traditional_chinese": "​修復​後​的​金字塔"
+  },
+  "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+  "template": "AreaBuff",
+  "sourceCategory": "Wonder",
+  "stackable": false,
+  "description": null,
+  "calc": {
+   "areaAttributes": {
+    "Belief": 800.0
+   }
+  },
+  "properties": {
+   "AreaNeedAttributeBuff": {
+    "BonusAttributes": {
+     "Belief": {
+      "ValueOrPercent": 800.0
+     }
+    }
+   },
+   "Buff": {
+    "SourceCategory": "Wonder"
+   }
+  }
+ },
+ "189170": {
+  "guid": 189170,
+  "name": "Sector Project Wonder Buff Albion",
+  "loca": {
+   "english": "Restored Pyramid",
+   "german": "Restaurierte Pyramide",
+   "spanish": "Pirámide restaurada",
+   "french": "Pyramide restaurée",
+   "italian": "Piramide restaurata",
+   "japanese": "​修復​さ​れ​た​ピラミッド",
+   "korean": "​복원된 ​피라미드",
+   "polish": "Odnowiona piramida",
+   "brazilian": "Pirâmide restaurada",
+   "russian": "Восстановленная пирамида",
+   "simplified_chinese": "​翻修​过的​金字塔",
+   "traditional_chinese": "​修復​後​的​金字塔"
+  },
+  "icon": "data/ui/fhd/dlc03/icon_content/sector_project/icon_3d_sector_project.png",
+  "template": "AreaBuff",
+  "sourceCategory": "Wonder",
+  "stackable": false,
+  "description": null,
+  "calc": {
+   "areaAttributes": {
+    "Belief": 500.0
+   }
+  },
+  "properties": {
+   "AreaNeedAttributeBuff": {
+    "BonusAttributes": {
+     "Belief": {
+      "ValueOrPercent": 500.0
+     }
+    }
+   },
+   "Buff": {
+    "SourceCategory": "Wonder"
    }
   }
  },

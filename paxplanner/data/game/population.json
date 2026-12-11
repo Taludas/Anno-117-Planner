@@ -59,12 +59,12 @@
    "loca": {
     "english": "Aegyptians",
     "german": "Aegypter",
-    "spanish": "Egipcianos",
-    "french": "Égyptiens",
+    "spanish": "Aegypcianos",
+    "french": "Aegyptiens",
     "italian": "Popolo dell'Aegyptus",
     "japanese": "​アイギュプト​人",
     "korean": "​아이깁투스인",
-    "polish": "Egipcjanie",
+    "polish": "Aegypcjanie",
     "brazilian": "Aegypcios",
     "russian": "Эгиптяне",
     "simplified_chinese": "​埃及​人",
@@ -3775,6 +3775,14 @@
      "unlock": {
       "level": 150542,
       "amount": 1050.0
+     }
+    },
+    {
+     "need": 151737,
+     "consumptionRate": 0.005333,
+     "onlyThroughBuff": false,
+     "unlock": {
+      "tech": 145381
      }
     },
     {

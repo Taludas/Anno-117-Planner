@@ -466,6 +466,17 @@ class NeedsPickDialog(QDialog):
                 self.tree.setItemWidget(row, 1, label(self._residents(need.get("residents", 0.0))))
                 self.tree.setItemWidget(row, 2, label(self._attributes(need.get("attributes", {}))))
                 self.rows.append((row, need["guid"]))
+                if need["guid"] in data.project_needs:
+                    # no building supplies it: the finished sector project does, on every island of its region
+                    effects = [e for e, p in data.project_area_effects.items() if need["guid"] in p["needs"]]
+                    project = next((p for p in data.sector_projects if p["guid"] == data.project_area_effects[effects[0]]["project"]), {})
+                    name = ctx.i18n.loca(project.get("project")) if project.get("project") else ctx.name(effects[0])
+                    done = any(e in ctx.plan.global_effects for e in effects)
+                    where = f"{ctx.t('game.settings')} → {ctx.t('settings.religion')}"
+                    note = ctx.t("calc.projectNeedDone" if done else "calc.projectNeedOpen", project=name, where=where)
+                    row.setText(0, f"{row.text(0)} – {note}")
+                    row.setToolTip(0, note)
+                    row.setForeground(0, QColor(theme.GREEN if done else theme.FG_DIM))
                 if need["guid"] in building_of_need:
                     self._add_spin(row, building_of_need[need["guid"]])
                 # needs that come only through effects count in the sums only where an effect adds them
