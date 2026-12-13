@@ -5,14 +5,19 @@ key of the save), else by region and name. A matched island takes from the save 
 built production buildings with their items, aqueduct, modules and buildings in range (each with the share of the
 buildings it reaches), the splendour rank of its wonders, the share of each tier's residences in range of public buildings, radius effects and villa
 items, the patron and devotion, the fertilities, island size and map position, and the harbour. Islands the plan doesn't have are added. The plan takes the
-researched discoveries, the dominant patron, the volcano's level and unlocked effects and the finished sector projects (restored Pyramid). Protected mode (the default) keeps the plan's own planning: residences,
-suppliers and need choices; without it the residences come from the save as well.
+researched discoveries, the dominant patron, the volcano's level and unlocked effects, the finished sector projects (restored Pyramid), the
+random map the save plays on (template and island size, found from the islands' positions) and the save's trade routes (the In game view of
+the trade routes). Protected mode (the default) keeps the plan's own planning: residences, suppliers, export targets and need choices.
+Without it the residences come from the save as well, and so do the suppliers and export targets of the save's islands as its routes give
+them: the ship templates and the ship settings per island pair with them. Suppliers and targets an earlier save had given that the routes no
+longer carry are removed; those of goods no route carries that the plan set itself stay.
 """
 
 from __future__ import annotations
 
 import shutil
 import tempfile
+import uuid
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
@@ -103,6 +108,9 @@ def merge_savegame(plan: Plan, imported: Plan, protected: bool = True, data: Gam
     """Take the save's values into ``plan`` (see the module description). With ``data`` the heroic effects of items
     follow the save (items taken out in the game end theirs); without, the save's are added."""
     report = MergeReport(residences=not protected)
+    planner_before = plan.ext.get("planner") or {}
+    previous_imports = dict(planner_before.get("measuredImports") or {})
+    previous_exports = dict(planner_before.get("measuredExports") or {})
     heroic = {(i.get("heroicEffect") or {}).get("guid") for i in data.items.values()} - {None} if data is not None else set()
     ids: dict[str, str] = {}  # save island id -> plan island id
     added: list[IslandPlan] = []
@@ -131,6 +139,9 @@ def merge_savegame(plan: Plan, imported: Plan, protected: bool = True, data: Gam
         report.added.append(island.name)
     if (imported.ext.get("raw") or {}).get("source"):
         plan.ext.setdefault("raw", {})["source"] = imported.ext["raw"]["source"]
+    if not protected:
+        updated = {ids[s.id] for s in imported.islands} - {i.id for i in added}
+        _rebuild_supplies(plan, imported, ids, updated, previous_imports, previous_exports)
     _merge_trade(plan, imported, ids)
     _merge_history(plan, imported, ids)
     plan.techs = list(imported.techs)
@@ -139,6 +150,9 @@ def merge_savegame(plan: Plan, imported: Plan, protected: bool = True, data: Gam
         # the islands' slots are the campaign map's: the plan plays on it
         plan.map.template = CAMPAIGN
         plan.map.dlc01 = imported.map.dlc01
+    elif (imported.ext.get("planner") or {}).get("mapDetected"):
+        # a random map the islands' positions told: its slots are the islands' slots
+        plan.map.template, plan.map.size, plan.map.dlc01 = imported.map.template, imported.map.size, imported.map.dlc01
     if imported.dominant_patron is not None:
         plan.dominant_patron = imported.dominant_patron
     # finished sector projects (restored Pyramid) as the game has them: ticked when finished, unticked when not
@@ -151,6 +165,75 @@ def merge_savegame(plan: Plan, imported: Plan, protected: bool = True, data: Gam
         plan.volcano.level = imported.volcano.level
         plan.volcano.effects = list(imported.volcano.effects)
     return report
+
+
+def _rebuild_supplies(
+    plan: Plan,
+    imported: Plan,
+    ids: dict[str, str],
+    updated: set[str],
+    previous_imports: dict[str, Any],
+    previous_exports: dict[str, Any],
+) -> None:
+    """Without protected mode: the suppliers and export targets of the plan's islands the save holds as its routes give
+    them, the save's ship templates (added where the plan has none of that ship, modules and captain) and the ship
+    settings of the save's island pairs."""
+
+    def mapped(supplier: str) -> str | None:
+        target = ids.get(supplier, supplier)
+        return target if target in ids.values() or supplier.startswith(("governor", "trader")) else None
+
+    for source in imported.islands:
+        target = plan.island(ids.get(source.id, source.id))
+        if target is None or target.id not in updated:
+            continue
+        incoming = {
+            product: {m: amount for s, amount in suppliers.items() if (m := mapped(s)) is not None}
+            for product, suppliers in source.supplied_by.items()
+        }
+        incoming = {p: s for p, s in incoming.items() if s}
+        kept = {
+            product: suppliers
+            for product, suppliers in target.supplied_by.items()
+            if product not in incoming and previous_imports.get(f"{target.id}|{product}") != suppliers
+        }
+        target.supplied_by = {**kept, **incoming}
+        exports = {
+            product: destinations
+            for product, destinations in target.exports.items()
+            if product not in source.exports
+            and {str(k): v for k, v in destinations.items()} != previous_exports.get(f"{target.id}|{product}")
+        }
+        target.exports = {**exports, **{p: dict(d) for p, d in source.exports.items()}}
+    # the ship templates of the save's routes and the ship settings of its island pairs (detour and channels stay)
+    template_ids: dict[str, str] = {}
+    for template in imported.ship_templates:
+        same = next(
+            (
+                t
+                for t in plan.ship_templates
+                if t.ship == template.ship
+                and sorted(t.modules) == sorted(template.modules)
+                and t.captain == template.captain
+                and t.boosted == template.boosted
+            ),
+            None,
+        )
+        if same is None:
+            same = replace(template, modules=list(template.modules), id=uuid.uuid4().hex[:10])
+            plan.ship_templates.append(same)
+        template_ids[template.id] = same.id
+    for key, settings in imported.routes.items():
+        supplier, _, receiver = key.partition(">")
+        a, b = mapped(supplier), mapped(receiver)
+        if a is None or b is None:
+            continue
+        current = plan.routes.get(f"{a}>{b}")
+        template = template_ids.get(settings.template or "", settings.template)
+        if current is None:
+            plan.routes[f"{a}>{b}"] = replace(settings, template=template)
+        else:
+            current.template, current.ships = template, settings.ships
 
 
 def _merge_trade(plan: Plan, imported: Plan, ids: dict[str, str]) -> None:
@@ -187,6 +270,14 @@ def _merge_trade(plan: Plan, imported: Plan, ids: dict[str, str]) -> None:
         if island is not None and island.supplied_by.get(int(product)) == entry:
             measured[f"{island.id}|{product}"] = entry
     planner["measuredImports"] = measured
+    # export targets as the save's routes give them, where the plan still has them so
+    exports: dict[str, dict[str, float]] = {}
+    for key, targets in ((imported.ext.get("planner") or {}).get("measuredExports") or {}).items():
+        island_id, product = key.split("|")
+        island = plan.island(str(ids.get(island_id, island_id)))
+        if island is not None and {str(k): v for k, v in island.exports.get(int(product), {}).items()} == targets:
+            exports[f"{island.id}|{product}"] = targets
+    planner["measuredExports"] = exports
     # route goods that only choose a pier, as the latest save has them
     ghosts = [
         {**g, "loadedAt": [ids.get(i, i) for i in g["loadedAt"]], "unloadedAt": [ids.get(i, i) for i in g["unloadedAt"]]}

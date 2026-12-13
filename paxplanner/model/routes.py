@@ -40,6 +40,9 @@ if TYPE_CHECKING:
 EPS = 1e-9
 REGION_MAP = {"Roman": "latium", "Celtic": "albion", "Egyptian": "egypt"}
 CAMPAIGN = "Campaign"  # map template of the campaign: fixed maps of Latium and Albion (from the island atlas)
+TEMPLATES = ("Archipelago", "Atoll", "Corners", "IslandChains", "Rift")  # the random maps of a new game
+# half the side of an island slot in map units (the slot squares of the templates)
+SLOT_HALF = {"Small": 128, "Medium": 160, "Large": 216, "XL": 256, "Continental": 384}
 SETTLED_KINDS = ("normal", "starter", "volcanic", "continental")  # template islands a player can settle
 
 

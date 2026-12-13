@@ -47,11 +47,13 @@ from PySide6.QtWidgets import (
 
 from paxplanner.context import AppContext
 from paxplanner.i18n import sort_key
+from paxplanner.model.game_routes import has_game_routes
 from paxplanner.model.navigation import Navigation, navigation
 from paxplanner.model.project import GOVERNOR_PREFIX, GovernorSource, IslandPlan, ItemSlot, Plan, RouteSettings, ShipTemplate
 from paxplanner.model.routes import (
     CAMPAIGN,
     REGION_MAP,
+    SLOT_HALF,
     Route,
     ShipStats,
     automatic_effects,
@@ -436,7 +438,8 @@ class CurrentRose(QWidget):
 
 class MapCanvas(QWidget):
     """A province's map as the game draws it (diamond, north-west = upper left edge): island slots, the plan's
-    islands on them, traders / raiders and the routes within the province. Click a slot to place an island."""
+    islands on them, traders / raiders and the routes within the province. Click a slot to place an island; the mouse
+    wheel zooms (at the pointer), dragging moves the zoomed map, a double click shows the whole map again."""
 
     slotClicked = Signal(str)
 
@@ -456,19 +459,39 @@ class MapCanvas(QWidget):
         self.paths: list[list[tuple[float, float]]] = []  # Aegyptus: the routes along the channels
         # Aegyptus channel choice: (points, colour, width, dashed) drawn over everything else
         self.styled_paths: list[tuple[list[tuple[float, float]], QColor, float, bool]] = []
+        self.edge_lines: list[tuple[str, str]] = []  # (slot, direction): a route leaving the province by that edge
+        self.zoom = 1.0
+        self.pan = QPointF(0.0, 0.0)  # screen offset of the zoomed map
+        self._drag: QPointF | None = None  # where a press started (a click places, a drag moves the map)
+        self._dragged = False
+        self._view: Any = None
 
-    def set_map(self, positions, specials, bounds, assigned, lines, exits, highlight=None, background=None, cell=8, paths=None) -> None:
+    MAX_ZOOM: ClassVar[float] = 8.0
+
+    def set_map(
+        self, positions, specials, bounds, assigned, lines, exits, highlight=None, background=None, cell=8, paths=None, view=None
+    ) -> None:
+        """``view``: what the map shows (the region); the zoom is kept while it stays the same."""
         self.positions, self.specials, self.bounds = positions, specials, bounds
         self.assigned, self.lines, self.exits, self.highlight = assigned, lines, exits, highlight
         self.background, self.background_cell, self.paths = background, cell, paths or []
+        if view != self._view:  # another map: show all of it
+            self.zoom, self.pan = 1.0, QPointF(0.0, 0.0)
+            self._view = view
         self.update()
+
+    def _frame(self) -> tuple[float, float, float]:
+        """Scale (screen pixels per map unit along a diamond axis) and the screen centre of the map."""
+        low, high = self.bounds
+        size = high - low
+        margin = 46.0
+        scale = min((self.width() - 2 * margin) / (2 * size), (self.height() - 2 * margin) / (2 * size)) * self.zoom
+        return scale, self.width() / 2.0 + self.pan.x(), self.height() / 2.0 + self.pan.y()
 
     def _projection(self):
         low, high = self.bounds
         size = high - low
-        margin = 46.0
-        scale = min((self.width() - 2 * margin) / (2 * size), (self.height() - 2 * margin) / (2 * size))
-        cx, cy = self.width() / 2.0, self.height() / 2.0
+        scale, cx, cy = self._frame()
 
         def project(x: float, y: float) -> QPointF:
             u, v = x - low - size / 2.0, y - low - size / 2.0
@@ -478,11 +501,12 @@ class MapCanvas(QWidget):
 
     # half the side of an island slot in map units (the slot squares of the templates), drawn a bit smaller so that
     # neighbouring islands do not touch
-    HALF: ClassVar[dict[str, int]] = {"Small": 128, "Medium": 160, "Large": 216, "XL": 256, "Continental": 384}
+    HALF: ClassVar[dict[str, int]] = SLOT_HALF
 
     def _diamond(self, pos: dict[str, Any], project) -> QPolygonF:
-        """The island's square in map units - a diamond on screen, like the map itself."""
-        half = self.HALF.get(pos["size"], 160) * 0.8
+        """The island's square in map units - a diamond on screen, like the map itself. Over the real land (Aegyptus)
+        a small marker: the slot squares there are much larger than the islands and overlap."""
+        half = self.HALF.get(pos["size"], 160) * (0.3 if self.background is not None else 0.8)
         x, y = pos["x"], pos["y"]
         return QPolygonF(
             [project(x - half, y - half), project(x + half, y - half), project(x + half, y + half), project(x - half, y + half)]
@@ -502,8 +526,8 @@ class MapCanvas(QWidget):
         if self.background is not None:
             # the grid image in map units through the same (linear) projection: X = cx + s(x - y), Y = cy - s(x + y) + 2 s c0
             size = high - low
-            scale = min((self.width() - 92.0) / (2 * size), (self.height() - 92.0) / (2 * size))
-            cx, cy, c0, k = self.width() / 2.0, self.height() / 2.0, low + size / 2.0, scale * self.background_cell
+            scale, cx, cy = self._frame()
+            c0, k = low + size / 2.0, scale * self.background_cell
             p.save()
             p.setTransform(QTransform(k, -k, -k, -k, cx, cy + 2 * scale * c0))
             p.drawImage(0, 0, self.background)
@@ -533,6 +557,20 @@ class MapCanvas(QWidget):
         for a, b in self.lines:
             if a in centres and b in centres:
                 p.drawLine(centres[a], centres[b])
+        # routes leaving the province: from the island straight to the edge they leave by
+        p.setPen(QPen(QColor(theme.GREEN), 2, Qt.PenStyle.DashLine))
+        for slot, direction in self.edge_lines:
+            if slot in centres and direction in edges:
+                pos = next(x for x in self.positions if x["slot"] == slot)
+                x, y = float(pos["x"]), float(pos["y"])
+                target = {
+                    "NorthWest": (x, high),
+                    "NorthEast": (high, y),
+                    "SouthEast": (x, low),
+                    "SouthWest": (low, y),
+                }.get(direction)
+                if target is not None:
+                    p.drawLine(centres[slot], project(*target))
         p.setPen(QPen(QColor(theme.GREEN), 2.5))
         for path in self.paths:
             if len(path) > 1:
@@ -601,7 +639,48 @@ class MapCanvas(QWidget):
                 best, best_distance = pos["slot"], distance
         return best
 
+    def wheelEvent(self, event) -> None:
+        """Zoom at the pointer: the point under it stays where it is."""
+        steps = event.angleDelta().y() / 120.0
+        if not steps:
+            event.ignore()
+            return
+        zoom = min(self.MAX_ZOOM, max(1.0, self.zoom * 1.25**steps))
+        if zoom == self.zoom:
+            event.accept()
+            return
+        at = event.position()
+        centre = QPointF(self.width() / 2.0, self.height() / 2.0) + self.pan
+        self.pan += (at - centre) * (1.0 - zoom / self.zoom)
+        self.zoom = zoom
+        if zoom == 1.0:
+            self.pan = QPointF(0.0, 0.0)
+        self.update()
+        event.accept()
+
+    def mouseDoubleClickEvent(self, event: QMouseEvent) -> None:
+        self.zoom, self.pan = 1.0, QPointF(0.0, 0.0)
+        self.update()
+
+    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton and self._drag is not None and not self._dragged:
+            slot = self._slot_at(event.position())
+            if slot:
+                self.slotClicked.emit(slot)
+        self._drag, self._dragged = None, False
+        self.setCursor(Qt.CursorShape.ArrowCursor)
+
     def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        if self._drag is not None and event.buttons() & Qt.MouseButton.LeftButton and self.zoom > 1.0:
+            moved = event.position() - self._drag
+            if self._dragged or abs(moved.x()) + abs(moved.y()) > 4:
+                self._dragged = True
+                self.pan += moved
+                self._drag = event.position()
+                self.setCursor(Qt.CursorShape.ClosedHandCursor)
+                QToolTip.hideText()
+                self.update()
+                return
         slot = self._slot_at(event.position())
         self.setCursor(Qt.CursorShape.PointingHandCursor if slot else Qt.CursorShape.ArrowCursor)
         pos = next((p for p in self.positions if p["slot"] == slot), None)
@@ -612,9 +691,8 @@ class MapCanvas(QWidget):
             QToolTip.hideText()
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
-        slot = self._slot_at(event.position())
-        if slot and event.button() == Qt.MouseButton.LeftButton:
-            self.slotClicked.emit(slot)
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._drag, self._dragged = event.position(), False
 
 
 # ---------------------------------------------------------------------- ship template dialog
@@ -654,7 +732,10 @@ class ShipTemplateDialog(QDialog):
                 "Egyptian" if "Egyptian" in ship["name"] else "Celtic" if "Celtic" in ship["name"] or "Albion" in ship["name"] else "Roman"
             )
             region_name = ctx.i18n.loca(ctx.data.region_by_id.get(region)) if region in ctx.data.region_by_id else region
-            self.ship.addItem(icons.icon(ship.get("icon"), 28), f"{ctx.i18n.loca(ship)} ({region_name})", ship["guid"])
+            text = f"{ctx.i18n.loca(ship)} ({region_name})"
+            if ship.get("captured"):  # a pirate's ship (several share a name): what tells them apart
+                text += " · " + t("routes.captured", slots=ship.get("slots", 0))
+            self.ship.addItem(icons.icon(ship.get("icon"), 28), text, ship["guid"])
         self.ship.setCurrentIndex(max(0, self.ship.findData(template.ship)))
         self.ship.currentIndexChanged.connect(self._ship_changed)
         form.addRow(t("routes.ship"), self.ship)
@@ -1580,8 +1661,14 @@ class TradeRoutesView(QWidget):
 
     def _routes_page(self) -> QWidget:
         page = QWidget()
-        root = QVBoxLayout(page)
+        outer = QVBoxLayout(page)
         controls = QHBoxLayout()
+        # Planned: the routes the plan's suppliers need, per island pair; In game: the savegame's routes as they are
+        self.view_strip = TabStrip(["", ""], "subTab", stretch=False)
+        self.view_strip.set_current(1 if self.ctx.settings.get("routes_view") == "game" else 0)
+        self.view_strip.currentChanged.connect(self._view_changed)
+        controls.addWidget(self.view_strip)
+        controls.addSpacing(16)
         self.detour = QDoubleSpinBox()
         self.detour.setRange(100, 300)
         self.detour.setSuffix(" %")
@@ -1594,7 +1681,17 @@ class TradeRoutesView(QWidget):
         self.hopping.clicked.connect(self._island_hopping)
         controls.addWidget(self.hopping)
         self.detour.valueChanged.connect(self._settings_changed)
-        root.addLayout(controls)
+        outer.addLayout(controls)
+        self.view_stack = QStackedWidget()
+        outer.addWidget(self.view_stack, 1)
+        planned = QWidget()
+        root = QVBoxLayout(planned)
+        root.setContentsMargins(0, 0, 0, 0)
+        self.view_stack.addWidget(planned)
+        from paxplanner.ui.game_routes_view import GameRoutesView
+
+        self.game_view = GameRoutesView(self.ctx, self.icons)
+        self.view_stack.addWidget(self.game_view)
         self.summary = label("", "subtitle", wrap=True)
         root.addWidget(self.summary)
         self.routes = _table(_ROUTE_COLUMNS)
@@ -1617,7 +1714,19 @@ class TradeRoutesView(QWidget):
         root.addLayout(costs_row)
         self.costs = _table(6)
         root.addWidget(self.costs)
+        self.view_stack.setCurrentIndex(self.view_strip.current())
         return page
+
+    def _game_view_shown(self) -> bool:
+        return self.view_stack.currentIndex() == 1
+
+    def _view_changed(self, index: int) -> None:
+        self.ctx.settings["routes_view"] = "game" if index == 1 else "planned"
+        self.ctx.save_settings()
+        self.view_stack.setCurrentIndex(index)
+        for widget in (self.hopping, self.detour_label, self.detour):  # planning tools: not in the In game view
+            widget.setVisible(index == 0)
+        self.refresh()
 
     def _island_hopping(self) -> None:
         from paxplanner.ui.island_hopping import IslandHoppingDialog
@@ -1744,6 +1853,9 @@ class TradeRoutesView(QWidget):
     def retranslate(self) -> None:
         t = self.ctx.t
         self.strip.set_labels([t("routes.tabRoutes"), t("routes.tabFleet"), t("routes.tabHarbours"), t("routes.tabMap")])
+        self.view_strip.set_labels([t("gameRoutes.planned"), t("gameRoutes.inGame")])
+        self.view_strip.buttons[0].setToolTip(t("gameRoutes.plannedTip"))
+        self.game_view.retranslate()
         self.detour_label.setText(t("routes.detour"))
         self.hopping.setText(t("hopping.button"))
         self.hopping.setToolTip(t("hopping.tip"))
@@ -1836,7 +1948,20 @@ class TradeRoutesView(QWidget):
         self._filling = False
         self._dirty = False
         page = self.stack.currentIndex()
-        if page == 0:
+        # In game only with the routes of a savegame (or an exchange file)
+        available = has_game_routes(plan)
+        self.view_strip.buttons[1].setEnabled(available)
+        self.view_strip.buttons[1].setToolTip(self.ctx.t("gameRoutes.inGameTip" if available else "gameRoutes.inGameNone"))
+        if not available and self.view_strip.current() == 1:
+            self.view_strip.blockSignals(True)
+            self.view_strip.set_current(0)
+            self.view_strip.blockSignals(False)
+            self.view_stack.setCurrentIndex(0)
+        for widget in (self.hopping, self.detour_label, self.detour):
+            widget.setVisible(self.view_stack.currentIndex() == 0)
+        if page == 0 and self._game_view_shown():
+            self.game_view.refresh()
+        elif page == 0:
             self._fill_routes()
         elif page == 1:
             self.fleet_page.fill()
@@ -2370,6 +2495,7 @@ class TradeRoutesView(QWidget):
             self._egypt_image(nav) if nav is not None else None,
             nav.cell if nav is not None else 8,
             paths,
+            view=region,
         )
 
     def _egypt_image(self, nav: Navigation) -> QImage:

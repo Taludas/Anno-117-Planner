@@ -27,6 +27,10 @@ from paxplanner.model.exchange import savegame_id
 REGION_NAME = {"Roman": "Latium", "Celtic": "Albion", "Egyptian": "Aegyptus"}
 SIZE_WORD = {"small": "Small", "medium": "Medium", "large": "Large", "extralarge": "XL", "continental": "Continental"}
 CAMPAIGN_SLOT_REACH = 160.0  # farthest a random island lies from its campaign slot's corner (measured: up to 92)
+# random maps: farthest an island's corner lies from its slot's corner (measured: up to 72), and what a slot of another
+# size adds to the distance (the template puts an island of the slot's size there; a wrong size is a worse match)
+SANDBOX_SLOT_REACH = 200.0
+SANDBOX_SIZE_PENALTY = 150.0
 VILLA_TEMPLATES = {"VillaUrban", "GuestHouse"}
 HUMAN_PROFILE = 41
 
@@ -1336,13 +1340,98 @@ def special_slot(extra: dict[str, Any], key: int, data: Any, plan: Any, region: 
     return slot if distance <= SPECIAL_REACH else None
 
 
+def sandbox_template(extras: list[dict[str, Any]]) -> tuple[str, bool] | None:
+    """The random map of the save's Latium and Albion (its file names the template: roman_province_corners_01_easy_
+    dlc01expanded = Corners with Prophecies of Ash), None on the campaign or when no file names one."""
+    from paxplanner.model.routes import TEMPLATES
+
+    for extra in extras:
+        map_file = str(extra.get("map_file") or "").replace("\\", "/").lower()
+        stem = map_file.rsplit("/", 1)[-1]
+        if not stem or is_campaign_map(map_file) or not stem.startswith(("roman_province", "celtic_province")):
+            continue
+        name = stem.replace("_", "")
+        for template in TEMPLATES:
+            if template.lower() in name:
+                return template, any("dlc01" in str(e.get("map_file") or "").lower() for e in extras)
+    return None
+
+
+def sandbox_slots(
+    extra: dict[str, Any], data: Any, template: str, size: str, dlc01: bool, region: str | None
+) -> tuple[dict[int, str], float]:
+    """The random map's slot of every island of a session (island id of the area key -> slot), and how badly they fit
+    (the sum of the distances, every island without a slot counting double the reach): each island takes the nearest
+    free slot, a slot of its own size first. The save has an island's corner; the slots are listed by their centre
+    (by their corner for the slots Prophecies of Ash adds): the nearer of both counts."""
+    from paxplanner.model.routes import REGION_MAP, SLOT_HALF
+
+    profile = (data.maps.get("profiles") or {}).get(f"{template}|{size}|{1 if dlc01 else 0}")
+    kind = REGION_MAP.get(region or "")
+    if profile is None or kind not in ("latium", "albion"):
+        return {}, math.inf
+    slots = profile.get(kind) or []
+    islands: list[int] = []
+    pairs: list[tuple[float, float, int, str]] = []  # (distance with size penalty, distance, island id, slot)
+    for island_id, element in enumerate(extra.get("elements", []), start=1):
+        if element is None:
+            continue
+        word = re.search(r"island_(small|medium|large|extralarge)", element.get("stem", ""))
+        if not word:
+            continue  # the continental island (Cinis), third parties' islands, decoration
+        islands.append(island_id)
+        own = SIZE_WORD[word.group(1)]
+        for slot in slots:
+            half = SLOT_HALF.get(slot["size"], 160)
+            distance = min(
+                math.hypot(slot["x"] - half - element["x"], slot["y"] - half - element["z"]),
+                math.hypot(slot["x"] - element["x"], slot["y"] - element["z"]),
+            )
+            if distance <= SANDBOX_SLOT_REACH:
+                penalty = 0.0 if slot["size"] == own else SANDBOX_SIZE_PENALTY
+                pairs.append((distance + penalty, distance, island_id, str(slot["index"])))
+    result: dict[int, str] = {}
+    taken: set[str] = set()
+    score = 0.0
+    for weighted, _, island_id, slot in sorted(pairs):
+        if island_id not in result and slot not in taken:
+            result[island_id] = slot
+            taken.add(slot)
+            score += weighted
+    score += (len(islands) - len(result)) * 2 * SANDBOX_SLOT_REACH
+    return result, score
+
+
+def sandbox_map(extras: list[dict[str, Any]], guids: list[int], data: Any) -> tuple[str, str, bool, dict[int, dict[int, str]]] | None:
+    """The random map the save plays on (template, island size option, Prophecies of Ash) and the slots of its islands
+    per session index: the size option whose slots fit the islands of Latium and Albion best."""
+    found = sandbox_template(extras)
+    if found is None:
+        return None
+    template, dlc01 = found
+    best: tuple[float, str, dict[int, dict[int, str]]] | None = None
+    for size in ("Large", "Medium", "Small"):
+        total, slots = 0.0, {}
+        for index, extra in enumerate(extras):
+            region = data.session_region(guids[index]) if index < len(guids) else None
+            if region not in ("Roman", "Celtic"):
+                continue
+            slots[index], score = sandbox_slots(extra, data, template, size, dlc01, region)
+            total += score
+        if best is None or total < best[0]:
+            best = (total, size, slots)
+    if best is None or not math.isfinite(best[0]):
+        return None
+    return template, best[1], dlc01, best[2]
+
+
 def derive_position(extra: dict[str, Any], key: int, data: Any, region: str | None = None) -> tuple[str | None, str, str]:
     """(map slot, island size, map file stem) of an area.
 
     The island id of the area key is the 1-based index of the island file in the session's map template. Aegyptus slots
     are the Planner's island names (large_01 ...), Prophecies of Ash continental island is "Cinis". On the campaign
-    maps of Latium and Albion the island is matched to the campaign template's slot; the random sandbox templates
-    can't be told from the save, so their slots stay unset.
+    maps of Latium and Albion the island is matched to the campaign template's slot; on a random map ``sandbox_map``
+    gives the slots.
     """
     elements = extra.get("elements", [])
     island_id = (key >> 6) & 127
@@ -1356,8 +1445,10 @@ def derive_position(extra: dict[str, Any], key: int, data: Any, region: str | No
         if found is not None:
             slot = found["slot"]
             size = size if word else found["size"]  # the campaign's own player islands: the size of their file
-    elif "valley_" in stem and stem.split("valley_")[1] in {i["name"] for i in (data.maps.get("egypt") or {}).get("islands", [])}:
-        slot = stem.split("valley_")[1]
+    elif "valley_" in stem and (valley := re.sub(r"_layer\d+$", "", stem.split("valley_")[1])) in {
+        i["name"] for i in (data.maps.get("egypt") or {}).get("islands", [])
+    }:
+        slot = valley  # since 3.0.2 some valley files carry a layer (egypt_dlc_03_valley_large_10_layer01)
     elif "continental" in stem:
         slot = "Cinis"
     return slot, size, stem
@@ -1742,6 +1833,7 @@ def derive_trade(
         report["imports"].append({"island": receiver, "product": product, "suppliers": list(chain)})
 
     # deliveries to non-player areas: demand of the islands loading the good on that route, measured from the visits
+    measured_exports: dict[str, dict[int, float]] = {}
     for rid, product, owners in exported:
         loaded: dict[int, float] = {}
         unloaded = 0.0
@@ -1770,6 +1862,7 @@ def derive_trade(
             minutes = (stamps[-1] - stamps[0]) / 60000.0 * len(stamps) / (len(stamps) - 1)
             rate = tons / minutes * left / total
             destinations = ids[f"a{key}"].exports.setdefault(product, {})
+            measured_exports[f"a{key}|{product}"] = destinations
             for owner in owners:
                 destinations[owner] = round(destinations.get(owner, 0.0) + rate / len(owners), 4)
             report.setdefault("exports", []).append(
@@ -1859,6 +1952,8 @@ def derive_trade(
         raw.setdefault("trade", {})["visits"] = exchange_visits
     own_ext = plan.ext.setdefault("planner", {})
     own_ext["measuredImports"] = measured  # supplied_by as derived from the routes: exported with basis "measured"
+    # export targets as derived from the routes (a merge without protected mode replaces them, see importer)
+    own_ext["measuredExports"] = {key: {str(owner): rate for owner, rate in targets.items()} for key, targets in measured_exports.items()}
     own_ext["fileIslands"] = sorted(ids)  # stations of an island the plan later deletes go with it (R14)
     if report["ghosts"]:
         own_ext["ghostCargo"] = report["ghosts"]  # route goods that only choose a pier (no supply derived from them)
@@ -1896,6 +1991,11 @@ def build_plan(
         plan.volcano.level, plan.volcano.effects = volcano
     if any(is_campaign_map(extra["map_file"]) for extra in extras):
         plan.map.template = CAMPAIGN
+    # a random map: its template and island size from the islands' positions, and every island's slot
+    sandbox: dict[int, dict[int, str]] = {}
+    if plan.map.template != CAMPAIGN and (found := sandbox_map(extras, guids, data)) is not None:
+        plan.map.template, plan.map.size, plan.map.dlc01, sandbox = found
+        plan.ext.setdefault("planner", {})["mapDetected"] = True
     plan.global_effects = derive_project_effects(extras, data)
 
     from paxplanner.model.engine import Engine
@@ -1915,7 +2015,7 @@ def build_plan(
         region = data.session_region(session)
         for area in areas:
             if area.get("owner", HUMAN_PROFILE) != HUMAN_PROFILE:
-                slot = derive_position(extras[index], area["key"], data, region)[0]
+                slot = derive_position(extras[index], area["key"], data, region)[0] or sandbox.get(index, {}).get((area["key"] >> 6) & 127)
                 if slot is None and area.get("owner") in specials:
                     slot = special_slot(extras[index], area["key"], data, plan, region, specials[area["owner"]])
                 others[area["key"]] = {**area, "session": session, "slot": slot}
@@ -1955,6 +2055,7 @@ def build_plan(
             disabled = derive_disabled_needs(area, data)
             wonders = derive_wonders(area, data)
             slot, size, stem = derive_position(extras[index], key, data, region)
+            slot = slot or sandbox.get(index, {}).get(island_id)
             placeholder = f"{REGION_NAME.get(region, str(region))} {island_id}" + (f".{area_index}" if area_index != 1 else "")
             island_name = area.get("cityName") or texts.get(area.get("cityNameGuid") or 0) or placeholder
             resolved += island_name != placeholder

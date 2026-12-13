@@ -1,6 +1,6 @@
 [project]
 name = "anno117-paxplanner"
-version = "1.7.0"
+version = "1.8.0"
 description = "Production planner, live statistics and resource hub for Anno 117: Pax Romana"
 readme = "README.md"
 requires-python = ">=3.11"

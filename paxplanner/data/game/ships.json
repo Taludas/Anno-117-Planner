@@ -368,6 +368,1628 @@
    ]
   },
   {
+   "guid": 52121,
+   "name": "Latium Startship",
+   "loca": {
+    "english": "Trireme",
+    "german": "Trireme",
+    "spanish": "Trirreme",
+    "french": "Trirème",
+    "italian": "Trireme",
+    "japanese": "​トライリーメ",
+    "korean": "​3​단 ​갤리선",
+    "polish": "Trirema",
+    "brazilian": "Trirreme",
+    "russian": "Трирема",
+    "simplified_chinese": "​三​列​桨​船",
+    "traditional_chinese": "​三​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_trireme_civil.png",
+   "speed": 4.3,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 31649,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 2
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 3
+    },
+    "Catapult": {
+     "module": 31653,
+     "max": 2
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 1.0,
+    "against": 1.0
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 480.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 50.0
+    },
+    {
+     "product": 2181,
+     "amount": 7.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 4000.0
+    },
+    {
+     "product": 2174,
+     "amount": 25.0
+    },
+    {
+     "product": 2171,
+     "amount": 15.0
+    },
+    {
+     "product": 2172,
+     "amount": 15.0
+    }
+   ]
+  },
+  {
+   "guid": 139441,
+   "name": "Roman Emperor BestShip Quinquiereme - Campaign Reward",
+   "loca": {
+    "english": "Quinquireme",
+    "german": "Quinquereme",
+    "spanish": "Quinquerreme",
+    "french": "Quinquérème",
+    "italian": "Quinquereme",
+    "japanese": "​クィンクェレメ",
+    "korean": "​5​단 ​갤리선",
+    "polish": "Pentera",
+    "brazilian": "Quinquireme",
+    "russian": "Квинквирема",
+    "simplified_chinese": "​五​列​桨​船",
+    "traditional_chinese": "​五​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_civil.png",
+   "speed": 4.202,
+   "slots": 9,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 6,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 31649,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 2
+    },
+    "Catapult": {
+     "module": 31653,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 5.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 100.0
+    },
+    {
+     "product": 2181,
+     "amount": 10.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 8000.0
+    },
+    {
+     "product": 2174,
+     "amount": 40.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 20.0
+    }
+   ]
+  },
+  {
+   "guid": 144780,
+   "name": "Roman ModularShip Penteconter Neptune",
+   "loca": {
+    "english": "Penteconter",
+    "german": "Penteconter",
+    "spanish": "Pentecóntero",
+    "french": "Pentécontère",
+    "italian": "Pentecontera",
+    "japanese": "​ペン​テコ​ン​ター",
+    "korean": "​펜테콘터",
+    "polish": "Pentekontera",
+    "brazilian": "Penteconter",
+    "russian": "Пентеконтера",
+    "simplified_chinese": "​五十​桨​战​船",
+    "traditional_chinese": "​五十​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_penteconter_civil.png",
+   "speed": 4.77,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 31649,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 1
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 2
+    },
+    "Catapult": {
+     "module": 31653,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 300.0,
+   "maintenance": [],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 15.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  {
+   "guid": 90562,
+   "name": "Roman PirateShip Caesos BestShip Quinquiereme",
+   "loca": {
+    "english": "Caeso's Canis Dirus Ship",
+    "german": "Caesos „Canis Dirus“-Schiff",
+    "spanish": "Barco Canis Dirus de Caeso",
+    "french": "Canis Dirus de Caeso",
+    "italian": "Nave Canis Dirus di Caeso",
+    "japanese": "​カエソ​の​カニス・​ディルス​船",
+    "korean": "​카에소의 ​카니스 ​디루스 ​함선",
+    "polish": "Statek Canis Dirus, należący do Caeso",
+    "brazilian": "Navio Canis Dirus de Caeso",
+    "russian": "Корабль Кесона «Canis Dirus»",
+    "simplified_chinese": "​凯​索​的​恐​狼​号",
+    "traditional_chinese": "​凱​索​的​恐​狼​號​戰船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_civil.png",
+   "speed": 4.202,
+   "slots": 9,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 6,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 31649,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 2
+    },
+    "Catapult": {
+     "module": 31653,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 5.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 100.0
+    },
+    {
+     "product": 2181,
+     "amount": 10.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 8000.0
+    },
+    {
+     "product": 2174,
+     "amount": 40.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 20.0
+    }
+   ],
+   "captured": true
+  },
+  {
+   "guid": 43094,
+   "name": "Roman PirateShip ModularShip Penteconter",
+   "loca": {
+    "english": "Raider I",
+    "german": "Räuber I",
+    "spanish": "Bandido I",
+    "french": "Pillard I",
+    "italian": "Predone I",
+    "japanese": "​侵略者 ​I",
+    "korean": "​약탈자 ​I",
+    "polish": "Łupieżca I",
+    "brazilian": "Saqueador I",
+    "russian": "Разбойник I",
+    "simplified_chinese": "​劫掠​者 ​I",
+    "traditional_chinese": "​劫掠​者 ​I"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_trireme_military.png",
+   "speed": 5.247,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 31649,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 1
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 2
+    },
+    "Catapult": {
+     "module": 31653,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 5.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 15.0
+    },
+    {
+     "product": 2181,
+     "amount": 2.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 15.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ],
+   "captured": true
+  },
+  {
+   "guid": 44483,
+   "name": "Roman PirateShip ModularShip Trireme",
+   "loca": {
+    "english": "Raider II",
+    "german": "Räuber II",
+    "spanish": "Bandido II",
+    "french": "Pillard II",
+    "italian": "Predone II",
+    "japanese": "​侵略者 ​II",
+    "korean": "​약탈자 ​II",
+    "polish": "Łupieżca II",
+    "brazilian": "Saqueador II",
+    "russian": "Разбойник II",
+    "simplified_chinese": "​劫掠​者 ​II",
+    "traditional_chinese": "​劫掠​者 ​II"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_trireme_military.png",
+   "speed": 4.73,
+   "slots": 7,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 4,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 31649,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 2
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 3
+    },
+    "Catapult": {
+     "module": 31653,
+     "max": 2
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 5.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 50.0
+    },
+    {
+     "product": 2181,
+     "amount": 5.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 4000.0
+    },
+    {
+     "product": 2174,
+     "amount": 25.0
+    },
+    {
+     "product": 2171,
+     "amount": 15.0
+    },
+    {
+     "product": 2172,
+     "amount": 15.0
+    }
+   ],
+   "captured": true
+  },
+  {
+   "guid": 144607,
+   "name": "Roman PirateShip Caesos Quinquiereme",
+   "loca": {
+    "english": "Raider III",
+    "german": "Räuber III",
+    "spanish": "Bandido III",
+    "french": "Pillard III",
+    "italian": "Predone III",
+    "japanese": "​侵略者 ​III",
+    "korean": "​약탈자 ​III",
+    "polish": "Łupieżca III",
+    "brazilian": "Saqueador III",
+    "russian": "Разбойник III",
+    "simplified_chinese": "​劫掠​者 ​III",
+    "traditional_chinese": "​劫掠​者 ​III"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_military.png",
+   "speed": 4.202,
+   "slots": 9,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 6,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 31649,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 2
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 4
+    },
+    "Catapult": {
+     "module": 31653,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 5.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 100.0
+    },
+    {
+     "product": 2181,
+     "amount": 10.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 8000.0
+    },
+    {
+     "product": 2174,
+     "amount": 40.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 20.0
+    }
+   ],
+   "captured": true
+  },
+  {
+   "guid": 90561,
+   "name": "Roman PirateShip Caesos FlagShip Quinquiereme",
+   "loca": {
+    "english": "Caeso's Flagship",
+    "german": "Caesos Flaggschiff",
+    "spanish": "Barco insignia de Caeso",
+    "french": "Navire amiral de Caeso",
+    "italian": "Nave ammiraglia di Caeso",
+    "japanese": "​カエソ​の​旗艦",
+    "korean": "​카에소의 ​기함",
+    "polish": "Okręt flagowy Caeso",
+    "brazilian": "Nau capitânia de Caeso",
+    "russian": "Флагман Кесона",
+    "simplified_chinese": "​凯​索​的​指挥​舰",
+    "traditional_chinese": "​凱​索​的​指揮​艦"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_civil.png",
+   "speed": 4.202,
+   "slots": 9,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 6,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 31649,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 1
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 2
+    },
+    "Catapult": {
+     "module": 31653,
+     "max": 2
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 5.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 100.0
+    },
+    {
+     "product": 2181,
+     "amount": 10.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 8000.0
+    },
+    {
+     "product": 2174,
+     "amount": 40.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 20.0
+    }
+   ],
+   "captured": true
+  },
+  {
+   "guid": 39570,
+   "name": "Celtic ModularShip Quinquireme",
+   "loca": {
+    "english": "Quinquireme",
+    "german": "Quinquereme",
+    "spanish": "Quinquerreme",
+    "french": "Quinquérème",
+    "italian": "Quinquereme",
+    "japanese": "​クィンクェレメ",
+    "korean": "​5​단 ​갤리선",
+    "polish": "Pentera",
+    "brazilian": "Quinquireme",
+    "russian": "Квинквирема",
+    "simplified_chinese": "​五​列​桨​船",
+    "traditional_chinese": "​五​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_civil.png",
+   "speed": 3.82,
+   "slots": 7,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 4,
+   "modules": {
+    "Mast": {
+     "module": 39574,
+     "max": 1
+    },
+    "Rows": {
+     "module": 39575,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 39576,
+     "max": 1
+    },
+    "Archers": {
+     "module": 39577,
+     "max": 2
+    },
+    "Scorpion": {
+     "module": 39578,
+     "max": 4
+    },
+    "Catapult": {
+     "module": 39579,
+     "max": 2
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 600.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 100.0
+    },
+    {
+     "product": 2192,
+     "amount": 15.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 8000.0
+    },
+    {
+     "product": 2174,
+     "amount": 40.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 20.0
+    }
+   ]
+  },
+  {
+   "guid": 39571,
+   "name": "Celtic ModularShip Trireme",
+   "loca": {
+    "english": "Trireme",
+    "german": "Trireme",
+    "spanish": "Trirreme",
+    "french": "Trirème",
+    "italian": "Trireme",
+    "japanese": "​トライリーメ",
+    "korean": "​3​단 ​갤리선",
+    "polish": "Trirema",
+    "brazilian": "Trirreme",
+    "russian": "Трирема",
+    "simplified_chinese": "​三​列​桨​船",
+    "traditional_chinese": "​三​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_trireme_civil.png",
+   "speed": 4.3,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Mast": {
+     "module": 39574,
+     "max": 1
+    },
+    "Rows": {
+     "module": 39575,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 39576,
+     "max": 1
+    },
+    "Archers": {
+     "module": 39577,
+     "max": 2
+    },
+    "Scorpion": {
+     "module": 39578,
+     "max": 3
+    },
+    "Catapult": {
+     "module": 39579,
+     "max": 2
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 480.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 50.0
+    },
+    {
+     "product": 2192,
+     "amount": 7.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 4000.0
+    },
+    {
+     "product": 2174,
+     "amount": 25.0
+    },
+    {
+     "product": 2171,
+     "amount": 15.0
+    },
+    {
+     "product": 2172,
+     "amount": 15.0
+    }
+   ]
+  },
+  {
+   "guid": 39572,
+   "name": "Celtic ModularShip Penteconter",
+   "loca": {
+    "english": "Penteconter",
+    "german": "Penteconter",
+    "spanish": "Pentecóntero",
+    "french": "Pentécontère",
+    "italian": "Pentecontera",
+    "japanese": "​ペン​テコ​ン​ター",
+    "korean": "​펜테콘터",
+    "polish": "Pentekontera",
+    "brazilian": "Penteconter",
+    "russian": "Пентеконтера",
+    "simplified_chinese": "​五十​桨​战​船",
+    "traditional_chinese": "​五十​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_penteconter_civil.png",
+   "speed": 4.77,
+   "slots": 3,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 2,
+   "modules": {
+    "Rows": {
+     "module": 39575,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 39576,
+     "max": 1
+    },
+    "Archers": {
+     "module": 39577,
+     "max": 1
+    },
+    "Scorpion": {
+     "module": 39578,
+     "max": 2
+    },
+    "Catapult": {
+     "module": 39579,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 300.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 15.0
+    },
+    {
+     "product": 2192,
+     "amount": 3.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 15.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  {
+   "guid": 52122,
+   "name": "Albion Startship",
+   "loca": {
+    "english": "Trireme",
+    "german": "Trireme",
+    "spanish": "Trirreme",
+    "french": "Trirème",
+    "italian": "Trireme",
+    "japanese": "​トライリーメ",
+    "korean": "​3​단 ​갤리선",
+    "polish": "Trirema",
+    "brazilian": "Trirreme",
+    "russian": "Трирема",
+    "simplified_chinese": "​三​列​桨​船",
+    "traditional_chinese": "​三​列​槳​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_trireme_civil.png",
+   "speed": 4.3,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Mast": {
+     "module": 39574,
+     "max": 1
+    },
+    "Rows": {
+     "module": 39575,
+     "max": 1
+    },
+    "AdditionalHull": {
+     "module": 39576,
+     "max": 1
+    },
+    "Archers": {
+     "module": 39577,
+     "max": 2
+    },
+    "Scorpion": {
+     "module": 39578,
+     "max": 3
+    },
+    "Catapult": {
+     "module": 39579,
+     "max": 2
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 480.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 50.0
+    },
+    {
+     "product": 2192,
+     "amount": 7.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 4000.0
+    },
+    {
+     "product": 2174,
+     "amount": 25.0
+    },
+    {
+     "product": 2171,
+     "amount": 15.0
+    },
+    {
+     "product": 2172,
+     "amount": 15.0
+    }
+   ]
+  },
+  {
+   "guid": 39573,
+   "name": "Albion Flagship",
+   "loca": {
+    "english": "Flagship",
+    "german": "Flaggschiff",
+    "spanish": "Barco insignia",
+    "french": "Navire amiral",
+    "italian": "Nave ammiraglia",
+    "japanese": "​旗艦",
+    "korean": "​기함",
+    "polish": "Okręt flagowy",
+    "brazilian": "Nau capitânia",
+    "russian": "Флагман",
+    "simplified_chinese": "​指挥​舰",
+    "traditional_chinese": "​指揮​艦"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_flagship.png",
+   "speed": 5.2,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 1
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 1.4,
+    "against": 0.7
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 600.0,
+   "maintenance": [],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1000.0
+    },
+    {
+     "product": 2174,
+     "amount": 30.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  {
+   "guid": 68556,
+   "name": "Celtic PirateShip Voada Torcher",
+   "loca": {
+    "english": "Raider Ship",
+    "german": "Räuberschiff",
+    "spanish": "Barco bandido",
+    "french": "Navire pillard",
+    "italian": "Nave dei predoni",
+    "japanese": "​侵略者​の​船",
+    "korean": "​약탈자 ​함선",
+    "polish": "Statek Łupieżców",
+    "brazilian": "Navio Saqueador",
+    "russian": "Корабль разбойников",
+    "simplified_chinese": "​劫掠​者​船只",
+    "traditional_chinese": "​劫掠​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_pirate_voada.png",
+   "speed": 4.8,
+   "slots": 4,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 4,
+   "modules": {
+    "Archers": {
+     "module": 87393,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 5.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 25.0
+    },
+    {
+     "product": 2192,
+     "amount": 7.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 15.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ],
+   "captured": true
+  },
+  {
+   "guid": 91321,
+   "name": "Celtic PirateShip Voada Trader Late (MoreCargo)",
+   "loca": {
+    "english": "Raider Ship",
+    "german": "Räuberschiff",
+    "spanish": "Barco bandido",
+    "french": "Navire pillard",
+    "italian": "Nave dei predoni",
+    "japanese": "​侵略者​の​船",
+    "korean": "​약탈자 ​함선",
+    "polish": "Statek Łupieżców",
+    "brazilian": "Navio Saqueador",
+    "russian": "Корабль разбойников",
+    "simplified_chinese": "​劫掠​者​船只",
+    "traditional_chinese": "​劫掠​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_pirate_voada.png",
+   "speed": 4.8,
+   "slots": 20,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 4,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Archers": {
+     "module": 87393,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 5.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 25.0
+    },
+    {
+     "product": 2192,
+     "amount": 7.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 15.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ],
+   "captured": true
+  },
+  {
+   "guid": 68535,
+   "name": "Celtic PirateShip Voada Archer",
+   "loca": {
+    "english": "Raider Ship",
+    "german": "Räuberschiff",
+    "spanish": "Barco bandido",
+    "french": "Navire pillard",
+    "italian": "Nave dei predoni",
+    "japanese": "​侵略者​の​船",
+    "korean": "​약탈자 ​함선",
+    "polish": "Statek Łupieżców",
+    "brazilian": "Navio Saqueador",
+    "russian": "Корабль разбойников",
+    "simplified_chinese": "​劫掠​者​船只",
+    "traditional_chinese": "​劫掠​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_pirate_voada.png",
+   "speed": 4.8,
+   "slots": 4,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 4,
+   "modules": {
+    "Archers": {
+     "module": 87393,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 5.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 25.0
+    },
+    {
+     "product": 2192,
+     "amount": 7.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 15.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ],
+   "captured": true
+  },
+  {
+   "guid": 68536,
+   "name": "Celtic PirateShip Voada Siege",
+   "loca": {
+    "english": "Raider Ship",
+    "german": "Räuberschiff",
+    "spanish": "Barco bandido",
+    "french": "Navire pillard",
+    "italian": "Nave dei predoni",
+    "japanese": "​侵略者​の​船",
+    "korean": "​약탈자 ​함선",
+    "polish": "Statek Łupieżców",
+    "brazilian": "Navio Saqueador",
+    "russian": "Корабль разбойников",
+    "simplified_chinese": "​劫掠​者​船只",
+    "traditional_chinese": "​劫掠​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_pirate_voada.png",
+   "speed": 4.8,
+   "slots": 4,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 4,
+   "modules": {
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "Catapult": {
+     "module": 31653,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 5.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 25.0
+    },
+    {
+     "product": 2192,
+     "amount": 7.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 15.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ],
+   "captured": true
+  },
+  {
+   "guid": 91320,
+   "name": "Celtic PirateShip Voada Trader (MoreCargo)",
+   "loca": {
+    "english": "Raider Ship",
+    "german": "Räuberschiff",
+    "spanish": "Barco bandido",
+    "french": "Navire pillard",
+    "italian": "Nave dei predoni",
+    "japanese": "​侵略者​の​船",
+    "korean": "​약탈자 ​함선",
+    "polish": "Statek Łupieżców",
+    "brazilian": "Navio Saqueador",
+    "russian": "Корабль разбойников",
+    "simplified_chinese": "​劫掠​者​船只",
+    "traditional_chinese": "​劫掠​船"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_pirate_voada.png",
+   "speed": 4.8,
+   "slots": 10,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 4,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Archers": {
+     "module": 87393,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 0.75,
+    "against": 0.3
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 5.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 25.0
+    },
+    {
+     "product": 2192,
+     "amount": 7.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 15.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ],
+   "captured": true
+  },
+  {
    "guid": 154038,
    "name": "Egyptian RiverShip Felluca",
    "loca": {
@@ -702,453 +2324,6 @@
    ]
   },
   {
-   "guid": 39570,
-   "name": "Celtic ModularShip Quinquireme",
-   "loca": {
-    "english": "Quinquireme",
-    "german": "Quinquereme",
-    "spanish": "Quinquerreme",
-    "french": "Quinquérème",
-    "italian": "Quinquereme",
-    "japanese": "​クィンクェレメ",
-    "korean": "​5​단 ​갤리선",
-    "polish": "Pentera",
-    "brazilian": "Quinquireme",
-    "russian": "Квинквирема",
-    "simplified_chinese": "​五​列​桨​船",
-    "traditional_chinese": "​五​列​槳​船"
-   },
-   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_quinquereme_civil.png",
-   "speed": 3.82,
-   "slots": 7,
-   "stack": 50.0,
-   "sockets": 1,
-   "maxModules": 4,
-   "modules": {
-    "Mast": {
-     "module": 39574,
-     "max": 1
-    },
-    "Rows": {
-     "module": 39575,
-     "max": 1
-    },
-    "AdditionalHull": {
-     "module": 39576,
-     "max": 1
-    },
-    "Archers": {
-     "module": 39577,
-     "max": 2
-    },
-    "Scorpion": {
-     "module": 39578,
-     "max": 4
-    },
-    "Catapult": {
-     "module": 39579,
-     "max": 2
-    }
-   },
-   "wind": {
-    "affected": true,
-    "favorable": 1.4,
-    "unfavorable": 0.7,
-    "angle": 90.0
-   },
-   "current": {
-    "affected": true,
-    "along": 0.75,
-    "against": 0.3
-   },
-   "cargo": {
-    "affected": true,
-    "threshold": 0.5,
-    "atThreshold": 1.0,
-    "atFullLoad": 0.7
-   },
-   "loadingFactor": 1.0,
-   "craftingSeconds": 600.0,
-   "maintenance": [
-    {
-     "product": 1010017,
-     "amount": 100.0
-    },
-    {
-     "product": 2192,
-     "amount": 15.0
-    }
-   ],
-   "costs": [
-    {
-     "product": 1010017,
-     "amount": 8000.0
-    },
-    {
-     "product": 2174,
-     "amount": 40.0
-    },
-    {
-     "product": 2171,
-     "amount": 20.0
-    },
-    {
-     "product": 2172,
-     "amount": 20.0
-    }
-   ]
-  },
-  {
-   "guid": 39571,
-   "name": "Celtic ModularShip Trireme",
-   "loca": {
-    "english": "Trireme",
-    "german": "Trireme",
-    "spanish": "Trirreme",
-    "french": "Trirème",
-    "italian": "Trireme",
-    "japanese": "​トライリーメ",
-    "korean": "​3​단 ​갤리선",
-    "polish": "Trirema",
-    "brazilian": "Trirreme",
-    "russian": "Трирема",
-    "simplified_chinese": "​三​列​桨​船",
-    "traditional_chinese": "​三​列​槳​船"
-   },
-   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_trireme_civil.png",
-   "speed": 4.3,
-   "slots": 5,
-   "stack": 50.0,
-   "sockets": 1,
-   "maxModules": 3,
-   "modules": {
-    "Mast": {
-     "module": 39574,
-     "max": 1
-    },
-    "Rows": {
-     "module": 39575,
-     "max": 1
-    },
-    "AdditionalHull": {
-     "module": 39576,
-     "max": 1
-    },
-    "Archers": {
-     "module": 39577,
-     "max": 2
-    },
-    "Scorpion": {
-     "module": 39578,
-     "max": 3
-    },
-    "Catapult": {
-     "module": 39579,
-     "max": 2
-    }
-   },
-   "wind": {
-    "affected": true,
-    "favorable": 1.4,
-    "unfavorable": 0.7,
-    "angle": 90.0
-   },
-   "current": {
-    "affected": true,
-    "along": 0.75,
-    "against": 0.3
-   },
-   "cargo": {
-    "affected": true,
-    "threshold": 0.5,
-    "atThreshold": 1.0,
-    "atFullLoad": 0.7
-   },
-   "loadingFactor": 1.0,
-   "craftingSeconds": 480.0,
-   "maintenance": [
-    {
-     "product": 1010017,
-     "amount": 50.0
-    },
-    {
-     "product": 2192,
-     "amount": 7.0
-    }
-   ],
-   "costs": [
-    {
-     "product": 1010017,
-     "amount": 4000.0
-    },
-    {
-     "product": 2174,
-     "amount": 25.0
-    },
-    {
-     "product": 2171,
-     "amount": 15.0
-    },
-    {
-     "product": 2172,
-     "amount": 15.0
-    }
-   ]
-  },
-  {
-   "guid": 39572,
-   "name": "Celtic ModularShip Penteconter",
-   "loca": {
-    "english": "Penteconter",
-    "german": "Penteconter",
-    "spanish": "Pentecóntero",
-    "french": "Pentécontère",
-    "italian": "Pentecontera",
-    "japanese": "​ペン​テコ​ン​ター",
-    "korean": "​펜테콘터",
-    "polish": "Pentekontera",
-    "brazilian": "Penteconter",
-    "russian": "Пентеконтера",
-    "simplified_chinese": "​五十​桨​战​船",
-    "traditional_chinese": "​五十​槳​船"
-   },
-   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_penteconter_civil.png",
-   "speed": 4.77,
-   "slots": 3,
-   "stack": 50.0,
-   "sockets": 1,
-   "maxModules": 2,
-   "modules": {
-    "Rows": {
-     "module": 39575,
-     "max": 1
-    },
-    "AdditionalHull": {
-     "module": 39576,
-     "max": 1
-    },
-    "Archers": {
-     "module": 39577,
-     "max": 1
-    },
-    "Scorpion": {
-     "module": 39578,
-     "max": 2
-    },
-    "Catapult": {
-     "module": 39579,
-     "max": 1
-    }
-   },
-   "wind": {
-    "affected": true,
-    "favorable": 1.4,
-    "unfavorable": 0.7,
-    "angle": 90.0
-   },
-   "current": {
-    "affected": true,
-    "along": 0.75,
-    "against": 0.3
-   },
-   "cargo": {
-    "affected": true,
-    "threshold": 0.5,
-    "atThreshold": 1.0,
-    "atFullLoad": 0.7
-   },
-   "loadingFactor": 1.0,
-   "craftingSeconds": 300.0,
-   "maintenance": [
-    {
-     "product": 1010017,
-     "amount": 15.0
-    },
-    {
-     "product": 2192,
-     "amount": 3.0
-    }
-   ],
-   "costs": [
-    {
-     "product": 1010017,
-     "amount": 1500.0
-    },
-    {
-     "product": 2174,
-     "amount": 15.0
-    },
-    {
-     "product": 2171,
-     "amount": 10.0
-    },
-    {
-     "product": 2172,
-     "amount": 10.0
-    }
-   ]
-  },
-  {
-   "guid": 39573,
-   "name": "Albion Flagship",
-   "loca": {
-    "english": "Flagship",
-    "german": "Flaggschiff",
-    "spanish": "Barco insignia",
-    "french": "Navire amiral",
-    "italian": "Nave ammiraglia",
-    "japanese": "​旗艦",
-    "korean": "​기함",
-    "polish": "Okręt flagowy",
-    "brazilian": "Nau capitânia",
-    "russian": "Флагман",
-    "simplified_chinese": "​指挥​舰",
-    "traditional_chinese": "​指揮​艦"
-   },
-   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_flagship.png",
-   "speed": 5.2,
-   "slots": 5,
-   "stack": 50.0,
-   "sockets": 1,
-   "maxModules": 3,
-   "modules": {
-    "Mast": {
-     "module": 31647,
-     "max": 1
-    },
-    "Rows": {
-     "module": 31648,
-     "max": 1
-    },
-    "Archers": {
-     "module": 31651,
-     "max": 1
-    },
-    "Scorpion": {
-     "module": 31652,
-     "max": 1
-    }
-   },
-   "wind": {
-    "affected": true,
-    "favorable": 1.4,
-    "unfavorable": 0.7,
-    "angle": 90.0
-   },
-   "current": {
-    "affected": true,
-    "along": 1.4,
-    "against": 0.7
-   },
-   "cargo": {
-    "affected": true,
-    "threshold": 0.5,
-    "atThreshold": 1.0,
-    "atFullLoad": 0.7
-   },
-   "loadingFactor": 1.0,
-   "craftingSeconds": 600.0,
-   "maintenance": [],
-   "costs": [
-    {
-     "product": 1010017,
-     "amount": 1000.0
-    },
-    {
-     "product": 2174,
-     "amount": 30.0
-    },
-    {
-     "product": 2171,
-     "amount": 20.0
-    },
-    {
-     "product": 2172,
-     "amount": 10.0
-    }
-   ]
-  },
-  {
-   "guid": 150440,
-   "name": "Egyptian Flagship",
-   "loca": {
-    "english": "Flagship",
-    "german": "Flaggschiff",
-    "spanish": "Barco insignia",
-    "french": "Navire amiral",
-    "italian": "Nave ammiraglia",
-    "japanese": "​旗艦",
-    "korean": "​기함",
-    "polish": "Okręt flagowy",
-    "brazilian": "Nau capitânia",
-    "russian": "Флагман",
-    "simplified_chinese": "​指挥​舰",
-    "traditional_chinese": "​指揮​艦"
-   },
-   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_flagship.png",
-   "speed": 5.2,
-   "slots": 5,
-   "stack": 50.0,
-   "sockets": 1,
-   "maxModules": 3,
-   "modules": {
-    "Mast": {
-     "module": 31647,
-     "max": 1
-    },
-    "Rows": {
-     "module": 31648,
-     "max": 1
-    },
-    "Archers": {
-     "module": 31651,
-     "max": 1
-    },
-    "Scorpion": {
-     "module": 31652,
-     "max": 1
-    }
-   },
-   "wind": {
-    "affected": true,
-    "favorable": 1.4,
-    "unfavorable": 0.7,
-    "angle": 90.0
-   },
-   "current": {
-    "affected": true,
-    "along": 1.4,
-    "against": 0.7
-   },
-   "cargo": {
-    "affected": true,
-    "threshold": 0.5,
-    "atThreshold": 1.0,
-    "atFullLoad": 0.7
-   },
-   "loadingFactor": 1.0,
-   "craftingSeconds": 600.0,
-   "maintenance": [],
-   "costs": [
-    {
-     "product": 1010017,
-     "amount": 1000.0
-    },
-    {
-     "product": 2174,
-     "amount": 30.0
-    },
-    {
-     "product": 2171,
-     "amount": 20.0
-    },
-    {
-     "product": 2172,
-     "amount": 10.0
-    }
-   ]
-  },
-  {
    "guid": 150442,
    "name": "Egyptian ModularShip Trireme",
    "loca": {
@@ -1244,6 +2419,321 @@
      "amount": 15.0
     }
    ]
+  },
+  {
+   "guid": 157051,
+   "name": "Egyptian RiverShip Dahabiya Military",
+   "loca": {
+    "english": "Aba (Nile Galley)",
+    "german": "Aba (Nilgaleere)",
+    "spanish": "Aba (galera del Nilo)",
+    "french": "Aba (galère du Nil)",
+    "italian": "Aba (Galeone del Nilo)",
+    "japanese": "​アバ​（ナイル​の​ガレー​船）",
+    "korean": "​아바​(나일강 ​갤리선)",
+    "polish": "Aba (galera nilowa)",
+    "brazilian": "Aba (Galé do Nilo)",
+    "russian": "Аба (нильская галера)",
+    "simplified_chinese": "​阿巴​船​（尼罗​河​桨​帆船）",
+    "traditional_chinese": "​阿巴​（尼羅河​槳​帆船）"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/ship/icon_3d_ship_medium_rivership.png",
+   "speed": 4.3,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 0,
+   "modules": {
+    "Archers": {
+     "module": 166548,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 0.5,
+    "unfavorable": 0.1,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 1.4,
+    "against": 0.7
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 480.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 70.0
+    },
+    {
+     "product": 149685,
+     "amount": 6.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 3000.0
+    },
+    {
+     "product": 2103,
+     "amount": 30.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 20.0
+    },
+    {
+     "product": 2173,
+     "amount": 5.0
+    }
+   ]
+  },
+  {
+   "guid": 150439,
+   "name": "Egyptian Startship",
+   "loca": {
+    "english": "Aba (Nile Galley)",
+    "german": "Aba (Nilgaleere)",
+    "spanish": "Aba (galera del Nilo)",
+    "french": "Aba (galère du Nil)",
+    "italian": "Aba (Galeone del Nilo)",
+    "japanese": "​アバ​（ナイル​の​ガレー​船）",
+    "korean": "​아바​(나일강 ​갤리선)",
+    "polish": "Aba (galera nilowa)",
+    "brazilian": "Aba (Galé do Nilo)",
+    "russian": "Аба (нильская галера)",
+    "simplified_chinese": "​阿巴​船​（尼罗​河​桨​帆船）",
+    "traditional_chinese": "​阿巴​（尼羅河​槳​帆船）"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/ship/icon_3d_ship_medium_rivership.png",
+   "speed": 4.3,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 0,
+   "modules": {},
+   "wind": {
+    "affected": true,
+    "favorable": 0.5,
+    "unfavorable": 0.1,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 1.4,
+    "against": 0.7
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 480.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 35.0
+    },
+    {
+     "product": 149685,
+     "amount": 3.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 3000.0
+    },
+    {
+     "product": 2103,
+     "amount": 30.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 20.0
+    }
+   ]
+  },
+  {
+   "guid": 150440,
+   "name": "Egyptian Flagship",
+   "loca": {
+    "english": "Flagship",
+    "german": "Flaggschiff",
+    "spanish": "Barco insignia",
+    "french": "Navire amiral",
+    "italian": "Nave ammiraglia",
+    "japanese": "​旗艦",
+    "korean": "​기함",
+    "polish": "Okręt flagowy",
+    "brazilian": "Nau capitânia",
+    "russian": "Флагман",
+    "simplified_chinese": "​指挥​舰",
+    "traditional_chinese": "​指揮​艦"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_flagship.png",
+   "speed": 5.2,
+   "slots": 5,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 3,
+   "modules": {
+    "Mast": {
+     "module": 31647,
+     "max": 1
+    },
+    "Rows": {
+     "module": 31648,
+     "max": 1
+    },
+    "Archers": {
+     "module": 31651,
+     "max": 1
+    },
+    "Scorpion": {
+     "module": 31652,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 1.4,
+    "unfavorable": 0.7,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 1.4,
+    "against": 0.7
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 600.0,
+   "maintenance": [],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1000.0
+    },
+    {
+     "product": 2174,
+     "amount": 30.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  {
+   "guid": 178639,
+   "name": "Egyptian RiverShip Dahabiya Raider",
+   "loca": {
+    "english": "Aba (Nile Galley)",
+    "german": "Aba (Nilgaleere)",
+    "spanish": "Aba (galera del Nilo)",
+    "french": "Aba (galère du Nil)",
+    "italian": "Aba (Galeone del Nilo)",
+    "japanese": "​アバ​（ナイル​の​ガレー​船）",
+    "korean": "​아바​(나일강 ​갤리선)",
+    "polish": "Aba (galera nilowa)",
+    "brazilian": "Aba (Galé do Nilo)",
+    "russian": "Аба (нильская галера)",
+    "simplified_chinese": "​阿巴​船​（尼罗​河​桨​帆船）",
+    "traditional_chinese": "​阿巴​（尼羅河​槳​帆船）"
+   },
+   "icon": "data/ui/fhd/dlc03/icon_content/ship/icon_3d_ship_medium_rivership.png",
+   "speed": 4.5,
+   "slots": 6,
+   "stack": 50.0,
+   "sockets": 1,
+   "maxModules": 0,
+   "modules": {
+    "Archers": {
+     "module": 166548,
+     "max": 1
+    }
+   },
+   "wind": {
+    "affected": true,
+    "favorable": 0.5,
+    "unfavorable": 0.1,
+    "angle": 90.0
+   },
+   "current": {
+    "affected": true,
+    "along": 1.4,
+    "against": 0.7
+   },
+   "cargo": {
+    "affected": true,
+    "threshold": 0.5,
+    "atThreshold": 1.0,
+    "atFullLoad": 0.7
+   },
+   "loadingFactor": 1.0,
+   "craftingSeconds": 480.0,
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 70.0
+    },
+    {
+     "product": 149685,
+     "amount": 6.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 3000.0
+    },
+    {
+     "product": 2103,
+     "amount": 30.0
+    },
+    {
+     "product": 2171,
+     "amount": 20.0
+    },
+    {
+     "product": 2172,
+     "amount": 20.0
+    },
+    {
+     "product": 2173,
+     "amount": 5.0
+    }
+   ],
+   "captured": true
   }
  ],
  "transferBalancing": {
@@ -1589,366 +3079,6 @@
     },
     {
      "product": 2181,
-     "amount": 2.0
-    }
-   ],
-   "costs": [
-    {
-     "product": 1010017,
-     "amount": 500.0
-    },
-    {
-     "product": 2174,
-     "amount": 5.0
-    },
-    {
-     "product": 2171,
-     "amount": 10.0
-    },
-    {
-     "product": 2172,
-     "amount": 10.0
-    }
-   ]
-  },
-  "157319": {
-   "guid": 157319,
-   "name": "Greco-Roman ShipModule Rows",
-   "loca": {
-    "english": "Ship Oars",
-    "german": "Schiffsruder",
-    "spanish": "Remos de barco",
-    "french": "Rames",
-    "italian": "Remi",
-    "japanese": "​オール",
-    "korean": "​함선용 ​노",
-    "polish": "Wiosła okrętowe",
-    "brazilian": "Remos de Navio",
-    "russian": "Весла",
-    "simplified_chinese": "​船桨",
-    "traditional_chinese": "​船槳"
-   },
-   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_rudders.png",
-   "type": "Rows",
-   "buffs": [
-    31681
-   ],
-   "description": {
-    "english": "Oars must be operated by a dedicated crew of oarsmen, but increase maneuverability and reduce reliance on wind.",
-    "german": "Die Ruder müssen von einer speziellen Mannschaft von Ruderern bedient werden, erhöhen aber die Manövrierfähigkeit und die Unabhängigkeit vom Wind.",
-    "spanish": "Los remos debe manejarlos una tripulación especializada de remeros, pero aumentan la maniobrabilidad y reducen la dependencia del viento.",
-    "french": "Les rames exigent un équipage dédié, mais offrent une meilleure manœuvrabilité et réduisent la dépendance au vent.",
-    "italian": "I remi devono essere utilizzati da un gruppo di rematori specializzati, ma aumentano la manovrabilità e riducono la dipendenza dal vento.",
-    "japanese": "​扱う​に​は​専門​の​漕​ぎ​手​が​必要​に​なる​が、​船​の​操縦​性​が​高まり​風​へ​の​依存​が​減る。",
-    "korean": "​노는 ​전담 ​노꾼들이 ​조종해야 ​하지만, ​항해 ​시 ​기동성을 ​높이고 ​바람 ​의존도를 ​낮춰줍니다.",
-    "polish": "Wiosła muszą być obsługiwane przez oddzielną załogę wioślarzy, ale zwiększają zwrotność jednostki i zmniejszają jej zależność od wiatru",
-    "brazilian": "Remos devem ser operados por uma tripulação dedicada de remadores, mas aumentam a dirigibilidade e reduzem a dependência do vento.",
-    "russian": "Чтобы использовать весла, на корабле должна быть отдельная команда гребцов, – зато это позволяет увеличить маневренность корабля и меньше полагаться на ветер.",
-    "simplified_chinese": "​船桨​必须​由​专门​的​船桨​手​操作，​但​能​提升​船只​的​机动​性，​并​减少​对​风​的​依赖。",
-    "traditional_chinese": "​船槳​必須​由​專門​的​槳​手​來​操作，​提升​移動​能力​並​降低​風​阻。"
-   },
-   "maintenance": [
-    {
-     "product": 1010017,
-     "amount": 5.0
-    },
-    {
-     "product": 149685,
-     "amount": 8.0
-    }
-   ],
-   "costs": [
-    {
-     "product": 1010017,
-     "amount": 500.0
-    },
-    {
-     "product": 2174,
-     "amount": 10.0
-    }
-   ]
-  },
-  "157320": {
-   "guid": 157320,
-   "name": "Greco-Roman ShipModule Hull",
-   "loca": {
-    "english": "Ship Hull",
-    "german": "Schiffsrumpf",
-    "spanish": "Casco de barco",
-    "french": "Coque",
-    "italian": "Scafo della nave",
-    "japanese": "​船体​装甲",
-    "korean": "​선체",
-    "polish": "Kadłub statku",
-    "brazilian": "Casco de Navio",
-    "russian": "Корпус корабля",
-    "simplified_chinese": "​船体",
-    "traditional_chinese": "​船體"
-   },
-   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_metal_plating.png",
-   "type": "AdditionalHull",
-   "buffs": [
-    31678
-   ],
-   "description": {
-    "english": "Armoured plating on the outer hull of a ship makes it more resilient to damage.",
-    "german": "Panzerungen am äußeren Rumpf eines Schiffes machen es widerstandsfähiger gegen Schäden.",
-    "spanish": "Acorazar el casco exterior de un barco lo hace más resistente a los daños.",
-    "french": "Le blindage de la coque extérieure permet au navire de mieux résister aux dégâts.",
-    "italian": "La corazza metallica sullo scafo esterno di una nave la rende più resistente ai danni.",
-    "japanese": "​船体​外部​に​取りつける​装甲。​船​の​耐久​力​を​高める。",
-    "korean": "​선체 ​외부에 ​장갑판을 ​부착해 ​함선의 ​내구도를 ​높일 ​수 ​있습니다.",
-    "polish": "Pancerne płyty, montowane na kadłubie statku, czynią go bardziej odpornym na uszkodzenia.",
-    "brazilian": "Blindagem no casco externo de um navio o torna mais resistente a dano.",
-    "russian": "Корпус корабля, покрытый металлическими пластинами, более устойчив к урону.",
-    "simplified_chinese": "​船体​的​护​甲板​能​提升​船只​的​抗​损​能力，​让​船只​更能​承受​损伤。",
-    "traditional_chinese": "​船體​的​裝甲​板​能​提升​船隻​的​抗​損​能力，​讓​船隻​更能​承受​損傷。"
-   },
-   "maintenance": [
-    {
-     "product": 1010017,
-     "amount": 10.0
-    }
-   ],
-   "costs": [
-    {
-     "product": 1010017,
-     "amount": 500.0
-    },
-    {
-     "product": 13810,
-     "amount": 15.0
-    }
-   ]
-  },
-  "157321": {
-   "guid": 157321,
-   "name": "Greco-Roman ShipModule Archers",
-   "loca": {
-    "english": "Ship Archers",
-    "german": "Schiffs­schützen",
-    "spanish": "Arqueros navales",
-    "french": "Archers embarqués",
-    "italian": "Arcieri navali",
-    "japanese": "​船上​弓​兵",
-    "korean": "​함선 ​궁수",
-    "polish": "Łucznicy okrętowi",
-    "brazilian": "Arqueiros Navais",
-    "russian": "Корабельные лучники",
-    "simplified_chinese": "​船​载​弓箭​手",
-    "traditional_chinese": "​船​載​弓箭​手"
-   },
-   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_archer_tower_with_archer.png",
-   "type": "Archers",
-   "buffs": [],
-   "description": {
-    "english": "Archers have low range but high fire rate. Excellent for Ship-to-Ship combat.",
-    "german": "Bogenschützen haben eine geringe Reichweite, aber eine hohe Feuerrate. Hervorragend geeignet für Schiff-gegen-Schiff-Kämpfe.",
-    "spanish": "Los arqueros tienen poco alcance, pero mucha cadencia de disparo. Excelentes para los combates navales.",
-    "french": "Les archers ont une portée réduite, mais une cadence de tir élevée. Efficaces en combat naval.",
-    "italian": "Gli arcieri colpiscono a breve distanza ma hanno un'elevata cadenza di fuoco, che li rende perfetti per i combattimenti navali.",
-    "japanese": "​射程​は​短い​ものの​攻撃​速度​が​早い。​船​同士​の​戦闘​で​非常​に​強力。",
-    "korean": "​궁수는 ​사거리는 ​짧지만 ​발사 ​속도가 ​빠릅니다. ​함선 ​간 ​전투에 ​탁월합니다.",
-    "polish": "Łucznicy mają niewielki zasięg ostrzału, ale wysoką szybkostrzelność. Doskonale sprawdzają się podczas bitew morskich.",
-    "brazilian": "Arqueiros têm baixo alcance mas alta velocidade de disparo. Excelentes para combates navais.",
-    "russian": "Корабельные лучники стреляют недалеко, но быстро. Отлично проявляют себя в морских сражениях.",
-    "simplified_chinese": "​弓箭​手​射程​较​短，​但​射​速​极​快，​非常​适合​船​对​船​的​战斗。",
-    "traditional_chinese": "​弓箭​手​射程​較​短，​但​射​速​極​快，​非常​適合​船​對​船​的​戰鬥。"
-   },
-   "maintenance": [
-    {
-     "product": 1010017,
-     "amount": 15.0
-    },
-    {
-     "product": 149685,
-     "amount": 20.0
-    }
-   ],
-   "costs": [
-    {
-     "product": 1010017,
-     "amount": 1000.0
-    },
-    {
-     "product": 2174,
-     "amount": 10.0
-    },
-    {
-     "product": 2173,
-     "amount": 3.0
-    }
-   ]
-  },
-  "157322": {
-   "guid": 157322,
-   "name": "Greco-Roman ShipModule Scorpion",
-   "loca": {
-    "english": "Ship Scorpion",
-    "german": "Schiffsscorpio",
-    "spanish": "Escorpión naval",
-    "french": "Scorpion embarqué",
-    "italian": "Scorpione navale",
-    "japanese": "​船上​バリスタ",
-    "korean": "​함선 ​스콜피오",
-    "polish": "Skorpion okrętowy",
-    "brazilian": "Escorpião Naval",
-    "russian": "Бортовые скорпионы",
-    "simplified_chinese": "​船​载​蝎​弩",
-    "traditional_chinese": "​船用​蠍​式​弩​砲"
-   },
-   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_ballista.png",
-   "type": "Scorpion",
-   "buffs": [],
-   "description": {
-    "english": "Scorpiones excel at medium-ranged combat. A most versatile weapon, they are useful for both naval and land assault.",
-    "german": "Scorpios eignen sich hervorragend für den Kampf auf mittlere Reichweite. Sie sind eine äußerst vielseitige Waffe und eignen sich sowohl für Angriffe zu Wasser als auch zu Lande.",
-    "spanish": "Los escorpiones son más efectivos en el combate a media distancia. Es un arma muy versátil que puede resultar útil tanto para el combate naval como para el terrestre.",
-    "french": "Le scorpion excelle au combat à moyenne portée. Cette arme des plus polyvalentes s'avère efficace aussi bien en mer qu'à terre.",
-    "italian": "Lo scorpione è perfetto per i combattimenti a media distanza. Un'arma molto versatile, utile per gli assalti navali e terrestri.",
-    "japanese": "​中距離​戦闘​で​無類​の​強​さ​を​誇り、​海上​戦​と​対​陸戦​の​どちら​でも​活躍​できる​万能​な​兵器。",
-    "korean": "​스콜피오는 ​중거리 ​전투에서 ​뛰어난 ​성능을 ​보입니다. ​매우 ​다재다능한 ​무기로, ​해상전과 ​지상전 ​모두에 ​유용합니다.",
-    "polish": "Skorpiony świetnie nadają się do walki na średnim dystansie. Ta nader wszechstronna broń sprawdza się tak w walce na morzu, jak i na lądzie.",
-    "brazilian": "Scorpiones são excelentes em combate a médio alcance. Uma arma extremamente versátil, eles são úteis tanto para ataques navais quanto contra alvos em terra.",
-    "russian": "Скорпионы – весьма универсальное оружие, которое отлично подходят для боя на средней дистанции. Их применяют как в море, так и на суше.",
-    "simplified_chinese": "​蝎​弩​擅长​中​距离​战斗，​是​多功能​的​武器，​适用​于​海​战​与​陆上​突袭。",
-    "traditional_chinese": "​蠍​式​弩​砲​擅長​中距離​戰鬥，​是​多功能​的​武器，​適用於​海戰​與​陸上​突襲。"
-   },
-   "maintenance": [
-    {
-     "product": 1010017,
-     "amount": 25.0
-    },
-    {
-     "product": 150545,
-     "amount": 8.0
-    }
-   ],
-   "costs": [
-    {
-     "product": 1010017,
-     "amount": 1500.0
-    },
-    {
-     "product": 2174,
-     "amount": 5.0
-    },
-    {
-     "product": 2171,
-     "amount": 5.0
-    },
-    {
-     "product": 2173,
-     "amount": 8.0
-    }
-   ]
-  },
-  "157323": {
-   "guid": 157323,
-   "name": "Greco-Roman ShipModule Catapult",
-   "loca": {
-    "english": "Ship Catapult",
-    "german": "Schiffskatapult",
-    "spanish": "Catapulta naval",
-    "french": "Catapulte embarquée",
-    "italian": "Catapulta navale",
-    "japanese": "​船上​カタパルト",
-    "korean": "​함선 ​투석기",
-    "polish": "Katapulta okrętowa",
-    "brazilian": "Catapulta Naval",
-    "russian": "Бортовые катапульты",
-    "simplified_chinese": "​船用​投石机",
-    "traditional_chinese": "​船用​投石機"
-   },
-   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_catapult.png",
-   "type": "Catapult",
-   "buffs": [],
-   "description": {
-    "english": "Catapults have high range but low fire rate. Best used against immobile targets for devastating results.",
-    "german": "Katapulte haben eine hohe Reichweite, aber eine niedrige Feuerrate. Sie werden am besten gegen unbewegliche Ziele eingesetzt, um verheerende Ergebnisse zu erzielen.",
-    "spanish": "Las catapultas tienen mucho alcance, pero poca cadencia de disparo. Producen resultados devastadores contra objetivos inmóviles.",
-    "french": "Les catapultes disposent d'une longue portée, mais tirent lentement. Elles donnent leur pleine mesure contre des cibles immobiles.",
-    "italian": "Le catapulte hanno una gittata ampia ma una bassa cadenza di fuoco. Sono ottime contro bersagli fissi, contro i quali risultano devastanti.",
-    "japanese": "​射程​は​長い​が​攻撃​速度​は​遅い。​動​か​ない​標的​に対して​は​これ​以上​ない​破壊​力​を​誇る。",
-    "korean": "​투석기는 ​사거리가 ​길지만 ​발사 ​속도는 ​느립니다. ​고정된 ​목표물에 ​사용하면 ​큰 ​효과를 ​거둘 ​수 ​있습니다.",
-    "polish": "Katapulty mają daleki zasięg, ale niską szybkostrzelność. Najlepiej stosować je przeciwko nieruchomym celom, którym mogą zadać druzgocące straty.",
-    "brazilian": "Catapultas têm grande alcance mas baixa velocidade de disparo. Melhor usadas contra alvos imóveis para resultados devastadores.",
-    "russian": "Катапульты стреляют далеко, но медленно. Особенно сокрушительны против неподвижных объектов.",
-    "simplified_chinese": "​投石机​射程​远，​但​射​速​较​低。​最​适合​用​来​攻击​固定​目标，​达成​毁灭​性的​效果。",
-    "traditional_chinese": "​投石機​射程​遠，​但​射​速​較低。​最適合​用來​攻擊​固定​目標，​達成​毀滅性​的​效果。"
-   },
-   "maintenance": [
-    {
-     "product": 1010017,
-     "amount": 20.0
-    },
-    {
-     "product": 150545,
-     "amount": 8.0
-    }
-   ],
-   "costs": [
-    {
-     "product": 1010017,
-     "amount": 1200.0
-    },
-    {
-     "product": 2174,
-     "amount": 10.0
-    },
-    {
-     "product": 2171,
-     "amount": 5.0
-    },
-    {
-     "product": 2173,
-     "amount": 5.0
-    }
-   ]
-  },
-  "157318": {
-   "guid": 157318,
-   "name": "Greco-Roman ShipModule Mast",
-   "loca": {
-    "english": "Ship Mast",
-    "german": "Schiffsmast",
-    "spanish": "Mástil de barco",
-    "french": "Mât",
-    "italian": "Albero della nave",
-    "japanese": "​マスト",
-    "korean": "​함선 ​돛대",
-    "polish": "Maszt okrętowy",
-    "brazilian": "Mastro de Navio",
-    "russian": "Корабельная мачта",
-    "simplified_chinese": "​船只​桅杆",
-    "traditional_chinese": "​船隻​桅杆"
-   },
-   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_extra_sail.png",
-   "type": "Mast",
-   "buffs": [
-    31679
-   ],
-   "description": {
-    "english": "An additional mast increases maximum speed when sailing with the wind. Best used on ships covering large distances.",
-    "german": "Ein zusätzlicher Mast erhöht die Höchstgeschwindigkeit beim Segeln mit dem Wind. Am besten geeignet für Schiffe, die große Entfernungen zurücklegen.",
-    "spanish": "Añadir un mástil adicional aumenta la velocidad máxima al navegar con el viento. Es más efectivo en barcos que recorren largas distancias.",
-    "french": "Un mât supplémentaire accroît la vitesse maximale lorsque le navire file vent portant. Idéal pour les longues traversées.",
-    "italian": "Un albero in più aumenta la velocità quando si naviga con il vento in poppa. Ottimo sulle navi che riescono a coprire lunghe distanze.",
-    "japanese": "​マスト​を​増設​する​こと​で、​風​を​受け​て​航行​する​際​の​最大​速度​が​向上​する。​長い​距離​を​航行​する​船​に​最適。",
-    "korean": "​돛대를 ​하나 ​더 ​달면 ​바람을 ​타고 ​항해할 ​때 ​최대 ​속도가 ​증가합니다. ​먼 ​거리를 ​이동하는 ​함선에 ​적합합니다.",
-    "polish": "Dodatkowy maszt zwiększa maksymalną prędkość podczas żeglugi z wiatrem. Najlepiej stosować go na statkach przemierzających duże odległości.",
-    "brazilian": "Um mastro adicional aumenta a velocidade máxima ao velejar com o vento. Melhor usado em navios que percorrem grandes distâncias.",
-    "russian": "Дополнительная мачта увеличивает максимальную скорость корабля при движении по ветру. Лучше всего использовать на кораблях, проходящих большие расстояния.",
-    "simplified_chinese": "​额外​的​桅杆​能​提升​顺风​航行​时​的​最高​速度，​最​适合​用于​需要​长​距离​航行​的​船只。",
-    "traditional_chinese": "​額外​的​桅杆​能​提升​順風​航行​時​的​最高​速度，​最適合​用於​需要​長距離​航行​的​船隻。"
-   },
-   "maintenance": [
-    {
-     "product": 1010017,
-     "amount": 10.0
-    },
-    {
-     "product": 149685,
      "amount": 2.0
     }
    ],
@@ -2325,6 +3455,467 @@
      "product": 2171,
      "amount": 5.0
     },
+    {
+     "product": 2173,
+     "amount": 5.0
+    }
+   ]
+  },
+  "87393": {
+   "guid": 87393,
+   "name": "Celtic ShipModule Torchers",
+   "loca": {
+    "english": "Ship Torchers",
+    "german": "Schiffs-Fackelwerfer",
+    "spanish": "Antorcheros navales",
+    "french": "Incendiaires",
+    "italian": "Incendiari navali",
+    "japanese": "​船上​松明​兵",
+    "korean": "​함선 ​화공병",
+    "polish": "Podpalacze okrętowi",
+    "brazilian": "Incendiários Navais",
+    "russian": "Корабельные факельщики",
+    "simplified_chinese": "​船​载​火炬​手",
+    "traditional_chinese": "​船​載​火炬​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship/icon_3d_ship_pirate_voada.png",
+   "type": "Archers",
+   "buffs": [],
+   "description": {
+    "english": "Celtic Ship torchers throw burning torches at enemy ships in melee range.",
+    "german": "Keltische Schiffs-Fackelwerfer schleudern brennende Fackeln auf gegnerische Schiffe in Reichweite.",
+    "spanish": "Los antorcheros navales celtas lanzan antorchas ardiendo a los barcos enemigos a corto alcance.",
+    "french": "Les incendiaires celtes lancent des torches enflammées sur les navires ennemis à portée de corps à corps.",
+    "italian": "Gli incendiari delle navi celtiche lanciano torce accese contro le navi nemiche a distanza ravvicinata.",
+    "japanese": "​ケルト​の​船上​松明​兵​は、​近接​範囲​内​に​ある​敵船​に​火​の​点​い​た​松明​を​投げつける。",
+    "korean": "​켈트 ​함선 ​화공병은 ​근접 ​범위 ​내의 ​적 ​함선에 ​횃불을 ​투척합니다.",
+    "polish": "Podpalacze z celtyckiego statku ciskają pochodniami we wrogie jednostki, znajdujące się w zasięgu ataku bezpośredniego.",
+    "brazilian": "Incendiários de Navios Celtas atiram tochas acesas em navios inimigos em alcance corpo a corpo.",
+    "russian": "Факельщики с кельтских кораблей бросают во вражеские корабли горящие факелы на расстоянии ближнего боя.",
+    "simplified_chinese": "​凯​尔​特​船只​的​火炬​手​会​朝​近​战​范围​内的​敌方​船只​投掷​熊熊​燃烧​的​火炬。",
+    "traditional_chinese": "​凱​爾​特​船隻​的​投​火​手​會​向​近戰​距離​內​的​敵船​投擲​火把。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 15.0
+    },
+    {
+     "product": 2192,
+     "amount": 16.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1000.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    },
+    {
+     "product": 2173,
+     "amount": 3.0
+    }
+   ]
+  },
+  "157319": {
+   "guid": 157319,
+   "name": "Greco-Roman ShipModule Rows",
+   "loca": {
+    "english": "Ship Oars",
+    "german": "Schiffsruder",
+    "spanish": "Remos de barco",
+    "french": "Rames",
+    "italian": "Remi",
+    "japanese": "​オール",
+    "korean": "​함선용 ​노",
+    "polish": "Wiosła okrętowe",
+    "brazilian": "Remos de Navio",
+    "russian": "Весла",
+    "simplified_chinese": "​船桨",
+    "traditional_chinese": "​船槳"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_rudders.png",
+   "type": "Rows",
+   "buffs": [
+    31681
+   ],
+   "description": {
+    "english": "Oars must be operated by a dedicated crew of oarsmen, but increase maneuverability and reduce reliance on wind.",
+    "german": "Die Ruder müssen von einer speziellen Mannschaft von Ruderern bedient werden, erhöhen aber die Manövrierfähigkeit und die Unabhängigkeit vom Wind.",
+    "spanish": "Los remos debe manejarlos una tripulación especializada de remeros, pero aumentan la maniobrabilidad y reducen la dependencia del viento.",
+    "french": "Les rames exigent un équipage dédié, mais offrent une meilleure manœuvrabilité et réduisent la dépendance au vent.",
+    "italian": "I remi devono essere utilizzati da un gruppo di rematori specializzati, ma aumentano la manovrabilità e riducono la dipendenza dal vento.",
+    "japanese": "​扱う​に​は​専門​の​漕​ぎ​手​が​必要​に​なる​が、​船​の​操縦​性​が​高まり​風​へ​の​依存​が​減る。",
+    "korean": "​노는 ​전담 ​노꾼들이 ​조종해야 ​하지만, ​항해 ​시 ​기동성을 ​높이고 ​바람 ​의존도를 ​낮춰줍니다.",
+    "polish": "Wiosła muszą być obsługiwane przez oddzielną załogę wioślarzy, ale zwiększają zwrotność jednostki i zmniejszają jej zależność od wiatru",
+    "brazilian": "Remos devem ser operados por uma tripulação dedicada de remadores, mas aumentam a dirigibilidade e reduzem a dependência do vento.",
+    "russian": "Чтобы использовать весла, на корабле должна быть отдельная команда гребцов, – зато это позволяет увеличить маневренность корабля и меньше полагаться на ветер.",
+    "simplified_chinese": "​船桨​必须​由​专门​的​船桨​手​操作，​但​能​提升​船只​的​机动​性，​并​减少​对​风​的​依赖。",
+    "traditional_chinese": "​船槳​必須​由​專門​的​槳​手​來​操作，​提升​移動​能力​並​降低​風​阻。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 5.0
+    },
+    {
+     "product": 149685,
+     "amount": 8.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 500.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    }
+   ]
+  },
+  "157320": {
+   "guid": 157320,
+   "name": "Greco-Roman ShipModule Hull",
+   "loca": {
+    "english": "Ship Hull",
+    "german": "Schiffsrumpf",
+    "spanish": "Casco de barco",
+    "french": "Coque",
+    "italian": "Scafo della nave",
+    "japanese": "​船体​装甲",
+    "korean": "​선체",
+    "polish": "Kadłub statku",
+    "brazilian": "Casco de Navio",
+    "russian": "Корпус корабля",
+    "simplified_chinese": "​船体",
+    "traditional_chinese": "​船體"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_metal_plating.png",
+   "type": "AdditionalHull",
+   "buffs": [
+    31678
+   ],
+   "description": {
+    "english": "Armoured plating on the outer hull of a ship makes it more resilient to damage.",
+    "german": "Panzerungen am äußeren Rumpf eines Schiffes machen es widerstandsfähiger gegen Schäden.",
+    "spanish": "Acorazar el casco exterior de un barco lo hace más resistente a los daños.",
+    "french": "Le blindage de la coque extérieure permet au navire de mieux résister aux dégâts.",
+    "italian": "La corazza metallica sullo scafo esterno di una nave la rende più resistente ai danni.",
+    "japanese": "​船体​外部​に​取りつける​装甲。​船​の​耐久​力​を​高める。",
+    "korean": "​선체 ​외부에 ​장갑판을 ​부착해 ​함선의 ​내구도를 ​높일 ​수 ​있습니다.",
+    "polish": "Pancerne płyty, montowane na kadłubie statku, czynią go bardziej odpornym na uszkodzenia.",
+    "brazilian": "Blindagem no casco externo de um navio o torna mais resistente a dano.",
+    "russian": "Корпус корабля, покрытый металлическими пластинами, более устойчив к урону.",
+    "simplified_chinese": "​船体​的​护​甲板​能​提升​船只​的​抗​损​能力，​让​船只​更能​承受​损伤。",
+    "traditional_chinese": "​船體​的​裝甲​板​能​提升​船隻​的​抗​損​能力，​讓​船隻​更能​承受​損傷。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 10.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 500.0
+    },
+    {
+     "product": 13810,
+     "amount": 15.0
+    }
+   ]
+  },
+  "157321": {
+   "guid": 157321,
+   "name": "Greco-Roman ShipModule Archers",
+   "loca": {
+    "english": "Ship Archers",
+    "german": "Schiffs­schützen",
+    "spanish": "Arqueros navales",
+    "french": "Archers embarqués",
+    "italian": "Arcieri navali",
+    "japanese": "​船上​弓​兵",
+    "korean": "​함선 ​궁수",
+    "polish": "Łucznicy okrętowi",
+    "brazilian": "Arqueiros Navais",
+    "russian": "Корабельные лучники",
+    "simplified_chinese": "​船​载​弓箭​手",
+    "traditional_chinese": "​船​載​弓箭​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_archer_tower_with_archer.png",
+   "type": "Archers",
+   "buffs": [],
+   "description": {
+    "english": "Archers have low range but high fire rate. Excellent for Ship-to-Ship combat.",
+    "german": "Bogenschützen haben eine geringe Reichweite, aber eine hohe Feuerrate. Hervorragend geeignet für Schiff-gegen-Schiff-Kämpfe.",
+    "spanish": "Los arqueros tienen poco alcance, pero mucha cadencia de disparo. Excelentes para los combates navales.",
+    "french": "Les archers ont une portée réduite, mais une cadence de tir élevée. Efficaces en combat naval.",
+    "italian": "Gli arcieri colpiscono a breve distanza ma hanno un'elevata cadenza di fuoco, che li rende perfetti per i combattimenti navali.",
+    "japanese": "​射程​は​短い​ものの​攻撃​速度​が​早い。​船​同士​の​戦闘​で​非常​に​強力。",
+    "korean": "​궁수는 ​사거리는 ​짧지만 ​발사 ​속도가 ​빠릅니다. ​함선 ​간 ​전투에 ​탁월합니다.",
+    "polish": "Łucznicy mają niewielki zasięg ostrzału, ale wysoką szybkostrzelność. Doskonale sprawdzają się podczas bitew morskich.",
+    "brazilian": "Arqueiros têm baixo alcance mas alta velocidade de disparo. Excelentes para combates navais.",
+    "russian": "Корабельные лучники стреляют недалеко, но быстро. Отлично проявляют себя в морских сражениях.",
+    "simplified_chinese": "​弓箭​手​射程​较​短，​但​射​速​极​快，​非常​适合​船​对​船​的​战斗。",
+    "traditional_chinese": "​弓箭​手​射程​較​短，​但​射​速​極​快，​非常​適合​船​對​船​的​戰鬥。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 15.0
+    },
+    {
+     "product": 149685,
+     "amount": 20.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1000.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    },
+    {
+     "product": 2173,
+     "amount": 3.0
+    }
+   ]
+  },
+  "157322": {
+   "guid": 157322,
+   "name": "Greco-Roman ShipModule Scorpion",
+   "loca": {
+    "english": "Ship Scorpion",
+    "german": "Schiffsscorpio",
+    "spanish": "Escorpión naval",
+    "french": "Scorpion embarqué",
+    "italian": "Scorpione navale",
+    "japanese": "​船上​バリスタ",
+    "korean": "​함선 ​스콜피오",
+    "polish": "Skorpion okrętowy",
+    "brazilian": "Escorpião Naval",
+    "russian": "Бортовые скорпионы",
+    "simplified_chinese": "​船​载​蝎​弩",
+    "traditional_chinese": "​船用​蠍​式​弩​砲"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_ballista.png",
+   "type": "Scorpion",
+   "buffs": [],
+   "description": {
+    "english": "Scorpiones excel at medium-ranged combat. A most versatile weapon, they are useful for both naval and land assault.",
+    "german": "Scorpios eignen sich hervorragend für den Kampf auf mittlere Reichweite. Sie sind eine äußerst vielseitige Waffe und eignen sich sowohl für Angriffe zu Wasser als auch zu Lande.",
+    "spanish": "Los escorpiones son más efectivos en el combate a media distancia. Es un arma muy versátil que puede resultar útil tanto para el combate naval como para el terrestre.",
+    "french": "Le scorpion excelle au combat à moyenne portée. Cette arme des plus polyvalentes s'avère efficace aussi bien en mer qu'à terre.",
+    "italian": "Lo scorpione è perfetto per i combattimenti a media distanza. Un'arma molto versatile, utile per gli assalti navali e terrestri.",
+    "japanese": "​中距離​戦闘​で​無類​の​強​さ​を​誇り、​海上​戦​と​対​陸戦​の​どちら​でも​活躍​できる​万能​な​兵器。",
+    "korean": "​스콜피오는 ​중거리 ​전투에서 ​뛰어난 ​성능을 ​보입니다. ​매우 ​다재다능한 ​무기로, ​해상전과 ​지상전 ​모두에 ​유용합니다.",
+    "polish": "Skorpiony świetnie nadają się do walki na średnim dystansie. Ta nader wszechstronna broń sprawdza się tak w walce na morzu, jak i na lądzie.",
+    "brazilian": "Scorpiones são excelentes em combate a médio alcance. Uma arma extremamente versátil, eles são úteis tanto para ataques navais quanto contra alvos em terra.",
+    "russian": "Скорпионы – весьма универсальное оружие, которое отлично подходят для боя на средней дистанции. Их применяют как в море, так и на суше.",
+    "simplified_chinese": "​蝎​弩​擅长​中​距离​战斗，​是​多功能​的​武器，​适用​于​海​战​与​陆上​突袭。",
+    "traditional_chinese": "​蠍​式​弩​砲​擅長​中距離​戰鬥，​是​多功能​的​武器，​適用於​海戰​與​陸上​突襲。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 25.0
+    },
+    {
+     "product": 150545,
+     "amount": 8.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1500.0
+    },
+    {
+     "product": 2174,
+     "amount": 5.0
+    },
+    {
+     "product": 2171,
+     "amount": 5.0
+    },
+    {
+     "product": 2173,
+     "amount": 8.0
+    }
+   ]
+  },
+  "157323": {
+   "guid": 157323,
+   "name": "Greco-Roman ShipModule Catapult",
+   "loca": {
+    "english": "Ship Catapult",
+    "german": "Schiffskatapult",
+    "spanish": "Catapulta naval",
+    "french": "Catapulte embarquée",
+    "italian": "Catapulta navale",
+    "japanese": "​船上​カタパルト",
+    "korean": "​함선 ​투석기",
+    "polish": "Katapulta okrętowa",
+    "brazilian": "Catapulta Naval",
+    "russian": "Бортовые катапульты",
+    "simplified_chinese": "​船用​投石机",
+    "traditional_chinese": "​船用​投石機"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_catapult.png",
+   "type": "Catapult",
+   "buffs": [],
+   "description": {
+    "english": "Catapults have high range but low fire rate. Best used against immobile targets for devastating results.",
+    "german": "Katapulte haben eine hohe Reichweite, aber eine niedrige Feuerrate. Sie werden am besten gegen unbewegliche Ziele eingesetzt, um verheerende Ergebnisse zu erzielen.",
+    "spanish": "Las catapultas tienen mucho alcance, pero poca cadencia de disparo. Producen resultados devastadores contra objetivos inmóviles.",
+    "french": "Les catapultes disposent d'une longue portée, mais tirent lentement. Elles donnent leur pleine mesure contre des cibles immobiles.",
+    "italian": "Le catapulte hanno una gittata ampia ma una bassa cadenza di fuoco. Sono ottime contro bersagli fissi, contro i quali risultano devastanti.",
+    "japanese": "​射程​は​長い​が​攻撃​速度​は​遅い。​動​か​ない​標的​に対して​は​これ​以上​ない​破壊​力​を​誇る。",
+    "korean": "​투석기는 ​사거리가 ​길지만 ​발사 ​속도는 ​느립니다. ​고정된 ​목표물에 ​사용하면 ​큰 ​효과를 ​거둘 ​수 ​있습니다.",
+    "polish": "Katapulty mają daleki zasięg, ale niską szybkostrzelność. Najlepiej stosować je przeciwko nieruchomym celom, którym mogą zadać druzgocące straty.",
+    "brazilian": "Catapultas têm grande alcance mas baixa velocidade de disparo. Melhor usadas contra alvos imóveis para resultados devastadores.",
+    "russian": "Катапульты стреляют далеко, но медленно. Особенно сокрушительны против неподвижных объектов.",
+    "simplified_chinese": "​投石机​射程​远，​但​射​速​较​低。​最​适合​用​来​攻击​固定​目标，​达成​毁灭​性的​效果。",
+    "traditional_chinese": "​投石機​射程​遠，​但​射​速​較低。​最適合​用來​攻擊​固定​目標，​達成​毀滅性​的​效果。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 20.0
+    },
+    {
+     "product": 150545,
+     "amount": 8.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 1200.0
+    },
+    {
+     "product": 2174,
+     "amount": 10.0
+    },
+    {
+     "product": 2171,
+     "amount": 5.0
+    },
+    {
+     "product": 2173,
+     "amount": 5.0
+    }
+   ]
+  },
+  "157318": {
+   "guid": 157318,
+   "name": "Greco-Roman ShipModule Mast",
+   "loca": {
+    "english": "Ship Mast",
+    "german": "Schiffsmast",
+    "spanish": "Mástil de barco",
+    "french": "Mât",
+    "italian": "Albero della nave",
+    "japanese": "​マスト",
+    "korean": "​함선 ​돛대",
+    "polish": "Maszt okrętowy",
+    "brazilian": "Mastro de Navio",
+    "russian": "Корабельная мачта",
+    "simplified_chinese": "​船只​桅杆",
+    "traditional_chinese": "​船隻​桅杆"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_extra_sail.png",
+   "type": "Mast",
+   "buffs": [
+    31679
+   ],
+   "description": {
+    "english": "An additional mast increases maximum speed when sailing with the wind. Best used on ships covering large distances.",
+    "german": "Ein zusätzlicher Mast erhöht die Höchstgeschwindigkeit beim Segeln mit dem Wind. Am besten geeignet für Schiffe, die große Entfernungen zurücklegen.",
+    "spanish": "Añadir un mástil adicional aumenta la velocidad máxima al navegar con el viento. Es más efectivo en barcos que recorren largas distancias.",
+    "french": "Un mât supplémentaire accroît la vitesse maximale lorsque le navire file vent portant. Idéal pour les longues traversées.",
+    "italian": "Un albero in più aumenta la velocità quando si naviga con il vento in poppa. Ottimo sulle navi che riescono a coprire lunghe distanze.",
+    "japanese": "​マスト​を​増設​する​こと​で、​風​を​受け​て​航行​する​際​の​最大​速度​が​向上​する。​長い​距離​を​航行​する​船​に​最適。",
+    "korean": "​돛대를 ​하나 ​더 ​달면 ​바람을 ​타고 ​항해할 ​때 ​최대 ​속도가 ​증가합니다. ​먼 ​거리를 ​이동하는 ​함선에 ​적합합니다.",
+    "polish": "Dodatkowy maszt zwiększa maksymalną prędkość podczas żeglugi z wiatrem. Najlepiej stosować go na statkach przemierzających duże odległości.",
+    "brazilian": "Um mastro adicional aumenta a velocidade máxima ao velejar com o vento. Melhor usado em navios que percorrem grandes distâncias.",
+    "russian": "Дополнительная мачта увеличивает максимальную скорость корабля при движении по ветру. Лучше всего использовать на кораблях, проходящих большие расстояния.",
+    "simplified_chinese": "​额外​的​桅杆​能​提升​顺风​航行​时​的​最高​速度，​最​适合​用于​需要​长​距离​航行​的​船只。",
+    "traditional_chinese": "​額外​的​桅杆​能​提升​順風​航行​時​的​最高​速度，​最適合​用於​需要​長距離​航行​的​船隻。"
+   },
+   "maintenance": [
+    {
+     "product": 1010017,
+     "amount": 10.0
+    },
+    {
+     "product": 149685,
+     "amount": 2.0
+    }
+   ],
+   "costs": [
+    {
+     "product": 1010017,
+     "amount": 500.0
+    },
+    {
+     "product": 2174,
+     "amount": 5.0
+    },
+    {
+     "product": 2171,
+     "amount": 10.0
+    },
+    {
+     "product": 2172,
+     "amount": 10.0
+    }
+   ]
+  },
+  "166548": {
+   "guid": 166548,
+   "name": "Egyptian ShipModule Archers",
+   "loca": {
+    "english": "Kumatic Archers",
+    "german": "Kumatische Bogenschützen",
+    "spanish": "Arqueros kumáticos",
+    "french": "Archers kumatiques",
+    "italian": "Arcieri kumatici",
+    "japanese": "​ク​マト​の​弓​兵",
+    "korean": "​쿠마트 ​궁수",
+    "polish": "Łucznicy z Kumatu",
+    "brazilian": "Arqueiros Kumati",
+    "russian": "Куматские лучники",
+    "simplified_chinese": "​库​马​特​弓箭​手",
+    "traditional_chinese": "​庫​馬​特​弓箭​手"
+   },
+   "icon": "data/ui/fhd/base/icon_content/ship_module/icon_3d_ship_module_archer_tower_with_archer.png",
+   "type": "Archers",
+   "buffs": [],
+   "description": {
+    "english": "Archers have low range but high fire rate. Excellent for Ship-to-Ship combat.",
+    "german": "Bogenschützen haben eine geringe Reichweite, aber eine hohe Feuerrate. Hervorragend geeignet für Schiff-gegen-Schiff-Kämpfe.",
+    "spanish": "Los arqueros tienen poco alcance, pero mucha cadencia de disparo. Excelentes para los combates navales.",
+    "french": "Les archers ont une portée réduite, mais une cadence de tir élevée. Efficaces en combat naval.",
+    "italian": "Gli arcieri colpiscono a breve distanza ma hanno un'elevata cadenza di fuoco, che li rende perfetti per i combattimenti navali.",
+    "japanese": "​射程​は​短い​ものの​攻撃​速度​が​早い。​船​同士​の​戦闘​で​非常​に​強力。",
+    "korean": "​궁수는 ​사거리는 ​짧지만 ​발사 ​속도가 ​빠릅니다. ​함선 ​간 ​전투에 ​탁월합니다.",
+    "polish": "Łucznicy mają niewielki zasięg ostrzału, ale wysoką szybkostrzelność. Doskonale sprawdzają się podczas bitew morskich.",
+    "brazilian": "Arqueiros têm baixo alcance mas alta velocidade de disparo. Excelentes para combates navais.",
+    "russian": "Корабельные лучники стреляют недалеко, но быстро. Отлично проявляют себя в морских сражениях.",
+    "simplified_chinese": "​弓箭​手​射程​较​短，​但​射​速​极​快，​非常​适合​船​对​船​的​战斗。",
+    "traditional_chinese": "​弓箭​手​射程​較​短，​但​射​速​極​快，​非常​適合​船​對​船​的​戰鬥。"
+   },
+   "maintenance": [],
+   "costs": [
     {
      "product": 2173,
      "amount": 5.0
@@ -2737,11 +4328,24 @@
     39571,
     39572,
     39573,
+    43094,
+    44483,
+    52121,
+    52122,
+    68535,
+    68536,
+    68556,
+    90561,
+    90562,
+    91320,
+    91321,
+    150439,
     150440,
     150441,
     150442,
     150443,
     154038,
+    157051,
     178644
    ]
   },
@@ -2791,11 +4395,26 @@
     39571,
     39572,
     39573,
+    43094,
+    44483,
+    68535,
+    68536,
+    68556,
+    90561,
+    90562,
+    91320,
+    91321,
+    139441,
+    144607,
+    144780,
+    150439,
     150440,
     150441,
     150442,
     150443,
     154038,
+    157051,
+    178639,
     178644
    ]
   },
@@ -2861,11 +4480,15 @@
     39571,
     39572,
     39573,
+    52121,
+    52122,
+    150439,
     150440,
     150441,
     150442,
     150443,
     154038,
+    157051,
     178644
    ]
   },
@@ -2915,11 +4538,15 @@
     39571,
     39572,
     39573,
+    52121,
+    52122,
+    150439,
     150440,
     150441,
     150442,
     150443,
     154038,
+    157051,
     178644
    ]
   },
@@ -2961,11 +4588,24 @@
     39571,
     39572,
     39573,
+    43094,
+    44483,
+    52121,
+    52122,
+    68535,
+    68536,
+    68556,
+    90561,
+    90562,
+    91320,
+    91321,
+    150439,
     150440,
     150441,
     150442,
     150443,
     154038,
+    157051,
     178644
    ]
   },
@@ -3007,11 +4647,24 @@
     39571,
     39572,
     39573,
+    43094,
+    44483,
+    52121,
+    52122,
+    68535,
+    68536,
+    68556,
+    90561,
+    90562,
+    91320,
+    91321,
+    150439,
     150440,
     150441,
     150442,
     150443,
     154038,
+    157051,
     178644
    ]
   },
@@ -3060,7 +4713,9 @@
     39570,
     39571,
     39572,
-    39573
+    39573,
+    52121,
+    52122
    ]
   },
   "114139": {
@@ -3108,7 +4763,9 @@
     39570,
     39571,
     39572,
-    39573
+    39573,
+    52121,
+    52122
    ]
   },
   "147512": {
@@ -3156,7 +4813,14 @@
     39570,
     39571,
     39572,
-    39573
+    39573,
+    43094,
+    44483,
+    68535,
+    68536,
+    68556,
+    90561,
+    90562
    ]
   },
   "147647": {
@@ -3204,7 +4868,14 @@
     39570,
     39571,
     39572,
-    39573
+    39573,
+    43094,
+    44483,
+    68535,
+    68536,
+    68556,
+    90561,
+    90562
    ]
   },
   "49750": {
@@ -3240,11 +4911,26 @@
     39571,
     39572,
     39573,
+    43094,
+    44483,
+    68535,
+    68536,
+    68556,
+    90561,
+    90562,
+    91320,
+    91321,
+    139441,
+    144607,
+    144780,
+    150439,
     150440,
     150441,
     150442,
     150443,
     154038,
+    157051,
+    178639,
     178644
    ]
   },
@@ -3299,11 +4985,24 @@
     39571,
     39572,
     39573,
+    43094,
+    44483,
+    52121,
+    52122,
+    68535,
+    68536,
+    68556,
+    90561,
+    90562,
+    91320,
+    91321,
+    150439,
     150440,
     150441,
     150442,
     150443,
     154038,
+    157051,
     178644
    ]
   },
@@ -3340,11 +5039,24 @@
     39571,
     39572,
     39573,
+    43094,
+    44483,
+    52121,
+    52122,
+    68535,
+    68536,
+    68556,
+    90561,
+    90562,
+    91320,
+    91321,
+    150439,
     150440,
     150441,
     150442,
     150443,
     154038,
+    157051,
     178644
    ]
   }
