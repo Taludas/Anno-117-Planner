@@ -228,7 +228,19 @@ Klappt die Verbindung nicht, nennt der Status den Grund. Fahre für Details mit 
 * **Detailbereich** der gewählten Ware:
   * **Produktion über Zeit:** ein Diagramm. Verbrauch, Produktion und Produktion bei 100 % lassen sich ein- und ausschalten.
   * **Gebäude:** jeder Gebäudetyp mit Anzahl, Arbeitskraft und Produktivität. Das Spiel meldet die Arbeitskraft je Ware, daher teilt die App sie nach dem Bedarf jedes Gebäudes auf.
-* **Handelsrouten** und **Item-Angebote** (Reiter oben): Ab Pipe-Protokoll 3 (ein kommendes Spiel-Update) sendet das Spiel deine Handelsrouten (Probleme, Schiffe, verlorene Schiffe, Stationen mit ihren Waren) und die Items, die jeder Händler anbietet. Bis dahin sagen die Reiter, dass sie warten.
+* **Handelsrouten** (Reiter oben): deine Handelsrouten, wie das Spiel sie über Pipe-Protokoll 3 sendet: Probleme, Schiffe, verlorene Schiffe, Stationen mit ihren Waren. Eine Station an der Insel eines Händlers, Statthalters oder Rivalen zeigt ihren Besitzer mit Porträt und die Session; die Baustelle der Pyramide heißt wie im Spiel **Pyramidendock**. Die Probleme sind die Zahlen der Fehler und Warnungen, die das Spiel selbst meldet: Welche es sind, sendet das Spiel nicht. Zeiten, Ladung und Karten deiner Routen zeigt [Im Spiel](#6-im-spiel) auf der Seite Handelsrouten.
+
+### Item-Angebote
+
+Was die Händler gerade anbieten, wie das Spiel es über Pipe-Protokoll 3 sendet (Reiter **Item-Angebote** oben).
+
+* **Ein Reiter je Region** (Latium, Albion, Aegyptus) nennt die Zahl der angebotenen Items und hinter einem ★, wie viele davon du markiert hast. Die Händler der Region stehen nebeneinander mit Porträt und ihren Items, nach Seltenheit sortiert und in ihrer Farbe, sodass ein ganzes Sortiment ohne Scrollen passt.
+* **Klicke ein Item an**, um es rechts wie im [Item-Inspektor](#item-inspektor) zu sehen: Effekte, Verstärkung, Preis und Quellen.
+* **Markiere ein Item** mit dem ☆ in seinem Kopf, hier oder im Item-Inspektor. Bietet ein Händler ein markiertes Item neu an (es kam mit einer Auffüllung oder ist nach einem Verkauf zurück), erscheint ein Hinweis über den Reitern, egal welcher Reiter offen ist, und das Item ist in der Liste seines Händlers als **neu** markiert. **Zeigen** öffnet es hier. Mit **Windows-Benachrichtigung** (Standard) zeigt auch Windows den Hinweis; ein Klick darauf tut dasselbe, und die Taskleisten-Schaltfläche blinkt. Ohne Haken bei **Hinweise** gibt es gar keine, weder im Planer noch von Windows; neue Items sind in der Liste trotzdem markiert.
+* **Beim Verbinden oder Laden eines Spielstands** kann der Planer nicht wissen, was vorher neu war: Die erste Liste jedes Händlers gibt einen Hinweis für die markierten Items **im Angebot**, nicht einen je Item.
+* **Wann sich die Liste ändert:** Das Spiel sendet die Angebote in seinem eigenen Abstand, einige Minuten auseinander; eine Auffüllung oder ein Neuauswürfeln im Spiel braucht also eine Weile, bis es hier erscheint. Ein Item, das beim selben Händler innerhalb von 10 Minuten verschwindet und wiederkommt, wird nur einmal gemeldet, Neuauswürfeln wiederholt also keinen Hinweis.
+* Die Hinweise brauchen den laufenden, verbundenen Planer, während du spielst. Das Spiel sendet, welcher Händler welches Item anbietet, aber keine Preise oder Mengen. Läuft das Spiel im Vollbild, hält Windows seine Benachrichtigungen womöglich zurück; verlass dich dann auf den Hinweis im Planer.
+* **Keine Windows-Benachrichtigung?** **Testen** neben *Windows-Benachrichtigung* sendet sofort eine. Erscheint der Hinweis über den Reitern, aber Windows zeigt nichts, prüfe *Einstellungen → System → Benachrichtigungen*: Benachrichtigungen an, *Anno 117 Planner* erlaubt (es erscheint nach seiner ersten Benachrichtigung in der Liste), und unter *„Nicht stören“ automatisch aktivieren* die Regeln *Beim Spielen eines Spiels* und *Bei Verwendung einer App im Vollbildmodus* aus, denn sie greifen, während Anno läuft, auch wenn *Nicht stören* aus ist.
 
 ### Mit deinem Plan vergleichen
 
@@ -528,6 +540,7 @@ Jedes Item, mit Filtern für Suche, Platz, Seltenheit, Nische, Ziel, Effekt, Que
 
 * **Effekte** lesen sich wie die Tooltips des Spiels, einschließlich Flächen- und heroischer Effekte und der Verstärkung mit ihrer Bedingung. Fahre über einen blauen Ziel-Pool oder klicke ihn an, um seine Gebäude zu sehen: eine Zeile je Gebäude, mit Regionssymbolen, wo es in mehreren Regionen steht, und Land-/Schwemmland-Symbolen, wo es beide Varianten gibt.
 * **Preis** in Münzen, oder Obsidian bei Tauschhändlern.
+* **★** im Kopf markiert ein Item, und **★ Markiert** neben *Alle zurücksetzen* zeigt nur die markierten. Bietet ein Händler ein markiertes Item neu an, sagt der Planer es dir (siehe [Item-Angebote](#item-angebote)).
 * **Quellen** als Reiter je Art (Fest, Händler, Auftrag, Schiffsbeute, Ehrengäste, Forschung, Rivale, Quest, Ruhmeshalle), jeweils mit ihren Chancen. Die Stufen eines Auftrags-NPCs teilen sich eine Zeile, die beste Chance ist golden, Ehrengäste zeigen ihren Seltenheits-Pool, hinter einer Questquelle steht **Questreihe öffnen**, und eine Forschungsquelle zeigt ihre Chance und **Im Forschungsplaner zeigen**.
 
 ### Inselatlas

@@ -7,6 +7,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction, QCloseEvent, QGuiApplication, QIcon
 from PySide6.QtWidgets import (
+    QApplication,
     QComboBox,
     QFileDialog,
     QHBoxLayout,
@@ -15,6 +16,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPushButton,
     QStackedWidget,
+    QSystemTrayIcon,
     QToolButton,
     QVBoxLayout,
     QWidget,
@@ -27,6 +29,7 @@ from paxplanner.paths import DATA_DIR
 from paxplanner.ui.calculator_tab import CalculatorTab
 from paxplanner.ui.exchange_report import ExchangeActions
 from paxplanner.ui.hub_tab import ResourceHubTab
+from paxplanner.ui.offer_notice import NoticeBar
 from paxplanner.ui.savegame_import import SavegameImporter
 from paxplanner.ui.statistics_tab import StatisticsTab
 from paxplanner.ui.update_check import UpdateChecker
@@ -83,6 +86,14 @@ class MainWindow(QMainWindow):
         self.menu_button.setMenu(self.menu)
         top.addWidget(self.menu_button)
         layout.addLayout(top)
+        # starred items newly on offer (Statistics → Item offers)
+        self.notice_bar = NoticeBar(ctx)
+        notice_row = QHBoxLayout()
+        notice_row.setContentsMargins(12, 0, 12, 4)
+        notice_row.addWidget(self.notice_bar)
+        layout.addLayout(notice_row)
+        self.tray: QSystemTrayIcon | None = None
+        self._tray_offer: tuple[int, int] = (0, 0)
 
         self.stack = QStackedWidget()
         self.statistics = StatisticsTab(ctx, self.icons)
@@ -101,6 +112,10 @@ class MainWindow(QMainWindow):
         ctx.openTrader.connect(self._open_trader)
         ctx.openQuest.connect(self._open_quest)
         ctx.openUnlock.connect(self._open_unlock)
+        self.statistics.offers_view.quest_data = self.wiki.quest_data
+        self.statistics.offer_notifier.notice.connect(self._offer_notice)
+        self.notice_bar.showRequested.connect(self._show_offer)
+        self.statistics.offers_view.testRequested.connect(self._test_notice)
         layout.addWidget(self.stack, 1)
         self.setCentralWidget(central)
 
@@ -174,6 +189,49 @@ class MainWindow(QMainWindow):
         self.tabs.set_current(3)
         self.wiki.open_quest(guid)
 
+    def _offer_notice(self, title: str, text: str, trader: int, item: int, windows: bool | None = None) -> bool:
+        """A starred item newly on offer: the bar above the tabs, a Windows notification (unless switched off) and the
+        task bar button flashes; nothing with the notices switched off (``windows`` given: the test, always). False if
+        Windows was to show it but offers this app no tray notifications."""
+        if windows is None and not self.ctx.settings.get("offer_notices", True):
+            return True
+        self.notice_bar.show_notice(title, text, trader, item)
+        QApplication.alert(self)
+        if not (self.ctx.settings.get("offer_notifications", True) if windows is None else windows):
+            return True
+        if not (QSystemTrayIcon.isSystemTrayAvailable() and QSystemTrayIcon.supportsMessages()):
+            return False
+        if self.tray is None:
+            self.tray = QSystemTrayIcon(self.windowIcon(), self)
+            self.tray.setToolTip(self.ctx.t("app.title"))
+            self.tray.messageClicked.connect(lambda: self._show_offer(*self._tray_offer))
+            self.tray.activated.connect(lambda _: self._bring_to_front())
+        self._tray_offer = (trader, item)
+        self.tray.show()
+        self.tray.showMessage(title, text, self.windowIcon(), 15000)
+        return True
+
+    def _test_notice(self) -> None:
+        """ "Test" in Item offers: a notice now, in the bar and from Windows, whatever the tick says."""
+        t = self.ctx.t
+        if not self._offer_notice(t("offers.testTitle"), t("offers.testText"), 0, 0, windows=True):
+            self.notice_bar.show_notice(t("offers.testTitle"), t("offers.noTray"), 0, 0)
+
+    def _bring_to_front(self) -> None:
+        if self.isMinimized():
+            self.showNormal()
+        self.raise_()
+        self.activateWindow()
+
+    def _show_offer(self, trader: int, item: int) -> None:
+        """Statistics → Item offers with the offer chosen."""
+        self._bring_to_front()
+        self.tabs.set_current(0)
+        self.statistics.page_strip.set_current(2)
+        if item:  # not for the test notice
+            self.statistics.offers_view.show_offer(trader, item)
+        self.notice_bar.hide()
+
     def _settings(self) -> None:
         self.calculator.edit_game_settings()
 
@@ -207,6 +265,8 @@ class MainWindow(QMainWindow):
 
     def closeEvent(self, event: QCloseEvent) -> None:
         self.statistics.shutdown()
+        if self.tray is not None:
+            self.tray.hide()
         self.ctx.save_plan()
         self.ctx.save_settings()
         super().closeEvent(event)

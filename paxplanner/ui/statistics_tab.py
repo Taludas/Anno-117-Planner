@@ -37,6 +37,7 @@ from paxplanner.live.store import StatisticsStore
 from paxplanner.paths import REPLAY_DIR
 from paxplanner.ui import theme
 from paxplanner.ui.live_trade import ItemOffersView, TradeRoutesView
+from paxplanner.ui.offer_notice import OfferNotifier
 from paxplanner.ui.widgets import Icons, LineChart, Panel, TabStrip, fmt, label, paint_ratio_bar, remember_splitter
 
 ROW_HEIGHT = 56
@@ -279,6 +280,8 @@ class StatisticsTab(QWidget):
         self.pages.addWidget(self.routes_view)
         self.offers_view = ItemOffersView(ctx, icons, self.store)
         self.pages.addWidget(self.offers_view)
+        # starred items newly on offer: the main window shows the notices
+        self.offer_notifier = OfferNotifier(ctx)
 
         # left: islands
         left = QWidget()
@@ -462,6 +465,8 @@ class StatisticsTab(QWidget):
             self.ctx.save_settings()
             self.store.clear()
             self.checked.clear()
+            self.offer_notifier.reset()
+            self.offers_view.new.clear()
             self._tree_dirty = True
             self._start_live()
             self.refresh_all()
@@ -495,6 +500,9 @@ class StatisticsTab(QWidget):
         self._update_status()
 
     def _on_session(self, session: object) -> None:
+        # another savegame (or none): the next item offers are compared with nothing
+        self.offer_notifier.reset()
+        self.offers_view.new.clear()
         if session is None:
             self.store.clear()
             self.checked.clear()
@@ -507,6 +515,8 @@ class StatisticsTab(QWidget):
         """Protocol 3: the trade routes or the item offers replace the previous ones."""
         if isinstance(message, Message):
             self.store.add_data(message)
+            if message.type == MessageType.ITEM_OFFERS and message.offers is not None:
+                self.offers_view.new |= set(self.offer_notifier.handle(message.offers).new)
             (self.routes_view if message.type == MessageType.TRADE_ROUTES else self.offers_view).refresh()
 
     def _update_status(self) -> None:

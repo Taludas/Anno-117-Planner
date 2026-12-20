@@ -228,7 +228,19 @@ If it doesn't connect, the status says why. Hover it for details:
 * **Detail panel** for the selected good:
   * **Production over time:** a chart. Switch consumption, production and production at 100 % on and off.
   * **Buildings:** every building type with count, workforce and productivity. The game reports workforce per good, so the app splits it by each building's requirement.
-* **Trade routes** and **Item offers** (tabs at the top): from pipe protocol 3 on (a coming game update) the game sends your trade routes (problems, ships, lost ships, stations with their goods) and the items each trader offers. Until then the tabs say they are waiting.
+* **Trade routes** (tab at the top): your trade routes as the game sends them through pipe protocol 3: problems, ships, lost ships, stations with their goods. A station at a trader's, governor's or rival's island shows its owner with portrait and the session; the Pyramid's site is **Pyramid Dock**, as in the game. The problems are the game's own counts of errors and warnings: the game doesn't send what they are. For the times, cargo and maps of your routes, see [In game](#6-in-game) on the Trade routes page.
+
+### Item offers
+
+What the traders offer right now, as the game sends it through pipe protocol 3 (tab **Item offers** at the top).
+
+* **A tab per region** (Latium, Albion, Aegyptus) gives the number of items on offer and, behind a ★, how many of them you starred. The region's traders stand side by side with their portrait and their items, sorted by rarity and coloured like it, so a whole stock fits without scrolling.
+* **Click an item** to see it at the right as in the [Item Inspector](#item-inspector): effects, boost, price and sources.
+* **Star an item** with the ☆ in its header, here or in the Item Inspector. When a trader newly offers a starred item (it came in with a restock, or came back after it was sold), a notice appears above the tabs, whichever tab is open, and the item is marked **new** in its trader's list. **Show** opens it here. With **Windows notification** ticked (the default), Windows shows the notice too; clicking it does the same, and the taskbar button flashes. Untick **Notices** to have none at all, neither in the planner nor from Windows; new items are still marked in the list.
+* **On connecting or loading a savegame** the planner can't know what was new before: the first list of each trader gives one notice for the starred items **on offer**, not one per item.
+* **When the list changes:** the game sends the offers at its own interval, some minutes apart, so a restock or a reroll in the game takes a while to show here. An item that goes and comes back at the same trader within 10 minutes is announced only once, so rerolling doesn't repeat a notice.
+* The notices need the planner running and connected while you play. The game sends which trader offers which item, but no prices or stock amounts. While the game runs in full screen, Windows may hold back its notifications, so the notice in the planner is the one to rely on.
+* **No Windows notification?** **Test** next to *Windows notification* sends one right away. If the notice above the tabs appears but Windows shows nothing, check *Settings → System → Notifications*: notifications on, *Anno 117 Planner* allowed (it appears in the list after its first notification), and under *Turn on do not disturb automatically* the rules *When playing a game* and *When using an app in full-screen mode* off, as they apply while Anno runs even with *Do not disturb* switched off.
 
 ### Comparing with your plan
 
@@ -528,6 +540,7 @@ Every item, with filters for search, slot, rarity, niche, target, effect, source
 
 * **Effects** read like the game's tooltips, including area and heroic effects and the boost with its condition. Hover or click a blue target pool to list its buildings: one line per building, with region icons where it exists in several regions and land/floodplain icons where it has both versions.
 * **Price** in coins, or obsidian at barter traders.
+* **★** in the header stars an item, and **★ Starred** next to *Clear all* shows only the starred ones. When a trader newly offers a starred item, the planner tells you (see [Item offers](#item-offers)).
 * **Sources** as tabs per kind (festival, trader, contract, ship drop, honoured guests, research, rival, quest, Hall of Fame), each with its chances. A contract NPC's tiers share one line, the best chance is gold, honoured guests show their rarity pool, a quest source has **Open quest line** right behind it, and a research source its chance and **Show in Research Planner**.
 
 ### Island Atlas

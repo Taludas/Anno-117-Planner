@@ -28,6 +28,9 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "factories_per_warehouse": 6,
     "street_overhead": 15,
     "round_buildings": True,
+    "starred_items": [],
+    "offer_notices": True,  # any notice (bar, flash, Windows) when a starred item is newly on offer
+    "offer_notifications": True,  # a Windows notification when a starred item is newly on offer
 }
 
 
@@ -65,6 +68,7 @@ class AppContext(QObject):
     openQuest = Signal(int)  # the Quests page of the wiki with this quest line
     openTrader = Signal(int)  # the Trade page of the Workshop with this trader or governor
     openUnlock = Signal(str, int)  # the wiki with this asset: "item" (Item Inspector), "patron" (Religion), "tech"
+    starredChanged = Signal()  # the starred items (Item Inspector, Item offers) changed
 
     def __init__(self, data: GameData | None = None):
         super().__init__()
@@ -139,6 +143,19 @@ class AppContext(QObject):
         self.settings["language"] = language
         self.save_settings()
         self.languageChanged.emit()
+
+    def starred_items(self) -> set[int]:
+        """The items the player starred: a notice comes when a trader newly offers one (Statistics, Item offers)."""
+        return {int(g) for g in self.settings.get("starred_items") or []}
+
+    def set_starred(self, item: int, starred: bool) -> None:
+        items = self.starred_items()
+        if (item in items) == starred:
+            return
+        (items.add if starred else items.discard)(item)
+        self.settings["starred_items"] = sorted(items)
+        self.save_settings()
+        self.starredChanged.emit()
 
     def save_settings(self) -> None:
         try:

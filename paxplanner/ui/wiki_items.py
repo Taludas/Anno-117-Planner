@@ -65,6 +65,7 @@ SOURCE_ORDER = ("festival", "trader", "contract", "shipDrop", "visitors", "resea
 ALL = "*"
 SEARCH_DELAY_MS = 250  # the list follows the search once typing pauses
 SOURCE_COLUMNS_FROM = 4  # entries from which a source tab uses two columns
+STAR, STAR_EMPTY = "★", "☆"
 
 
 class ItemInspector(QWidget):
@@ -76,7 +77,9 @@ class ItemInspector(QWidget):
         quest_data: Callable[[], Q.QuestData | None],
         open_quest: Callable[[int], None] = lambda _: None,
         open_tech: Callable[[int], None] = lambda _: None,
+        details_only: bool = False,
     ):
+        """``details_only``: only the details of one item (``show_guid``), without filters and list (Item offers)."""
         super().__init__()
         self.ctx = ctx
         self.icons = icons
@@ -97,9 +100,26 @@ class ItemInspector(QWidget):
         self.current: int | None = None
         self._clashing: set[Any] = set()
         self.pools = PoolHover(ctx, self.assets, self)
+        self.details_only = details_only
+        self._haystacks: dict[int, str] = {}  # item -> its searchable texts, folded (for the current language)
+        self.source_kind: str | None = None  # the source tab shown, kept while browsing items that have it
+        self.star_button: QToolButton | None = None
+        ctx.starredChanged.connect(self._starred_changed)
 
         root = QVBoxLayout(self)
         root.setContentsMargins(0, 6, 0, 0)
+        self.scroll_area = QScrollArea()
+        self.scroll_area.setWidgetResizable(True)
+        self.details = QWidget()
+        self.details_layout = QVBoxLayout(self.details)
+        self.details_layout.setContentsMargins(10, 4, 10, 10)
+        self.details_layout.setSpacing(8)
+        self.scroll_area.setWidget(self.details)
+        if details_only:
+            root.setContentsMargins(0, 0, 0, 0)
+            root.addWidget(self.scroll_area, 1)
+            ctx.languageChanged.connect(self.retranslate)
+            return
         filters = QGridLayout()
         filters.setHorizontalSpacing(6)
         self.search = QLineEdit()
@@ -111,8 +131,6 @@ class ItemInspector(QWidget):
         self.search_timer.timeout.connect(self.refresh)
         self.search.textChanged.connect(lambda _: self.search_timer.start())
         self.search.returnPressed.connect(self.refresh)
-        self._haystacks: dict[int, str] = {}  # item -> its searchable texts, folded (for the current language)
-        self.source_kind: str | None = None  # the source tab shown, kept while browsing items that have it
         self.combos: dict[str, QComboBox] = {}
         self.filter_labels: dict[str, QLabel] = {}
         keys = ("slot", "rarity", "niche", "target", "effect", "source", "owner", "dlc")
@@ -122,8 +140,13 @@ class ItemInspector(QWidget):
         self.clear_button = QPushButton()
         self.clear_button.clicked.connect(self.clear_filters)
         filters.addWidget(self.clear_button, 0, 4)
+        # only the starred items (a notice comes when a trader newly offers one)
+        self.starred_only = QPushButton()
+        self.starred_only.setCheckable(True)
+        self.starred_only.toggled.connect(lambda _: self.refresh())
+        filters.addWidget(self.starred_only, 0, 5)
         self.count_label = label("", "dim")
-        filters.addWidget(self.count_label, 0, 5, 1, 3)
+        filters.addWidget(self.count_label, 0, 6, 1, 2)
         for index, key in enumerate(keys):
             combo = QComboBox()
             combo.setIconSize(QSize(18, 18))
@@ -150,13 +173,6 @@ class ItemInspector(QWidget):
         self.table.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeMode.ResizeToContents)
         self.table.itemSelectionChanged.connect(self._selected)
         splitter.addWidget(self.table)
-        self.scroll_area = QScrollArea()
-        self.scroll_area.setWidgetResizable(True)
-        self.details = QWidget()
-        self.details_layout = QVBoxLayout(self.details)
-        self.details_layout.setContentsMargins(10, 4, 10, 10)
-        self.details_layout.setSpacing(8)
-        self.scroll_area.setWidget(self.details)
         splitter.addWidget(self.scroll_area)
         root.addWidget(splitter, 1)
         remember_splitter(ctx, splitter, "wiki_items", [520, 1100])
@@ -408,6 +424,9 @@ class ItemInspector(QWidget):
         self.search.blockSignals(True)
         self.search.clear()
         self.search.blockSignals(False)
+        self.starred_only.blockSignals(True)
+        self.starred_only.setChecked(False)
+        self.starred_only.blockSignals(False)
         for combo in self.combos.values():
             combo.blockSignals(True)
             combo.setCurrentIndex(0)
@@ -416,6 +435,8 @@ class ItemInspector(QWidget):
         self.refresh()
 
     def matches(self, item: dict[str, Any]) -> bool:
+        if self.starred_only.isChecked() and item["guid"] not in self.ctx.starred_items():
+            return False
         value = {key: combo.currentData() for key, combo in self.combos.items()}
         if value["slot"] not in (None, ALL) and item.get("allocation") != value["slot"]:
             return False
@@ -443,6 +464,11 @@ class ItemInspector(QWidget):
 
     def show_guid(self, guid: int) -> None:
         """Show one item (opened from another page): its GUID as the search, the list filtered at once."""
+        if self.details_only:
+            if guid != self.current:
+                self.current = guid
+                self.show_item(self.by_guid.get(guid))
+            return
         self.search.setText(str(guid))
         self.refresh()
 
@@ -462,10 +488,13 @@ class ItemInspector(QWidget):
         self.search_timer.stop()
         table = self.table
         shown = [i for i in self.items if self.matches(i)]
+        starred = self.ctx.starred_items()
         table.setSortingEnabled(False)
         table.setRowCount(len(shown))
         for row, item in enumerate(shown):
-            name = SortableItem(self.ctx.i18n.loca(item))
+            name = SortableItem(self.ctx.i18n.loca(item) + (f" {STAR}" if item["guid"] in starred else ""))
+            if item["guid"] in starred:
+                name.setForeground(QColor(theme.GOLD))
             name.setIcon(self.icons.lazy_icon(item.get("icon")))
             name.setData(Qt.ItemDataRole.UserRole + 1, item["guid"])
             table.setItem(row, 0, name)
@@ -506,7 +535,13 @@ class ItemInspector(QWidget):
 
     def show_item(self, item: dict[str, Any] | None) -> None:
         clear_layout(self.details_layout)
+        self.star_button = None
         if item is None:
+            if self.details_only and self.current is not None:
+                # an item the catalogue lacks (switched off DLC): its name and GUID at least
+                self.details_layout.addWidget(label(f"{self.ctx.name(self.current)} · GUID {self.current}", "subtitle"))
+                self.details_layout.addWidget(label(self.ctx.t("offers.notInCatalog"), "dim", wrap=True))
+                self.details_layout.addStretch(1)
             return
         ctx = self.ctx
         t = ctx.t
@@ -579,9 +614,41 @@ class ItemInspector(QWidget):
         bottom.addWidget(logo, 0, Qt.AlignmentFlag.AlignVCenter)
         guid = rich(f"<span style='color:{theme.FG_DIM}'>GUID {item['guid']}</span>")
         bottom.addWidget(guid, 0, Qt.AlignmentFlag.AlignVCenter)
+        # the star: a notice comes when a trader newly offers the item (Statistics, Item offers)
+        self.star_button = star = QToolButton()
+        star.setCheckable(True)
+        star.setCursor(Qt.CursorShape.PointingHandCursor)
+        star.setChecked(item["guid"] in ctx.starred_items())
+        star.toggled.connect(lambda on, g=item["guid"]: ctx.set_starred(g, on))
+        self._style_star()
+        bottom.addWidget(star, 0, Qt.AlignmentFlag.AlignVCenter)
         text.addLayout(bottom)
         row.addLayout(text, 1)
         return header
+
+    def _style_star(self) -> None:
+        star = self.star_button
+        if star is None:
+            return
+        on = star.isChecked()
+        star.setText(STAR if on else STAR_EMPTY)
+        star.setToolTip(self.ctx.t("wiki.starredTip" if on else "wiki.starTip"))
+        color = theme.GOLD if on else theme.FG_MAIN
+        star.setStyleSheet(f"QToolButton {{ color: {color}; font-size: 20pt; border: none; background: transparent; padding: 0 4px; }}")
+
+    def _starred_changed(self) -> None:
+        """Starred here, in another Item Inspector or in Item offers: the star in the header, the list."""
+        star = self.star_button
+        if star is not None:
+            try:
+                star.blockSignals(True)
+                star.setChecked(self.current in self.ctx.starred_items())
+                star.blockSignals(False)
+                self._style_star()
+            except RuntimeError:  # the header was rebuilt
+                self.star_button = None
+        if not self.details_only:
+            self.refresh()
 
     def targets_html(self, effect: dict[str, Any], ship: bool = False) -> str:
         """Target names; pools are links whose popup lists the members (not for the ships of captains)."""
@@ -910,6 +977,12 @@ class ItemInspector(QWidget):
 
     def retranslate(self) -> None:
         t = self.ctx.t
+        if self.details_only:
+            if self.current is not None:
+                self.show_item(self.by_guid.get(self.current))
+            return
+        self.starred_only.setText(f"{STAR} {t('wiki.starredOnly')}")
+        self.starred_only.setToolTip(t("wiki.starredOnlyTip"))
         self.search_label.setText(t("wiki.search"))
         self.search.setPlaceholderText(t("wiki.searchTip"))
         self.clear_button.setText(t("wiki.clearFilters"))

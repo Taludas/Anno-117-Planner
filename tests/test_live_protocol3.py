@@ -102,8 +102,9 @@ def test_statistics_tab_shows_routes_and_offers(tab) -> None:
     assert route.text(0) == "Bread to Roma" and route.text(2) == "2" and route.text(3) == "1"
     assert route.childCount() == 2 and route.child(0).text(0) == "Roma"  # the station named like its statistics area
     assert "30 t" in route.child(1).text(4)
-    offers = tab.offers_view.tree
-    assert offers.topLevelItemCount() == 1 and offers.topLevelItem(0).childCount() == 2
+    # a trader of no known region: the "Other" tab, chosen as the only one with offers
+    offers = tab.offers_view
+    assert offers.region_key() == "other" and len(offers.columns) == 1 and offers.columns[0].list.count() == 2
     assert not tab.routes_view.hint.isVisible()
 
 
